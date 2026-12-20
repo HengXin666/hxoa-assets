@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" font-family="sans-serif">
+  <rect width="960" height="360" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">桥接模式：Hark 规划 → 项目总监分工 → 实测验证</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#555"/></marker></defs>
+  <g font-size="15" fill="#111">
+    <rect x="30" y="80" width="180" height="90" rx="10" fill="#e8f0fe" stroke="#4a6fa5"/>
+    <text x="120" y="112" text-anchor="middle" font-weight="bold">群里 @ Hark</text>
+    <text x="120" y="138" text-anchor="middle">一条完整正文</text>
+    <text x="120" y="158" text-anchor="middle">含背景/名单/约束</text>
+    <rect x="270" y="80" width="180" height="90" rx="10" fill="#fef7e0" stroke="#b58900"/>
+    <text x="360" y="112" text-anchor="middle" font-weight="bold">网关转发</text>
+    <text x="360" y="138" text-anchor="middle">只传一行信息</text>
+    <text x="360" y="158" text-anchor="middle">无群上下文</text>
+    <rect x="510" y="80" width="180" height="90" rx="10" fill="#e6f4ea" stroke="#2e7d32"/>
+    <text x="600" y="112" text-anchor="middle" font-weight="bold">Hark 输出规划</text>
+    <text x="600" y="138" text-anchor="middle">结构化拆解</text>
+    <text x="600" y="158" text-anchor="middle">不派发/不指挥</text>
+    <rect x="750" y="80" width="180" height="90" rx="10" fill="#fce8e6" stroke="#a50e0e"/>
+    <text x="840" y="112" text-anchor="middle" font-weight="bold">总监原样引用</text>
+    <text x="840" y="138" text-anchor="middle">分工派发并盯进度</text>
+    <text x="840" y="158" text-anchor="middle">结果回贴核对</text>
+    <line x1="210" y1="125" x2="262" y2="125" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="450" y1="125" x2="502" y2="125" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="690" y1="125" x2="742" y2="125" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="150" y="230" width="660" height="90" rx="10" fill="#f1f3f4" stroke="#80868b"/>
+    <text x="480" y="262" text-anchor="middle" font-weight="bold">实测用例（全新 Hark 账号 + 测试群，总监全程指挥）</text>
+    <text x="480" y="290" text-anchor="middle">单轮规划分工 · 频繁双向对话 · 插话合并 · 长任务超时 · 传话失真核对</text>
+    <line x1="840" y1="170" x2="840" y2="275" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="840" y1="275" x2="818" y2="275" stroke="#555" stroke-width="2"/>
+  </g>
+</svg>
