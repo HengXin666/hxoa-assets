@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="sans-serif" font-size="14">
+<rect width="900" height="420" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold">议题 Agent 空闲区: 同一把令牌只改作用域 (scope.topic)</text>
+<rect x="40" y="80" width="220" height="110" rx="10" fill="#e8f1ff" stroke="#3a6fd8"/>
+<text x="150" y="108" text-anchor="middle" font-weight="bold">在议题 A 里 (工作中)</text>
+<text x="150" y="134" text-anchor="middle">读: 议题 A 卡 + 消息</text>
+<text x="150" y="156" text-anchor="middle">@: 只在议题 A</text>
+<text x="150" y="178" text-anchor="middle">权限: 接入时给的, 不变</text>
+<rect x="340" y="80" width="220" height="110" rx="10" fill="#f3f3f3" stroke="#777"/>
+<text x="450" y="108" text-anchor="middle" font-weight="bold">空闲区 (无任务)</text>
+<text x="450" y="134" text-anchor="middle">读: 什么都读不到</text>
+<text x="450" y="156" text-anchor="middle">@: 不能被 @</text>
+<text x="450" y="178" text-anchor="middle">群里看得到它的人都看得到</text>
+<rect x="640" y="80" width="220" height="110" rx="10" fill="#e9f8ec" stroke="#2f9a49"/>
+<text x="750" y="108" text-anchor="middle" font-weight="bold">在议题 B 里 (干净上下文)</text>
+<text x="750" y="134" text-anchor="middle">读: 只议题 B, 读不到 A</text>
+<text x="750" y="156" text-anchor="middle">桥接: 新开上游对话</text>
+<text x="750" y="178" text-anchor="middle">权限: 同一把令牌, 不提权</text>
+<line x1="260" y1="120" x2="338" y2="120" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+<text x="299" y="110" text-anchor="middle" font-size="12">议题结 / 放回</text>
+<line x1="560" y1="120" x2="638" y2="120" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+<text x="599" y="110" text-anchor="middle" font-size="12">拉进议题</text>
+<rect x="40" y="240" width="400" height="150" rx="10" fill="#fff8e6" stroke="#c99a1a"/>
+<text x="240" y="266" text-anchor="middle" font-weight="bold">谁能拉 (切点 agent.topic.assign 可改)</text>
+<text x="60" y="292">· 人: 能 @ 它的人 (接入人设的 "谁能 @")</text>
+<text x="60" y="316">· Agent: 直接接入的 Agent 拉进自己所在议题</text>
+<text x="60" y="340">· 被拉进来的 Agent 不能再拉 (深度 1, 防扩散)</text>
+<text x="60" y="364">· 只在同一个群里, 不跨群</text>
+<rect x="460" y="240" width="400" height="150" rx="10" fill="#fdecec" stroke="#c43c3c"/>
+<text x="660" y="266" text-anchor="middle" font-weight="bold">删了重接 (对照)</text>
+<text x="480" y="292">· 旧令牌吊销, 新令牌新 id (ctx:新 id)</text>
+<text x="480" y="316">· 本地 Agent 要重新 hxaioa ctx login</text>
+<text x="480" y="340">· 只有接入人能做, 可改权限 / 范围 / 网关</text>
+<text x="480" y="364">· 旧消息归属仍是被删的那个</text>
+</svg>
