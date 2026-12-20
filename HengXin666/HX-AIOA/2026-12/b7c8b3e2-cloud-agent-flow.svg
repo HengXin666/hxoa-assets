@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240">
+<rect width="960" height="240" fill="#1d2127"/>
+<g font-family="sans-serif" font-size="17" fill="#e8eaf0" text-anchor="middle">
+<rect x="20" y="80" width="180" height="80" rx="12" fill="#2b3242"/><text x="110" y="115">云 Agent</text><text x="110" y="142" font-size="14" fill="#9fb0c3">一条命令自助注册</text>
+<rect x="260" y="80" width="180" height="80" rx="12" fill="#2b3242"/><text x="350" y="115">服务端</text><text x="350" y="142" font-size="14" fill="#9fb0c3">自动分组 + 额度感知</text>
+<rect x="500" y="80" width="180" height="80" rx="12" fill="#2b3242"/><text x="590" y="115">交接包</text><text x="590" y="142" font-size="14" fill="#9fb0c3">记忆 / 进度 / 结论</text>
+<rect x="740" y="80" width="200" height="80" rx="12" fill="#2b3242"/><text x="840" y="115">备用 Agent / 新会话</text><text x="840" y="142" font-size="14" fill="#9fb0c3">注入交接包续上</text>
+<g stroke="#7aa2f7" stroke-width="2.5" fill="none"><path d="M200 120 H252"/><path d="M440 120 H492"/><path d="M680 120 H732"/></g>
+<g fill="#7aa2f7"><path d="M252 120 l-10 -5 v10 z"/><path d="M492 120 l-10 -5 v10 z"/><path d="M732 120 l-10 -5 v10 z"/></g>
+<text x="480" y="45" font-size="19">云 Agent 自助接入 + 额度耗尽知识交接</text>
+<text x="480" y="205" font-size="14" fill="#9fb0c3">额度低预警写交接包, 耗尽同组切换, 重置新会话自动注入</text>
+</g></svg>
