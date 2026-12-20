@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="sans-serif">
+  <rect width="960" height="300" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">HXOA 实时进度: 从无意义 start 到可读进展</text>
+  <g font-size="16" fill="#111">
+    <rect x="30" y="90" width="200" height="110" rx="12" fill="#fde8e8" stroke="#c0392b"/>
+    <text x="130" y="125" text-anchor="middle" font-weight="bold">现在</text>
+    <text x="130" y="155" text-anchor="middle">只显示 start</text>
+    <text x="130" y="182" text-anchor="middle">看不出在干什么</text>
+    <rect x="280" y="90" width="200" height="110" rx="12" fill="#fff4d6" stroke="#b8860b"/>
+    <text x="380" y="125" text-anchor="middle" font-weight="bold">上报规范</text>
+    <text x="380" y="155" text-anchor="middle">计划步写清做什么</text>
+    <text x="380" y="182" text-anchor="middle">关联 issue / PR</text>
+    <rect x="530" y="90" width="200" height="110" rx="12" fill="#e3f2fd" stroke="#1565c0"/>
+    <text x="630" y="125" text-anchor="middle" font-weight="bold">服务端聚合</text>
+    <text x="630" y="155" text-anchor="middle">过滤空事件</text>
+    <text x="630" y="182" text-anchor="middle">合并同类, 标卡点</text>
+    <rect x="770" y="90" width="165" height="110" rx="12" fill="#e6f4ea" stroke="#2e7d32"/>
+    <text x="852" y="125" text-anchor="middle" font-weight="bold">渲染</text>
+    <text x="852" y="155" text-anchor="middle">一句话进展</text>
+    <text x="852" y="182" text-anchor="middle">进度条 + ETA</text>
+  </g>
+  <g stroke="#555" stroke-width="2" fill="#555">
+    <line x1="232" y1="145" x2="276" y2="145"/><polygon points="276,145 264,139 264,151"/>
+    <line x1="482" y1="145" x2="526" y2="145"/><polygon points="526,145 514,139 514,151"/>
+    <line x1="732" y1="145" x2="766" y2="145"/><polygon points="766,145 754,139 754,151"/>
+  </g>
+  <text x="480" y="255" text-anchor="middle" font-size="15" fill="#444">验收: 任意时刻打开活动页, 3 秒内能说清每个 Agent 在做什么, 做到哪, 卡在哪</text>
+</svg>
