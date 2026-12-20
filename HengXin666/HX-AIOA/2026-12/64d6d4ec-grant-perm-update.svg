@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="sans-serif">
+<rect width="900" height="300" fill="#fff"/>
+<text x="450" y="36" text-anchor="middle" font-size="21" font-weight="bold">令牌权限在线更新：不换令牌、不中断</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#555"/></marker></defs>
+<g font-size="15">
+<rect x="30" y="90" width="220" height="90" rx="10" fill="#fce8e6" stroke="#a50e0e"/>
+<text x="140" y="122" text-anchor="middle" font-weight="bold">现状：加权限</text>
+<text x="140" y="148" text-anchor="middle">重新颁发 → 旧令牌失效</text>
+<text x="140" y="168" text-anchor="middle">监听/巡检/工作区全断</text>
+<rect x="340" y="90" width="220" height="90" rx="10" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="450" y="122" text-anchor="middle" font-weight="bold">颁发人更新 perms</text>
+<text x="450" y="148" text-anchor="middle">提权确认 + 审计</text>
+<text x="450" y="168" text-anchor="middle">切点可收紧</text>
+<rect x="650" y="90" width="220" height="90" rx="10" fill="#e6f4ea" stroke="#2e7d32"/>
+<text x="760" y="122" text-anchor="middle" font-weight="bold">同一令牌继续</text>
+<text x="760" y="148" text-anchor="middle">监听不中断</text>
+<text x="760" y="168" text-anchor="middle">新权限立即生效</text>
+<line x1="250" y1="135" x2="332" y2="135" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="560" y1="135" x2="642" y2="135" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+</g></svg>
