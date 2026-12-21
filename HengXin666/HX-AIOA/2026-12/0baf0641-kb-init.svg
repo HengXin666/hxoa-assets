@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" font-weight="bold" fill="#111">初始化提示加知识库引用规矩</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="24" y="60" width="205" height="190" rx="10" fill="#f4f6fb" stroke="#9aa7c7"/>
+<text x="38" y="86" font-weight="bold" fill="#223">现在</text>
+<text x="38" y="114" fill="#555">规矩只在核心 skill</text>
+<text x="38" y="136" fill="#555">references/ctx.md</text>
+<text x="38" y="158" fill="#555">没装 skill 的 Agent 不知道</text>
+<rect x="259" y="60" width="205" height="190" rx="10" fill="#f3faf4" stroke="#8cbf95"/>
+<text x="273" y="86" font-weight="bold" fill="#223">改</text>
+<text x="273" y="114" fill="#555">agent-init 加一段 kbGuide</text>
+<text x="273" y="136" fill="#555">AGENT_INIT_VERSION 3 → 4</text>
+<text x="273" y="158" fill="#555">已初始化的经增量补发</text>
+<rect x="494" y="60" width="205" height="190" rx="10" fill="#fff7ec" stroke="#d6a560"/>
+<text x="508" y="86" font-weight="bold" fill="#223">内容</text>
+<text x="508" y="114" fill="#555">先 hxaioa ctx kb 再说定过</text>
+<text x="508" y="136" fill="#555">一句结论带 [kb:...]</text>
+<text x="508" y="158" fill="#555">没命中直说, 不编</text>
+<rect x="729" y="60" width="205" height="190" rx="10" fill="#eef7fb" stroke="#7fb3cc"/>
+<text x="743" y="86" font-weight="bold" fill="#223">不改</text>
+<text x="743" y="114" fill="#555">桥接转发不注入 (#875)</text>
+<text x="743" y="136" fill="#555">提示词页可改写</text>
+<text x="743" y="158" fill="#555">prompt.render 切点照旧</text>
+<line x1="229" y1="155" x2="257" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="464" y1="155" x2="492" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="699" y1="155" x2="727" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="24" y="282" font-size="12" fill="#777">#953 跟进 · 初始化提示 · 与 #899 指南同一条路</text></svg>
