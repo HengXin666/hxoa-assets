@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" font-weight="bold" fill="#111">知识库机器侧索引: repo / pr 来源</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="24" y="60" width="205" height="190" rx="10" fill="#f4f6fb" stroke="#9aa7c7"/>
+<text x="38" y="86" font-weight="bold" fill="#223">hxoad 本机</text>
+<text x="38" y="114" fill="#555">按远端键建 SQLite FTS5</text>
+<text x="38" y="136" fill="#555">tokenize = trigram</text>
+<text x="38" y="158" fill="#555">跟主线提交增量重建</text>
+<text x="38" y="180" fill="#555">合入 PR 正文写入一次</text>
+<rect x="259" y="60" width="205" height="190" rx="10" fill="#f3faf4" stroke="#8cbf95"/>
+<text x="273" y="86" font-weight="bold" fill="#223">hxoa 切面</text>
+<text x="273" y="114" fill="#555">接进 ws.knowledge.search</text>
+<text x="273" y="136" fill="#555">查机器顺序第一台在线的</text>
+<text x="273" y="158" fill="#555">都离线: repoOffline</text>
+<text x="273" y="180" fill="#555">算在 owner 的额度里</text>
+<rect x="494" y="60" width="205" height="190" rx="10" fill="#fff7ec" stroke="#d6a560"/>
+<text x="508" y="86" font-weight="bold" fill="#223">权限</text>
+<text x="508" y="114" fill="#555">只给有 workspace 标记的令牌</text>
+<text x="508" y="136" fill="#555">按 agent.workspaces 算</text>
+<text x="508" y="158" fill="#555">吊销即看不到</text>
+<text x="508" y="180" fill="#555">索引属于工作区不属于 Agent</text>
+<rect x="729" y="60" width="205" height="190" rx="10" fill="#eef7fb" stroke="#7fb3cc"/>
+<text x="743" y="86" font-weight="bold" fill="#223">引用</text>
+<text x="743" y="114" fill="#555">[kb:repo:路径#锚@sha]</text>
+<text x="743" y="136" fill="#555">[kb:pr:951]</text>
+<text x="743" y="158" fill="#555">ws.knowledge.cite 解析</text>
+<text x="743" y="180" fill="#555">同群可见才带标题</text>
+<line x1="229" y1="155" x2="257" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="464" y1="155" x2="492" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="699" y1="155" x2="727" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="24" y="282" font-size="12" fill="#777">#953 跟进 · 机器侧索引 · 设计见 docs/design/workspace-knowledge.md 第 4 到 6 节</text></svg>
