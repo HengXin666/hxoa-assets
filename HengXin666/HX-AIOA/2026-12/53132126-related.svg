@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" font-family="sans-serif" font-size="12">
+<rect width="420" height="250" fill="#f6f6f6"/><rect x="10" y="10" width="400" height="230" rx="12" fill="#fff" stroke="#ddd"/>
+<text x="26" y="36" font-weight="bold" font-size="14">关联作品 (详情页, 集数段之后)</text><text x="330" y="36" fill="#888">4 部</text>
+<g><rect x="26" y="50" width="80" height="120" rx="6" fill="#ddd"/><rect x="30" y="54" width="40" height="16" rx="8" fill="#fff"/><text x="34" y="66" font-size="10">续集</text><text x="26" y="186">芙莉莲 第二季</text><text x="26" y="202" fill="#888">动画</text></g>
+<g><rect x="120" y="50" width="80" height="120" rx="6" fill="#ddd"/><rect x="124" y="54" width="40" height="16" rx="8" fill="#fff"/><text x="128" y="66" font-size="10">原作</text><text x="120" y="186">葬送的芙莉莲</text><text x="120" y="202" fill="#888">书籍</text></g>
+<g><rect x="214" y="50" width="80" height="120" rx="6" fill="#ddd"/><rect x="218" y="54" width="40" height="16" rx="8" fill="#fff"/><text x="222" y="66" font-size="10">番外</text><text x="214" y="186">芙莉莲 SP</text><text x="214" y="202" fill="#888">动画</text></g>
+<g><rect x="308" y="50" width="80" height="120" rx="6" fill="#ddd"/><rect x="312" y="54" width="40" height="16" rx="8" fill="#fff"/><text x="316" y="66" font-size="10">音乐</text><text x="308" y="186">勇者</text><text x="308" y="202" fill="#888">音乐</text></g>
+<text x="26" y="228" fill="#999" font-size="11">点一张进对应详情; 没有关联说清; 取不到给提示与重试, 不挡详情其它段</text>
+</svg>
