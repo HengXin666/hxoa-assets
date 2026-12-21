@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320" font-family="sans-serif" font-size="12">
+<rect width="420" height="320" fill="#f6f6f6"/><rect x="10" y="10" width="400" height="300" rx="12" fill="#fff" stroke="#ddd"/>
+<text x="26" y="36" font-weight="bold" font-size="14">关系图谱</text><text x="200" y="36" fill="#888">系列 3 · 主线与番外 1 · 原作与改编 1 · 音乐 1</text>
+<text x="26" y="62" font-weight="bold">系列</text>
+<text x="40" y="84">某某 第一季</text><text x="40" y="100" fill="#888">↑ 前传 · 动画</text><rect x="320" y="76" width="70" height="22" rx="6" fill="none" stroke="#999"/><text x="333" y="91">看详情</text>
+<text x="40" y="124" fill="#aaa">本作</text><text x="40" y="140" fill="#bbb">你正在看的这部</text>
+<text x="40" y="164">某某 第三季</text><text x="40" y="180" fill="#888">↓ 续集 · 动画</text><rect x="320" y="156" width="70" height="22" rx="6" fill="none" stroke="#999"/><text x="333" y="171">看详情</text>
+<text x="26" y="208" font-weight="bold">主线与番外</text><text x="40" y="230">某某 OVA</text><text x="40" y="246" fill="#888">番外篇 · 动画</text>
+<text x="26" y="274" font-weight="bold">原作与改编</text><text x="40" y="296">某某 (漫画)</text>
+</svg>
