@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" font-weight="bold" fill="#111">知识库来源: 群精选 pick</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="24" y="60" width="205" height="190" rx="10" fill="#f4f6fb" stroke="#9aa7c7"/>
+<text x="38" y="86" font-weight="bold" fill="#223">群精选</text>
+<text x="38" y="114" fill="#555">群里已精选的消息</text>
+<text x="38" y="136" fill="#555">不收全量聊天</text>
+<text x="38" y="158" fill="#555">AIOA 已有记录, 不建表</text>
+<rect x="259" y="60" width="205" height="190" rx="10" fill="#f3faf4" stroke="#8cbf95"/>
+<text x="273" y="86" font-weight="bold" fill="#223">检索</text>
+<text x="273" y="114" fill="#555">sources 切点加 pick</text>
+<text x="273" y="136" fill="#555">过 agent.read.guard 的群</text>
+<text x="273" y="158" fill="#555">议题范围令牌只看它议题里的</text>
+<rect x="494" y="60" width="205" height="190" rx="10" fill="#fff7ec" stroke="#d6a560"/>
+<text x="508" y="86" font-weight="bold" fill="#223">引用</text>
+<text x="508" y="114" fill="#555">[kb:pick:群/seq]</text>
+<text x="508" y="136" fill="#555">同群读得到才 ok 带摘要</text>
+<text x="508" y="158" fill="#555">其余 ok: false 不露内容</text>
+<rect x="729" y="60" width="205" height="190" rx="10" fill="#eef7fb" stroke="#7fb3cc"/>
+<text x="743" y="86" font-weight="bold" fill="#223">两端</text>
+<text x="743" y="114" fill="#555">kbChips 认 pick</text>
+<text x="743" y="136" fill="#555">点了跳到那条消息</text>
+<text x="743" y="158" fill="#555">旧客户端照旧</text>
+<line x1="229" y1="155" x2="257" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="464" y1="155" x2="492" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="699" y1="155" x2="727" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="24" y="282" font-size="12" fill="#777">#953 跟进 · 群精选来源 · 0 行写</text></svg>
