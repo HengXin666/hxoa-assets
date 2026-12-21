@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="760" height="300" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect x="20" y="110" width="190" height="80" rx="12" fill="#eef2ff" stroke="#6366f1"/>
+<text x="115" y="140" text-anchor="middle" font-weight="bold">BotArk 桌面</text>
+<text x="115" y="164" text-anchor="middle" fill="#334155">整树 + 成员 + 基线 rev</text>
+<rect x="285" y="110" width="190" height="80" rx="12" fill="#ecfdf5" stroke="#10b981"/>
+<text x="380" y="140" text-anchor="middle" font-weight="bold">VPS 云Agent网关</text>
+<text x="380" y="164" text-anchor="middle" fill="#334155">树权威, rev 单调 +1</text>
+<rect x="550" y="110" width="190" height="80" rx="12" fill="#fff7ed" stroke="#f97316"/>
+<text x="645" y="140" text-anchor="middle" font-weight="bold">HX-AIOA</text>
+<text x="645" y="164" text-anchor="middle" fill="#334155">dispatch / 释放 / 人手移组</text>
+<line x1="210" y1="135" x2="283" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<line x1="548" y1="135" x2="477" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<line x1="283" y1="168" x2="212" y2="168" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<line x1="477" y1="168" x2="548" y2="168" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="246" y="100" text-anchor="middle" fill="#475569">POST metadata (rev)</text>
+<text x="513" y="100" text-anchor="middle" fill="#475569">POST metadata (rev)</text>
+<text x="380" y="225" text-anchor="middle" fill="#dc2626">rev 落后 → 409, 写方 GET /workspace 重读再合</text>
+<text x="380" y="255" text-anchor="middle" fill="#334155">groups[] 原样存 id / parentId / name / order; 退役只退桌面自己建的组</text>
+<text x="380" y="40" text-anchor="middle" font-size="17" font-weight="bold">分组整树同步防覆盖 (HX-AIOA #906)</text>
+</svg>
