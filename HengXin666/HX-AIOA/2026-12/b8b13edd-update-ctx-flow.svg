@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" font-family="sans-serif" font-size="13">
+<rect width="760" height="230" fill="#fff"/>
+<g fill="#eef4ff" stroke="#4a6fd1">
+<rect x="10" y="90" width="120" height="44" rx="8"/><rect x="170" y="20" width="160" height="44" rx="8"/><rect x="170" y="160" width="160" height="44" rx="8"/>
+<rect x="370" y="160" width="160" height="44" rx="8"/><rect x="570" y="160" width="170" height="44" rx="8"/><rect x="370" y="20" width="160" height="44" rx="8"/>
+</g>
+<g text-anchor="middle" fill="#222">
+<text x="70" y="117">hxaioa update</text>
+<text x="250" y="40">有群密钥登录</text><text x="250" y="56">原路径 (next 拿版本)</text>
+<text x="250" y="180">只有外接令牌</text><text x="250" y="196">GET ctx/me 读 cli</text>
+<text x="450" y="180">GitHub cli-v&lt;版本&gt;</text><text x="450" y="196">SHA256SUMS 校验</text>
+<text x="655" y="180">原子替换自身</text><text x="655" y="196">只升不降</text>
+<text x="450" y="40">401 / 403 / 无 cli</text><text x="450" y="56">报错写清, 退出 1</text>
+</g>
+<g stroke="#4a6fd1" fill="none" marker-end="url(#a)">
+<path d="M130 105 L170 50"/><path d="M130 120 L170 180"/><path d="M330 182 L370 182"/><path d="M530 182 L570 182"/><path d="M290 160 L400 64"/>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#4a6fd1"/></marker></defs>
+</svg>
