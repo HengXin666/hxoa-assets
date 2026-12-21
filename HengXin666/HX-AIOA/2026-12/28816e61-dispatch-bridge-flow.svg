@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="220" viewBox="0 0 980 220" font-family="sans-serif">
+  <rect width="980" height="220" fill="#ffffff"/>
+  <text x="490" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">调度走桥接：申请 → 桥接初始化 → 接入群内 → 群里 @ 派活</text>
+  <g font-size="15" fill="#111">
+    <rect x="20" y="80" width="200" height="80" rx="10" fill="#eef4ff" stroke="#4a7dd4"/>
+    <text x="120" y="112" text-anchor="middle">1. 调度申请</text>
+    <text x="120" y="136" text-anchor="middle" font-size="13" fill="#555">选有额度网关 Agent</text>
+    <rect x="270" y="80" width="200" height="80" rx="10" fill="#eef4ff" stroke="#4a7dd4"/>
+    <text x="370" y="112" text-anchor="middle">2. 建桥接令牌</text>
+    <text x="370" y="136" text-anchor="middle" font-size="13" fill="#555">target=网关账号 scope=群/议题</text>
+    <rect x="520" y="80" width="200" height="80" rx="10" fill="#eaf7ee" stroke="#3d9a5f"/>
+    <text x="620" y="112" text-anchor="middle">3. 桥接初始化</text>
+    <text x="620" y="136" text-anchor="middle" font-size="13" fill="#555">init 提示词切场景+工作区凭证</text>
+    <rect x="770" y="80" width="190" height="80" rx="10" fill="#eaf7ee" stroke="#3d9a5f"/>
+    <text x="865" y="112" text-anchor="middle">4. 接入群内 @ 派活</text>
+    <text x="865" y="136" text-anchor="middle" font-size="13" fill="#555">回复回群 可追踪</text>
+  </g>
+  <g stroke="#333" stroke-width="2" fill="none">
+    <path d="M220 120 H262"/><path d="M470 120 H512"/><path d="M720 120 H762"/>
+  </g>
+  <g fill="#333"><path d="M262 120 l-10 -5 v10 z"/><path d="M512 120 l-10 -5 v10 z"/><path d="M762 120 l-10 -5 v10 z"/></g>
+  <text x="490" y="198" text-anchor="middle" font-size="14" fill="#b3261e">废弃：ctx ask 直连网关给 Agent 发消息派活（无桥接、无工作区凭证、干不了活）</text>
+</svg>
