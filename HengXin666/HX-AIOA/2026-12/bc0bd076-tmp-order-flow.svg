@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300">
+<rect width="920" height="300" fill="#ffffff"/>
+<style>text{font-family:sans-serif;font-size:17px;fill:#222}.t{font-size:20px;font-weight:bold}.b{fill:#eef4ff;stroke:#7aa2e0}.g{fill:#eaf7ee;stroke:#6db784}.r{fill:#fdeeee;stroke:#d88}</style>
+<text x="30" y="36" class="t">群主流: 严格按 seq / 时间, 消息不挪位</text>
+<rect x="30" y="60" width="250" height="80" rx="10" class="r"/><text x="48" y="92">现状: 回复挂回旧的 @ 根下</text><text x="48" y="120">默认只露最新一条 = 乱序感</text>
+<text x="292" y="106">→</text>
+<rect x="330" y="60" width="250" height="80" rx="10" class="b"/><text x="348" y="92">桥接云 Agent: 一回合回复</text><text x="348" y="120">在首条回复处成内嵌框</text>
+<text x="592" y="106">→</text>
+<rect x="630" y="60" width="260" height="80" rx="10" class="g"/><text x="648" y="92">非桥接: 单条普通气泡</text><text x="648" y="120">原地连发多条才成内嵌框</text>
+<rect x="30" y="180" width="860" height="80" rx="10" class="b"/>
+<text x="48" y="212">不变量: 任何消息不离开自己的时间位置; 折叠只发生在原地;</text>
+<text x="48" y="240">有人插话就断开合并; 根 @ 留原位带状态, 点击跳到内嵌框。</text>
+</svg>
