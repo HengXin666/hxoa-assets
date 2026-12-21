@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="sans-serif">
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="bold" fill="#111">多层嵌套分组: 一级按使用归属</text>
+<g font-size="16" fill="#111">
+<rect x="30" y="70" width="260" height="250" rx="10" fill="#e8f2ff" stroke="#4a90d9"/>
+<text x="50" y="100" font-weight="bold">AIOA使用中</text>
+<text x="60" y="135">└ 云Agent</text><text x="90" y="165">└ 调度中</text><text x="90" y="195">└ 待命</text>
+<text x="60" y="235">└ Hark</text><text x="90" y="265">└ 插件开发</text>
+<rect x="320" y="70" width="260" height="250" rx="10" fill="#eaf7ea" stroke="#4caf50"/>
+<text x="340" y="100" font-weight="bold">本地使用中</text>
+<text x="350" y="135">└ BotArk 桌面标记</text><text x="350" y="170">└ 平台/用途二级以下</text>
+<rect x="610" y="70" width="260" height="250" rx="10" fill="#fff4e0" stroke="#f0a020"/>
+<text x="630" y="100" font-weight="bold">未使用</text>
+<text x="640" y="135">└ 云Agent</text><text x="670" y="165">└ 满额度可调度</text><text x="670" y="195">└ 额度0</text>
+</g>
+<text x="30" y="345" font-size="14" fill="#555">dispatch 桥接接入 → 自动移入 AIOA使用中叶子组; 释放 → 回未使用; platform 作属性徽标</text>
+</svg>
