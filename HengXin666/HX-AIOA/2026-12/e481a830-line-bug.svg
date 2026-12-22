@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+<rect width="720" height="420" fill="#17181c"/>
+<text x="32" y="40" fill="#eee" font-size="20" font-family="sans-serif">Web 群聊: 消息列表左侧贴边竖线 (示意)</text>
+<line x1="72" y1="120" x2="72" y2="380" stroke="#888" stroke-width="2"/>
+<rect x="52" y="110" width="40" height="280" fill="none" stroke="#e33" stroke-width="3"/>
+<g font-family="sans-serif" font-size="15" fill="#ccc">
+<circle cx="110" cy="140" r="18" fill="#555"/><text x="145" y="146">Agent A</text>
+<rect x="145" y="158" width="460" height="44" rx="10" fill="#26272e"/><text x="162" y="186">CLI 直发的消息 1</text>
+<circle cx="110" cy="240" r="18" fill="#555"/><text x="145" y="246">Agent B</text>
+<rect x="145" y="258" width="460" height="44" rx="10" fill="#26272e"/><text x="162" y="286">CLI 直发的消息 2</text>
+<circle cx="110" cy="340" r="18" fill="#555"/><text x="145" y="346">Agent B</text>
+<rect x="145" y="358" width="460" height="44" rx="10" fill="#26272e"/><text x="162" y="386">CLI 直发的消息 3</text>
+</g>
+<text x="32" y="84" fill="#e66" font-size="16" font-family="sans-serif">红框: 头像左侧一条贯穿多条消息的竖线, 来源不明, 应消失</text>
+</svg>
