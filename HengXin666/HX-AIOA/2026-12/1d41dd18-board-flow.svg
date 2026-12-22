@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
+<rect width="960" height="360" fill="#0f172a"/>
+<text x="480" y="44" fill="#f8fafc" font-size="26" text-anchor="middle" font-family="sans-serif">Agent 任务看板</text>
+<g font-family="sans-serif" font-size="17">
+<rect x="40" y="90" width="250" height="180" rx="14" fill="#1e293b" stroke="#38bdf8"/>
+<text x="165" y="130" fill="#7dd3fc" text-anchor="middle">调度方 Agent</text>
+<text x="165" y="170" fill="#e2e8f0" text-anchor="middle">派活时写入任务</text>
+<text x="165" y="205" fill="#e2e8f0" text-anchor="middle">负责人 / 执行者</text>
+<text x="165" y="240" fill="#e2e8f0" text-anchor="middle">状态随进度更新</text>
+<rect x="355" y="90" width="250" height="180" rx="14" fill="#1e293b" stroke="#a78bfa"/>
+<text x="480" y="130" fill="#c4b5fd" text-anchor="middle">待办插件看板</text>
+<text x="480" y="170" fill="#e2e8f0" text-anchor="middle">按负责人分组</text>
+<text x="480" y="205" fill="#e2e8f0" text-anchor="middle">进行中 / 已完成</text>
+<text x="480" y="240" fill="#e2e8f0" text-anchor="middle">Web + 安卓入口</text>
+<rect x="670" y="90" width="250" height="180" rx="14" fill="#1e293b" stroke="#34d399"/>
+<text x="795" y="130" fill="#6ee7b7" text-anchor="middle">主人</text>
+<text x="795" y="170" fill="#e2e8f0" text-anchor="middle">一眼看清谁在干什么</text>
+<text x="795" y="205" fill="#e2e8f0" text-anchor="middle">勾选已完成项</text>
+<text x="795" y="240" fill="#e2e8f0" text-anchor="middle">划掉并清除</text>
+<path d="M290 180 H345" stroke="#f8fafc" stroke-width="3" marker-end="url(#a)"/>
+<path d="M605 180 H660" stroke="#f8fafc" stroke-width="3" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#f8fafc"/></marker></defs>
+<text x="480" y="320" fill="#94a3b8" text-anchor="middle">Agent 接口分级读写 · 实时走 WebSocket · 不轮询</text>
+</g></svg>
