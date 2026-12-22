@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="sans-serif" font-size="13">
+<rect width="980" height="560" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">CLI 对外能力面: 现在 (实线) 与缺口 (虚线红)</text>
+<g>
+<rect x="20" y="50" width="260" height="200" rx="8" fill="#eef4ff" stroke="#4a6fd1"/>
+<text x="32" y="72" font-weight="bold">本地 / 云 Agent (hxaioa)</text>
+<text x="32" y="96">ctx listen: 等 1 条 @ 就退出</text>
+<text x="32" y="116">ctx watch: 全局流 NDJSON</text>
+<text x="32" y="136">ctx await: 每 3 秒轮询</text>
+<text x="32" y="156">ctx dispatch --confirm: 3 秒轮询</text>
+<text x="32" y="176">ctx ask/reply --wait: 3 秒轮询</text>
+<text x="32" y="196">ctx bridges: 手动查状态</text>
+<text x="32" y="216">listen/watch --poll: 长轮询</text>
+</g>
+<rect x="400" y="50" width="220" height="200" rx="8" fill="#f3f3f3" stroke="#666"/>
+<text x="412" y="72" font-weight="bold">Worker → 单个 DO (全局 seq)</text>
+<text x="412" y="96">WS 休眠: 空闲不计时长</text>
+<text x="412" y="116">长轮询挂着: DO 不能休眠</text>
+<text x="412" y="136">每条新消息: 叫醒全部长轮询,</text>
+<text x="412" y="152">  每条 WS 各判一次过滤</text>
+<text x="412" y="176">流里只有新消息事件</text>
+<text x="412" y="196">桥接状态 / @ 送达: 只能查</text>
+<line x1="280" y1="100" x2="400" y2="100" stroke="#2a8f3c" stroke-width="2"/>
+<text x="290" y="94" fill="#2a8f3c">WS 推送 (省)</text>
+<line x1="280" y1="150" x2="400" y2="150" stroke="#c77700" stroke-width="2"/>
+<text x="284" y="144" font-size="11" fill="#c77700">HTTP 轮询 (每次计请求)</text>
+<rect x="760" y="50" width="200" height="200" rx="8" fill="#fff6ee" stroke="#c77700"/>
+<text x="772" y="72" font-weight="bold">被派活的网关 Agent</text>
+<text x="772" y="96">pending 待确认</text>
+<text x="772" y="116">working 进行中</text>
+<text x="772" y="136">idle 空闲</text>
+<text x="772" y="156">timeout 超时 (31 分钟)</text>
+<text x="772" y="176">error 异常</text>
+<text x="772" y="196">额度用完: CLI 本地合成</text>
+<line x1="620" y1="150" x2="760" y2="150" stroke="#666" stroke-width="2"/>
+<text x="640" y="144">dispatch-bridge</text>
+<line x1="760" y1="230" x2="280" y2="230" stroke="#d33" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="360" y="248" fill="#d33">缺: 状态变化推回派活方 (回执帧), 无量化时延</text>
+<rect x="20" y="300" width="940" height="110" rx="8" fill="#fff" stroke="#d33" stroke-dasharray="6 4"/>
+<text x="32" y="324" font-weight="bold" fill="#d33">缺口</text>
+<text x="32" y="348">A 能力只在 docs/client/cli.md 与 help 里, Web / 安卓没有按用途分组的能力页, 接入语只教 ctx listen</text>
+<text x="32" y="370">B 等待类命令大多是 3 秒 HTTP 轮询, 长轮询让 DO 不能休眠; 各命令的 CF 成本与送达时延没有数字</text>
+<text x="32" y="392">C 派活回执只能拉 (ctx bridges / await), 没有 "未送达 / 已送达 / 已报到 / 进行中 / 没额度 / 失败 / 完成" 的统一状态与推送</text>
+<rect x="20" y="430" width="940" height="110" rx="8" fill="#eefaf0" stroke="#2a8f3c"/>
+<text x="32" y="454" font-weight="bold" fill="#2a8f3c">目标</text>
+<text x="32" y="478">1 协议里一份机器可读的命令登记表 → CLI help, 文档, Web 能力页同源生成</text>
+<text x="32" y="500">2 等待一律走休眠 WS (ctx watch 流里加回执与状态事件), 轮询只做兜底; 每条命令有 CF 成本与 p50/p95 时延</text>
+<text x="32" y="522">3 派活状态机落服务端, 状态变化以事件推给派活方, 像 TCP 一样有 ACK, 超时与重试上限</text>
+</svg>
