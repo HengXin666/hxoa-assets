@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+<rect width="900" height="260" fill="#111827"/>
+<text x="30" y="45" fill="#fff" font-size="26" font-family="sans-serif">HX-OA 工作区: 分类 / 折叠 / 回收 / 占位映射</text>
+<g font-family="sans-serif" font-size="18" fill="#e5e7eb">
+<rect x="30" y="80" width="190" height="110" rx="12" fill="#1f2937"/><text x="50" y="125">用户主动创建</text><text x="50" y="155" fill="#93c5fd">常显 · 不回收</text>
+<rect x="250" y="80" width="190" height="110" rx="12" fill="#1f2937"/><text x="270" y="125">Agent 临时工作区</text><text x="270" y="155" fill="#fbbf24">默认折叠 · 可回收</text>
+<rect x="470" y="80" width="190" height="110" rx="12" fill="#1f2937"/><text x="490" y="125">远程占位映射</text><text x="490" y="155" fill="#6ee7b7">禁止映射的不映射</text>
+<rect x="690" y="80" width="180" height="110" rx="12" fill="#1f2937"/><text x="710" y="125">懒更新</text><text x="710" y="155" fill="#f9a8d4">用到才同步</text>
+</g>
+<text x="30" y="230" fill="#9ca3af" font-size="16" font-family="sans-serif">清理不频繁, 留交接余地; 插件里选工作区不被几百个临时区占眼睛</text>
+</svg>
