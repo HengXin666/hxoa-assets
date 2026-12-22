@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="sans-serif" font-size="13">
+<rect width="900" height="330" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">等待类命令: 3 秒轮询 → 一条休眠 WS</text>
+<rect x="20" y="50" width="250" height="120" rx="8" fill="#fff6ee" stroke="#c77700"/>
+<text x="32" y="72" font-weight="bold">改前</text>
+<text x="32" y="96">ctx await: 每 3 秒 GET messages</text>
+<text x="32" y="118">dispatch --confirm: 每 3 秒 GET</text>
+<text x="32" y="140">ask/reply --wait: 每 3 秒 GET</text>
+<text x="32" y="162" fill="#c77700">1,200 次请求 / 小时 / 实例</text>
+<rect x="320" y="50" width="260" height="120" rx="8" fill="#eefaf0" stroke="#2a8f3c"/>
+<text x="332" y="72" font-weight="bold">改后: 共用 streamWait</text>
+<text x="332" y="96">WS /api/v1/ctx/stream</text>
+<text x="332" y="118">服务端过滤 room / topic</text>
+<text x="332" y="140">游标 = --after / 派活前的 head</text>
+<text x="332" y="162" fill="#2a8f3c">1 次连接 + 30 秒 ping (20:1)</text>
+<rect x="630" y="50" width="250" height="120" rx="8" fill="#f3f3f3" stroke="#666"/>
+<text x="642" y="72" font-weight="bold">兜底</text>
+<text x="642" y="96">WS 握手失败: 长轮询 55 秒</text>
+<text x="642" y="118">ask/reply (网关回复不进群流):</text>
+<text x="642" y="140">  3 秒起翻倍退避, 封顶 30 秒</text>
+<line x1="270" y1="110" x2="320" y2="110" stroke="#333" stroke-width="2"/>
+<line x1="580" y1="110" x2="630" y2="110" stroke="#333" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="20" y="200" width="860" height="110" rx="8" fill="#fff" stroke="#4a6fd1"/>
+<text x="32" y="224" font-weight="bold">判定 (CLI 本地, 只做 "是不是我等的那条")</text>
+<text x="32" y="248">await: seq 大于 --after, 不是自己发的, --from 相符</text>
+<text x="32" y="270">confirm: 先读一次 (报到可能早于连上), 再从那次读到的 head 起听, 出现它发的消息即确认</text>
+<text x="32" y="292">超时退出码不变: await 2, confirm 判未确认走换人</text>
+</svg>
