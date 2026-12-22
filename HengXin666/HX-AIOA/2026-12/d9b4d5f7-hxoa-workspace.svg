@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
+<rect width="960" height="360" fill="#ffffff"/>
+<text x="480" y="40" text-anchor="middle" font-size="24" font-family="sans-serif" font-weight="bold">HX-OA 工作区: 分类 / 回收 / 占位映射</text>
+<g font-family="sans-serif" font-size="17">
+<rect x="40" y="90" width="260" height="110" rx="14" fill="#e8f5e9" stroke="#2e7d32"/>
+<text x="170" y="125" text-anchor="middle" font-weight="bold">用户工作区</text>
+<text x="170" y="155" text-anchor="middle">主动创建 · 默认展开</text>
+<text x="170" y="182" text-anchor="middle">用户选自己的, 一眼可见</text>
+<rect x="350" y="90" width="260" height="110" rx="14" fill="#fff3e0" stroke="#e65100"/>
+<text x="480" y="125" text-anchor="middle" font-weight="bold">Agent 临时工作区</text>
+<text x="480" y="155" text-anchor="middle">调度产生 · 默认折叠收起</text>
+<text x="480" y="182" text-anchor="middle">随时用随时清, 留交接期</text>
+<rect x="660" y="90" width="260" height="110" rx="14" fill="#e3f2fd" stroke="#1565c0"/>
+<text x="790" y="125" text-anchor="middle" font-weight="bold">远程占位映射</text>
+<text x="790" y="155" text-anchor="middle">本地有 → 远程有占位</text>
+<text x="790" y="182" text-anchor="middle">禁止映射可排除 · 懒更新</text>
+<rect x="190" y="250" width="580" height="70" rx="14" fill="#f3e5f5" stroke="#6a1b9a"/>
+<text x="480" y="280" text-anchor="middle" font-weight="bold">清理不频繁: 过交接期才回收, 不马上删别人的东西</text>
+<text x="480" y="305" text-anchor="middle">用到才同步代码, 不预先全量克隆</text>
+</g>
+</svg>
