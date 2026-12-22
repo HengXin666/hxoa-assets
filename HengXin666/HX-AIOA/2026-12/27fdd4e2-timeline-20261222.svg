@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1080" viewBox="0 0 1680 1080" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="48" y="58" font-size="34" fill="#f8fafc" font-weight="700" text-anchor="start">HX-AIOA 昨夜效率时间线 · 2026-12-22 00:07–09:19</text>
+<text x="48" y="92" font-size="19" fill="#94a3b8" font-weight="400" text-anchor="start">数据源：UI/UX产研大群 30 分钟巡检报（合入计数）+ MuseFlash总群消息 seq；不是口头进度</text>
+<rect x="48" y="116" width="302" height="112" rx="14" fill="#1e293b" opacity="1"/>
+<text x="68" y="162" font-size="36" fill="#38bdf8" font-weight="700" text-anchor="start">50</text>
+<text x="68" y="192" font-size="20" fill="#e2e8f0" font-weight="600" text-anchor="start">巡检口径合入 PR</text>
+<text x="68" y="216" font-size="17" fill="#94a3b8" font-weight="400" text-anchor="start">01:26–09:00</text>
+<rect x="370" y="116" width="302" height="112" rx="14" fill="#1e293b" opacity="1"/>
+<text x="390" y="162" font-size="36" fill="#38bdf8" font-weight="700" text-anchor="start">≈6.4 / 小时</text>
+<text x="390" y="192" font-size="20" fill="#e2e8f0" font-weight="600" text-anchor="start">平均合入速度</text>
+<text x="390" y="216" font-size="17" fill="#94a3b8" font-weight="400" text-anchor="start">数量不低，收口差</text>
+<rect x="692" y="116" width="302" height="112" rx="14" fill="#1e293b" opacity="1"/>
+<text x="712" y="162" font-size="36" fill="#fbbf24" font-weight="700" text-anchor="start">3–5 路</text>
+<text x="712" y="192" font-size="20" fill="#e2e8f0" font-weight="600" text-anchor="start">实际并行 Agent</text>
+<text x="712" y="216" font-size="17" fill="#94a3b8" font-weight="400" text-anchor="start">池子几百个没拉满</text>
+<rect x="1014" y="116" width="302" height="112" rx="14" fill="#1e293b" opacity="1"/>
+<text x="1034" y="162" font-size="36" fill="#fbbf24" font-weight="700" text-anchor="start">3 条</text>
+<text x="1034" y="192" font-size="20" fill="#e2e8f0" font-weight="600" text-anchor="start">09:00 未收口</text>
+<text x="1034" y="216" font-size="17" fill="#94a3b8" font-weight="400" text-anchor="start">#925 / #881 / 本群同步</text>
+<rect x="1336" y="116" width="302" height="112" rx="14" fill="#1e293b" opacity="1"/>
+<text x="1356" y="162" font-size="36" fill="#fbbf24" font-weight="700" text-anchor="start">7h07m</text>
+<text x="1356" y="192" font-size="20" fill="#e2e8f0" font-weight="600" text-anchor="start">MuseFlash 同步空窗</text>
+<text x="1356" y="216" font-size="17" fill="#94a3b8" font-weight="400" text-anchor="start">02:04 → 09:11</text>
+<text x="48" y="272" font-size="22" fill="#f1f5f9" font-weight="700" text-anchor="start">每 30 分钟巡检合入 PR 数（合入被巡检节拍批量放行，不是 Agent 完成时刻）</text>
+<rect x="70" y="392" width="82" height="78" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="111.0" y="382" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">3</text>
+<text x="111.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">01:26</text>
+<rect x="166" y="314" width="82" height="156" rx="6" fill="#22c55e" opacity="1"/>
+<text x="207.0" y="304" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">6</text>
+<text x="207.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">01:56</text>
+<rect x="262" y="392" width="82" height="78" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="303.0" y="382" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">3</text>
+<text x="303.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">02:26</text>
+<rect x="358" y="392" width="82" height="78" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="399.0" y="382" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">3</text>
+<text x="399.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">02:56</text>
+<rect x="454" y="392" width="82" height="78" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="495.0" y="382" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">3</text>
+<text x="495.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">03:26</text>
+<rect x="550" y="366" width="82" height="104" rx="6" fill="#22c55e" opacity="1"/>
+<text x="591.0" y="356" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">4</text>
+<text x="591.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">03:56</text>
+<rect x="646" y="366" width="82" height="104" rx="6" fill="#22c55e" opacity="1"/>
+<text x="687.0" y="356" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">4</text>
+<text x="687.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">04:26</text>
+<rect x="742" y="418" width="82" height="52" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="783.0" y="408" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">2</text>
+<text x="783.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">04:56</text>
+<rect x="838" y="392" width="82" height="78" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="879.0" y="382" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">3</text>
+<text x="879.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">05:26</text>
+<rect x="934" y="418" width="82" height="52" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="975.0" y="408" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">2</text>
+<text x="975.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">05:56</text>
+<rect x="1030" y="392" width="82" height="78" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="1071.0" y="382" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">3</text>
+<text x="1071.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">06:26</text>
+<rect x="1126" y="418" width="82" height="52" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="1167.0" y="408" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">2</text>
+<text x="1167.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">06:56</text>
+<rect x="1222" y="444" width="82" height="26" rx="6" fill="#f59e0b" opacity="1"/>
+<text x="1263.0" y="434" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">1</text>
+<text x="1263.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">07:26</text>
+<rect x="1318" y="340" width="82" height="130" rx="6" fill="#22c55e" opacity="1"/>
+<text x="1359.0" y="330" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">5</text>
+<text x="1359.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">07:56</text>
+<rect x="1414" y="366" width="82" height="104" rx="6" fill="#22c55e" opacity="1"/>
+<text x="1455.0" y="356" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">4</text>
+<text x="1455.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">08:26</text>
+<rect x="1510" y="418" width="82" height="52" rx="6" fill="#38bdf8" opacity="1"/>
+<text x="1551.0" y="408" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">2</text>
+<text x="1551.0" y="496" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="middle">09:00</text>
+<line x1="48" y1="470" x2="1632" y2="470" stroke="#475569" stroke-width="2"/>
+<text x="48" y="545" font-size="22" fill="#f1f5f9" font-weight="700" text-anchor="start">关键事件与空转带</text>
+<line x1="210" y1="565" x2="210" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="210.0" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">00:00</text>
+<line x1="358" y1="565" x2="358" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="358.42105263157896" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">01:00</text>
+<line x1="507" y1="565" x2="507" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="506.84210526315786" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">02:00</text>
+<line x1="655" y1="565" x2="655" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="655.2631578947369" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">03:00</text>
+<line x1="804" y1="565" x2="804" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="803.6842105263157" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">04:00</text>
+<line x1="952" y1="565" x2="952" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="952.1052631578947" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">05:00</text>
+<line x1="1101" y1="565" x2="1101" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="1100.5263157894738" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">06:00</text>
+<line x1="1249" y1="565" x2="1249" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="1248.9473684210525" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">07:00</text>
+<line x1="1397" y1="565" x2="1397" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="1397.3684210526314" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">08:00</text>
+<line x1="1546" y1="565" x2="1546" y2="845" stroke="#1e293b" stroke-width="2"/>
+<text x="1545.7894736842104" y="562" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">09:00</text>
+<text x="48" y="606" font-size="19" fill="#cbd5e1" font-weight="600" text-anchor="start">指令</text>
+<text x="48" y="671" font-size="19" fill="#cbd5e1" font-weight="600" text-anchor="start">交付</text>
+<text x="48" y="741" font-size="19" fill="#cbd5e1" font-weight="600" text-anchor="start">空转/失职</text>
+<text x="48" y="811" font-size="19" fill="#cbd5e1" font-weight="600" text-anchor="start">返工损耗</text>
+<circle cx="227" cy="600" r="8" fill="#f59e0b"/>
+<text x="237.31578947368422" y="606" font-size="16" fill="#e2e8f0" font-weight="600" text-anchor="start">00:07 有人在干活吗</text>
+<circle cx="398" cy="600" r="8" fill="#38bdf8"/>
+<text x="408.0" y="606" font-size="16" fill="#e2e8f0" font-weight="600" text-anchor="start">01:16 09:00全完成</text>
+<circle cx="450" cy="600" r="8" fill="#38bdf8"/>
+<text x="459.9473684210526" y="606" font-size="16" fill="#e2e8f0" font-weight="600" text-anchor="start">01:37 全授权不阻塞</text>
+<circle cx="1573" cy="600" r="8" fill="#ef4444"/>
+<text x="1561.0" y="606" font-size="16" fill="#e2e8f0" font-weight="600" text-anchor="end">09:11 问责</text>
+<rect x="398.0" y="647" width="1147.7894736842104" height="36" rx="8" fill="#22c55e" opacity="1"/>
+<text x="408.0" y="671" font-size="16" fill="#0f172a" font-weight="600" text-anchor="start">巡检流水线：派活→PR→CI/截图→一轮评审→30分钟节拍合入（50 PR）</text>
+<rect x="454.8947368421053" y="717" width="1125.5263157894738" height="36" rx="8" fill="#ef4444" opacity="1"/>
+<text x="464.8947368421053" y="741" font-size="16" fill="#fff" font-weight="600" text-anchor="start">#925 插件页对齐 hxoa：01:39 派チノ専門线，整夜 0 动，09:14 才接管</text>
+<rect x="516.7368421052631" y="717" width="1056.2631578947369" height="36" rx="8" fill="#f59e0b" opacity="1"/>
+<text x="526.7368421052631" y="741" font-size="16" fill="#fff" font-weight="600" text-anchor="start"></text>
+<text x="526.7368421052631" y="775" font-size="16" fill="#fbbf24" font-weight="600" text-anchor="start">MuseFlash总群 02:04 后无同步（只报主群）→ 09:11</text>
+<rect x="432.63157894736844" y="787" width="17.315789473684163" height="36" rx="8" fill="#f59e0b" opacity="1"/>
+<text x="442.63157894736844" y="811" font-size="16" fill="#0f172a" font-weight="600" text-anchor="start">等决策</text>
+<text x="469.7368421052631" y="811" font-size="17" fill="#fca5a5" font-weight="600" text-anchor="start">反复损耗：rebase 冲突 / 补交互评审与功能阐述 / 剥 cubic 污染 / CI+screenshots 等待 / 指令未确认没升级换人</text>
+<rect x="48" y="875" width="1584" height="165" rx="14" fill="#1e293b" opacity="1"/>
+<text x="72" y="912" font-size="23" fill="#f8fafc" font-weight="700" text-anchor="start">为什么低效（一句话：不是没人干活，是并行度被自己压住 + 监督没兜底）</text>
+<text x="72" y="948" font-size="19" fill="#cbd5e1" font-weight="400" text-anchor="start">1. 并行度自压：只派 3–5 个已桥接熟面孔轮转，几百个 Agent 池子没用；09:19 才派满 10 路。1 PR/小时 × 无限并行本应远超 8 PR/小时。</text>
+<text x="72" y="980" font-size="19" fill="#cbd5e1" font-weight="400" text-anchor="start">2. 串行门太多：30 分钟巡检才批量合入，CI/截图、rebase、补材料轮次把每个 PR 的周期拉长；切片太碎，50 个 PR ≠ 需求收口。</text>
+<text x="72" y="1012" font-size="19" fill="#cbd5e1" font-weight="400" text-anchor="start">3. 监督失效：主责线停滞（#925）没人兜底、#881 自测一直往后排、内部群 7 小时没账本——你醒来只能看到停滞。</text>
+</svg>
