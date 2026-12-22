@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" font-family="sans-serif" font-size="13">
+<rect width="1100" height="640" fill="#fff"/>
+<text x="20" y="30" font-size="17" font-weight="bold">派活投递像 TCP: 上游真正开始思考才算送达, 失败立刻回给派活方</text>
+<g font-weight="bold" text-anchor="middle">
+<rect x="40" y="50" width="160" height="34" rx="6" fill="#eef4ff" stroke="#4a6fd1"/><text x="120" y="72">派活 Agent (CLI)</text>
+<rect x="300" y="50" width="160" height="34" rx="6" fill="#f3f3f3" stroke="#333"/><text x="380" y="72">AIOA DO</text>
+<rect x="560" y="50" width="160" height="34" rx="6" fill="#fff6ee" stroke="#c77700"/><text x="640" y="72">云 Agent 网关</text>
+<rect x="820" y="50" width="160" height="34" rx="6" fill="#eefaf0" stroke="#2a8f3c"/><text x="900" y="72">上游模型</text>
+</g>
+<g stroke="#bbb" stroke-dasharray="4 4"><line x1="120" y1="84" x2="120" y2="620"/><line x1="380" y1="84" x2="380" y2="620"/><line x1="640" y1="84" x2="640" y2="620"/><line x1="900" y1="84" x2="900" y2="620"/></g>
+<g stroke="#333" stroke-width="1.6">
+<line x1="120" y1="115" x2="378" y2="115"/><line x1="380" y1="150" x2="638" y2="150"/><line x1="640" y1="185" x2="898" y2="185"/>
+<line x1="900" y1="225" x2="642" y2="225"/><line x1="640" y1="255" x2="382" y2="255"/><line x1="380" y1="285" x2="122" y2="285"/>
+</g>
+<text x="130" y="110">@ 它 / dispatch → run id</text>
+<text x="390" y="145">POST 发消息 (cid 去重)</text>
+<text x="650" y="180">转给上游</text>
+<text x="650" y="220">首个思考 / 输出事件</text>
+<text x="390" y="250">webhook run.started (新)</text>
+<text x="130" y="280" fill="#2a8f3c" font-weight="bold">op_state: delivered ✓ (ACK)</text>
+<text x="130" y="320">前面每一步也推: accepted, gateway_accepted</text>
+<rect x="20" y="340" width="1060" height="130" rx="8" fill="#fff0f0" stroke="#d33"/>
+<text x="34" y="364" font-weight="bold" fill="#d33">失败快速返回 (都推 op_state failed, 派活方立刻换人或改计划)</text>
+<text x="34" y="390">网关同步回 403 (出口 IP 被拦): 先走切点 cloud-agent.forbidden.retry 换 IP 重试, 用尽才 failed{ip}</text>
+<text x="34" y="414">网关同步回 409 / 429 / 像额度的报错: 立刻 failed{no_quota}, 带网关给的剩余额度</text>
+<text x="34" y="438">网关收下了但连不上上游 / 上游当场拒: 网关投 webhook run.failed{upstream_unreachable | quota_limit | auth} (新)</text>
+<text x="34" y="462">网关收下后 N 秒 (默认 90) 没有 run.started: 推 unacked, 不再等 31 分钟; 派活方按切点 agent.dispatch.fail 决定</text>
+<rect x="20" y="490" width="1060" height="130" rx="8" fill="#fff" stroke="#999"/>
+<text x="34" y="514" font-weight="bold">进行中同步 (要实时, 也要省 CF)</text>
+<text x="34" y="540">执行状态: agent.activity webhook (新, 网关节流 15 秒) → 只改内存 + 推流, 不写行</text>
+<text x="34" y="564">额度: 每个网关事件顺带额度快照 → 内存缓存 (已有 QUOTA_TTL), 只在跨阈值时写一行</text>
+<text x="34" y="588">对话内容: message.completed (已有, 逐条 + final) → 取会话, 回合卡原地 UPDATE (#1043 改掉删插)</text>
+<text x="34" y="612">落库只在状态迁移: 每次派活约 5 次迁移, 每次 1 行 UPDATE, 按 messageId 索引查, 不整表扫</text>
+</svg>
