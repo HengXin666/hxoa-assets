@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+<rect width="900" height="260" fill="#111827"/>
+<text x="30" y="40" fill="#f9fafb" font-size="22" font-family="sans-serif">远程云 Agent 网关空分组堆积</text>
+<g font-family="sans-serif" font-size="16" fill="#e5e7eb">
+<rect x="30" y="80" width="240" height="90" rx="10" fill="#1f2937" stroke="#38bdf8"/>
+<text x="50" y="115">调度 / 移组 / 释放</text>
+<text x="50" y="145">缺的分组现建</text>
+<rect x="330" y="80" width="240" height="90" rx="10" fill="#1f2937" stroke="#f59e0b"/>
+<text x="350" y="115">并发写 / 按 id 合并</text>
+<text x="350" y="145">留下重名空分组</text>
+<rect x="630" y="80" width="240" height="90" rx="10" fill="#1f2937" stroke="#f87171"/>
+<text x="650" y="115">没有回收</text>
+<text x="650" y="145">界面一堆空分组</text>
+<path d="M270 125 H330" stroke="#9ca3af" stroke-width="3" marker-end="url(#a)"/>
+<path d="M570 125 H630" stroke="#9ca3af" stroke-width="3" marker-end="url(#a)"/>
+<text x="30" y="225" fill="#a7f3d0">目标: 空分组自动清理/合并, 界面只剩有人的分组, 已堆积的一次清掉</text>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#9ca3af"/></marker></defs>
+</svg>
