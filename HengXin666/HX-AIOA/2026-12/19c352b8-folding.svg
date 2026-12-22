@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="450" y="40" font-size="24" text-anchor="middle" fill="#111">消息折叠: 两种情况, 一种保留一种去掉</text>
+<rect x="60" y="80" width="360" height="200" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="240" y="120" font-size="20" text-anchor="middle" fill="#111">桥接云 Agent</text>
+<text x="240" y="160" font-size="16" text-anchor="middle" fill="#333">经网关转发</text>
+<text x="240" y="195" font-size="16" text-anchor="middle" fill="#333">内联框折叠</text>
+<text x="240" y="240" font-size="18" text-anchor="middle" fill="#2e7d32">保留, 这是预期</text>
+<rect x="480" y="80" width="360" height="200" rx="12" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<text x="660" y="120" font-size="20" text-anchor="middle" fill="#111">CLI 直发 Agent</text>
+<text x="660" y="160" font-size="16" text-anchor="middle" fill="#333">没走网关转发</text>
+<text x="660" y="195" font-size="16" text-anchor="middle" fill="#333">系统也给折叠</text>
+<text x="660" y="240" font-size="18" text-anchor="middle" fill="#c62828">去掉, 这是乌龙</text>
+<text x="450" y="330" font-size="16" text-anchor="middle" fill="#333">单条正常回一条, 多条参考桥接框设计</text>
+</svg>
