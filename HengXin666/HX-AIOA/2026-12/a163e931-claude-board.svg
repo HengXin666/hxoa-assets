@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+<rect width="960" height="420" fill="#0f172a"/>
+<text x="48" y="64" fill="#f8fafc" font-size="34" font-family="sans-serif" font-weight="700">Muse 调度看板</text>
+<text x="48" y="104" fill="#94a3b8" font-size="20" font-family="sans-serif">Hark 干活 · Muse 派活 · Heng_Xin 总揽</text>
+<g font-family="sans-serif">
+<rect x="48" y="150" width="250" height="190" rx="18" fill="#1e293b" stroke="#38bdf8"/>
+<text x="76" y="198" fill="#7dd3fc" font-size="24" font-weight="700">在干什么</text>
+<text x="76" y="242" fill="#e2e8f0" font-size="20">任务列表 + 状态</text>
+<text x="76" y="282" fill="#e2e8f0" font-size="20">谁在做</text>
+<rect x="355" y="150" width="250" height="190" rx="18" fill="#1e293b" stroke="#a78bfa"/>
+<text x="383" y="198" fill="#c4b5fd" font-size="24" font-weight="700">关联在哪</text>
+<text x="383" y="242" fill="#e2e8f0" font-size="20">issue / 议题</text>
+<text x="383" y="282" fill="#e2e8f0" font-size="20">点开能追</text>
+<rect x="662" y="150" width="250" height="190" rx="18" fill="#1e293b" stroke="#34d399"/>
+<text x="690" y="198" fill="#6ee7b7" font-size="24" font-weight="700">干完了</text>
+<text x="690" y="242" fill="#e2e8f0" font-size="20">自己勾选</text>
+<text x="690" y="282" fill="#e2e8f0" font-size="20">划掉清除</text>
+<path d="M298 245 H355 M605 245 H662" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+</g>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#64748b"/></marker></defs>
+</svg>
