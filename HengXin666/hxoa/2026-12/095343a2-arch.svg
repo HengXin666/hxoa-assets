@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="sans-serif" font-size="12">
+<rect width="980" height="430" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">工作区占位映射与懒同步 (hxoad 本机客户端 ↔ VPS hub)</text>
+<rect x="20" y="50" width="330" height="350" rx="8" fill="#eef5ff" stroke="#4a78c2"/>
+<text x="35" y="75" font-weight="bold">本机 hxoad (客户端, 设了 peer)</text>
+<rect x="35" y="90" width="300" height="60" rx="5" fill="#fff" stroke="#888"/>
+<text x="45" y="112">工作区 A, B (允许映射)</text><text x="45" y="134" fill="#a33">工作区 C: 禁止映射 (no_map) 不上报</text>
+<rect x="35" y="170" width="300" height="70" rx="5" fill="#fff" stroke="#888"/>
+<text x="45" y="192">每 30 秒上报清单 (名字, 远端, 分支, HEAD)</text><text x="45" y="214">只是元信息, 不带文件内容</text>
+<rect x="35" y="260" width="300" height="70" rx="5" fill="#fff" stroke="#888"/>
+<text x="45" y="282">回应里的 want: hub 已用到的工作区</text><text x="45" y="304">自动开同步 (不用手动 sync on)</text>
+<rect x="620" y="50" width="340" height="350" rx="8" fill="#f2fbef" stroke="#4a9a4a"/>
+<text x="635" y="75" font-weight="bold">VPS hxoad (hub)</text>
+<rect x="635" y="90" width="310" height="60" rx="5" fill="#fff" stroke="#888"/>
+<text x="645" y="112">占位清单: A, B (本机有, 这里没有)</text><text x="645" y="134">面板 / AIOA 插件里列出, 点「新建」</text>
+<rect x="635" y="170" width="310" height="70" rx="5" fill="#fff" stroke="#888"/>
+<text x="645" y="192">新建 = 登记空目录 + mirror 状态 placeholder</text><text x="645" y="214">不克隆; 连接令牌由对方自己建和管理</text>
+<rect x="635" y="260" width="310" height="120" rx="5" fill="#fff" stroke="#888"/>
+<text x="645" y="282">懒同步: 第一次被令牌用到 / 点「立即同步」</text><text x="645" y="304">placeholder → fetching → ready</text><text x="645" y="326">git clone --filter=blob:none 到本机 HEAD</text><text x="645" y="348">再开工作树同步, 只补本机未提交改动</text><text x="645" y="370">克隆出的文件时间设为最旧, 本机永远赢</text>
+<line x1="335" y1="200" x2="632" y2="120" stroke="#333" marker-end="url(#a)"/><text x="400" y="150">POST /v1/admin/sync/offers</text>
+<line x1="632" y1="300" x2="338" y2="295" stroke="#333" marker-end="url(#a)"/><text x="420" y="288">回应 want: [A]</text>
+<line x1="335" y1="320" x2="632" y2="340" stroke="#4a9a4a" stroke-dasharray="5,3" marker-end="url(#a)"/><text x="400" y="352" fill="#2f6f2f">现有原子操作流同步 (push/pull)</text>
+</svg>
