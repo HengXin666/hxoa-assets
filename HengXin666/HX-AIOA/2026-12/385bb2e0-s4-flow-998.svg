@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="sans-serif" font-size="14">
+<rect width="900" height="420" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#333"/></marker></defs>
+<g stroke="#333" fill="none" marker-end="url(#a)">
+<path d="M200,60 H260"/><path d="M460,60 H520"/>
+<path d="M620,85 V120 H160 V150"/><path d="M620,85 V150"/><path d="M620,85 V120 H780 V150"/>
+<path d="M160,210 V250"/><path d="M620,210 V250"/>
+<path d="M260,280 H300 V100 H330 V87"/><path d="M720,280 H760 V18 H420 V33"/>
+<path d="M160,310 V340"/><path d="M620,310 V340"/>
+</g>
+<g fill="#f4f6fa" stroke="#4a6fa5">
+<rect x="20" y="35" width="180" height="50" rx="6"/><rect x="260" y="35" width="200" height="50" rx="6"/>
+<rect x="520" y="35" width="200" height="50" rx="6"/>
+<rect x="60" y="150" width="200" height="60" rx="6"/><rect x="520" y="150" width="200" height="60" rx="6"/><rect x="730" y="150" width="150" height="60" rx="6"/>
+<rect x="60" y="250" width="200" height="60" rx="6"/><rect x="520" y="250" width="200" height="60" rx="6"/>
+<rect x="40" y="340" width="240" height="60" rx="6"/><rect x="500" y="340" width="240" height="60" rx="6"/>
+</g>
+<g fill="#111" text-anchor="middle">
+<text x="110" y="58">调度方跑命令</text><text x="110" y="76" font-size="12">ctx send / dispatch ...</text>
+<text x="360" y="58">请求服务端</text><text x="360" y="76" font-size="12">自身重试 HXAIOA_RETRIES 次</text>
+<text x="620" y="58">失败, 分类</text><text x="620" y="76" font-size="12">网络 / 额度 / 其他</text>
+<text x="160" y="175">网络</text><text x="160" y="195" font-size="12">断网 超时 DNS 5xx 502</text>
+<text x="620" y="175">额度</text><text x="620" y="195" font-size="12">429 402 余额不足</text>
+<text x="805" y="175">其他</text><text x="805" y="195" font-size="12">原样报, 退出 1</text>
+<text x="160" y="275">还有下一个出口?</text><text x="160" y="295" font-size="12">--proxy a,b / HXAIOA_PROXY</text>
+<text x="620" y="275">还有没试过的账号?</text><text x="620" y="295" font-size="12">--profiles a,b (ctx 配置档)</text>
+<text x="378" y="245" font-size="12">有: 换出口原样重跑 (同 cid)</text>
+<text x="600" y="13" font-size="12">有: 换账号重跑 (同 cid)</text>
+<text x="160" y="365">没有: 退出码 6</text><text x="160" y="385" font-size="12">--json {kind:network, action:set_proxy}</text>
+<text x="620" y="365">没有: 退出码 7</text><text x="620" y="385" font-size="12">--json {kind:quota, action:add_account}</text>
+</g>
+</svg>
