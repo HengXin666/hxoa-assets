@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" font-family="sans-serif" font-size="14">
+<rect width="860" height="430" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#333"/></marker></defs>
+<g stroke="#333" fill="none" marker-end="url(#a)">
+<path d="M190,60 H250"/><path d="M450,60 H510"/><path d="M610,85 V130"/><path d="M610,190 V230"/>
+<path d="M510,160 H440"/><path d="M340,185 V225"/><path d="M710,160 H760 V245"/><path d="M610,290 V330"/>
+<path d="M240,250 H150 V200"/>
+</g>
+<g fill="#f4f6fa" stroke="#4a6fa5">
+<rect x="20" y="35" width="170" height="50" rx="6"/><rect x="250" y="35" width="200" height="50" rx="6"/>
+<rect x="510" y="35" width="200" height="50" rx="6"/><rect x="510" y="130" width="200" height="60" rx="6"/>
+<rect x="240" y="135" width="200" height="50" rx="6"/><rect x="240" y="225" width="200" height="50" rx="6"/>
+<rect x="510" y="230" width="200" height="60" rx="6"/><rect x="700" y="245" width="140" height="50" rx="6"/>
+<rect x="510" y="330" width="200" height="50" rx="6"/><rect x="60" y="150" width="150" height="50" rx="6"/>
+</g>
+<g fill="#111" text-anchor="middle">
+<text x="105" y="58">调度方派活</text><text x="105" y="76" font-size="12">ctx send 群 "@Agent ..."</text>
+<text x="350" y="58">得到消息 #seq</text><text x="350" y="76" font-size="12">ctx await 群 --after seq</text>
+<text x="610" y="58">挂起: 每 3 秒读一次</text><text x="610" y="76" font-size="12">GET /ctx/messages 或议题</text>
+<text x="610" y="155">有 seq 之后</text><text x="610" y="173">别人的新消息?</text>
+<text x="340" y="158">没有: 游标不动</text><text x="340" y="176" font-size="12">继续等</text>
+<text x="340" y="248">断网/5xx/429</text><text x="340" y="266" font-size="12">退避重试 (1s..30s)</text>
+<text x="135" y="172">回到轮询</text>
+<text x="610" y="255">有: 打印回复</text><text x="610" y="275">退出码 0</text>
+<text x="770" y="265">令牌失效/无权</text><text x="770" y="283">退出码 1</text>
+<text x="610" y="353">--timeout 到点</text><text x="610" y="370">退出码 2</text>
+</g>
+<text x="20" y="415" font-size="12" fill="#555">#998 切片3: 只用现有读接口, 不改服务端; 退出码 0 有回复 / 2 超时 / 1 令牌失效或看不到这个群</text>
+</svg>
