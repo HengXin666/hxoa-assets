@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" font-family="sans-serif" font-size="12">
+<rect width="420" height="200" fill="#f6f6f6"/><rect x="10" y="10" width="400" height="180" rx="12" fill="#fff" stroke="#ddd"/>
+<text x="26" y="36" font-weight="bold" font-size="14">在看卡: 改前 / 改后</text>
+<rect x="26" y="52" width="80" height="110" rx="6" fill="#ddd"/><text x="26" y="178" fill="#888">改前: 点卡 = +1</text>
+<text x="120" y="110" font-size="20">→</text>
+<rect x="150" y="52" width="80" height="110" rx="6" fill="#ddd"/><text x="150" y="178" fill="#888">改后: 点卡进详情</text>
+<rect x="250" y="60" width="140" height="90" rx="8" fill="#fafafa" stroke="#ddd"/><text x="260" y="80" font-weight="bold">详情 · 我的</text><text x="260" y="100" fill="#666">进度 看到 4/12 集</text>
+<rect x="260" y="112" width="96" height="24" rx="6" fill="#111"/><text x="270" y="128" fill="#fff">看完第 5 集</text>
+</svg>
