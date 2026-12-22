@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
+<rect width="960" height="360" fill="#0f172a"/>
+<text x="480" y="42" fill="#f8fafc" font-size="24" text-anchor="middle" font-family="sans-serif">CLI 缺口补齐与全局消息监听流</text>
+<g font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">
+<rect x="40" y="90" width="200" height="70" rx="12" fill="#bae6fd"/><text x="140" y="120">所有可读群</text><text x="140" y="145">新消息</text>
+<rect x="300" y="90" width="220" height="70" rx="12" fill="#bbf7d0"/><text x="410" y="120">服务端全局流</text><text x="410" y="145">游标 · 过滤 · 切点</text>
+<rect x="580" y="90" width="200" height="70" rx="12" fill="#fde68a"/><text x="680" y="120">ctx watch</text><text x="680" y="145">NDJSON / --exec</text>
+<rect x="820" y="90" width="110" height="70" rx="12" fill="#fecdd3"/><text x="875" y="120">监听</text><text x="875" y="145">脚本</text>
+</g>
+<g stroke="#f8fafc" stroke-width="3" fill="none"><path d="M240 125 H295"/><path d="M520 125 H575"/><path d="M780 125 H815"/></g>
+<g font-family="sans-serif" font-size="15" fill="#e2e8f0" text-anchor="middle">
+<text x="480" y="205">一条长连接收全所有群 · 断线按游标续传 · 服务端过滤不推全量</text>
+<text x="480" y="250">并行切片: 附件上传 · --version · agents/bridges 性能</text>
+<text x="480" y="285">消息编辑 · 消息置顶 · 投票 (接口 + CLI)</text>
+<text x="480" y="330" fill="#94a3b8">出处: Heng_Xin 2026-12-22 #10889「缺口补上…全局消息而不是某个群，方便监听脚本」</text>
+</g></svg>
