@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<style>.b{fill:#eef4ff;stroke:#3b6fd8;stroke-width:1.5}.r{fill:#ffecec;stroke:#d83b3b;stroke-width:1.5}.g{fill:#eaf8ee;stroke:#2f9a4f;stroke-width:1.5}.a{stroke:#555;stroke-width:1.5;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="24" font-weight="bold">问题 1: 两个各自绿的 PR 合在一起, main 服务端编不过</text>
+<rect class="b" x="20" y="40" width="220" height="50" rx="6"/><text x="30" y="60">#999 片3 cfa2b808</text><text x="30" y="80">reactions.ts 新增 ERR_CTX_PERM 引用</text>
+<rect class="b" x="20" y="100" width="220" height="50" rx="6"/><text x="30" y="120">#1023 9c9f7396</text><text x="30" y="140">删 ERR_CTX_PERM, 改 errCtxPermMissing</text>
+<rect class="r" x="290" y="65" width="200" height="60" rx="6"/><text x="300" y="88">main 9c9f7396</text><text x="300" y="108">tsc TS2724 / wrangler 打包失败</text>
+<rect class="g" x="540" y="65" width="200" height="60" rx="6"/><text x="550" y="88">修: errCtxPermMissing("send")</text><text x="550" y="108">+ 单测断言 403 文案</text>
+<path class="a" d="M240,65 L288,90"/><path class="a" d="M240,125 L288,100"/><path class="a" d="M490,95 L538,95"/>
+<text x="20" y="190" font-weight="bold">问题 2: CLI 把 quotaFull (满额, 一点没用) 读成 "额度用完"</text>
+<rect class="b" x="20" y="205" width="220" height="70" rx="6"/><text x="30" y="225">服务端 / 协议</text><text x="30" y="245">quotaFull = 每项都没用</text><text x="30" y="265">quotaLeft = 最紧一项剩余 %</text>
+<rect class="r" x="290" y="205" width="200" height="70" rx="6"/><text x="300" y="225">CLI bridges / swap 现状</text><text x="300" y="245">quotaFull → 异常 "额度满"</text><text x="300" y="265">建议吊销, 候选排除它</text>
+<rect class="g" x="540" y="205" width="200" height="70" rx="6"/><text x="550" y="225">修正</text><text x="550" y="245">用完 = quotaLeft 为 0</text><text x="550" y="265">quotaFull 不再当异常</text>
+<path class="a" d="M240,240 L288,240"/><path class="a" d="M490,240 L538,240"/>
+</svg>
