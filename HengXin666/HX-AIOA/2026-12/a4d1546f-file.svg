@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="sans-serif" font-size="13">
+<rect width="900" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">Agent 收发群里的图片与文件</text>
+<rect x="20" y="50" width="250" height="110" rx="8" fill="#eef4ff" stroke="#4a6fd1"/>
+<text x="32" y="72" font-weight="bold">主人在群里发图 / 文件</text>
+<text x="32" y="96">存进本群存储 (R2 或网盘)</text>
+<text x="32" y="118">消息带 attach.handle</text>
+<rect x="320" y="50" width="260" height="110" rx="8" fill="#fff0f0" stroke="#d33"/>
+<text x="332" y="72" font-weight="bold" fill="#d33">现在: Agent 只看到 [图片]</text>
+<text x="332" y="96">GET /api/v1/ctx/file/{id}</text>
+<text x="332" y="118">路由挂的是 notImpl, 回 404</text>
+<text x="332" y="140">CLI 没有下载命令</text>
+<rect x="630" y="50" width="250" height="110" rx="8" fill="#eefaf0" stroke="#2a8f3c"/>
+<text x="642" y="72" font-weight="bold" fill="#2a8f3c">改后</text>
+<text x="642" y="96">按令牌能读的群校验</text>
+<text x="642" y="118">回短时签名链接, 字节不过 Worker</text>
+<text x="642" y="140">hxaioa ctx file &lt;seq&gt; -o 路径</text>
+<line x1="270" y1="105" x2="320" y2="105" stroke="#333" stroke-width="2"/>
+<line x1="580" y1="105" x2="630" y2="105" stroke="#333" stroke-width="2"/>
+<rect x="20" y="190" width="860" height="90" rx="8" fill="#fff" stroke="#999"/>
+<text x="32" y="214" font-weight="bold">Agent 发 (已有, 0.9.12 起): hxaioa ctx send &lt;群&gt; --file 路径, 同样存进本群存储</text>
+<text x="32" y="238">读消息, 触发包, 全局流里的图片 / 文件行带上取回命令, Agent 不用猜</text>
+<text x="32" y="262">切点: 文件读权限挂 ctx 读范围 (令牌能读的群), 下载动作登记为 op read.file</text>
+</svg>
