@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+<rect width="960" height="420" fill="#f7f8fa"/>
+<text x="480" y="44" text-anchor="middle" font-size="28" font-family="sans-serif" font-weight="bold" fill="#1a1d21">HX-UI-KT 安卓专业 UI 库</text>
+<g font-family="sans-serif" font-size="17" fill="#1a1d21">
+<rect x="40" y="90" width="260" height="110" rx="16" fill="#fff" stroke="#d5dae1"/>
+<text x="170" y="130" text-anchor="middle" font-weight="bold">参考源</text>
+<text x="170" y="160" text-anchor="middle">HX-UI / HX-UI-QT 令牌与组件</text>
+<text x="170" y="186" text-anchor="middle">现代安卓设计与动效调研</text>
+<rect x="350" y="90" width="260" height="110" rx="16" fill="#fff" stroke="#d5dae1"/>
+<text x="480" y="130" text-anchor="middle" font-weight="bold">HX-UI-KT</text>
+<text x="480" y="160" text-anchor="middle">令牌 · 组件 · 动效规范</text>
+<text x="480" y="186" text-anchor="middle">统一、现代、简洁</text>
+<rect x="660" y="90" width="260" height="110" rx="16" fill="#fff" stroke="#d5dae1"/>
+<text x="790" y="130" text-anchor="middle" font-weight="bold">安卓 App</text>
+<text x="790" y="160" text-anchor="middle">布局不变: 聊天入口</text>
+<text x="790" y="186" text-anchor="middle">下方工作区/项目 · 左下添加 · 右下信息</text>
+<rect x="200" y="270" width="560" height="90" rx="16" fill="#eef3ff" stroke="#b9c9f5"/>
+<text x="480" y="308" text-anchor="middle" font-weight="bold">定稿门槛</text>
+<text x="480" y="338" text-anchor="middle">组件画廊 + 主界面截图发群里给主人看, 对齐后才算定稿</text>
+</g>
+<g stroke="#5b6b82" stroke-width="3" fill="none"><path d="M300 145 H342"/><path d="M610 145 H652"/><path d="M480 200 V262"/></g>
+</svg>
