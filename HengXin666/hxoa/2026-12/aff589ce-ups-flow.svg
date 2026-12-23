@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" font-family="sans-serif" font-size="13">
+<rect width="760" height="220" fill="#fff"/>
+<g fill="#eef4ff" stroke="#3b6fd8"><rect x="10" y="80" width="150" height="60" rx="8"/><rect x="230" y="20" width="250" height="70" rx="8"/><rect x="230" y="130" width="250" height="70" rx="8"/><rect x="550" y="20" width="200" height="70" rx="8"/><rect x="550" y="130" width="200" height="70" rx="8"/></g>
+<g fill="#111"><text x="20" y="105">hxoad upgrade --swap</text><text x="20" y="125">看在跑 hxoad 的 cgroup</text>
+<text x="240" y="45">/system.slice/X.service</text><text x="240" y="65">且 Restart=always/on-success</text>
+<text x="240" y="155">其他 (HX-webx 先判, 用户单元,</text><text x="240" y="175">直接起的进程)</text>
+<text x="560" y="45">换文件, 停旧进程,</text><text x="560" y="65">等单元拉起新 pid</text>
+<text x="560" y="155">照旧: 换文件, 按原命令</text><text x="560" y="175">行 setsid 起新进程</text></g>
+<g stroke="#555" fill="none" stroke-width="1.5"><path d="M160 100 L230 55"/><path d="M160 120 L230 165"/><path d="M480 55 H550"/><path d="M480 165 H550"/></g>
+</svg>
