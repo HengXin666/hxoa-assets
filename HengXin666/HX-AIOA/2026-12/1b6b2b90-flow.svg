@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+<rect width="900" height="300" fill="#111827"/>
+<text x="30" y="40" fill="#fff" font-size="22">bgm 加载慢: 现在 vs 想要</text>
+<g font-size="16" fill="#e5e7eb">
+<rect x="30" y="70" width="180" height="70" rx="10" fill="#374151"/><text x="50" y="110">用户打开 bgm</text>
+<rect x="260" y="70" width="220" height="70" rx="10" fill="#7f1d1d"/><text x="280" y="100">CF 后端拼五页签</text><text x="280" y="125">等全部请求完才返回</text>
+<rect x="530" y="70" width="220" height="70" rx="10" fill="#7f1d1d"/><text x="550" y="100">api.bgm.tv</text><text x="550" y="125">收藏/放送多请求无超时</text>
+<rect x="30" y="190" width="180" height="70" rx="10" fill="#374151"/><text x="50" y="230">用户打开 bgm</text>
+<rect x="260" y="190" width="220" height="70" rx="10" fill="#065f46"/><text x="280" y="220">前端直连 api.bgm.tv</text><text x="280" y="245">用户自己的网络</text>
+<rect x="530" y="190" width="220" height="70" rx="10" fill="#065f46"/><text x="550" y="220">首屏先出</text><text x="550" y="245">慢只慢那一块</text>
+</g>
+<g stroke="#9ca3af" stroke-width="2"><path d="M210 105 H260"/><path d="M480 105 H530"/><path d="M210 225 H260"/><path d="M480 225 H530"/></g>
+</svg>
