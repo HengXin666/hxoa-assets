@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="398" viewBox="0 0 900 398">
+<rect width="100%" height="100%" fill="#17141f"/>
+<text x="40" y="52" font-size="30" fill="#f2eefc" font-family="sans-serif">安卓图片程序内查看</text>
+<rect x="40" y="84" width="820" height="64" rx="14" fill="#241d33" stroke="#8b6fd8"/>
+<text x="64" y="112" font-size="22" fill="#ffffff" font-family="sans-serif">现在: 点图弹系统分享</text>
+<text x="64" y="136" font-size="17" fill="#c9bfe8" font-family="sans-serif">选程序打开, 不能在程序内缩放</text>
+<path d="M450 148 L450 168" stroke="#8b6fd8" stroke-width="3"/><path d="M440 160 L450 172 L460 160" fill="#8b6fd8"/>
+<rect x="40" y="170" width="820" height="64" rx="14" fill="#241d33" stroke="#8b6fd8"/>
+<text x="64" y="198" font-size="22" fill="#ffffff" font-family="sans-serif">目标: 程序内看图</text>
+<text x="64" y="222" font-size="17" fill="#c9bfe8" font-family="sans-serif">双指缩放/拖动/双击放大, 分享降为次级入口</text>
+<path d="M450 234 L450 254" stroke="#8b6fd8" stroke-width="3"/><path d="M440 246 L450 258 L460 246" fill="#8b6fd8"/>
+<rect x="40" y="256" width="820" height="64" rx="14" fill="#241d33" stroke="#8b6fd8"/>
+<text x="64" y="284" font-size="22" fill="#ffffff" font-family="sans-serif">验收</text>
+<text x="64" y="308" font-size="17" fill="#c9bfe8" font-family="sans-serif">安卓真机或模拟器截图: 打开/放大/拖动</text>
+</svg>
