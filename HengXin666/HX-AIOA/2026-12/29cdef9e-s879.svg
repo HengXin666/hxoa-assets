@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" font-family="sans-serif" font-size="14">
+<rect width="760" height="200" fill="#fff"/>
+<rect x="20" y="30" width="200" height="60" rx="8" fill="#e8f0fe" stroke="#4a7"/><text x="34" y="56">hxoad 心跳 step_title</text><text x="34" y="78" fill="#666">hxoa #94 已合入</text>
+<rect x="280" y="30" width="200" height="60" rx="8" fill="#e8f0fe" stroke="#4a7"/><text x="294" y="56">progressStepLine</text><text x="294" y="78" fill="#666">第 n/m 步 · 步骤名</text>
+<rect x="540" y="10" width="200" height="50" rx="8" fill="#fef3e0" stroke="#c84"/><text x="554" y="40">工作中弹层 (换行不截断)</text>
+<rect x="540" y="70" width="200" height="50" rx="8" fill="#fef3e0" stroke="#c84"/><text x="554" y="100">Agent 活动页</text>
+<rect x="280" y="130" width="460" height="50" rx="8" fill="#f3f3f3" stroke="#888"/><text x="294" y="160">step-shot.json: Web ?mock=agentworkshot 与安卓 AgentStepShotTest 并排截图</text>
+<path d="M220 60H280M480 50L540 35M480 70L540 95" stroke="#333" fill="none"/>
+</svg>
