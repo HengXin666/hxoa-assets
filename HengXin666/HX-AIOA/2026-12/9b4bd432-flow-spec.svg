@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="980" height="420" fill="#fff"/>
+  <text x="20" y="32" font-size="18" font-weight="bold" fill="#222">#1104 点子待办依赖流: 一套数据, 两种看法, 动作回包即重画</text>
+  <!-- data -->
+  <rect x="20" y="60" width="200" height="120" rx="12" fill="#f4f4f5" stroke="#999"/>
+  <text x="36" y="86" font-weight="bold">待办数据 (不迁移)</text>
+  <text x="36" y="110">事项 + after (前置 id)</text>
+  <text x="36" y="132">分区 = 文件夹</text>
+  <text x="36" y="154">看板分组照旧</text>
+  <!-- server -->
+  <rect x="270" y="60" width="250" height="120" rx="12" fill="#eef6ff" stroke="#4a7bd0"/>
+  <text x="286" y="86" font-weight="bold">服务端 待办插件 views</text>
+  <text x="286" y="110">切点 hengxin666.todo.flow</text>
+  <text x="286" y="132">接下来: 只列可做, 按截止分组</text>
+  <text x="286" y="154">每个分区: flow 节点 (可看关系图)</text>
+  <!-- protocol -->
+  <rect x="570" y="60" width="390" height="120" rx="12" fill="#f3f0ff" stroke="#7a5cd0"/>
+  <text x="586" y="86" font-weight="bold">协议 flow 节点 + flow-layout.ts (两端同算法)</text>
+  <text x="586" y="110">去冗余边 / 轨道列 / 分层布局 / 拦环</text>
+  <text x="586" y="132">样例 fixtures/flow/layout.json: 服务端, 安卓对照</text>
+  <text x="586" y="154">切点 ui.kit.flow: Web KitFlow 与 安卓 KitFlow 同名</text>
+  <line x1="220" y1="120" x2="268" y2="120" stroke="#555" marker-end="url(#a)"/>
+  <line x1="520" y1="120" x2="568" y2="120" stroke="#555" marker-end="url(#a)"/>
+  <!-- unlock chain -->
+  <text x="20" y="226" font-size="16" font-weight="bold" fill="#222">完成即解锁 (真数据验收 A → B → C)</text>
+  <g>
+    <rect x="20" y="244" width="140" height="52" rx="12" fill="#dcf5e6" stroke="#1f9d55"/>
+    <circle cx="44" cy="270" r="9" fill="none" stroke="#1f9d55" stroke-width="2"/>
+    <text x="62" y="275">A 收集需求</text>
+    <rect x="220" y="244" width="140" height="52" rx="12" fill="#fff" stroke="#bbb"/>
+    <circle cx="244" cy="270" r="9" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="262" y="275">B 写方案</text>
+    <rect x="420" y="244" width="140" height="52" rx="12" fill="#fff" stroke="#bbb"/>
+    <circle cx="444" cy="270" r="9" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="462" y="275">C 实现</text>
+    <line x1="160" y1="270" x2="218" y2="270" stroke="#1f9d55" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="360" y1="270" x2="418" y2="270" stroke="#999" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+  <text x="20" y="330">1. 接下来只出现 A (可做, 实线圈); B C 等待中 (虚线圈)</text>
+  <text x="20" y="354">2. 点 A 的圈 → 动作 done → 回包新界面, B 变可做并闪一下</text>
+  <text x="20" y="378">3. 点 B 的圈 → C 出现; 关系图 "连线" C → A 当场拒绝: 会连成环 A → B → C → A</text>
+  <rect x="620" y="230" width="340" height="160" rx="12" fill="#fafafa" stroke="#ccc"/>
+  <text x="636" y="256" font-weight="bold">动作 (插件 act, 不新增轮询)</text>
+  <text x="636" y="282">check → done {id}</text>
+  <text x="636" y="306">link → link {from, to} (客户端先拦环, 服务端再查)</text>
+  <text x="636" y="330">unlink → unlink {from, to} (确认后)</text>
+  <text x="636" y="354">add → add {title} (快速添加栏)</text>
+  <text x="636" y="378">写入走原有 syncTodos, 推送刷新照旧</text>
+</svg>
