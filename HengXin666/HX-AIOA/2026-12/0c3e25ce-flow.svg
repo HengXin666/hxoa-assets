@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+<rect width="960" height="300" fill="#111827"/>
+<text x="480" y="42" fill="#f9fafb" font-size="24" text-anchor="middle" font-family="sans-serif">点子待办重做: 快, 好看, 接进同一套流程</text>
+<g font-family="sans-serif" font-size="17" fill="#111827" text-anchor="middle">
+<rect x="30" y="110" width="200" height="90" rx="14" fill="#93c5fd"/><text x="130" y="148">学 NextTodo</text><text x="130" y="176" font-size="14">先后关系 · 接下来</text>
+<rect x="270" y="110" width="200" height="90" rx="14" fill="#6ee7b7"/><text x="370" y="148">打开就快</text><text x="370" y="176" font-size="14">首屏先出 · 本地缓存</text>
+<rect x="510" y="110" width="200" height="90" rx="14" fill="#fcd34d"/><text x="610" y="148">HX-UI 组件重做</text><text x="610" y="176" font-size="14">Web + 安卓</text>
+<rect x="740" y="110" width="190" height="90" rx="14" fill="#f9a8d4"/><text x="835" y="148">整理员云 Agent</text><text x="835" y="176" font-size="14">待办 · 看板 · issue 打通</text>
+</g>
+<g stroke="#e5e7eb" stroke-width="3"><line x1="232" y1="155" x2="266" y2="155"/><line x1="472" y1="155" x2="506" y2="155"/><line x1="712" y1="155" x2="736" y2="155"/></g>
+<text x="480" y="255" fill="#d1d5db" font-size="16" text-anchor="middle" font-family="sans-serif">完成标准: 打开不慢, 一眼看得出用了 HX-UI, 前后截图摆出来</text>
+</svg>
