@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="760" height="300" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">#1107 安卓转场: 按层深决定方向 (KitPages)</text>
+<rect x="20" y="60" width="150" height="54" rx="10" fill="#eef2ff" stroke="#6366f1"/><text x="95" y="84" text-anchor="middle">首页</text><text x="95" y="104" text-anchor="middle" fill="#666" font-size="12">深度 0</text>
+<rect x="300" y="60" width="160" height="54" rx="10" fill="#ecfeff" stroke="#0891b2"/><text x="380" y="84" text-anchor="middle">推入页 (站, 我, 设置)</text><text x="380" y="104" text-anchor="middle" fill="#666" font-size="12">深度 = 栈深</text>
+<rect x="590" y="60" width="150" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/><text x="665" y="84" text-anchor="middle">会话</text><text x="665" y="104" text-anchor="middle" fill="#666" font-size="12">深度最大</text>
+<line x1="170" y1="78" x2="298" y2="78" stroke="#555" marker-end="url(#a)"/><text x="234" y="72" text-anchor="middle" font-size="12">推入</text>
+<line x1="298" y1="98" x2="172" y2="98" stroke="#555" marker-end="url(#a)"/><text x="234" y="114" text-anchor="middle" font-size="12">返回</text>
+<line x1="460" y1="78" x2="588" y2="78" stroke="#555" marker-end="url(#a)"/><text x="524" y="72" text-anchor="middle" font-size="12">打开会话</text>
+<line x1="588" y1="98" x2="462" y2="98" stroke="#555" marker-end="url(#a)"/><text x="524" y="114" text-anchor="middle" font-size="12">关会话</text>
+<rect x="20" y="150" width="720" height="130" rx="10" fill="#fafafa" stroke="#ccc"/>
+<text x="36" y="176">变深 Push: 新页从右 100% 滑入盖住 (page 弹簧 0.5s), 旧页退 25% 并淡去</text>
+<text x="36" y="202">变浅 Pop: 被拿走的页在上面滑出, 下面那页从 -25% 回来</text>
+<text x="36" y="228">同深 Swap (换会话, 标签页, 加载/内容): 交叉淡入 100ms 出 + 150ms 入, 高度 smooth</text>
+<text x="36" y="254">减弱动态效果: 一律只淡入; 按压统一 press 弹簧 (kitClickable / pressable)</text>
+</svg>
