@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200">
+<rect width="720" height="200" fill="#ffffff"/>
+<rect x="30" y="60" width="200" height="80" rx="10" fill="#fde8e8" stroke="#c0392b"/>
+<text x="130" y="95" text-anchor="middle" font-size="16" fill="#333">现状：聊天栏能左右滚动</text>
+<text x="130" y="120" text-anchor="middle" font-size="13" fill="#666">内容被撑出容器宽度</text>
+<path d="M240 100 H300" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="310" y="60" width="180" height="80" rx="10" fill="#fff4e0" stroke="#d68910"/>
+<text x="400" y="95" text-anchor="middle" font-size="16" fill="#333">查清溢出来源</text>
+<text x="400" y="120" text-anchor="middle" font-size="13" fill="#666">修布局，不靠藏滚动条</text>
+<path d="M500 100 H560" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="570" y="60" width="130" height="80" rx="10" fill="#e8f6ec" stroke="#1e8449"/>
+<text x="635" y="95" text-anchor="middle" font-size="16" fill="#333">只能上下滚</text>
+<text x="635" y="120" text-anchor="middle" font-size="13" fill="#666">截图验收</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#333"/></marker></defs>
+</svg>
