@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" font-family="sans-serif" font-size="14">
+<rect width="860" height="430" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#333"/></marker></defs>
+<rect x="20" y="30" width="170" height="50" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/><text x="105" y="60" text-anchor="middle">hxoa exec 命令</text>
+<rect x="240" y="30" width="190" height="50" rx="8" fill="#fff4e0" stroke="#d1904a"/><text x="335" y="52" text-anchor="middle">buildGuard</text><text x="335" y="70" text-anchor="middle" font-size="12">按命令位置认重型构建</text>
+<line x1="190" y1="55" x2="240" y2="55" stroke="#333" marker-end="url(#a)"/>
+<rect x="480" y="10" width="360" height="40" rx="8" fill="#fde8e8" stroke="#d14a4a"/><text x="660" y="35" text-anchor="middle">block, 或 limit 但加不上限额 → 拒绝 + 回容器提示</text>
+<rect x="480" y="62" width="360" height="40" rx="8" fill="#e8f7ec" stroke="#3a9a5b"/><text x="660" y="87" text-anchor="middle">其余 → startJob, clone3 直接进 job cgroup</text>
+<line x1="430" y1="48" x2="480" y2="32" stroke="#333" marker-end="url(#a)"/><line x1="430" y1="62" x2="480" y2="80" stroke="#333" marker-end="url(#a)"/>
+<rect x="60" y="150" width="740" height="250" rx="10" fill="#f7f7f7" stroke="#888"/><text x="80" y="175">hxoad.service (systemd Delegate=yes)</text>
+<rect x="90" y="195" width="230" height="80" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/><text x="205" y="225" text-anchor="middle">hxoad/</text><text x="205" y="248" text-anchor="middle" font-size="12">hxoad 主进程 + 隧道, 不受限</text>
+<rect x="360" y="195" width="410" height="185" rx="8" fill="#e8f7ec" stroke="#3a9a5b"/><text x="565" y="220" text-anchor="middle">exec/  memory.max swap.max cpu.max pids.max</text>
+<rect x="385" y="240" width="170" height="60" rx="6" fill="#fff" stroke="#3a9a5b"/><text x="470" y="265" text-anchor="middle">job-a1b2</text><text x="470" y="285" text-anchor="middle" font-size="12">oom.group=1</text>
+<rect x="580" y="240" width="170" height="60" rx="6" fill="#fff" stroke="#d14a4a"/><text x="665" y="265" text-anchor="middle">job-c3d4 (gradle 树)</text><text x="665" y="285" text-anchor="middle" font-size="12">超限: 整棵被杀</text>
+<text x="565" y="335" text-anchor="middle" font-size="12">job 结束 rmdir; 留下守护进程的空了再清</text>
+<text x="565" y="358" text-anchor="middle" font-size="12">hxoad 与整机不受影响</text>
+<line x1="660" y1="102" x2="565" y2="195" stroke="#333" marker-end="url(#a)"/>
+</svg>
