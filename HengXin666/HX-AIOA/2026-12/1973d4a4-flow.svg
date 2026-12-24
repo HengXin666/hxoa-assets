@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="sans-serif" font-size="13">
+<rect width="860" height="360" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">@ 候选: 本地完整名单 + WebSocket 增删改</text>
+<g fill="#fdecea" stroke="#c0392b"><rect x="20" y="50" width="380" height="120" rx="8"/></g>
+<text x="34" y="74" font-weight="bold" fill="#c0392b">改前</text>
+<text x="34" y="98">打开 @ -> GET /members?limit=50 只取一页</text>
+<text x="34" y="120">分组后每组 slice(0, 6): Agent 第 7 个起看不到 (NeKo-PM)</text>
+<text x="34" y="142">滚动没有翻页; 只有输前缀才在全集里过滤出来</text>
+<g fill="#eafaf1" stroke="#27ae60"><rect x="440" y="50" width="400" height="120" rx="8"/></g>
+<text x="454" y="74" font-weight="bold" fill="#27ae60">改后</text>
+<text x="454" y="98">首次进群按页拉全量成员, 存本地 (localStorage)</text>
+<text x="454" y="120">打开 @ 立即用本地名单, 每组不截断, 可滚动到底</text>
+<text x="454" y="142">输入前缀只在本地过滤, 不再实时查询</text>
+<g fill="#eef3fb" stroke="#2c5aa0"><rect x="20" y="210" width="190" height="60" rx="8"/><rect x="250" y="210" width="190" height="60" rx="8"/><rect x="480" y="210" width="170" height="60" rx="8"/><rect x="690" y="210" width="150" height="60" rx="8"/></g>
+<text x="34" y="236">服务端: 加人/进群/</text><text x="34" y="256">改身份/踢人/退群/改资料</text>
+<text x="264" y="236">chat_sync 帧</text><text x="264" y="256">topic=members put/drop</text>
+<text x="494" y="236">Web 名单仓库</text><text x="494" y="256">按帧增删改, 落本地</text>
+<text x="704" y="236">@ 选择器</text><text x="704" y="256">本地过滤 + 全量滚动</text>
+<g stroke="#2c5aa0" stroke-width="2" marker-end="url(#a)"><line x1="210" y1="240" x2="248" y2="240"/><line x1="440" y1="240" x2="478" y2="240"/><line x1="650" y1="240" x2="688" y2="240"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2c5aa0"/></marker></defs>
+<text x="20" y="310">Agent 段 (本群收 @ 的 Agent) 本来就整份下发, 同样去掉每组 6 个的截断; 安卓 MentionGroups 同一处截断一并去掉。</text>
+<text x="20" y="332">名单版本对不上 (重连, 成员数不符) 时整份重拉一次自愈。</text>
+</svg>
