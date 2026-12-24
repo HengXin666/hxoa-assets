@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" font-family="sans-serif" font-size="14">
+<rect width="760" height="320" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">删账号 (测试群删测试成员, 云 Agent 回调删号) 每个账号的读</text>
+<rect x="20" y="45" width="230" height="40" rx="6" fill="#e8f0fe" stroke="#4a6fd8"/><text x="135" y="70" text-anchor="middle">deleteUser + 各插件 purge(uid)</text>
+<text x="20" y="115" font-weight="bold">改前 (每删一个账号)</text>
+<text x="40" y="140">hxoa_push_audit WHERE u = ?  无索引整表扫  1,029 行</text>
+<text x="40" y="162">sqlite_master 查 user_secret 表在不在  285 行</text>
+<text x="40" y="184">hxoa_links WHERE u = ? (owned 查 + purge 删)  无索引各扫一遍  441 行</text>
+<text x="40" y="206" fill="#d84a4a" font-weight="bold">合计约 1,755 行 / 账号; 15:44-16:03 UTC 删了 61 个, 107,055 行 (约 33 万行/时)</text>
+<text x="20" y="240" font-weight="bold">改后</text>
+<text x="40" y="262">加索引 hxoa_push_audit_u, hxoa_links_u: 按 u 只读到他自己的行</text>
+<text x="40" y="284">user_secret 直接 DELETE (主键前缀 user), 表不在时吞掉 no such table</text>
+<text x="40" y="306" fill="#3a9a5a" font-weight="bold">每个账号约十几行; 代价: 每条审计事件 +1 行索引写 (一天约两百), 关联一天十几条</text>
+</svg>
