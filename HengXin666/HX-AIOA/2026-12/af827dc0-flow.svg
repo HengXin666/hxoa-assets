@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" font-family="sans-serif" font-size="13">
+<rect width="820" height="360" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="24" font-size="15" font-weight="bold">改前: 核心替待办插件读写</text>
+<rect x="20" y="40" width="170" height="54" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/><text x="105" y="63" text-anchor="middle">核心 ctx/receipt.ts</text><text x="105" y="81" text-anchor="middle">回合落定 turnSettled</text>
+<rect x="250" y="40" width="210" height="54" rx="8" fill="#fde8e8" stroke="#c94a4a"/><text x="355" y="63" text-anchor="middle">核心 ctx/board.ts</text><text x="355" y="81" text-anchor="middle">boardFollow + boardReconcile</text>
+<rect x="520" y="40" width="270" height="54" rx="8" fill="#fff4e0" stroke="#d1904a"/><text x="655" y="63" text-anchor="middle">pdata hengxin666.todo/items</text><text x="655" y="81" text-anchor="middle">两次 upsert, 两次同步</text>
+<line x1="190" y1="67" x2="250" y2="67" stroke="#333" marker-end="url(#a)"/>
+<line x1="460" y1="67" x2="520" y2="67" stroke="#c94a4a" stroke-width="2" marker-end="url(#a)"/>
+<text x="490" y="58" text-anchor="middle" fill="#c94a4a" font-size="11">核心写</text>
+<text x="20" y="150" font-size="15" font-weight="bold">改后: 核心只过通用切点, 插件自己写</text>
+<rect x="20" y="166" width="170" height="54" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/><text x="105" y="189" text-anchor="middle">核心 ctx/receipt.ts</text><text x="105" y="207" text-anchor="middle">aop.run agent.turn.settled</text>
+<rect x="250" y="166" width="210" height="54" rx="8" fill="#eef" stroke="#667"/><text x="355" y="189" text-anchor="middle">core: 空 (回 board: [])</text><text x="355" y="207" text-anchor="middle">没装待办插件 = 0 行写</text>
+<rect x="250" y="240" width="210" height="64" rx="8" fill="#e6f6ea" stroke="#3a9a5a"/><text x="355" y="262" text-anchor="middle">待办插件切面</text><text x="355" y="279" text-anchor="middle">plugins/todo-board-follow.ts</text><text x="355" y="296" text-anchor="middle">跟随 + 对账合成一批</text>
+<rect x="520" y="240" width="270" height="64" rx="8" fill="#fff4e0" stroke="#d1904a"/><text x="655" y="262" text-anchor="middle">插件数据 pdata (现行后端)</text><text x="655" y="279" text-anchor="middle">一次 upsert, 一次同步</text><text x="655" y="296" text-anchor="middle">以后换插件后端只换这一层</text>
+<line x1="190" y1="193" x2="250" y2="193" stroke="#333" marker-end="url(#a)"/>
+<line x1="150" y1="220" x2="250" y2="268" stroke="#333" marker-end="url(#a)"/>
+<line x1="460" y1="272" x2="520" y2="272" stroke="#3a9a5a" stroke-width="2" marker-end="url(#a)"/>
+<text x="490" y="262" text-anchor="middle" fill="#3a9a5a" font-size="11">插件写</text>
+<rect x="20" y="240" width="170" height="64" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/><text x="105" y="262" text-anchor="middle">GET /ctx/board</text><text x="105" y="279" text-anchor="middle">切点 todo.board.read</text><text x="105" y="296" text-anchor="middle">插件在这层先对账</text>
+<line x1="190" y1="285" x2="250" y2="285" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="340" font-size="12" fill="#555">写行 (CF 口径, 单测 board-follow-writes): 每改一条 2 行, 改前改后相同; 只有真变化的行写, 已挂起的再落定 0 行</text>
+</svg>
