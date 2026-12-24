@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" font-family="sans-serif" font-size="13">
+<rect width="920" height="420" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">#1194 死接口核对: 60 条候选逐条定性 (2026-12-24)</text>
+<text x="20" y="54" fill="#555">静态候选 = 零调用方 33 + 只有 e2e 27; 线上入口计量自 12-23 起 2 天, 删前门槛 7 天 (#1232, 12-30 起)</text>
+<text x="20" y="90" font-weight="bold">改前</text>
+<rect x="80" y="74" width="600" height="24" fill="#fdecea" stroke="#b33"/>
+<text x="90" y="91">60 条候选 (尺子分不清漏判, 仓外入口, 真没人用)</text>
+<text x="20" y="140" font-weight="bold">改后</text>
+<rect x="80" y="124" width="80" height="24" fill="#e8f5e9" stroke="#272"/>
+<text x="86" y="141">留 8</text>
+<rect x="160" y="124" width="520" height="24" fill="#fff8e1" stroke="#c90"/>
+<text x="170" y="141">52 条待 12-30 计量满 7 天, 零调用即删 (#1232)</text>
+<text x="80" y="172" fill="#272">留 8: 尺子漏判有调用方 3 (CLI plugin run 2, 安卓删外部接入密钥 1) · 仓外入口 5 (ext/mcp, ext/todos.md, mail/hx-email, cf/sql, legacy-use)</text>
+<text x="20" y="214" font-weight="bold">52 条分类</text>
+<g font-size="12">
+<rect x="80" y="226" width="289" height="22" fill="#ffe0b2"/><text x="86" y="242">早期事件平台 17</text>
+<rect x="369" y="226" width="153" height="22" fill="#ffcc80"/><text x="375" y="242">gh 旧 HTTP 9</text>
+<rect x="522" y="226" width="102" height="22" fill="#ffe0b2"/><text x="528" y="242">其他 6</text>
+<rect x="80" y="252" width="85" height="22" fill="#ffcc80"/><text x="86" y="268">旧探针 5</text>
+<rect x="165" y="252" width="85" height="22" fill="#ffe0b2"/><text x="171" y="268">bgm 旧 5</text>
+<rect x="250" y="252" width="68" height="22" fill="#e1bee7"/><text x="254" y="268">孪生 4</text>
+<rect x="318" y="252" width="68" height="22" fill="#ffcc80"/><text x="322" y="268">hxoad 4</text>
+<rect x="386" y="252" width="80" height="22" fill="#e1bee7"/><text x="390" y="268">旧入口 2</text>
+</g>
+<text x="80" y="296" fill="#555">紫色 6 条不在本单: 孪生路由块 4, 旧入口收敛 #1195 2</text>
+<rect x="20" y="320" width="880" height="84" rx="6" fill="#fafafa" stroke="#999"/>
+<text x="30" y="344" font-weight="bold">pnpm run patrol:arch --diff (对照 main c1f8f5ba)</text>
+<text x="30" y="366">routes.dead 33 → 29 · routes.e2eOnly 27 → 23 · routes-unused 候选 60 → 52 · routes.total 475 不变 · broken 0 不变</text>
+<text x="30" y="388">尺子修一处漏判: 安卓 listOf 拼路径时别处 val id: String = "" 的空串被当成路径段</text>
+</svg>
