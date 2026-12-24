@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="sans-serif" font-size="13">
+  <rect width="960" height="560" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+  <text x="20" y="28" font-size="16" font-weight="bold">改前: 群密钥收消息走 role=chat, 和外接令牌的 ctx stream 是两套扇出</text>
+  <rect x="20" y="48" width="200" height="56" rx="6" fill="#f5f5f5" stroke="#999"/>
+  <text x="32" y="70">群里来一条消息</text><text x="32" y="88" fill="#555">Hub 写入, 拿到 Envelope</text>
+  <rect x="290" y="44" width="330" height="40" rx="6" fill="#fff0f0" stroke="#d66"/>
+  <text x="302" y="68">Sockets: role=chat 独立扇出 (整条 Envelope)</text>
+  <rect x="290" y="94" width="330" height="40" rx="6" fill="#eef3ff" stroke="#6b8bd6"/>
+  <text x="302" y="118">StreamHub: ctx.stream.match → ctx_stream</text>
+  <rect x="670" y="44" width="270" height="40" rx="6" fill="#fff0f0" stroke="#d66"/>
+  <text x="682" y="62">群密钥: hxaioa watch / next --wait</text><text x="682" y="78" fill="#555">/api/v1/stream?role=chat, 不过切点</text>
+  <rect x="670" y="94" width="270" height="40" rx="6" fill="#eef3ff" stroke="#6b8bd6"/>
+  <text x="682" y="118">外接令牌: hxaioa ctx watch / listen</text>
+  <line x1="220" y1="70" x2="288" y2="64" stroke="#555" marker-end="url(#a)"/>
+  <line x1="220" y1="82" x2="288" y2="112" stroke="#555" marker-end="url(#a)"/>
+  <line x1="620" y1="64" x2="668" y2="64" stroke="#555" marker-end="url(#a)"/>
+  <line x1="620" y1="114" x2="668" y2="114" stroke="#555" marker-end="url(#a)"/>
+  <text x="20" y="160" fill="#a33">删 key 后: watch 收到关闭码 0, 退回每 20 秒拉取, 每次 401, 进程不退</text>
+
+  <text x="20" y="214" font-size="16" font-weight="bold">改后: 群密钥也订 /ctx/stream, 同一投递核心与切点</text>
+  <rect x="20" y="236" width="200" height="56" rx="6" fill="#f5f5f5" stroke="#999"/>
+  <text x="32" y="258">群里来一条消息</text><text x="32" y="276" fill="#555">Hub 写入, 拿到 Envelope</text>
+  <rect x="290" y="236" width="330" height="56" rx="6" fill="#eefaf0" stroke="#4a9a5a"/>
+  <text x="302" y="258">StreamHub (stream-hub.ts)</text><text x="302" y="276" fill="#555">ctx.stream.subscribe / match, 入参 grant 或 key</text>
+  <rect x="670" y="226" width="270" height="40" rx="6" fill="#eef3ff" stroke="#6b8bd6"/>
+  <text x="682" y="250">外接令牌: ctx watch / listen (不变)</text>
+  <rect x="670" y="282" width="270" height="40" rx="6" fill="#eefaf0" stroke="#4a9a5a"/>
+  <text x="682" y="300">群密钥 (key-stream.ts): 读群白名单</text><text x="682" y="316" fill="#555">watch / next --wait 0.9.38, 流只叫醒</text>
+  <line x1="220" y1="264" x2="288" y2="264" stroke="#555" marker-end="url(#a)"/>
+  <line x1="620" y1="256" x2="668" y2="246" stroke="#555" marker-end="url(#a)"/>
+  <line x1="620" y1="274" x2="668" y2="300" stroke="#555" marker-end="url(#a)"/>
+  <rect x="670" y="352" width="270" height="34" rx="6" fill="#f5f5f5" stroke="#999"/>
+  <text x="682" y="374">按群 GET /chats/{群}/messages?since=</text>
+  <line x1="805" y1="322" x2="805" y2="350" stroke="#555" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="812" y="341" fill="#555" font-size="12">收到一批</text>
+  <rect x="290" y="336" width="330" height="40" rx="6" fill="#fff8e6" stroke="#c9a03a"/>
+  <text x="302" y="354">role=chat 只留给旧版 CLI, welcome 带废弃</text><text x="302" y="370" fill="#555">下线条件: legacy-use ws 14 天为 0</text>
+  <text x="20" y="410" fill="#2a7a3a">删 key: Registry → StreamHub.keyGone → 4401; CLI 约 0.4 秒退出 1 "密钥已失效"</text>
+  <text x="20" y="430" fill="#2a7a3a">拉取回 401 / 403 同样退出 1, 不再无限重试</text>
+
+  <text x="20" y="476" font-size="14" font-weight="bold">删 key 后 (本地 wrangler 实测)</text>
+  <text x="20" y="498">改前: 关闭码 0 (1.42 秒宽限后), 之后每 20 秒 1 次 401 拉取 = 每天 4,320 次请求, 不退出</text>
+  <text x="20" y="518">改后: 关闭码 4401, 0.42 秒内退出 1, 之后 0 次请求</text>
+  <text x="20" y="544" fill="#555" font-size="12">根因: workerd 本地发关闭帧不关 TCP; 连接层诊断通道订阅太晚, 认不出 WS 复用的 HTTP 长连接 → 改为加载即订阅</text>
+</svg>
