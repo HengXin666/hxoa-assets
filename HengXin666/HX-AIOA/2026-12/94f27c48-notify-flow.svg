@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="sans-serif" font-size="13">
+<rect width="960" height="430" fill="#1f2329"/>
+<text x="20" y="30" fill="#e6e6e6" font-size="17" font-weight="bold">#1149 提醒去噪: 来源 → 判定 → 铃铛 (改后)</text>
+<g fill="none" stroke="#5b6472">
+<rect x="20" y="55" width="270" height="350" rx="8"/><rect x="345" y="55" width="270" height="350" rx="8"/><rect x="670" y="55" width="270" height="350" rx="8"/></g>
+<text x="35" y="80" fill="#9aa4b2" font-weight="bold">来源</text>
+<text x="360" y="80" fill="#9aa4b2" font-weight="bold">判定</text>
+<text x="685" y="80" fill="#9aa4b2" font-weight="bold">进提醒 / 点开去哪</text>
+<g fill="#e6e6e6">
+<text x="35" y="110">真 @我 / @全体</text><text x="35" y="140">等你回答/批准的任务</text><text x="35" y="170">项目审批, 成员 need_me</text>
+<text x="35" y="200">要本人动手的接入错误</text>
+<text x="35" y="240" fill="#e8a33d">Agent pending (等待接入)</text><text x="35" y="270" fill="#e8a33d">巡群输出 / "已接入"</text>
+<text x="35" y="300" fill="#e8a33d">待办/验证码/CI 冒充 @我</text><text x="35" y="330" fill="#e8a33d">云 Agent "正在回复" 常驻</text></g>
+<g fill="#e6e6e6">
+<text x="360" y="110">atMeChats: mentionsMe 且未读</text><text x="360" y="140">waitingOf: 去掉已超时</text><text x="360" y="170">need_me 事件照留</text>
+<text x="360" y="200">agentAlerts: agentAccess=ERROR</text>
+<text x="360" y="240" fill="#e8a33d">INFO 级 → 不进系统会话</text><text x="360" y="270" fill="#e8a33d">未 @ → 不进协作道</text>
+<text x="360" y="300" fill="#e8a33d">推送/数据道照旧</text><text x="360" y="330" fill="#e8a33d">run.push core: 不常驻</text></g>
+<g fill="#7ec699">
+<text x="685" y="110">→ 那条 @我 消息</text><text x="685" y="140">→ 任务所在群 (无则 Agent 台)</text><text x="685" y="170">→ data.open, 否则群+seq</text>
+<text x="685" y="200">→ 那个群的那个 Agent</text></g>
+<g fill="#9aa4b2"><text x="685" y="240">不进提醒</text><text x="685" y="270">不进提醒</text><text x="685" y="300">不再冒充 @我</text><text x="685" y="330">回完响一次</text></g>
+<text x="35" y="385" fill="#9aa4b2">示例数据: Web 协作道 9 → 3, 安卓系统会话 Agent 项 4 → 1</text>
+</svg>
