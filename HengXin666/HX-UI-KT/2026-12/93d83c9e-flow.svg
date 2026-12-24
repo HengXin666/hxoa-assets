@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" font-family="Inter, 'Noto Sans SC', sans-serif">
+  <rect width="920" height="520" fill="#0B0B0D"/>
+  <text x="32" y="44" fill="#F4F4F5" font-size="22" font-weight="600">HX-UI-KT 系统通知: 从调用到通知栏</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B8DF9"/></marker></defs>
+  <g font-size="14">
+    <rect x="32" y="80" width="240" height="150" rx="14" fill="#141417" stroke="#26262B"/>
+    <text x="52" y="108" fill="#8B8DF9" font-weight="600">应用代码</text>
+    <text x="52" y="134" fill="#F4F4F5">rememberHxNotifier()</text>
+    <text x="52" y="156" fill="#F4F4F5">HxNotify.of(context)</text>
+    <text x="52" y="178" fill="#A1A1AA">channels(HxChannel...)</text>
+    <text x="52" y="200" fill="#A1A1AA">post / postOrAsk(HxNotice)</text>
+
+    <rect x="340" y="80" width="250" height="150" rx="14" fill="#141417" stroke="#26262B"/>
+    <text x="360" y="108" fill="#8B8DF9" font-weight="600">前置检查 status</text>
+    <text x="360" y="134" fill="#42C070">Ready → 发</text>
+    <text x="360" y="156" fill="#F5AE39">NeedsPermission → 弹授权窗</text>
+    <text x="360" y="178" fill="#F5AE39">AppBlocked → 应用通知设置</text>
+    <text x="360" y="200" fill="#F5AE39">ChannelBlocked → 渠道设置</text>
+
+    <rect x="660" y="80" width="228" height="150" rx="14" fill="#141417" stroke="#26262B"/>
+    <text x="680" y="108" fill="#8B8DF9" font-weight="600">HxNotifyGate</text>
+    <text x="680" y="134" fill="#F4F4F5">不 Ready 时一张提示卡</text>
+    <text x="680" y="156" fill="#A1A1AA">原因 + 一个 "去开启" 按钮</text>
+    <text x="680" y="178" fill="#A1A1AA">回到前台 (ON_RESUME)</text>
+    <text x="680" y="200" fill="#A1A1AA">自动刷新, 开了就消失</text>
+
+    <rect x="32" y="290" width="270" height="190" rx="14" fill="#141417" stroke="#26262B"/>
+    <text x="52" y="318" fill="#8B8DF9" font-weight="600">渠道与重要程度</text>
+    <text x="52" y="344" fill="#F4F4F5">HxImportance: Min Low Default High</text>
+    <text x="52" y="366" fill="#A1A1AA">渠道组 (设置里分节)</text>
+    <text x="52" y="388" fill="#A1A1AA">channelList / deleteChannel</text>
+    <text x="52" y="410" fill="#A1A1AA">没声明的渠道自动按默认创建</text>
+
+    <rect x="340" y="290" width="250" height="190" rx="14" fill="#141417" stroke="#26262B"/>
+    <text x="360" y="318" fill="#8B8DF9" font-weight="600">HxNoticeStyle</text>
+    <text x="360" y="344" fill="#F4F4F5">Plain 普通</text>
+    <text x="360" y="366" fill="#F4F4F5">BigText 大文本</text>
+    <text x="360" y="388" fill="#F4F4F5">BigPicture 大图 (ImageBitmap)</text>
+    <text x="360" y="410" fill="#F4F4F5">Progress 进度 (null=不确定)</text>
+    <text x="360" y="432" fill="#F4F4F5">actions 操作按钮 (≤3)</text>
+    <text x="360" y="454" fill="#A1A1AA">group → 自动补组摘要</text>
+
+    <rect x="660" y="290" width="228" height="190" rx="14" fill="#141417" stroke="#26262B"/>
+    <text x="680" y="318" fill="#8B8DF9" font-weight="600">点击跳转 route</text>
+    <text x="680" y="344" fill="#F4F4F5">"chat/42" → 启动页</text>
+    <text x="680" y="366" fill="#F4F4F5">intent.hxNotifyRoute()</text>
+    <text x="680" y="388" fill="#F4F4F5">"app://x" → 应用内链接</text>
+    <text x="680" y="410" fill="#A1A1AA">按钮同样带 route</text>
+    <text x="680" y="432" fill="#A1A1AA">桌面: Unsupported, 返回 -1</text>
+  </g>
+  <g stroke="#8B8DF9" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M272 155 H336"/><path d="M590 155 H656"/>
+    <path d="M152 230 V286"/><path d="M465 230 V286"/><path d="M590 385 H656"/>
+  </g>
+</svg>
