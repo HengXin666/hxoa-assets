@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" font-family="sans-serif" font-size="11">
+<rect width="600" height="400" fill="#fff"/>
+<text x="300" y="22" text-anchor="middle" font-size="15" font-weight="bold">计量补齐 (#1165): 改前 → 改后</text>
+<text x="20" y="48" font-weight="bold" fill="#b42318" font-size="13">改前</text>
+<text x="320" y="48" font-weight="bold" fill="#067647" font-size="13">改后</text>
+<rect x="20" y="58" width="270" height="66" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="76">落库: 只有 cron 每 30 分钟 put 一次</text>
+<text x="30" y="92">两次之间被回收的唤醒只在边缘缓存</text>
+<text x="30" y="108">12-23: 记到入口 8,291 次 / DO 请求 30,423</text>
+<rect x="320" y="58" width="260" height="66" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="330" y="76">入口结束时离上次落库 ≥ 20 分钟就落</text>
+<text x="330" y="92">cron 走同一节流; putAt 跟着边缘缓存</text>
+<text x="330" y="108">写 ≤ 72 行/天 (基线 48, ≤ 2 倍)</text>
+<rect x="20" y="134" width="270" height="66" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="152">实例: 只记主 Hub</text>
+<text x="30" y="168">子号 Hub 与主 Hub 共用一个边缘缓存键</text>
+<text x="30" y="184">HxoaWatcher 不记</text>
+<rect x="320" y="134" width="260" height="66" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="330" y="152">主 Hub, 子号 Hub, Watcher 各记各的</text>
+<text x="330" y="168">ctx cf 经 meterReport RPC 合并</text>
+<text x="330" y="184">非主 Hub 入口名带 [实例]</text>
+<rect x="20" y="210" width="270" height="66" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="228">入口只有次数与读写</text>
+<text x="30" y="244">ws close 不分关闭码</text>
+<text x="30" y="260">DO 时长 44.1% 无法分项</text>
+<rect x="320" y="210" width="260" height="66" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="330" y="228">每个入口累计墙钟毫秒 (共 / 均)</text>
+<text x="330" y="244">ws close 1000 / 1001 / 1006 / 4xxx 分桶</text>
+<text x="330" y="260">ws error 单列</text>
+<rect x="20" y="286" width="270" height="66" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="304">覆盖率: 人工拿账单总数除</text>
+<text x="30" y="320">读 31% / 写 18% (12-23)</text>
+<text x="30" y="336">不知道差在哪个对象</text>
+<rect x="320" y="286" width="260" height="66" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="330" y="304">账单按 DO 对象拆 (GraphQL objectId)</text>
+<text x="330" y="320">逐个对上计量, 打一行读写覆盖率</text>
+<text x="330" y="336">只在跑 ctx cf 时查, 缓存 10 分钟</text>
+<text x="300" y="380" text-anchor="middle" fill="#555">不加轮询与定时器, 原有字段不变, 只加可选字段</text>
+</svg>
