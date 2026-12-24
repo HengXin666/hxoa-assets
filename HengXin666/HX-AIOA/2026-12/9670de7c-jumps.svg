@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif" font-size="14">
+<rect width="980" height="560" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="bold" fill="#111">安卓: 点链接现在去哪 (改前)</text>
+<g>
+<rect x="20" y="60" width="300" height="470" rx="10" fill="#f4f6fa" stroke="#c8d0dc"/>
+<text x="36" y="86" font-weight="bold">能点的地方</text>
+<text x="36" y="116">聊天气泡 Markdown 链接</text>
+<text x="36" y="146">议题 / 进度卡 / Agent 在做的活</text>
+<text x="36" y="176">信息流卡片, 过渡层, 读原文</text>
+<text x="36" y="216" fill="#b42318">群顶栏 / 群资料 / 项目设置 仓库胶囊</text>
+<text x="36" y="246" fill="#b42318">GitHub 页 · 仓库页 · 趋势 · 分支看板</text>
+<text x="36" y="276" fill="#b42318">GitHub 额度页 的链接</text>
+<text x="36" y="306" fill="#b42318">插件界面 KitLink (含插件卡片)</text>
+<text x="36" y="346" fill="#b42318">Markdown 无协议链接 [x](github.com/..)</text>
+<text x="36" y="376" fill="#b42318">链接后紧跟中文: 整段吞进网址</text>
+<text x="36" y="416" fill="#555">通知按钮 (NotifyKit.openUrl)</text>
+<text x="36" y="446" fill="#555">提醒直达 NavTarget.Url</text>
+</g>
+<rect x="380" y="100" width="250" height="90" rx="10" fill="#e8f5ee" stroke="#2f9e62"/>
+<text x="396" y="130" font-weight="bold">LocalUriHandler</text>
+<text x="396" y="156">BrowserUriHandler → Browser.open</text>
+<rect x="380" y="230" width="250" height="110" rx="10" fill="#fdecec" stroke="#d92d20"/>
+<text x="396" y="258" font-weight="bold" fill="#b42318">ui/LongMenu.kt openUrl(String)</text>
+<text x="396" y="284">重载比 GithubParts 的 (String?)</text>
+<text x="396" y="304">更具体, 非空 url 全落到这里</text>
+<text x="396" y="326" fill="#b42318">ACTION_VIEW 交给系统</text>
+<rect x="380" y="370" width="250" height="70" rx="10" fill="#fdecec" stroke="#d92d20"/>
+<text x="396" y="398" font-weight="bold" fill="#b42318">pview/PvState.kt openUrl</text>
+<text x="396" y="422" fill="#b42318">ACTION_VIEW 交给系统</text>
+<rect x="380" y="460" width="250" height="60" rx="10" fill="#fdecec" stroke="#d92d20"/>
+<text x="396" y="486" fill="#b42318">无协议 → Browser.external</text>
+<text x="396" y="506" fill="#b42318">URL 正则不认中文标点</text>
+<rect x="700" y="110" width="250" height="70" rx="10" fill="#e8f5ee" stroke="#2f9e62"/>
+<text x="716" y="140" font-weight="bold" fill="#1d6b42">内置浏览器 BrowserActivity</text>
+<text x="716" y="164">留在 App 里</text>
+<rect x="700" y="270" width="250" height="110" rx="10" fill="#fdecec" stroke="#d92d20"/>
+<text x="716" y="300" font-weight="bold" fill="#b42318">跳出 App</text>
+<text x="716" y="326">github.com 被 GitHub App</text>
+<text x="716" y="346">认领 (App Links) 直接拉起</text>
+<text x="716" y="366">没装就是系统浏览器</text>
+<g stroke="#2f9e62" stroke-width="2" fill="none"><path d="M320 130 L380 145"/><path d="M320 430 L380 160"/><path d="M630 145 L700 145"/></g>
+<g stroke="#d92d20" stroke-width="2" fill="none"><path d="M320 250 L380 285"/><path d="M320 300 L380 405"/><path d="M320 360 L380 490"/><path d="M630 285 L700 315"/><path d="M630 405 L700 335"/><path d="M630 490 L700 360"/></g>
+<text x="660" y="540" fill="#555">红 = 现在会跳出去或点不准; 改后全部汇到 LinkRoute → 内置浏览器</text>
+</svg>
