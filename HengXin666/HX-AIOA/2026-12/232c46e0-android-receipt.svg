@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="170" font-family="sans-serif" font-size="14">
+<rect width="760" height="170" fill="#fff"/>
+<rect x="20" y="50" width="200" height="60" rx="8" fill="#eef4ff" stroke="#4a6fd1"/>
+<text x="120" y="76" text-anchor="middle">GET /api/v1/receipts/stats</text><text x="120" y="96" text-anchor="middle">(#1209 已有, 两端共用)</text>
+<rect x="280" y="50" width="200" height="60" rx="8" fill="#eefaf0" stroke="#3a9b52"/>
+<text x="380" y="76" text-anchor="middle">安卓 ReceiptStatsView</text><text x="380" y="96" text-anchor="middle">打开 / 回前台读一次</text>
+<rect x="540" y="50" width="200" height="60" rx="8" fill="#fff7e8" stroke="#c58a1a"/>
+<text x="640" y="76" text-anchor="middle">云 Agent 页 "回执监听"</text><text x="640" y="96" text-anchor="middle">谁在听 / 回执 / 省下等待</text>
+<line x1="220" y1="80" x2="280" y2="80" stroke="#333" marker-end="url(#a)"/><line x1="480" y1="80" x2="540" y2="80" stroke="#333" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="150" fill="#666">不加轮询与定时器; 口径与可见范围都在服务端切点 receipt.stats.read</text>
+</svg>
