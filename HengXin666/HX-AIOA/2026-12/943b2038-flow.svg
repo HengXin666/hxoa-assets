@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<g stroke="#333" fill="#f4f6fb">
+<rect x="20" y="30" width="170" height="54" rx="6"/><rect x="20" y="120" width="170" height="54" rx="6"/><rect x="20" y="210" width="170" height="54" rx="6"/>
+<rect x="290" y="120" width="180" height="54" rx="6" fill="#fff4e0"/>
+<rect x="570" y="40" width="170" height="54" rx="6" fill="#e6f6ea"/><rect x="570" y="200" width="170" height="54" rx="6" fill="#fde8e8"/>
+</g>
+<g fill="#111">
+<text x="34" y="52">清单 GET /ctx/workspaces</text><text x="34" y="72">(#1316 已改)</text>
+<text x="34" y="142">网页指引 /agent-setup</text><text x="34" y="162">接入说明 workspace.context</text>
+<text x="34" y="232">开通 POST /ctx/workspaces</text><text x="34" y="252">+ drop 清理 / GitHub 放行</text>
+<text x="304" y="142">这一项直授给这把令牌?</text><text x="304" y="162">(hxoa_grant_ws)</text>
+<text x="584" y="62">是: 给自己的登录</text><text x="584" y="82">别人查不到</text>
+<text x="584" y="222">否: 只列名称与状态</text><text x="584" y="242">已暴露的令牌立即收回</text>
+</g>
+<g stroke="#555" fill="none" stroke-width="1.5">
+<path d="M190 57 L290 140"/><path d="M190 147 L290 147"/><path d="M190 237 L290 155"/>
+<path d="M470 140 L570 67"/><path d="M470 155 L570 227"/>
+</g>
+</svg>
