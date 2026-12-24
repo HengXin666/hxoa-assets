@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="1000" height="560" fill="#ffffff"/>
+  <text x="250" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#b42318">改前: 宿主按插件 id 手写</text>
+  <text x="750" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#067647">改后: 插件自己声明 views + mounts</text>
+  <line x1="500" y1="20" x2="500" y2="540" stroke="#d0d5dd" stroke-dasharray="6 6"/>
+  <g font-size="14">
+    <rect x="40" y="60" width="420" height="70" rx="10" fill="#fef3f2" stroke="#fda29b"/>
+    <text x="60" y="88" fill="#101828">安卓 PluginDetailPage</text>
+    <text x="60" y="112" fill="#b42318">if (id == TODO_ID) TodoExtSection(channel)</text>
+    <rect x="40" y="150" width="420" height="70" rx="10" fill="#fef3f2" stroke="#fda29b"/>
+    <text x="60" y="178" fill="#101828">TodoExtApi: 直调 /chats/{ch}/todos-ext</text>
+    <text x="60" y="202" fill="#667085">新建 / 列出 / 吊销接入密钥</text>
+    <rect x="40" y="240" width="420" height="70" rx="10" fill="#fef3f2" stroke="#fda29b"/>
+    <text x="60" y="268" fill="#101828">TodoBoard 顶上 SharedStrip + SharedTodoSheet</text>
+    <text x="60" y="292" fill="#667085">SharedTodos: 直调 pdata ?owner= 拉 / 勾完成</text>
+    <rect x="40" y="330" width="420" height="70" rx="10" fill="#fef3f2" stroke="#fda29b"/>
+    <text x="60" y="358" fill="#101828">SpacesState: owner 帧交给 SharedTodos.onSync</text>
+    <text x="60" y="382" fill="#667085">Web 没有外部接入界面 (两端不对齐)</text>
+    <rect x="40" y="420" width="420" height="70" rx="10" fill="#f2f4f7" stroke="#d0d5dd"/>
+    <text x="60" y="448" fill="#101828">plugin.json 3.2.0</text>
+    <text x="60" y="472" fill="#667085">views: [todo.flow]; 无 mounts</text>
+
+    <rect x="540" y="60" width="420" height="70" rx="10" fill="#ecfdf3" stroke="#75e0a7"/>
+    <text x="560" y="88" fill="#101828">plugin.json 3.3.0 (权限不变: data:own)</text>
+    <text x="560" y="112" fill="#667085">views: flow, ext, shared; mounts: plugin.detail, space.panel</text>
+    <rect x="540" y="150" width="420" height="70" rx="10" fill="#ecfdf3" stroke="#75e0a7"/>
+    <text x="560" y="178" fill="#101828">服务端 todo-ext-view.ts → 插槽 plugin.detail</text>
+    <text x="560" y="202" fill="#667085">表单新建, 一次性密钥复制, 已发密钥吊销 (仅主人)</text>
+    <rect x="540" y="240" width="420" height="70" rx="10" fill="#ecfdf3" stroke="#75e0a7"/>
+    <text x="560" y="268" fill="#101828">服务端 todo-shared-view.ts → 空间面板 space.panel</text>
+    <text x="560" y="292" fill="#667085">按所有者 · 分区分组, ctx.access 判, 可编辑才能勾</text>
+    <rect x="540" y="330" width="420" height="70" rx="10" fill="#ecfdf3" stroke="#75e0a7"/>
+    <text x="560" y="358" fill="#101828">两端通用渲染: PluginDetailSlot / plugin_view</text>
+    <text x="560" y="382" fill="#667085">refresh.data 也认带 owner 的 pdata_sync</text>
+    <rect x="540" y="420" width="420" height="70" rx="10" fill="#ecfdf3" stroke="#75e0a7"/>
+    <text x="560" y="448" fill="#101828">共享我的分区: 命令 run.share 打开内核共享面板</text>
+    <text x="560" y="472" fill="#667085">TODO_V2 / index.json 同版本, refreshBuiltins 换快照</text>
+  </g>
+  <text x="500" y="525" text-anchor="middle" font-size="13" fill="#475467">删: TodoExtSection.kt, TodoExtApi.kt, SharedTodos.kt, TODO_ID 判断; rg "TodoExtSection|SharedTodos" 无结果</text>
+</svg>
