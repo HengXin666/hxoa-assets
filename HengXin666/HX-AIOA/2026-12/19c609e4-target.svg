@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" font-family="sans-serif" font-size="13">
+<rect width="900" height="420" fill="#f7faf8"/>
+<text x="20" y="28" font-size="16" font-weight="bold">点子待办关系图: 照 NextTodo 的排法与交互</text>
+<g fill="#fff" stroke="#8a948e">
+<rect x="20" y="50" width="200" height="150" rx="10"/><rect x="240" y="50" width="200" height="150" rx="10"/><rect x="460" y="50" width="200" height="150" rx="10"/><rect x="680" y="50" width="200" height="150" rx="10"/></g>
+<text x="32" y="74" font-weight="bold">1 分层</text><text x="32" y="96">没有前置的 (可做) 都在第一层</text><text x="32" y="116">每项排在最远前置后一层</text><text x="32" y="136">电脑从左到右, 手机从上到下</text>
+<text x="252" y="74" font-weight="bold">2 层内顺序</text><text x="252" y="96">重心法来回扫</text><text x="252" y="116">留交叉最少的一次</text>
+<text x="472" y="74" font-weight="bold">3 节点放置</text><text x="472" y="96">照 NETWORK_SIMPLEX 目标</text><text x="472" y="116">边两端端口对齐, 链条拉直</text><text x="472" y="136">长边经占位点, 权重大最直</text>
+<text x="692" y="74" font-weight="bold">4 连线</text><text x="692" y="96">一个节点多条边分开端口</text><text x="692" y="116">层内直穿, 只在层间弯</text><text x="692" y="136">不穿节点, 箭头指向后续</text>
+<g stroke="#2e8e6c" stroke-width="2" fill="none"><path d="M220 125h20M440 125h20M660 125h20"/></g>
+<g fill="#fff" stroke="#8a948e"><rect x="20" y="230" width="860" height="170" rx="10"/></g>
+<text x="32" y="254" font-weight="bold">交互 (两端一致)</text>
+<text x="32" y="280">加线: 点 "连线" → 顶部提示 "请先点选前置事项" → 点前置 (脉冲光圈, 再点取消) → 提示 "请点选后续事项, 该事项将排在 X 之后" → 点后续</text>
+<text x="32" y="302">   → 成环: 拒绝并列出环上事项 "A → B → A"; 不成环: 连上, 提示 "已将 B 排在 A 之后" 可撤销, 回到选前置; "完成" / Esc / 返回 退出</text>
+<text x="32" y="326">删线: 点连线 → 确认 "删除此依赖? 删除后 B 无需再等待 A 完成" → 删除</text>
+<text x="32" y="350">看: 点节点亮前后链 (其余降到 28%), 拖动平移, 捏合 / Ctrl+滚轮缩放 0.35-2.5, 网点画布随动; 打开 1 倍, 缩到 0.8 能放下就缩</text>
+<text x="32" y="374">手机: 从上到下, 节点宽按最宽一层自适应 104-146, "连线" 浮在右下; 顶上 "显示已完成" 开关; 节点次行只放一样</text>
+</svg>
