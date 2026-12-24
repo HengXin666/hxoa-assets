@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="268" font-family="-apple-system,Segoe UI,Noto Sans SC,sans-serif" font-size="12">
+<rect width="760" height="268" fill="#fff"/>
+<text x="16" y="26" font-size="15" font-weight="600" fill="#111">改前每小时行读 (13:51-14:10 UTC 线上增量) vs 改后预计</text>
+<rect x="16" y="38" width="12" height="12" fill="#E5484D"/><text x="32" y="49" fill="#333">改前 实测</text>
+<rect x="206" y="38" width="12" height="12" fill="#30A46C"/><text x="222" y="49" fill="#333">改后 预计</text>
+<text x="142" y="88" text-anchor="end" fill="#111">议题汇总</text>
+<rect x="150" y="70" width="460.0" height="12" fill="#E5484D"/><text x="616.0" y="81" fill="#333">128,932</text>
+<rect x="150" y="84" width="46.0" height="12" fill="#30A46C"/><text x="202.0" y="95" fill="#333">12,893</text>
+<text x="142" y="130" text-anchor="end" fill="#111">成员合并</text>
+<rect x="150" y="112" width="351.6" height="12" fill="#E5484D"/><text x="507.6" y="123" fill="#333">98,563</text>
+<rect x="150" y="126" width="2.1" height="12" fill="#30A46C"/><text x="158.1" y="137" fill="#333">600</text>
+<text x="142" y="172" text-anchor="end" fill="#111">群位置</text>
+<rect x="150" y="154" width="189.0" height="12" fill="#E5484D"/><text x="345.0" y="165" fill="#333">52,982</text>
+<rect x="150" y="168" width="1.1" height="12" fill="#30A46C"/><text x="157.1" y="179" fill="#333">300</text>
+<text x="142" y="214" text-anchor="end" fill="#111">群资料</text>
+<rect x="150" y="196" width="3.0" height="12" fill="#E5484D"/><text x="159.0" y="207" fill="#333">830</text>
+<rect x="150" y="210" width="1.0" height="12" fill="#30A46C"/><text x="157.0" y="221" fill="#333">100</text>
+<text x="16" y="258" fill="#666">单位: 行/小时。改后为按单测读次数与唤醒次数推算的预计值, 部署后用实测替换</text></svg>
