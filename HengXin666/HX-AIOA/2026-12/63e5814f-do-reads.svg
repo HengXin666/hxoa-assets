@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="430" viewBox="0 0 600 430" font-family="sans-serif" font-size="12">
+<rect width="600" height="430" fill="#fff"/>
+<text x="300" y="22" text-anchor="middle" font-size="15" font-weight="bold">DO 行读热点: 改前 → 改后 (2026-12-23 计量)</text>
+<g>
+<text x="20" y="50" font-weight="bold" fill="#b42318">改前</text>
+<text x="330" y="50" font-weight="bold" fill="#067647">改后</text>
+</g>
+<g font-size="11">
+<rect x="20" y="60" width="270" height="60" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="78">① push_audit: 每插 1 条就 DELETE … OFFSET 500</text>
+<text x="30" y="94">(conn) 无按 id 的索引 → 每次排序 ~1,500 行</text>
+<text x="30" y="110" font-weight="bold">385,444 读/天</text>
+<rect x="330" y="60" width="250" height="60" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="78">加 (conn,id) 索引; RETURNING id</text>
+<text x="340" y="94">id % 50 == 0 才截断, 走索引</text>
+<text x="340" y="110" font-weight="bold">≈ 10 读/条 → 目标 ≤ 5k</text>
+
+<rect x="20" y="130" width="270" height="60" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="148">② Directory.user(id): 每次查 acct_user</text>
+<text x="30" y="164">mentions/send/ack/topics 每条消息多次</text>
+<text x="30" y="180" font-weight="bold">194,184 读/天</text>
+<rect x="330" y="130" width="250" height="60" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="148">内存表: 唤醒后第一次读全表 (几行)</text>
+<text x="340" y="164">只有本 DO 写, 写时作废</text>
+<text x="340" y="180" font-weight="bold">每次唤醒 ≈ 用户数 → 目标 &lt; 2k</text>
+
+<rect x="20" y="200" width="270" height="60" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="218">③ gh_trend: 唤醒后第一次用就整表读</text>
+<text x="30" y="234">cron 每 30 分钟 ≈ 5,000 行/次</text>
+<text x="30" y="250" font-weight="bold">180,109 读/天</text>
+<rect x="330" y="200" width="250" height="60" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="218">只查这次拿到的 k (json_each)</text>
+<text x="340" y="234">过期走 ts 索引; 足迹走部分索引</text>
+<text x="340" y="250" font-weight="bold">≈ 本页行数 → 目标 ≤ 15k</text>
+
+<rect x="20" y="270" width="270" height="60" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="288">④ 每次唤醒 pragma_table_info 判列</text>
+<text x="30" y="304">25 处, 每表读列数行</text>
+<text x="30" y="320" font-weight="bold">init ≈ 40k 计量 (≈ 65k 账单)</text>
+<rect x="330" y="270" width="250" height="60" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="288">schema_ver: 判列结果存 1 行, 唤醒读 1 行</text>
+<text x="340" y="304">ALTER / DROP / 真建表时按表作废</text>
+<text x="340" y="320" font-weight="bold">→ 目标 &lt; 1k</text>
+
+<rect x="20" y="340" width="270" height="60" rx="6" fill="#fffaeb" stroke="#b54708"/>
+<text x="30" y="358">⑤ ctx_read_at / ctx_bridge_rseq "每次真写"</text>
+<text x="30" y="374">×128 是执行次数, 写 1,192 / 420 = 表行数</text>
+<text x="30" y="390" font-weight="bold">查清: 12-23 部署后一次性建索引</text>
+<rect x="330" y="340" width="250" height="60" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="358">12-24 计量: 读 0 写 0 ×4</text>
+<text x="340" y="374">不是 bug, 不改; 本地 workerd 复现</text>
+<text x="340" y="390" font-weight="bold">已存在时 CREATE INDEX 读 0 写 0</text>
+</g>
+<text x="300" y="420" text-anchor="middle" font-size="11" fill="#555">边界: 接口与协议不变, 不加定时器, 不做迁移账本化</text>
+</svg>
