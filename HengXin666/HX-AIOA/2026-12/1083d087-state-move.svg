@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" font-family="sans-serif" font-size="13">
+<rect width="980" height="620" fill="#ffffff"/>
+<text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold">#1350 剩余项 (发送记录这一半): 状态原来住哪 → 现在住哪</text>
+<text x="200" y="62" text-anchor="middle" font-weight="bold" fill="#b42318">原来: CF Hub DO 每回合写库</text>
+<text x="760" y="62" text-anchor="middle" font-weight="bold" fill="#067647">现在: CF 写 0, 从已有来源读</text>
+<g>
+<rect x="30" y="80" width="340" height="95" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="45" y="102" font-weight="bold">回调投递去重 cloud_agent_delivery</text>
+<text x="45" y="122">webhook.ts claimDelivery INSERT + finishDelivery</text>
+<text x="45" y="140">UPDATE, 每次回调 2 条语句</text>
+<text x="45" y="160">(run.started / 每条回复 / final 各一次)</text>
+<rect x="600" y="80" width="350" height="95" rx="8" fill="#ecfdf3" stroke="#067647"/>
+<text x="615" y="102" font-weight="bold">DO 内存 (同实例并发挡 409)</text>
+<text x="615" y="122">+ 处理幂等: 落定只在状态还开着时发生,</text>
+<text x="615" y="140">卡片同 key 内容相同不写, 只在首次落定响;</text>
+<text x="615" y="160">归档按回复 id 记一次 (只非桥接有发送行时)</text>
+<line x1="370" y1="127" x2="595" y2="127" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+</g>
+<g>
+<rect x="30" y="195" width="340" height="80" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="45" y="217" font-weight="bold">最近回调 gateway.hook_last_at/status</text>
+<text x="45" y="237">markHook 每次回调 UPDATE 1 行</text>
+<text x="45" y="257">读: notifyState (设置页)</text>
+<rect x="600" y="195" width="350" height="80" rx="8" fill="#ecfdf3" stroke="#067647"/>
+<text x="615" y="217" font-weight="bold">BotArk webhookStore (VPS)</text>
+<text x="615" y="237">lastDeliveryAt / lastStatus 它本来就记;</text>
+<text x="615" y="257">设置页打开 (list probe) 时 GET /webhooks 读</text>
+<line x1="370" y1="235" x2="595" y2="235" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+</g>
+<g>
+<rect x="30" y="295" width="340" height="120" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="45" y="317" font-weight="bold">桥接发送 cloud_agent_sent</text>
+<text x="45" y="337">sendToProject/send → recordSent INSERT</text>
+<text x="45" y="355">(行 + 主键 + gat 索引), 回调 finishRun UPDATE</text>
+<text x="45" y="375">读: sentFor, runningOf, recycle, replyCore</text>
+<text x="45" y="395">与 ctx_bridge 重复 (mid 相同)</text>
+<rect x="600" y="295" width="350" height="120" rx="8" fill="#ecfdf3" stroke="#067647"/>
+<text x="615" y="317" font-weight="bold">ctx_bridge (本来就写) + 回调体</text>
+<text x="615" y="337">agent.session.send 带 bridge, 不 recordSent;</text>
+<text x="615" y="355">读方回落: forwarded = 在跑 (超 30 分钟算超时),</text>
+<text x="615" y="375">agent/account/project 取令牌目标与回调体;</text>
+<text x="615" y="395">人手发的发送仍记 sent (量小, issue 里写明)</text>
+<line x1="370" y1="355" x2="595" y2="355" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+</g>
+<g>
+<rect x="30" y="435" width="340" height="95" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="45" y="457" font-weight="bold">额度越线 low/out</text>
+<text x="45" y="477">quota-watch.ts setState →</text>
+<text x="45" y="497">核心 agent_memory "quota:&lt;令牌&gt;"</text>
+<text x="45" y="517">(借核心表)</text>
+<rect x="600" y="435" width="350" height="95" rx="8" fill="#ecfdf3" stroke="#067647"/>
+<text x="615" y="457" font-weight="bold">DO 内存 + 只读恢复</text>
+<text x="615" y="477">用完: BotArk 分组 (额度用完) + quota-out 标记;</text>
+<text x="615" y="497">回收后读群里 24 小时内最近的额度系统行</text>
+<text x="615" y="517">(行上带 gid/kind) 恢复, 预警不重复</text>
+<line x1="370" y1="482" x2="595" y2="482" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+</g>
+<text x="490" y="565" text-anchor="middle" fill="#344054">不动: 群里 @ 转发一行格式, 等回调 31 分钟, 回执去重 (ctx/receipt), 拒接分类口径; 盯梢与闹钟另一半另行</text>
+<text x="490" y="590" text-anchor="middle" fill="#344054">DO 回收: 去重靠状态幂等, 发送状态靠 ctx_bridge, 额度靠群里系统行; VPS 离线: 只影响设置页最近回调显示</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#555"/></marker></defs>
+</svg>
