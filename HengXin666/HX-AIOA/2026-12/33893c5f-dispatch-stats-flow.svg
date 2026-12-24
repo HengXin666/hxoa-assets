@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">#1159 按群调度统计: 现状 vs 新方案 (数据流)</text>
+
+  <!-- 左: 现状 -->
+  <rect x="20" y="56" width="560" height="560" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="40" y="84" font-size="17" font-weight="700" fill="#334155">现状: 数字散在状态里, 没有按群统计</text>
+
+  <rect x="40" y="104" width="230" height="64" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="155" y="130" text-anchor="middle" font-weight="600">群里 @ 网关 Agent</text>
+  <text x="155" y="152" text-anchor="middle" font-size="12" fill="#475569">ctx/service.ts:139 / :168 upsert 两次</text>
+
+  <rect x="320" y="104" width="240" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+  <text x="440" y="130" text-anchor="middle" font-weight="600">网关回调 / 盯梢</text>
+  <text x="440" y="152" text-anchor="middle" font-size="12" fill="#475569">bridgeDone / bridgeEnd / bridgeAlive</text>
+
+  <rect x="40" y="208" width="520" height="168" rx="10" fill="#ffffff" stroke="#334155"/>
+  <text x="300" y="232" text-anchor="middle" font-weight="700">Hub DO (SQLite) 表 ctx_bridge  PK(gid, seq)</text>
+  <text x="56" y="258" font-size="13">一行 = 一次 @ 转给一个 Agent: room, state, at, done, reason</text>
+  <text x="56" y="280" font-size="13">state: queued / forwarded / watching / replied / failed</text>
+  <text x="56" y="302" font-size="13">超时不落库: forwarded 超 31 分钟 (ctxBridgeTurnOpen 判)</text>
+  <text x="56" y="324" font-size="13">索引: rseq(room,seq) open(room)* settled(done)* gopen(gid)* mid</text>
+  <text x="56" y="346" font-size="13">保留 7 天 (BRIDGE_KEEP_MS), 每次 upsert 实测写 5 行</text>
+  <text x="56" y="366" font-size="12" fill="#64748b">* 部分索引: open = 排队/等回调/盯梢, settled = 回复/失败</text>
+  <line x1="155" y1="168" x2="200" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="440" y1="168" x2="400" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="40" y="416" width="160" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="120" y="442" text-anchor="middle" font-weight="600">op_state 帧</text>
+  <text x="120" y="464" text-anchor="middle" font-size="12" fill="#475569">只推 ctx 流订阅,</text>
+  <text x="120" y="480" text-anchor="middle" font-size="12" fill="#475569">不落库, 不计数</text>
+  <rect x="215" y="416" width="160" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="295" y="442" text-anchor="middle" font-weight="600">群工作中胶囊</text>
+  <text x="295" y="464" text-anchor="middle" font-size="12" fill="#475569">refreshWork 只看</text>
+  <text x="295" y="480" text-anchor="middle" font-size="12" fill="#475569">刚才的几行</text>
+  <rect x="390" y="416" width="170" height="70" rx="10" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="475" y="442" text-anchor="middle" font-weight="600">GET ctx/bridges</text>
+  <text x="475" y="464" text-anchor="middle" font-size="12" fill="#475569">按 Agent 看最近一回合</text>
+  <text x="475" y="480" text-anchor="middle" font-size="12" fill="#b91c1c">逐把令牌查: 12-23 执行 7,414 次</text>
+  <line x1="200" y1="376" x2="130" y2="414" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="300" y1="376" x2="295" y2="414" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="420" y1="376" x2="470" y2="414" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="40" y="516" width="520" height="84" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-dasharray="6 4"/>
+  <text x="300" y="542" text-anchor="middle" font-weight="700" fill="#9f1239">缺口: Web / 安卓都没有 "每个群近 3 天" 的视图</text>
+  <text x="300" y="566" text-anchor="middle" font-size="13" fill="#475569">硬算 = 不带索引 GROUP BY room 整表扫 ≈ 7 天全部行</text>
+  <text x="300" y="588" text-anchor="middle" font-size="13" fill="#475569">(按 D 次派活/天 ≈ 7D 行; D=300 时 ≈ 2,100 行/次, 随量线性涨)</text>
+
+  <!-- 右: 新方案 -->
+  <rect x="620" y="56" width="560" height="560" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="640" y="84" font-size="17" font-weight="700" fill="#14532d">新方案 A (推荐): 读时只走两个已有部分索引</text>
+
+  <rect x="640" y="104" width="250" height="64" rx="10" fill="#dcfce7" stroke="#15803d"/>
+  <text x="765" y="130" text-anchor="middle" font-weight="600">打开调度统计页 (一次)</text>
+  <text x="765" y="152" text-anchor="middle" font-size="12" fill="#475569">Web 云 Agent 页 / 安卓 云 Agent 页</text>
+  <rect x="920" y="104" width="240" height="64" rx="10" fill="#dcfce7" stroke="#15803d"/>
+  <text x="1040" y="130" text-anchor="middle" font-weight="600">GET /api/v1/dispatch/stats</text>
+  <text x="1040" y="152" text-anchor="middle" font-size="12" fill="#475569">1 Worker 请求 + 1 Hub DO 调用</text>
+  <line x1="890" y1="136" x2="918" y2="136" stroke="#15803d" stroke-width="2" marker-end="url(#g)"/>
+
+  <rect x="640" y="208" width="520" height="150" rx="10" fill="#ffffff" stroke="#15803d"/>
+  <text x="900" y="232" text-anchor="middle" font-weight="700">一条 SQL, 不新建表, 不新建索引, 不加写入</text>
+  <text x="656" y="258" font-size="13" font-family="ui-monospace, monospace">① settled(done) 部分索引: done &gt; now-3天</text>
+  <text x="656" y="280" font-size="13" font-family="ui-monospace, monospace">   UNION ALL</text>
+  <text x="656" y="302" font-size="13" font-family="ui-monospace, monospace">② open(room) 部分索引: 此刻开着的全部行</text>
+  <text x="656" y="326" font-size="13">→ 在 DO 内存里按 room 归: 派/完成/失败/超时/在跑/排队</text>
+  <text x="656" y="348" font-size="13">→ 读行 ≈ 3 天落定数 + 开着数 (实测开着 ≈ 11 行)</text>
+  <line x1="1040" y1="168" x2="1000" y2="206" stroke="#15803d" stroke-width="2" marker-end="url(#g)"/>
+
+  <rect x="640" y="388" width="520" height="104" rx="10" fill="#ffffff" stroke="#15803d"/>
+  <text x="900" y="412" text-anchor="middle" font-weight="700">之后怎么保持 "实时"</text>
+  <text x="656" y="436" font-size="13">不轮询: 页面只在打开 / 回到前台 / 点刷新时读一次</text>
+  <text x="656" y="458" font-size="13">已有推送 (群工作中胶囊) 让 "在跑" 一列在本地跟着变 (可选部分)</text>
+  <text x="656" y="480" font-size="13">数字带 "截至 HH:MM", 落定数不靠推送补</text>
+
+  <rect x="640" y="516" width="520" height="84" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-dasharray="6 4"/>
+  <text x="900" y="542" text-anchor="middle" font-weight="700" fill="#854d0e">备选 B: 写时按 群×天 计数桶 (只在打开次数很多时换)</text>
+  <text x="900" y="566" text-anchor="middle" font-size="13" fill="#475569">读 ≈ 3×群数 + 开着数; 但每次派活多写 ≈2 行, 失败→回到等待要减回</text>
+  <text x="900" y="588" text-anchor="middle" font-size="13" fill="#475569">交叉点: 每天打开 &gt; ≈35 次 B 才比 A 省 (按写 1 行 ≈ 读 50 行的额度比)</text>
+
+  <!-- 底: 成本对照 -->
+  <rect x="20" y="636" width="1160" height="110" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="40" y="662" font-size="15" font-weight="700" fill="#0f172a">一次查询成本 (D = 每天派活数, 按今天 01:00-02:18 UTC 实测推 D≈300; R = 有派活的群数)</text>
+  <text x="40" y="688" font-size="13">整表扫: 1 W + 1 DO, 读 ≈ 7D + 开着 ≈ 2,100 行, 0 新写    |    方案 A: 1 W + 1 DO, 读 ≈ 3D + 开着 ≈ 911 行, 0 新写, 0 新索引</text>
+  <text x="40" y="712" font-size="13">方案 B: 1 W + 1 DO, 读 ≈ 3R + 开着 ≈ 41 行 (R=10), 每次派活 +≈2 行写 (现有每次派活已写 ≈10 行 + 落定 ≈2-3 行)</text>
+  <text x="40" y="736" font-size="12" fill="#64748b">免费额度: DO 行读 500 万/天, 行写 10 万/天; 12-23 已用 读 69.2% / 写 52.5% (hxaioa ctx cf --prev)</text>
+</svg>
