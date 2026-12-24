@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="14">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">议题汇总 topicStats: 新消息进议题时</text>
+<text x="20" y="62" font-weight="bold" fill="#d84a4a">改前</text>
+<rect x="70" y="45" width="170" height="30" rx="5" fill="#fdecea" stroke="#d84a4a"/><text x="155" y="65" text-anchor="middle">put: 作废该议题</text>
+<line x1="240" y1="60" x2="280" y2="60" stroke="#555"/>
+<rect x="280" y="45" width="300" height="30" rx="5" fill="#fdecea" stroke="#d84a4a"/><text x="430" y="65" text-anchor="middle">下次列表: 整个议题按发送者重扫 GROUP BY</text>
+<text x="600" y="65">约 2,700 行/次</text>
+<text x="20" y="122" font-weight="bold" fill="#3a9a5a">改后</text>
+<rect x="70" y="105" width="170" height="30" rx="5" fill="#e6f4ea" stroke="#3a9a5a"/><text x="155" y="125" text-anchor="middle">put: 新消息原地加一条</text>
+<line x1="240" y1="120" x2="280" y2="120" stroke="#555"/>
+<rect x="280" y="105" width="300" height="30" rx="5" fill="#e6f4ea" stroke="#3a9a5a"/><text x="430" y="125" text-anchor="middle">(议题, 发送者) 行: n+1, last 取大, mine 看提及</text>
+<text x="600" y="125">0 行</text>
+<text x="20" y="175">覆盖旧消息 (同 id 改卡) 与撤回: 照旧作废重算; 新 mention 口径 / 换实例头一次: 照旧读一次</text>
+<text x="20" y="205">改前 16:31:51-16:46:23 UTC: 35 次 11,883 行, 约 4.9 万行/时 (全 Hub 约 26 万行/时, 第一)</text>
+<text x="20" y="235">测试: 随机 400 条 (新消息, 改旧, 撤回, by, 提及) 与不带缓存重扫逐行相同</text>
+<text x="20" y="265" fill="#555">不加轮询, 不改接口形状, 不加写入</text>
+</svg>
