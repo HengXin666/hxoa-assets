@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" font-family="sans-serif" font-size="14">
+<rect width="1100" height="640" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">盯梢派生状态: 原来住哪 / 现在住哪 / 实例回收后怎么重建</text>
+<g>
+<rect x="20" y="50" width="330" height="250" rx="8" fill="#fdecea" stroke="#c0392b"/>
+<text x="35" y="75" font-weight="bold" fill="#c0392b">改前 (写 CF 库)</text>
+<text x="35" y="105">盯梢行 p_..._bridge (SQLite)</text>
+<text x="45" y="127">· pre 登记 1 行, 升盯梢 1 行</text>
+<text x="45" y="149">· 每段回复改游标 1 行</text>
+<text x="45" y="171">· 附件 / 落定 / 删除 各 1 行</text>
+<text x="35" y="201">定时表 KV `timers` (一个键)</text>
+<text x="45" y="223">· 每轮 takeDue 删 1 行</text>
+<text x="45" y="245">· 每轮 rearm 写 1 行</text>
+<text x="35" y="275">setAlarm: 每轮 1-2 次 (各算 1 行写)</text>
+</g>
+<g>
+<rect x="385" y="50" width="330" height="250" rx="8" fill="#e8f6ec" stroke="#27ae60"/>
+<text x="400" y="75" font-weight="bold" fill="#27ae60">改后 (只在 DO 内存)</text>
+<text x="400" y="105">盯梢行 + 游标 + 待存附件: 内存 Map</text>
+<text x="400" y="135">排程: Timers 软定时 (内存表)</text>
+<text x="410" y="157">· 只设所有定时里最早的那个</text>
+<text x="410" y="179">· 闹钟时刻没变不重设</text>
+<text x="410" y="201">· 一次闹钟里的重设合成 1 次</text>
+<text x="400" y="231">定时表 KV 只剩别的持久定时</text>
+<text x="400" y="261">setAlarm: 每轮 1 次 (DO 闹钟本体持久)</text>
+<text x="400" y="283">盯梢表 0 写, 定时 KV 0 写</text>
+</g>
+<g>
+<rect x="750" y="50" width="330" height="250" rx="8" fill="#eaf2fb" stroke="#2c6fbb"/>
+<text x="765" y="75" font-weight="bold" fill="#2c6fbb">持久的源头 (本来就有)</text>
+<text x="765" y="105">ctx_bridge 开着的回合 openTurns</text>
+<text x="775" y="127">· forwarded: at / done → 31 分钟期限</text>
+<text x="775" y="149">· watching: turn, done (最近回复)</text>
+<text x="765" y="179">发送表 sent: agentId / 账号 / 项目</text>
+<text x="765" y="209">BotArk 会话 (VPS): 本回合全部回复</text>
+<text x="765" y="239">附件文件: id 按 (群, 附件地址) 定死</text>
+<text x="775" y="261">→ 重建时按 id 找回, 不重复存</text>
+<text x="765" y="285">DO 闹钟本体: 回收后照常触发</text>
+</g>
+<rect x="20" y="330" width="1060" height="290" rx="8" fill="#fafafa" stroke="#888"/>
+<text x="35" y="355" font-weight="bold">实例回收后 (内存全丢) 的重建</text>
+<rect x="35" y="375" width="220" height="70" rx="6" fill="#fff" stroke="#2c6fbb"/>
+<text x="45" y="400">闹钟到点 / 回调到达</text>
+<text x="45" y="422">新实例, 软定时还没报到</text>
+<line x1="255" y1="410" x2="295" y2="410" stroke="#333" marker-end="url(#a)"/>
+<rect x="295" y="375" width="250" height="70" rx="6" fill="#fff" stroke="#2c6fbb"/>
+<text x="305" y="400">takeDue 把没报到的软定时</text>
+<text x="305" y="422">当到期交出 (探一次)</text>
+<line x1="545" y1="410" x2="585" y2="410" stroke="#333" marker-end="url(#a)"/>
+<rect x="585" y="375" width="230" height="70" rx="6" fill="#fff" stroke="#2c6fbb"/>
+<text x="595" y="400">盯梢表第一次被读:</text>
+<text x="595" y="422">按 openTurns 播种 (只读)</text>
+<line x1="815" y1="410" x2="855" y2="410" stroke="#333" marker-end="url(#a)"/>
+<rect x="855" y="375" width="210" height="70" rx="6" fill="#fff" stroke="#2c6fbb"/>
+<text x="865" y="400">pre 行: next = 期限前</text>
+<text x="865" y="422">30 秒 (同改前公式)</text>
+<rect x="585" y="470" width="480" height="70" rx="6" fill="#fff" stroke="#2c6fbb"/>
+<text x="595" y="495">watching 行 (冷): 这一轮取会话, 本回合已写完的回复</text>
+<text x="595" y="517">bridgeRebuild 重画回合卡, 游标 = 最后一条写完的</text>
+<line x1="700" y1="445" x2="700" y2="470" stroke="#333" marker-end="url(#a)"/>
+<rect x="35" y="470" width="510" height="70" rx="6" fill="#fff" stroke="#27ae60"/>
+<text x="45" y="495">之后照常: repliesAfter(游标) 只接新的, 不重复发段</text>
+<text x="45" y="517">回调 nudge 同样先播种再叫醒; 31 分钟期限读 ctx_bridge 照常落定</text>
+<line x1="585" y1="505" x2="545" y2="505" stroke="#333" marker-end="url(#a)"/>
+<text x="35" y="575">冷实例里别的持久定时要把闹钟往后推时不推 (软定时还没报到), 只会多醒一次, 不会把盯梢的那次弄丢。</text>
+<text x="35" y="600">旧网关 60 秒轮询保留; 新网关 (逐条回调 + final) 照旧只靠回调, 定时只兜底。</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+</svg>
