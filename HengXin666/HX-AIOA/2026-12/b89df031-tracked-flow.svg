@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">GET /api/v1/github/tracked: hxoad 用推送密钥签名读关注清单</text>
+
+  <rect x="30" y="70" width="220" height="110" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="140" y="96" text-anchor="middle" font-weight="bold">hxoad v2.31.0 (已发版)</text>
+  <text x="140" y="120" text-anchor="middle" font-size="12">每 30 分钟, 本机没缓存清单时</text>
+  <text x="140" y="140" text-anchor="middle" font-size="12">X-Hxoa-Timestamp: ts</text>
+  <text x="140" y="160" text-anchor="middle" font-size="12">X-Hxoa-Signature: sha256=HMAC</text>
+
+  <rect x="300" y="70" width="330" height="110" rx="10" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="465" y="96" text-anchor="middle" font-weight="bold">Hub 公开入口 (先于 bearer 鉴权)</text>
+  <text x="465" y="120" text-anchor="middle" font-size="12">签名原文 = "GET\n/api/v1/github/tracked\n" + ts</text>
+  <text x="465" y="140" text-anchor="middle" font-size="12">密钥 = 推送登记 hxoa_push.secret (解密后)</text>
+  <text x="465" y="160" text-anchor="middle" font-size="12">复用 push.ts 的 pushSign + safeEqual</text>
+  <line x1="250" y1="125" x2="298" y2="125" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="300" y="220" width="330" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="465" y="248" text-anchor="middle" font-weight="bold">缺头 / ts 超出 ±5 分钟 / 签名对不上</text>
+  <text x="465" y="270" text-anchor="middle" font-size="12">401 unauthorized (同推送验签口径)</text>
+  <line x1="465" y1="180" x2="465" y2="218" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="680" y="70" width="270" height="110" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="815" y="96" text-anchor="middle" font-weight="bold">按推送登记认账号</text>
+  <text x="815" y="120" text-anchor="middle" font-size="12">逐条接入验签, 命中那条的 u</text>
+  <text x="815" y="140" text-anchor="middle" font-size="12">hxoa 插件对 u 启用且接入仍在</text>
+  <text x="815" y="160" text-anchor="middle" font-size="12">GitHub 插件对 u 启用, 否则 404</text>
+  <line x1="630" y1="125" x2="678" y2="125" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="680" y="220" width="270" height="90" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="815" y="248" text-anchor="middle" font-weight="bold">只回这个账号的关注清单</text>
+  <text x="815" y="272" text-anchor="middle" font-size="12">200 {"repos": ["owner/name", ...]}</text>
+  <text x="815" y="292" text-anchor="middle" font-size="12">不带令牌 / 推送密钥 / user_secret</text>
+  <line x1="815" y1="180" x2="815" y2="218" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="680" y="350" width="270" height="90" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="815" y="378" text-anchor="middle" font-weight="bold">hxoad 缓存清单</text>
+  <text x="815" y="400" text-anchor="middle" font-size="12">拉关注仓库 PR / Issue / CI</text>
+  <text x="815" y="420" text-anchor="middle" font-size="12">/v1/github/repos 与详情不再 503</text>
+  <line x1="815" y1="310" x2="815" y2="348" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="30" y="350" width="600" height="90" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="330" y="378" text-anchor="middle" font-weight="bold">不动的</text>
+  <text x="330" y="400" text-anchor="middle" font-size="12">PUT /api/v1/github/tracked (OWNER) 与浏览器改关注清单照旧</text>
+  <text x="330" y="420" text-anchor="middle" font-size="12">无签名的读一律拒, 不开无鉴权读; hxoad 不用改</text>
+
+  <text x="490" y="500" text-anchor="middle" font-size="12" fill="#475569">现状: Hub 只有 PUT, hxoad 的签名 GET 落到 500, lastErr「关注清单: Hub 关注清单 HTTP 500」, repos 一直 503</text>
+</svg>
