@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="420" viewBox="0 0 620 420" font-family="sans-serif" font-size="11">
+<rect width="620" height="420" fill="#fff"/>
+<text x="310" y="22" text-anchor="middle" font-size="15" font-weight="bold">少断开少醒着 (#1166): 改前 → 改后</text>
+<text x="20" y="48" font-weight="bold" fill="#b42318" font-size="13">改前 (12-23)</text>
+<text x="330" y="48" font-weight="bold" fill="#067647" font-size="13">改后</text>
+<g>
+<rect x="20" y="58" width="280" height="62" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="76">ctx listen: 一条触发 = 一次建连 + 一次断开</text>
+<text x="30" y="92">while 循环常驻: GET /ctx/listen 408 次/天</text>
+<text x="30" y="108">ws close 332 次/天 (主通道建连只 33 次)</text>
+<rect x="330" y="58" width="270" height="62" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="76">ctx listen --follow: 一条连接依次交出</text>
+<text x="340" y="92">skill 推荐常驻写法; 命令失败只记一行</text>
+<text x="340" y="108">常驻 Agent 每天建连 ≈ 断线次数</text>
+</g>
+<g>
+<rect x="20" y="130" width="280" height="62" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="148">重连: watch 固定 3 秒; Web/安卓/CLI 无抖动</text>
+<text x="30" y="164">部署时全端 0.5–1 秒内同时挤回来</text>
+<text x="30" y="180">Web 用墙钟判半死, 隐藏标签会误判</text>
+<rect x="330" y="130" width="270" height="62" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="148">CLI 三处 1→30 秒退避 + 0–50% 抖动</text>
+<text x="340" y="164">Web, 安卓退避同样加 0–50% 抖动</text>
+<text x="340" y="180">Web: 发 ping 后一个周期没回音才算半死</text>
+</g>
+<g>
+<rect x="20" y="202" width="280" height="62" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="220">进度卡停住: 挂 60 秒 setTimeout 补落库</text>
+<text x="30" y="236">挂着的定时器让 Hub 60 秒内不能休眠</text>
+<text x="30" y="252">DO 时长 5,735 GB-s (44.1%)</text>
+<rect x="330" y="202" width="270" height="62" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="220">改排 DO 共用闹钟 card:&lt;id&gt; (Timers)</text>
+<text x="340" y="236">闹钟不挡休眠; 同卡只排一次</text>
+<text x="340" y="252">休眠丢了内存就不补, 落定照常写</text>
+</g>
+<g>
+<rect x="20" y="274" width="280" height="62" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="292">部署: 除文档/安卓外每次合入都 deploy</text>
+<text x="30" y="308">skill, 其它工作流的改动也全端重连一轮</text>
+<rect x="330" y="274" width="270" height="62" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="292">只认进 Worker 包或静态资源的目录</text>
+<text x="340" y="308">server web protocol plugins cli/src tools design</text>
+</g>
+<text x="310" y="372" text-anchor="middle" fill="#555">不加轮询与定时器, 不新增 WS 端点, 接口形状不变; 验收看 ctx cf 的入口次数与 ws close 关闭码分桶</text>
+<text x="310" y="392" text-anchor="middle" fill="#555">没做: 额度上游请求挪到 Worker (方案 4 后半), 接入语改常驻 (要升 skill 大号)</text>
+</svg>
