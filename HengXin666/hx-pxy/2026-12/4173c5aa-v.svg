@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="170" font-family="sans-serif" font-size="13">
+<rect width="760" height="170" fill="#fff"/>
+<rect x="20" y="20" width="150" height="40" fill="#cde"/><text x="28" y="45">打包 (任意提交)</text>
+<rect x="190" y="20" width="200" height="40" fill="#fcc"/><text x="198" y="38">go build 默认编入</text><text x="198" y="54">vcs.revision / vcs.time</text>
+<rect x="410" y="20" width="160" height="40" fill="#fcc"/><text x="418" y="45">sha256 每次都不同</text>
+<rect x="590" y="20" width="150" height="40" fill="#f99"/><text x="598" y="38">客户端换副本</text><text x="598" y="54">setcap 丢失</text>
+<rect x="190" y="100" width="200" height="40" fill="#cfc"/><text x="198" y="125">-buildvcs=false</text>
+<rect x="410" y="100" width="160" height="40" fill="#cfc"/><text x="418" y="118">Go 没改则</text><text x="418" y="134">逐字节相同</text>
+<rect x="590" y="100" width="150" height="40" fill="#cfc"/><text x="598" y="118">不换副本</text><text x="598" y="134">权限保留</text>
+</svg>
