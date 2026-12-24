@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+  <rect width="880" height="360" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#64748b"/></marker></defs>
+  <g fill="#f1f5f9" stroke="#94a3b8">
+    <rect x="20" y="40" width="200" height="56" rx="10"/>
+    <rect x="20" y="130" width="200" height="56" rx="10"/>
+    <rect x="290" y="85" width="230" height="56" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <rect x="290" y="210" width="230" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <rect x="600" y="30" width="250" height="56" rx="10"/>
+    <rect x="600" y="125" width="250" height="56" rx="10"/>
+    <rect x="600" y="220" width="250" height="56" rx="10"/>
+  </g>
+  <g fill="#0f172a">
+    <text x="36" y="64">在读名单 ctxBots.face</text><text x="36" y="84" fill="#64748b" font-size="12">外接令牌 (本地 / 云 Agent)</text>
+    <text x="36" y="154">ctxRoom.polls.face</text><text x="36" y="174" fill="#64748b" font-size="12">定时巡群 (修前胶囊查不到)</text>
+    <text x="306" y="109">GroupRoomPage.agentFaceOf</text><text x="306" y="129" fill="#64748b" font-size="12">消息与胶囊同一个查法</text>
+    <text x="306" y="234">agentSeed / agentKitFace</text><text x="306" y="254" fill="#64748b" font-size="12">有 seed 不画品牌, 按 seed 选头像</text><text x="306" y="270" fill="#64748b" font-size="12">同 Web agentKitFace</text>
+    <text x="616" y="54">消息里 AgentFaceAvatar</text><text x="616" y="74" fill="#64748b" font-size="12">本来就对</text>
+    <text x="616" y="149">胶囊 WorkPill / ChatWorkPill</text><text x="616" y="169" fill="#64748b" font-size="12">修前: 种子用来源 id, 头像叠在一起</text>
+    <text x="616" y="244">弹层 WorkPillView</text><text x="616" y="264" fill="#64748b" font-size="12">修前: 有 seed 仍画品牌</text>
+  </g>
+  <g stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M220,68 L288,104"/><path d="M220,158 L288,122"/>
+    <path d="M405,141 L405,208"/>
+    <path d="M520,232 L598,62"/><path d="M520,240 L598,153"/><path d="M520,248 L598,248"/>
+  </g>
+  <text x="20" y="330" fill="#334155" font-size="13">#1147: 胶囊, 弹层, 消息三处同一 Agent 同一张头像; 胶囊头像各套 KitOrbit 光环并排不叠, 同 Web ChatAgentRail</text>
+</svg>
