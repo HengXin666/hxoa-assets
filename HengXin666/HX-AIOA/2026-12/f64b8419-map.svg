@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="640" viewBox="0 0 1360 640" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="700" fill="#111">写死入口 → 注册点 对照 (改前 / 改后)</text>
+<text x="30" y="66" font-size="14" fill="#555">左: 现在写死在宿主的点位; 右: 改后走的插槽与声明它的插件。宿主只留插槽外框与原生页组件表 HOST_PAGE_VIEWS</text>
+<text x="40" y="98" font-size="15" font-weight="700" fill="#333">入口</text>
+<text x="340" y="98" font-size="15" font-weight="700" fill="#333">改前: 写死在</text>
+<text x="700" y="98" font-size="15" font-weight="700" fill="#333">改后: 注册点</text>
+<text x="1040" y="98" font-size="15" font-weight="700" fill="#333">声明方</text>
+<rect x="30" y="110" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="110" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="129" x2="686" y2="129" stroke="#495057" stroke-width="2"/><polygon points="686,124 694,129 686,134" fill="#495057"/>
+<rect x="696" y="110" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="110" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="134" font-size="13" fill="#212529">Web 侧栏 资源 #hosts #term #docker</text>
+<text x="340" y="134" font-size="13" fill="#212529">nav.tsx:54-63 NAV res.subs</text>
+<text x="706" y="134" font-size="13" fill="#212529">res.nav 挂载 host=res.hosts/term/docker</text>
+<text x="1040" y="134" font-size="13" fill="#212529">hengxin666.hosts (新内置清单)</text>
+<rect x="30" y="156" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="156" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="175" x2="686" y2="175" stroke="#495057" stroke-width="2"/><polygon points="686,170 694,175 686,180" fill="#495057"/>
+<rect x="696" y="156" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="156" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="180" font-size="13" fill="#212529">Web 侧栏 资源 #github</text>
+<text x="340" y="180" font-size="13" fill="#212529">nav.tsx NAV res.subs</text>
+<text x="706" y="180" font-size="13" fill="#212529">res.nav 挂载 host=res.gh</text>
+<text x="1040" y="180" font-size="13" fill="#212529">hengxin666.github plugin.json</text>
+<rect x="30" y="202" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="202" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="221" x2="686" y2="221" stroke="#495057" stroke-width="2"/><polygon points="686,216 694,221 686,226" fill="#495057"/>
+<rect x="696" y="202" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="202" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="226" font-size="13" fill="#212529">Web 侧栏 资源 #drive</text>
+<text x="340" y="226" font-size="13" fill="#212529">nav.tsx NAV res.subs</text>
+<text x="706" y="226" font-size="13" fill="#212529">res.nav 挂载 host=res.drive</text>
+<text x="1040" y="226" font-size="13" fill="#212529">hengxin666.drive (新内置清单)</text>
+<rect x="30" y="248" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="248" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="267" x2="686" y2="267" stroke="#495057" stroke-width="2"/><polygon points="686,262 694,267 686,272" fill="#495057"/>
+<rect x="696" y="248" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="248" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="272" font-size="13" fill="#212529">Web 侧栏 资源 #cf</text>
+<text x="340" y="272" font-size="13" fill="#212529">nav.tsx NAV res.subs</text>
+<text x="706" y="272" font-size="13" fill="#212529">宿主 core 条目 (同一张表)</text>
+<text x="1040" y="272" font-size="13" fill="#212529">宿主 (不属于插件)</text>
+<rect x="30" y="294" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="294" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="313" x2="686" y2="313" stroke="#495057" stroke-width="2"/><polygon points="686,308 694,313 686,318" fill="#495057"/>
+<rect x="696" y="294" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="294" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="318" font-size="13" fill="#212529">资源页标签与回落</text>
+<text x="340" y="318" font-size="13" fill="#212529">Resources.tsx:30,38,59-71</text>
+<text x="706" y="318" font-size="13" fill="#212529">useResNav() + HOST_PAGE_VIEWS 表</text>
+<text x="1040" y="318" font-size="13" fill="#212529">宿主</text>
+<rect x="30" y="340" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="340" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="359" x2="686" y2="359" stroke="#495057" stroke-width="2"/><polygon points="686,354 694,359 686,364" fill="#495057"/>
+<rect x="696" y="340" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="340" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="364" font-size="13" fill="#212529">命令面板页面表</text>
+<text x="340" y="364" font-size="13" fill="#212529">CommandPalette.tsx:41</text>
+<text x="706" y="364" font-size="13" fill="#212529">useResNav()</text>
+<text x="1040" y="364" font-size="13" fill="#212529">宿主</text>
+<rect x="30" y="386" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="386" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="405" x2="686" y2="405" stroke="#495057" stroke-width="2"/><polygon points="686,400 694,405 686,410" fill="#495057"/>
+<rect x="696" y="386" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="386" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="410" font-size="13" fill="#212529">云 Agent 整页</text>
+<text x="340" y="410" font-size="13" fill="#212529">SpaceBoard.tsx:35 wholeCloudAgent</text>
+<text x="706" y="410" font-size="13" fill="#212529">space.page 挂载 host=cloud-agent.space</text>
+<text x="1040" y="410" font-size="13" fill="#212529">hengxin666.cloud-agent (私有源)</text>
+<rect x="30" y="432" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="432" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="451" x2="686" y2="451" stroke="#495057" stroke-width="2"/><polygon points="686,446 694,451 686,456" fill="#495057"/>
+<rect x="696" y="432" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="432" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="456" font-size="13" fill="#212529">统计弹窗 x3</text>
+<text x="340" y="456" font-size="13" fill="#212529">CloudAgentSpace.tsx:261-272,392-394</text>
+<text x="706" y="456" font-size="13" fill="#212529">space.action 挂载 (dialog 外框)</text>
+<text x="1040" y="456" font-size="13" fill="#212529">hengxin666.cloud-agent (私有源)</text>
+<rect x="30" y="478" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="478" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="497" x2="686" y2="497" stroke="#495057" stroke-width="2"/><polygon points="686,492 694,497 686,502" fill="#495057"/>
+<rect x="696" y="478" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="478" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="502" font-size="13" fill="#212529">安卓 资源站 / homeTabs 网盘</text>
+<text x="340" y="502" font-size="13" fill="#212529">ResStation.kt:149-163, OverviewBoards.kt</text>
+<text x="706" y="502" font-size="13" fill="#212529">按 res.nav 挂载判断</text>
+<text x="1040" y="502" font-size="13" fill="#212529">同上</text>
+<rect x="30" y="524" width="290" height="38" rx="6" fill="#f1f3f5" stroke="#ced4da"/>
+<rect x="330" y="524" width="320" height="38" rx="6" fill="#fff0f0" stroke="#e03131"/>
+<line x1="652" y1="543" x2="686" y2="543" stroke="#495057" stroke-width="2"/><polygon points="686,538 694,543 686,548" fill="#495057"/>
+<rect x="696" y="524" width="324" height="38" rx="6" fill="#ebfbee" stroke="#2f9e44"/>
+<rect x="1030" y="524" width="300" height="38" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/>
+<text x="40" y="548" font-size="13" fill="#212529">安卓 云 Agent 判断 + 统计 Sheet</text>
+<text x="340" y="548" font-size="13" fill="#212529">CloudAgentBoard.kt:76,279,306</text>
+<text x="706" y="548" font-size="13" fill="#212529">space.page / space.action</text>
+<text x="1040" y="548" font-size="13" fill="#212529">hengxin666.cloud-agent</text>
+<text x="30" y="590" font-size="13" fill="#555">规则: MountDecl 加可选 host (与 view 二选一); host 只认可信插件 (trustedPlugin, 放行与信任语义不变); 停用插件 kernel.contributions 不给, 子项消失;</text>
+<text x="30" y="612" font-size="13" fill="#555">只给主人 (CF / 终端 / Docker) 的门在宿主 HOST_PAGES.owner, 服务端三道门不动; 一级导航骨架不动。</text>
+</svg>
