@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Noto Sans CJK SC,PingFang SC,Microsoft YaHei,sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="17" font-weight="bold" fill="#222">安卓推送现状: 服务端事件 → :link 进程 → 系统通知栏</text>
+<rect x="20" y="60" width="200" height="90" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="30" y="80" font-weight="bold" fill="#111">服务端 ev 帧</text>
+<text x="30" y="100" fill="#374151">消息 / 告警 / GitHub / 报告</text>
+<text x="30" y="117" fill="#374151">插件卡 live (云 Agent 正在回复)</text>
+<rect x="260" y="60" width="250" height="110" rx="8" fill="#f3f4f6" stroke="#dc2626" stroke-width="2"/>
+<text x="270" y="80" font-weight="bold" fill="#111">LinkService.onEvent</text>
+<text x="270" y="100" fill="#374151">补拉帧超 20 条或 6 小时: 直接 return</text>
+<text x="270" y="117" fill="#b91c1c">✗ 结束态被丢, 常驻那条永远在</text>
+<text x="270" y="134" fill="#374151">(LinkService.kt:173)</text>
+<rect x="550" y="60" width="410" height="110" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="560" y="80" font-weight="bold" fill="#111">Notifier.event 分派</text>
+<text x="560" y="100" fill="#374151">message → 会话通知 (MessagingStyle 最多 6 行)</text>
+<text x="560" y="117" fill="#374151">live / 带按钮 → LiveNotifier</text>
+<text x="560" y="134" fill="#374151">alert / github / report / task → EventNotifier</text>
+<line x1="220" y1="105" x2="258" y2="105" stroke="#555" marker-end="url(#a)"/>
+<line x1="510" y1="115" x2="548" y2="115" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="210" width="300" height="150" rx="8" fill="#f3f4f6" stroke="#dc2626" stroke-width="2"/>
+<text x="30" y="230" font-weight="bold" fill="#111">会话消息 Notifier.message</text>
+<text x="30" y="250" fill="#374151">每条新消息先 cancel 再 post</text>
+<text x="30" y="267" fill="#b91c1c">✗ 同群连发每条都弹横幅 + 响</text>
+<text x="30" y="284" fill="#b91c1c">✗ 展开最多 6 行历史</text>
+<text x="30" y="301" fill="#374151">有组摘要, 能滑掉</text>
+<rect x="340" y="210" width="300" height="150" rx="8" fill="#f3f4f6" stroke="#dc2626" stroke-width="2"/>
+<text x="350" y="230" font-weight="bold" fill="#111">插件卡 LiveNotifier</text>
+<text x="350" y="250" fill="#b91c1c">✗ live.ongoing → setOngoing(true)</text>
+<text x="350" y="267" fill="#b91c1c">✗ 划不掉, 一键清不掉, 没有超时</text>
+<text x="350" y="284" fill="#b91c1c">✗ BigText 正文最长 300 字 + 3 按钮</text>
+<text x="350" y="301" fill="#b91c1c">✗ 不进任何组, 每张单独一条</text>
+<text x="350" y="318" fill="#374151">PRIORITY_HIGH, 渠道 IMPORTANCE_HIGH</text>
+<rect x="660" y="210" width="300" height="150" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="670" y="230" font-weight="bold" fill="#111">告警 / GitHub / 报告</text>
+<text x="670" y="250" fill="#374151">有组摘要, 能滑掉</text>
+<text x="670" y="267" fill="#b91c1c">✗ BigText 不限长 (报告摘要整段)</text>
+<text x="670" y="284" fill="#374151">告警: 严重 / 警告 / 要我处理 → 必须弹</text>
+<line x1="700" y1="170" x2="170" y2="208" stroke="#555" marker-end="url(#a)"/>
+<line x1="740" y1="170" x2="490" y2="208" stroke="#555" marker-end="url(#a)"/>
+<line x1="800" y1="170" x2="810" y2="208" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="400" width="300" height="130" rx="8" fill="#f3f4f6" stroke="#dc2626" stroke-width="2"/>
+<text x="30" y="420" font-weight="bold" fill="#111">常驻连接 linkNotification</text>
+<text x="30" y="440" fill="#374151">前台服务通知, 渠道 link_v2 LOW</text>
+<text x="30" y="457" fill="#b91c1c">✗ setOngoing(true): 安卓 13 起本可滑掉</text>
+<text x="30" y="474" fill="#374151">   但被它挡住, 一直挂在栏里</text>
+<rect x="340" y="400" width="300" height="130" rx="8" fill="#f3f4f6" stroke="#dc2626" stroke-width="2"/>
+<text x="350" y="420" font-weight="bold" fill="#111">按钮提交中 (两个 Receiver)</text>
+<text x="350" y="440" fill="#374151">AgentActionReceiver / NoticeActionReceiver</text>
+<text x="350" y="457" fill="#374151">"正在提交" setOngoing(true) + 转圈</text>
+<text x="350" y="474" fill="#b91c1c">✗ 进程被杀就卡住, 没有超时</text>
+<rect x="660" y="400" width="300" height="130" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="670" y="420" font-weight="bold" fill="#111">待办闹钟 TodoNotify</text>
+<text x="670" y="440" fill="#374151">设了闹钟: ongoing + 循环响铃</text>
+<text x="670" y="457" fill="#374151">到点必须叫醒, 点停止才消失</text>
+<text x="670" y="474" fill="#374151">(这次不改)</text>
+<text x="20" y="550" fill="#b91c1c">红框 = 这次要改的点</text>
+</svg>
