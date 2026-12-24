@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14">
+<rect width="960" height="430" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#111">#1194 H7 路由机制: 手写分发 3 → 1</text>
+<text x="24" y="58" fill="#555">routes.mechanisms (node tools/arch-patrol.mjs --json, main 70952067 对照本 PR)</text>
+<text x="24" y="96" font-weight="600" fill="#b42318">改前: 请求进 Hub 先过一串手写判断</text>
+<rect x="24" y="108" width="150" height="48" rx="8" fill="#f9fafb" stroke="#98a2b3"/>
+<text x="99" y="137" text-anchor="middle" fill="#111">请求</text>
+<rect x="210" y="104" width="250" height="26" rx="6" fill="#fef3f2" stroke="#f04438"/>
+<text x="335" y="122" text-anchor="middle" fill="#b42318">hooks 正则 exec</text>
+<rect x="210" y="134" width="250" height="26" rx="6" fill="#fef3f2" stroke="#f04438"/>
+<text x="335" y="152" text-anchor="middle" fill="#b42318">云 Agent 回调 正则 exec</text>
+<rect x="210" y="164" width="250" height="26" rx="6" fill="#fef3f2" stroke="#f04438"/>
+<text x="335" y="182" text-anchor="middle" fill="#b42318">hxoa 推送 正则 exec</text>
+<rect x="210" y="194" width="250" height="26" rx="6" fill="#fef3f2" stroke="#f04438"/>
+<text x="335" y="212" text-anchor="middle" fill="#b42318">workflow/hook.ts: pathname ===</text>
+<rect x="500" y="134" width="210" height="48" rx="8" fill="#eef4ff" stroke="#3b82f6"/>
+<text x="605" y="163" text-anchor="middle" fill="#111">鉴权 → 内核 RouteTable</text>
+<rect x="740" y="104" width="196" height="40" rx="6" fill="#fef3f2" stroke="#f04438"/>
+<text x="838" y="129" text-anchor="middle" fill="#b42318">ctx/route.ts: WS 写死路径</text>
+<rect x="740" y="152" width="196" height="40" rx="6" fill="#fef3f2" stroke="#f04438"/>
+<text x="838" y="177" text-anchor="middle" fill="#b42318">drive/worker.ts: Set</text>
+<line x1="174" y1="132" x2="210" y2="132" stroke="#98a2b3" stroke-width="2"/>
+<line x1="460" y1="158" x2="500" y2="158" stroke="#98a2b3" stroke-width="2"/>
+<text x="24" y="262" font-weight="600" fill="#027a48">改后: 公开入口也进注册表, WS 从 ctx 表的 ws 标记读</text>
+<rect x="24" y="274" width="150" height="48" rx="8" fill="#f9fafb" stroke="#98a2b3"/>
+<text x="99" y="303" text-anchor="middle" fill="#111">请求</text>
+<rect x="210" y="270" width="250" height="56" rx="8" fill="#ecfdf3" stroke="#12b76a"/>
+<text x="335" y="294" text-anchor="middle" fill="#027a48">PUBLIC_TABLE (RouteTable)</text>
+<text x="335" y="314" text-anchor="middle" fill="#555">4 个验签入口, 按方法分桶</text>
+<rect x="500" y="274" width="210" height="48" rx="8" fill="#eef4ff" stroke="#3b82f6"/>
+<text x="605" y="303" text-anchor="middle" fill="#111">鉴权 → 内核 RouteTable</text>
+<rect x="740" y="270" width="196" height="26" rx="6" fill="#ecfdf3" stroke="#12b76a"/>
+<text x="838" y="288" text-anchor="middle" fill="#027a48">isCtxWs = ctx 表 ws 标记</text>
+<rect x="740" y="302" width="196" height="26" rx="6" fill="#fffaeb" stroke="#f79009"/>
+<text x="838" y="320" text-anchor="middle" fill="#b54708">drive Set (Worker 层, 留下一块)</text>
+<line x1="174" y1="298" x2="210" y2="298" stroke="#98a2b3" stroke-width="2"/>
+<line x1="460" y1="298" x2="500" y2="298" stroke="#98a2b3" stroke-width="2"/>
+<text x="24" y="368" fill="#111">routes.mechanisms 3 → 1 · 每个请求鉴权前的手写判断 4 次 → 0 次 (264 条内核路由样本, 分桶后公开表候选 0)</text>
+<text x="24" y="394" fill="#555">行为不变: 协议全部路径变体 2,200+ 条 × 6 种方法 对照改前手写分发逐条一致; URL, 权限, 响应, 错误码不动。</text>
+</svg>
