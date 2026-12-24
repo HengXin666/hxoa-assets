@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" font-family="sans-serif" font-size="14">
+<rect width="760" height="230" fill="#fff"/>
+<g fill="none" stroke="#555" stroke-width="1.5">
+<rect x="20" y="40" width="150" height="60" rx="8"/><rect x="215" y="40" width="160" height="60" rx="8"/><rect x="420" y="40" width="160" height="60" rx="8"/><rect x="620" y="40" width="120" height="60" rx="8"/>
+<rect x="215" y="140" width="160" height="60" rx="8" stroke="#c33" stroke-dasharray="5 4"/>
+</g>
+<g fill="#222" text-anchor="middle">
+<text x="95" y="66">鼠标悬停走势图</text><text x="95" y="86">(阅读层 Visual)</text>
+<text x="295" y="66">kit KitCombo</text><text x="295" y="86">单条价格线 + 参考线</text>
+<text x="500" y="66">tipLabel = 日期</text><text x="500" y="86">tipValue = feedValueText</text>
+<text x="680" y="66">11-18</text><text x="680" y="86">到手价 ¥986</text>
+<text x="295" y="166" fill="#c33">旧: HX-UI AreaTrend</text><text x="295" y="186" fill="#c33">提示框不吃格式化, 裸数字</text>
+</g>
+<g stroke="#555" stroke-width="1.5" marker-end="url(#a)"><line x1="170" y1="70" x2="213" y2="70"/><line x1="375" y1="70" x2="418" y2="70"/><line x1="580" y1="70" x2="618" y2="70"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="24" fill="#222" font-size="15">Web 走势悬浮读数: 日期 + 带 ¥ 价格 (同安卓 LineChart)</text>
+</svg>
