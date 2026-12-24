@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" font-weight="bold">消息表 ev 的索引: 留 / 删 / 换, 以及读路径</text>
+<text x="20" y="52" fill="#555">每条消息写行 = 表行 + 收下它的每个索引 (CF rowsWritten 口径); 样本: 一半人发带 cid, 十分之一进议题</text>
+
+<text x="20" y="84" font-size="15" font-weight="bold">索引 (写一条消息时)</text>
+<g>
+<rect x="20" y="96" width="245" height="40" rx="6" fill="#e8f5e9" stroke="#2e7d32"/><text x="30" y="121">id UNIQUE  留 (get / put 按 id)</text>
+<rect x="20" y="142" width="245" height="40" rx="6" fill="#e8f5e9" stroke="#2e7d32"/><text x="30" y="167">ev_grp (grp, seq)  留</text>
+<rect x="20" y="188" width="245" height="40" rx="6" fill="#e8f5e9" stroke="#2e7d32"/><text x="30" y="213">ev_stream / ev_topic  留</text>
+<rect x="20" y="234" width="245" height="40" rx="6" fill="#e8f5e9" stroke="#2e7d32"/><text x="30" y="259">ev_cid / ev_dedupe / ev_gone  留</text>
+<rect x="20" y="280" width="245" height="40" rx="6" fill="#ffebee" stroke="#c62828"/><text x="30" y="305">ev_kind (kind, seq) 整表  删</text>
+<rect x="20" y="326" width="245" height="54" rx="6" fill="#fff8e1" stroke="#f9a825"/><text x="30" y="348">ev_kind_rare (kind, seq)</text><text x="30" y="368">WHERE kind &lt;&gt; 'event'  新</text>
+<line x1="130" y1="320" x2="130" y2="326" stroke="#333" marker-end="url(#a)"/>
+</g>
+
+<text x="290" y="84" font-size="15" font-weight="bold">读路径 (改前 → 改后, EXPLAIN QUERY PLAN)</text>
+<g>
+<rect x="290" y="96" width="690" height="54" rx="6" fill="#f5f5f5" stroke="#777"/>
+<text x="300" y="117">?kind=event 补拉 (store.since, 客户端 chats.ts / pulse.ts)</text>
+<text x="300" y="138" fill="#c62828">ev_kind (kind=? AND seq&gt;?)</text><text x="520" y="138">→</text><text x="545" y="138" fill="#2e7d32">INTEGER PRIMARY KEY (rowid&gt;?)  消息就是表里绝大多数行</text>
+<rect x="290" y="158" width="690" height="54" rx="6" fill="#f5f5f5" stroke="#777"/>
+<text x="300" y="179">?kind=metric|task|report 补拉, 报告列表 (store.since / store.before)</text>
+<text x="300" y="200" fill="#c62828">ev_kind (kind=? AND seq&lt;&gt;?)</text><text x="520" y="200">→</text><text x="545" y="200" fill="#2e7d32">ev_kind_rare (kind=? AND seq&lt;&gt;?)  查询带 AND kind &lt;&gt; 'event'</text>
+<rect x="290" y="220" width="690" height="54" rx="6" fill="#f5f5f5" stroke="#777"/>
+<text x="300" y="241">群内翻页 / 补拉 / 未读 / 游标 / 清空 (inChannel, groupBefore, unreadBetween, lastBy, clearGroup)</text>
+<text x="300" y="262" fill="#2e7d32">ev_grp (grp=? AND seq..)  不变</text>
+<rect x="290" y="282" width="690" height="54" rx="6" fill="#f5f5f5" stroke="#777"/>
+<text x="300" y="303">只要群流 (groupOnly, INDEXED BY ev_stream) / 议题页 (topicBefore)</text>
+<text x="300" y="324" fill="#2e7d32">ev_stream / ev_topic  不变</text>
+<rect x="290" y="344" width="690" height="36" rx="6" fill="#ffebee" stroke="#c62828"/>
+<text x="300" y="367">否掉: 删 ev_grp → 群内翻页变主键扫全库, lastBy 变 SCAN ev (议题行不在 ev_stream 里)</text>
+</g>
+
+<text x="20" y="418" font-size="15" font-weight="bold">迁移与效果</text>
+<rect x="20" y="430" width="960" height="110" rx="6" fill="#e3f2fd" stroke="#1565c0"/>
+<text x="34" y="454">EventStore.addColumns 每次唤醒: DROP INDEX IF EXISTS ev_kind + CREATE INDEX IF NOT EXISTS ev_kind_rare (旧库只迁一次)</text>
+<text x="34" y="478">每条消息写行 5.5 → 4.5 (单测按库里真实索引定义计); 1,000 条/天约省 1,000 行写; 卡片 put (删+插) 每次再省 2 行</text>
+<text x="34" y="502">不动: seq 补拉, cid 去重, dedupe 去重, 墓碑 gone 及其索引</text>
+<text x="34" y="526">验收: EXPLAIN 断言无 SCAN ev; 各 kind 翻页与群内翻页结果改前改后逐条相同</text>
+</svg>
