@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="467" viewBox="0 0 932 467" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, Source Han Sans SC, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3b8"/></marker></defs>
+<rect width="932" height="467" fill="#1e2230" rx="12"/>
+<text x="24" y="34" fill="#e6e8ef" font-size="18" font-weight="700">项 4 · 插件给 Agent 的通用动作接口 (CLI 可用且看得见)</text>
+<text x="24" y="58" font-size="12" fill="#9aa3b8"><tspan fill="#e5737a">┅ 删/改掉</tspan>  <tspan fill="#5fcf95">━ 新增/改后</tspan>  <tspan fill="#7aa2f7">━ 保留</tspan></text>
+<text x="24" y="92" fill="#e5737a" font-size="15" font-weight="700">改前</text>
+<rect x="24" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="128" fill="#e6e8ef" font-size="13">清单 plugin-v2.ts 不能声明动作; 只有 todo 有专属 cli/</text>
+<text x="36" y="146" fill="#e6e8ef" font-size="13">src/todo.mjs 与写死的 MCP hx-aioa-todo</text>
+<line x1="239.0" y1="158" x2="239.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="170" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="192" fill="#e6e8ef" font-size="13">plugin-view 动作口 Agent 能调但动作名未声明, 回界面树不是</text>
+<text x="36" y="210" fill="#e6e8ef" font-size="13">数据</text>
+<line x1="239.0" y1="222" x2="239.0" y2="231" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="234" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="256" fill="#e6e8ef" font-size="13">无 Agent 的插件 prompt.md 只在详情页, 通用 Agent 指令里看</text>
+<text x="36" y="274" fill="#e6e8ef" font-size="13">不到启用了什么插件</text>
+<text x="478" y="92" fill="#5fcf95" font-size="15" font-weight="700">改后</text>
+<rect x="478" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="128" fill="#e6e8ef" font-size="13">清单 contributes.actions: id, 说明, 入参 JSON Schema,</text>
+<text x="490" y="146" fill="#e6e8ef" font-size="13">write 标记, 映射到插件路由/command</text>
+<line x1="693.0" y1="158" x2="693.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="170" width="430" height="68" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="192" fill="#e6e8ef" font-size="13">内核通用口 GET /api/v1/plugin-actions + POST /api/v1/</text>
+<text x="490" y="210" fill="#e6e8ef" font-size="13">plugin-actions/{id}/{action}, 经切点 plugin.action.ru</text>
+<text x="490" y="228" fill="#e6e8ef" font-size="13">n</text>
+<line x1="693.0" y1="240" x2="693.0" y2="249" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="252" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="274" fill="#e6e8ef" font-size="13">hxaioa plugin ls / plugin run; MCP 由 actions 生成;</text>
+<text x="490" y="292" fill="#e6e8ef" font-size="13">hxaioa todo 变别名</text>
+<line x1="693.0" y1="304" x2="693.0" y2="313" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="316" width="430" height="32" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="338" fill="#e6e8ef" font-size="13">专属指令 / next 自动列 已启用插件与动作 (只陈述事实)</text>
+<line x1="24" y1="368" x2="908" y2="368" stroke="#3a4157"/>
+<text x="24" y="392" fill="#e6e8ef" font-size="14" font-weight="700">量化指标 (改前 → 改后 · 怎么测)</text>
+<text x="24" y="411" fill="#9aa3b8" font-size="12.5">• Agent 可操作且可见的插件 1/5 → 5/5 (kit 无功能不计); 测: hxaioa plugin ls 对 bgm/gh/github/metro/todo 各 ≥1 个动作,</text>
+<text x="38" y="430" fill="#9aa3b8" font-size="12.5">e2e 逐个 run 2xx</text>
+<text x="24" y="449" fill="#9aa3b8" font-size="12.5">• 内核与 CLI 点名插件的 MCP/命令文件 2 → 0; 内核点名插件 id 的文件 13 → 0; 测: grep 插件常量排除插件目录</text>
+</svg>

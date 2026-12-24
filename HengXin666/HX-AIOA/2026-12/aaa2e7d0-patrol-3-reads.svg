@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="485" viewBox="0 0 932 485" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, Source Han Sans SC, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3b8"/></marker></defs>
+<rect width="932" height="485" fill="#1e2230" rx="12"/>
+<text x="24" y="34" fill="#e6e8ef" font-size="18" font-weight="700">项 3 · DO 行读热点: 5 处改完约省 87 万读/天 (69% → ~44% 免费额度)</text>
+<text x="24" y="58" font-size="12" fill="#9aa3b8"><tspan fill="#e5737a">┅ 删/改掉</tspan>  <tspan fill="#5fcf95">━ 新增/改后</tspan>  <tspan fill="#7aa2f7">━ 保留</tspan></text>
+<text x="24" y="92" fill="#e5737a" font-size="15" font-weight="700">改前</text>
+<rect x="24" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="128" fill="#e6e8ef" font-size="13">hxoa_push_audit: 每插一条就 DELETE … OFFSET 500, 扫</text>
+<text x="36" y="146" fill="#e6e8ef" font-size="13">~1,500 行 (push-store.ts:62) → 38.6 万读/天</text>
+<line x1="239.0" y1="158" x2="239.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="170" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="192" fill="#e6e8ef" font-size="13">acct_user: users.get 无缓存, mentions 1 次 ≈ 89 次, 每</text>
+<text x="36" y="210" fill="#e6e8ef" font-size="13">条消息 × 每条全局流 1 次 → 19.4 万读/天</text>
+<line x1="239.0" y1="222" x2="239.0" y2="231" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="234" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="256" fill="#e6e8ef" font-size="13">gh_trend: 每次新唤醒整表 ~5,000 行进内存 (github/</text>
+<text x="36" y="274" fill="#e6e8ef" font-size="13">trend.ts:41) → 18.0 万读/天</text>
+<line x1="239.0" y1="286" x2="239.0" y2="295" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="298" width="430" height="68" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="320" fill="#e6e8ef" font-size="13">每次唤醒 CREATE/pragma_table_info/5 段迁移 (</text>
+<text x="36" y="338" fill="#e6e8ef" font-size="13">hub.ts:122-165) ≈ 420 读/唤醒 → 6.5 万/天; 两条</text>
+<text x="36" y="356" fill="#e6e8ef" font-size="13">CREATE INDEX 每次真写 1,612 行/天</text>
+<text x="478" y="92" fill="#5fcf95" font-size="15" font-weight="700">改后</text>
+<rect x="478" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="128" fill="#e6e8ef" font-size="13">审计表加 (conn,id) 索引, 每 50 条才截断一次 → ≤ 15 读/插</text>
+<text x="490" y="146" fill="#e6e8ef" font-size="13">入</text>
+<line x1="693.0" y1="158" x2="693.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="170" width="430" height="32" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="192" fill="#e6e8ef" font-size="13">Directory 内存 Map 缓存, 写用户时失效 (只有主 Hub 写)</text>
+<line x1="693.0" y1="204" x2="693.0" y2="213" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="216" width="430" height="32" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="238" fill="#e6e8ef" font-size="13">gh_trend 增量: 只查本页 k, 过期走 ts 索引 DELETE</text>
+<line x1="693.0" y1="250" x2="693.0" y2="259" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="262" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="284" fill="#e6e8ef" font-size="13">schema_ver 一行: 版本对得上跳过全部 DDL/迁移; 查清重复建索</text>
+<text x="490" y="302" fill="#e6e8ef" font-size="13">引原因</text>
+<line x1="24" y1="386" x2="908" y2="386" stroke="#3a4157"/>
+<text x="24" y="410" fill="#e6e8ef" font-size="14" font-weight="700">量化指标 (改前 → 改后 · 怎么测)</text>
+<text x="24" y="429" fill="#9aa3b8" font-size="12.5">• push_audit 38.6 万 → ≤ 5k; acct_user 19.4 万 → &lt; 2k; gh_trend 18.0 万 → ≤ 1.5 万; init+pragma 6.5 万 → &lt; 1k; 索</text>
+<text x="38" y="448" fill="#9aa3b8" font-size="12.5">引写 1,612 → 0</text>
+<text x="24" y="467" fill="#9aa3b8" font-size="12.5">• 测: 部署后次日 hxaioa ctx cf --prev --top 40, 按语句与入口对比 (基线 2026-12-23: 账单读 3,461,480 = 69.2%)</text>
+</svg>
