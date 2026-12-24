@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="431" viewBox="0 0 932 431" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, Source Han Sans SC, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3b8"/></marker></defs>
+<rect width="932" height="431" fill="#1e2230" rx="12"/>
+<text x="24" y="34" fill="#e6e8ef" font-size="18" font-weight="700">#1144 B · 计量补齐: 账单 69% 的读看不到 → 计量覆盖 ≥ 90%</text>
+<text x="24" y="58" font-size="12" fill="#9aa3b8"><tspan fill="#e5737a">┅ 删/改掉</tspan>  <tspan fill="#5fcf95">━ 新增/改后</tspan>  <tspan fill="#7aa2f7">━ 保留</tspan></text>
+<text x="24" y="92" fill="#e5737a" font-size="15" font-weight="700">改前</text>
+<rect x="24" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="128" fill="#e6e8ef" font-size="13">只有主 Hub 的 sql-meter 计量; HxoaWatcher DO 与子号</text>
+<text x="36" y="146" fill="#e6e8ef" font-size="13">Hub (accounts/service.ts:113 userHub) 不计</text>
+<line x1="239.0" y1="158" x2="239.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="170" width="430" height="32" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="192" fill="#e6e8ef" font-size="13">内存累计每 30 分钟落库, 每次部署丢掉未落库部分</text>
+<line x1="239.0" y1="204" x2="239.0" y2="213" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="216" width="430" height="32" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="238" fill="#e6e8ef" font-size="13">入口只有次数与读写, 没有墙钟耗时; ws close 不分关闭码</text>
+<line x1="239.0" y1="250" x2="239.0" y2="259" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="262" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="284" fill="#e6e8ef" font-size="13">12-23: 计量读 1,070,886 / 账单 3,461,480 (31%), 写 9,</text>
+<text x="36" y="302" fill="#e6e8ef" font-size="13">227 / 52,466 (18%)</text>
+<text x="478" y="92" fill="#5fcf95" font-size="15" font-weight="700">改后</text>
+<rect x="478" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="128" fill="#e6e8ef" font-size="13">HxoaWatcher 与子号 Hub 各自 meterHub, hxaioa ctx cf 合</text>
+<text x="490" y="146" fill="#e6e8ef" font-size="13">并输出并标实例</text>
+<line x1="693.0" y1="158" x2="693.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="170" width="430" height="32" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="192" fill="#e6e8ef" font-size="13">落库改为每 5 分钟或每 N 个入口一次, 部署前数据不丢</text>
+<line x1="693.0" y1="204" x2="693.0" y2="213" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="216" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="238" fill="#e6e8ef" font-size="13">每入口记墙钟耗时 (DO 时长分项); 入口名带关闭码 ws close</text>
+<text x="490" y="256" fill="#e6e8ef" font-size="13">1006/1001/4401</text>
+<line x1="693.0" y1="268" x2="693.0" y2="277" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="280" width="430" height="32" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="302" fill="#e6e8ef" font-size="13">ctx cf 输出 覆盖率 = 计量 / 账单, 读写各一行</text>
+<line x1="24" y1="332" x2="908" y2="332" stroke="#3a4157"/>
+<text x="24" y="356" fill="#e6e8ef" font-size="14" font-weight="700">量化指标 (改前 → 改后 · 怎么测)</text>
+<text x="24" y="375" fill="#9aa3b8" font-size="12.5">• 计量覆盖 读 31% → ≥ 90%, 写 18% → ≥ 90%; 测: hxaioa ctx cf --prev 的账单行与计量行之比</text>
+<text x="24" y="394" fill="#9aa3b8" font-size="12.5">• DO 时长可分项: 0 个入口有耗时 → 全部入口有; 测: ctx cf --top 20 出现耗时列</text>
+<text x="24" y="413" fill="#9aa3b8" font-size="12.5">• 计量自身写行 ≤ 现在的 2 倍; 测: ctx cf 中计量落库语句的写行</text>
+</svg>

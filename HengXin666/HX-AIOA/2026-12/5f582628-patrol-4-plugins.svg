@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="449" viewBox="0 0 932 449" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, Source Han Sans SC, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3b8"/></marker></defs>
+<rect width="932" height="449" fill="#1e2230" rx="12"/>
+<text x="24" y="34" fill="#e6e8ef" font-size="18" font-weight="700">项 4 · 插件矩阵: 多端 / UI / 额度存储 / 网络 / 共享</text>
+<text x="24" y="58" font-size="12" fill="#9aa3b8"><tspan fill="#e5737a">┅ 删/改掉</tspan>  <tspan fill="#5fcf95">━ 新增/改后</tspan>  <tspan fill="#7aa2f7">━ 保留</tspan></text>
+<text x="24" y="92" fill="#e5737a" font-size="15" font-weight="700">改前</text>
+<rect x="24" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="128" fill="#e6e8ef" font-size="13">纯 views+mounts 两端显示 3/6; 客户端 ~44 个文件写死插件</text>
+<text x="36" y="146" fill="#e6e8ef" font-size="13">id; 手写页 14 处原生控件/内联样式</text>
+<line x1="239.0" y1="158" x2="239.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="170" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="192" fill="#e6e8ef" font-size="13">配额只有 todo (pdata); 其余自建表无上限, sql-meter 不能按</text>
+<text x="36" y="210" fill="#e6e8ef" font-size="13">插件看</text>
+<line x1="239.0" y1="222" x2="239.0" y2="231" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="234" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="256" fill="#e6e8ef" font-size="13">bgm cache 每次搜索扫全表且详情缓存不清; INSERT OR</text>
+<text x="36" y="274" fill="#e6e8ef" font-size="13">REPLACE 11 处; gh/github 有 webhook 仍 30 分钟 cron</text>
+<line x1="239.0" y1="286" x2="239.0" y2="295" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="298" width="430" height="32" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="320" fill="#e6e8ef" font-size="13">可共享只有 todo</text>
+<text x="478" y="92" fill="#5fcf95" font-size="15" font-weight="700">改后</text>
+<rect x="478" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="128" fill="#e6e8ef" font-size="13">todo 看板 / gh 授权额度 / github 卡片改 views (SDK 补</text>
+<text x="490" y="146" fill="#e6e8ef" font-size="13">kanban/tree 件); bgm OAuth 回调改通用插槽</text>
+<line x1="693.0" y1="158" x2="693.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="170" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="192" fill="#e6e8ef" font-size="13">sql-meter 入口带 plugin:&lt;id&gt;; 每插件每日写行配额, 超额熔</text>
+<text x="490" y="210" fill="#e6e8ef" font-size="13">断 429 并在 plugin.detail 显示</text>
+<line x1="693.0" y1="222" x2="693.0" y2="231" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="234" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="256" fill="#e6e8ef" font-size="13">bgm 加索引与主键范围 prune; 改 ON CONFLICT DO UPDATE;</text>
+<text x="490" y="274" fill="#e6e8ef" font-size="13">30 分钟 cron 在 webhook 健康时跳过</text>
+<line x1="693.0" y1="286" x2="693.0" y2="295" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="298" width="430" height="32" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="320" fill="#e6e8ef" font-size="13">bgm 片单, metro 进行中行程声明 shares + ctx.access</text>
+<line x1="24" y1="350" x2="908" y2="350" stroke="#3a4157"/>
+<text x="24" y="374" fill="#e6e8ef" font-size="14" font-weight="700">量化指标 (改前 → 改后 · 怎么测)</text>
+<text x="24" y="393" fill="#9aa3b8" font-size="12.5">• 两端纯 views 3/6 → 6/6; 客户端插件专属文件 ~44 → 0; 原生控件/内联样式 14 → 0 (check:kit 棘轮)</text>
+<text x="24" y="412" fill="#9aa3b8" font-size="12.5">• 按插件可看用量 0/6 → 6/6; 有写入配额 0/6 → 6/6; 插件 30 分钟 cron 2 → 0 (每账号每天出网 96 轮 → ≤ 3)</text>
+<text x="24" y="431" fill="#9aa3b8" font-size="12.5">• bgm 一次搜索读行 = 全表 → 过期行 + 常数 (EXPLAIN QUERY PLAN 无 SCAN); INSERT OR REPLACE 11 → 0; 可共享 1/3 → 3/3</text>
+</svg>

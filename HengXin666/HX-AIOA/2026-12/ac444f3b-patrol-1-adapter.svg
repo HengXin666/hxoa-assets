@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="550" viewBox="0 0 932 550" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, Source Han Sans SC, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3b8"/></marker></defs>
+<rect width="932" height="550" fill="#1e2230" rx="12"/>
+<text x="24" y="34" fill="#e6e8ef" font-size="18" font-weight="700">项 1 · 按 Agent 产品多态: 写死 if → 基类 + 实现类 + 切点</text>
+<text x="24" y="58" font-size="12" fill="#9aa3b8"><tspan fill="#e5737a">┅ 删/改掉</tspan>  <tspan fill="#5fcf95">━ 新增/改后</tspan>  <tspan fill="#7aa2f7">━ 保留</tspan></text>
+<text x="24" y="92" fill="#e5737a" font-size="15" font-weight="700">改前</text>
+<rect x="24" y="106" width="430" height="32" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="128" fill="#e6e8ef" font-size="13">protocol/mapping.ts: MANUAL_PRODUCTS = [&quot;hark&quot;]</text>
+<line x1="239.0" y1="140" x2="239.0" y2="149" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="152" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="174" fill="#e6e8ef" font-size="13">28 处 if / 三元按产品分支 (服务端 16, 协议 7, Web 5):</text>
+<text x="36" y="192" fill="#e6e8ef" font-size="13">sessionViaOf, harkClassOf, isManual, /^hark_/ …</text>
+<line x1="239.0" y1="204" x2="239.0" y2="213" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="216" width="430" height="32" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="238" fill="#e6e8ef" font-size="13">22 处按种类 kind === &quot;cloud-poll&quot; 等分支</text>
+<line x1="239.0" y1="250" x2="239.0" y2="259" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="262" width="430" height="32" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="284" fill="#e6e8ef" font-size="13">插件想接一个新产品: 只能改内核加 if</text>
+<line x1="239.0" y1="296" x2="239.0" y2="305" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="308" width="430" height="32" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="330" fill="#e6e8ef" font-size="13">check-aop.mjs 棘轮不认识这些名字, 还能继续加</text>
+<text x="478" y="92" fill="#5fcf95" font-size="15" font-weight="700">改后</text>
+<rect x="478" y="106" width="430" height="68" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="128" fill="#e6e8ef" font-size="13">protocol: interface AgentAdapter { sessionVia,</text>
+<text x="490" y="146" fill="#e6e8ef" font-size="13">grantScope, guide, connectOptions, dispatchFallback,</text>
+<text x="490" y="164" fill="#e6e8ef" font-size="13"> failReason, messageId }</text>
+<line x1="693.0" y1="176" x2="693.0" y2="185" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="188" width="430" height="32" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="210" fill="#e6e8ef" font-size="13">BaseAgentAdapter = 现在的网关默认行为 (core: 切面)</text>
+<line x1="693.0" y1="222" x2="693.0" y2="231" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="234" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="256" fill="#e6e8ef" font-size="13">HarkAdapter extends Base, 只覆盖 manual 相关几项; 全仓</text>
+<text x="490" y="274" fill="#e6e8ef" font-size="13">唯一出现 hark 的文件</text>
+<line x1="693.0" y1="286" x2="693.0" y2="295" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="298" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="320" fill="#e6e8ef" font-size="13">切点 agent.adapter.resolve(产品 id, grant): 插件</text>
+<text x="490" y="338" fill="#e6e8ef" font-size="13">around 认领自己的产品, 或包住 HarkAdapter</text>
+<line x1="693.0" y1="350" x2="693.0" y2="359" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="362" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="384" fill="#e6e8ef" font-size="13">种类分支改读 agent.kinds 下发的能力字段; 棘轮登记这些名字, </text>
+<text x="490" y="402" fill="#e6e8ef" font-size="13">只减不增</text>
+<line x1="24" y1="432" x2="908" y2="432" stroke="#3a4157"/>
+<text x="24" y="456" fill="#e6e8ef" font-size="14" font-weight="700">量化指标 (改前 → 改后 · 怎么测)</text>
+<text x="24" y="475" fill="#9aa3b8" font-size="12.5">• 产品写死分支 28 → 0 (只剩 HarkAdapter 一个文件); 测: rg &#x27;sessionViaOf\(|harkClassOf\(|isManual\(|MANUAL_PRODUCTS|\</text>
+<text x="38" y="494" fill="#9aa3b8" font-size="12.5">^hark_&#x27; 排除测试</text>
+<text x="24" y="513" fill="#9aa3b8" font-size="12.5">• 种类写死分支 22 → ≤ 2 (只在种类登记表); 测: rg &#x27;kind\s*[!=]==\s*&quot;(local|cloud-user|cloud-poll)&quot;&#x27;</text>
+<text x="24" y="532" fill="#9aa3b8" font-size="12.5">• 单测: 两个插件各认领一个产品的 adapter 同时启用, 互不覆盖</text>
+</svg>
