@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300" font-family="sans-serif">
+  <rect width="920" height="300" fill="#0f172a"/>
+  <text x="30" y="42" fill="#e2e8f0" font-size="22" font-weight="bold">VPS 本地直连 BotArk：铸钥缺口与补法</text>
+  <g font-size="15">
+    <rect x="30" y="80" width="250" height="90" rx="10" fill="#1e293b" stroke="#f87171"/>
+    <text x="50" y="112" fill="#fca5a5">现状：无明文凭证</text>
+    <text x="50" y="138" fill="#cbd5e1">站点密码只有 scrypt 哈希</text>
+    <text x="50" y="160" fill="#cbd5e1">API 密钥服务端只存哈希</text>
+    <rect x="340" y="80" width="250" height="90" rx="10" fill="#1e293b" stroke="#fbbf24"/>
+    <text x="360" y="112" fill="#fcd34d">env 令牌被禁用</text>
+    <text x="360" y="138" fill="#cbd5e1">BOTARK_API_TOKEN 在 web 模式</text>
+    <text x="360" y="160" fill="#cbd5e1">因 authenticateKey 存在被忽略</text>
+    <rect x="650" y="80" width="240" height="90" rx="10" fill="#1e293b" stroke="#34d399"/>
+    <text x="670" y="112" fill="#6ee7b7">补法：显式开启才生效</text>
+    <text x="670" y="138" fill="#cbd5e1">运维在 .env 设令牌文件</text>
+    <text x="670" y="160" fill="#cbd5e1">本地脚本直连 127.0.0.1</text>
+    <path d="M280 125 H335" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M590 125 H645" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+    <text x="30" y="220" fill="#94a3b8">今晚临时做法：停容器往 api-keys.json 插入新密钥哈希再拉起（健康约 5 秒恢复）——能用，但不该是长期路径。</text>
+    <text x="30" y="252" fill="#94a3b8">目标：不改默认安全姿态（未设 env 令牌时行为不变），给本机运维一条受支持、可审计、可吊销的直连路。</text>
+  </g>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#94a3b8"/></marker></defs>
+</svg>
