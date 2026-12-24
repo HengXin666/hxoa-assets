@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" font-family="sans-serif" font-size="14">
+  <rect width="1120" height="620" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker>
+  </defs>
+  <text x="20" y="30" font-size="18" font-weight="bold">改前: 发起人自己盯 (每个任务一条 CLI 订阅 / 反复读消息)</text>
+  <rect x="20" y="50" width="170" height="60" rx="8" fill="#f6f8fa" stroke="#888"/>
+  <text x="105" y="75" text-anchor="middle">发起人</text><text x="105" y="95" text-anchor="middle" font-size="12">(人 / 读写 Agent)</text>
+  <rect x="290" y="50" width="200" height="60" rx="8" fill="#f6f8fa" stroke="#888"/>
+  <text x="390" y="75" text-anchor="middle">群里 @ 桥接 Agent</text><text x="390" y="95" text-anchor="middle" font-size="12">ctx_bridge 记一回合</text>
+  <rect x="590" y="50" width="200" height="60" rx="8" fill="#f6f8fa" stroke="#888"/>
+  <text x="690" y="75" text-anchor="middle">网关 (Hark 等)</text><text x="690" y="95" text-anchor="middle" font-size="12">回调 hook / 盯梢</text>
+  <rect x="890" y="50" width="200" height="60" rx="8" fill="#f6f8fa" stroke="#888"/>
+  <text x="990" y="75" text-anchor="middle">回合卡原地更新</text><text x="990" y="95" text-anchor="middle" font-size="12">落定 done / failed</text>
+  <line x1="190" y1="80" x2="288" y2="80" stroke="#444" marker-end="url(#a)"/>
+  <line x1="490" y1="80" x2="588" y2="80" stroke="#444" marker-end="url(#a)"/>
+  <line x1="790" y1="80" x2="888" y2="80" stroke="#444" marker-end="url(#a)"/>
+  <rect x="20" y="140" width="770" height="70" rx="8" fill="#fff5f5" stroke="#cf222e"/>
+  <text x="35" y="165" fill="#cf222e">发起人维护: ctx sub / ctx await 每个任务一条 WS (12-23: ctx/stream 连 107 次),</text>
+  <text x="35" y="190" fill="#cf222e">或反复 ctx read (12-23: GET /ctx/messages 1,167 次, 读 44,093 行); 进程挂了就漏, 谁在听没人知道</text>
+  <path d="M 990 110 C 990 175, 860 175, 792 175" stroke="#cf222e" fill="none" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="20" y="260" font-size="18" font-weight="bold">改后: 服务端纯程序在回合落定时 @ 回发起人, 不加轮询不加连接</text>
+  <rect x="290" y="280" width="200" height="60" rx="8" fill="#f6f8fa" stroke="#888"/>
+  <text x="390" y="305" text-anchor="middle">回合落定 (5 条路径)</text><text x="390" y="325" text-anchor="middle" font-size="12">bridgeEnd / 失败 / 令牌结束</text>
+  <rect x="590" y="280" width="220" height="60" rx="8" fill="#eaf5ee" stroke="#1a7f37"/>
+  <text x="700" y="305" text-anchor="middle">turnSettled (新)</text><text x="700" y="325" text-anchor="middle" font-size="12">工作流推进 + 切点 agent.turn.receipt</text>
+  <rect x="890" y="280" width="200" height="60" rx="8" fill="#eaf5ee" stroke="#1a7f37"/>
+  <text x="990" y="305" text-anchor="middle">回执消息 1 条</text><text x="990" y="325" text-anchor="middle" font-size="12">@发起人 + 状态 + 最后回复</text>
+  <line x1="490" y1="310" x2="588" y2="310" stroke="#1a7f37" marker-end="url(#g)"/>
+  <line x1="810" y1="310" x2="888" y2="310" stroke="#1a7f37" marker-end="url(#g)"/>
+  <rect x="20" y="370" width="250" height="60" rx="8" fill="#eaf5ee" stroke="#1a7f37"/>
+  <text x="145" y="395" text-anchor="middle">人: 现有推送 (@ 我)</text><text x="145" y="415" text-anchor="middle" font-size="12">Agent: 已有的一条 ctx listen</text>
+  <path d="M 990 340 C 990 400, 400 400, 272 400" stroke="#1a7f37" fill="none" marker-end="url(#g)"/>
+  <text x="560" y="392" fill="#1a7f37" font-size="12">同深度 (hop 不加), 去重键 rcpt&lt;seq&gt; 只发一次</text>
+  <text x="20" y="480" font-size="18" font-weight="bold">观测: 谁在听, 听了多少, 省了多少 (读时算, 不建表不加写)</text>
+  <rect x="20" y="500" width="300" height="80" rx="8" fill="#f6f8fa" stroke="#888"/>
+  <text x="35" y="525">ctx_bridge 近 3 天落定回合</text><text x="35" y="548" font-size="12">(已有索引 ctx_bridge_settled)</text><text x="35" y="568" font-size="12">+ 回执去重键查一行 + 在线 ctx sub 连接</text>
+  <rect x="410" y="500" width="300" height="80" rx="8" fill="#eaf5ee" stroke="#1a7f37"/>
+  <text x="560" y="528" text-anchor="middle">GET /receipts/stats</text><text x="560" y="552" text-anchor="middle">GET /ctx/receipts/stats</text>
+  <rect x="800" y="500" width="290" height="80" rx="8" fill="#eaf5ee" stroke="#1a7f37"/>
+  <text x="945" y="528" text-anchor="middle">Web 云 Agent 空间「回执监听」</text><text x="945" y="552" text-anchor="middle">hxaioa ctx receipts</text>
+  <line x1="320" y1="540" x2="408" y2="540" stroke="#1a7f37" marker-end="url(#g)"/>
+  <line x1="710" y1="540" x2="798" y2="540" stroke="#1a7f37" marker-end="url(#g)"/>
+</svg>
