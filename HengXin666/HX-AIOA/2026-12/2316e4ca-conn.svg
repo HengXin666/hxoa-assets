@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<text x="20" y="28" font-size="18" font-weight="bold" fill="#000">#17670 WebSocket 连接方式 改前 / 改后</text>
+<text x="20" y="60" font-size="16" font-weight="bold" fill="#b33">改前</text>
+<text x="520" y="60" font-size="16" font-weight="bold" fill="#2a7">改后</text>
+<line x1="500" y1="45" x2="500" y2="540" stroke="#ccc"/>
+<text x="20" y="88" font-size="14" font-weight="bold" fill="#000">Web</text>
+<rect x="20" y="98" width="200" height="56" rx="8" fill="#eef4ff" stroke="#5577aa"/>
+<text x="120.0" y="116" text-anchor="middle">标签页 (全部切走 = 隐藏)</text>
+<text x="120.0" y="133" text-anchor="middle">SharedWorker 里的 LinkHub</text>
+<rect x="300" y="98" width="180" height="56" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="390.0" y="116" text-anchor="middle">服务端 Hub DO</text>
+<text x="390.0" y="133" text-anchor="middle">(休眠, 自动回 pong)</text>
+<line x1="220" y1="116" x2="300" y2="116" stroke="#b33" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="228" y="140" fill="#b33" font-size="11">被冻结/</text><text x="228" y="153" fill="#b33" font-size="11">边缘回收</text>
+<text x="20" y="176" fill="#b33">① 隐藏时断了 schedule() 直接 return, 不重连</text>
+<text x="20" y="194" fill="#b33">② 切回才 wake(): 要令牌 + 握手, 先显示 "重连中"</text>
+<text x="20" y="212" fill="#b33">③ 半死连接切回不探活, 最长 50s 才发现</text>
+<text x="20" y="250" font-size="14" font-weight="bold" fill="#000">安卓</text>
+<rect x="20" y="262" width="170" height="56" rx="8" fill="#eef4ff" stroke="#5577aa"/>
+<text x="105.0" y="280" text-anchor="middle">:link 进程 LinkService</text>
+<text x="105.0" y="297" text-anchor="middle">后台常驻连接 A</text>
+<rect x="20" y="340" width="170" height="56" rx="8" fill="#eef4ff" stroke="#5577aa"/>
+<text x="105.0" y="358" text-anchor="middle">界面进程 ChatModel</text>
+<text x="105.0" y="375" text-anchor="middle">自己的连接 B</text>
+<rect x="300" y="300" width="180" height="56" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="390.0" y="318" text-anchor="middle">服务端 Hub DO</text>
+<line x1="190" y1="290" x2="300" y2="318" stroke="#444" stroke-width="2"  marker-end="url(#a)"/>
+<text x="230" y="292" fill="#444" font-size="12">连接 A</text>
+<line x1="190" y1="368" x2="300" y2="338" stroke="#b33" stroke-width="2"  marker-end="url(#a)"/>
+<text x="200" y="375" fill="#b33" font-size="12">连接 B (每次打开新建)</text>
+<text x="20" y="420" fill="#b33">① 同一台手机两条连接, 界面连接每次打开都新握手</text>
+<text x="20" y="438" fill="#b33">② 握手完成前 online=false → "离线 · 已缓存到…"</text>
+<text x="20" y="456" fill="#b33">③ 切后台 90s 后断 B, 回来再建一次: 建连次数翻倍</text>
+<text x="520" y="88" font-size="14" font-weight="bold" fill="#000">Web</text>
+<rect x="520" y="98" width="200" height="56" rx="8" fill="#eef4ff" stroke="#5577aa"/>
+<text x="620.0" y="116" text-anchor="middle">标签页 (隐藏也保持)</text>
+<text x="620.0" y="133" text-anchor="middle">SharedWorker 里的 LinkHub</text>
+<rect x="800" y="98" width="180" height="56" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="890.0" y="116" text-anchor="middle">服务端 Hub DO</text>
+<text x="890.0" y="133" text-anchor="middle">(闲时休眠, 不耗额度)</text>
+<line x1="720" y1="126" x2="800" y2="126" stroke="#2a7" stroke-width="2"  marker-end="url(#a)"/>
+<text x="726" y="148" fill="#2a7" font-size="11">一条连接</text>
+<text x="520" y="176" fill="#2a7">① 隐藏时断了也退避重连 (不是轮询, 只在断开时)</text>
+<text x="520" y="194" fill="#2a7">② 切回立刻发一次 ping 探活, 显示保持 "已连接"</text>
+<text x="520" y="212" fill="#2a7">③ 重连带 since 补发漏掉的事件; 被冻结时界面引导设置</text>
+<text x="520" y="250" font-size="14" font-weight="bold" fill="#000">安卓</text>
+<rect x="520" y="262" width="170" height="56" rx="8" fill="#eef4ff" stroke="#5577aa"/>
+<text x="605.0" y="280" text-anchor="middle">:link 进程 LinkService</text>
+<text x="605.0" y="297" text-anchor="middle">唯一连接</text>
+<rect x="520" y="340" width="170" height="56" rx="8" fill="#eef4ff" stroke="#5577aa"/>
+<text x="605.0" y="358" text-anchor="middle">界面进程 ChatModel</text>
+<text x="605.0" y="375" text-anchor="middle">绑定服务转发帧</text>
+<rect x="800" y="262" width="180" height="56" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="890.0" y="280" text-anchor="middle">服务端 Hub DO</text>
+<line x1="690" y1="290" x2="800" y2="290" stroke="#2a7" stroke-width="2"  marker-end="url(#a)"/>
+<text x="720" y="284" fill="#2a7" font-size="12">唯一连接</text>
+<line x1="605" y1="340" x2="605" y2="318" stroke="#2a7" stroke-width="2" marker-end="url(#a)"/><text x="612" y="334" fill="#2a7" font-size="12">bind (Messenger)</text>
+<text x="520" y="420" fill="#2a7">① 界面绑上 :link, 立刻拿到在线状态 + 最近帧</text>
+<text x="520" y="438" fill="#2a7">② 首次打开 / 后台回来不再闪 "离线"</text>
+<text x="520" y="456" fill="#2a7">③ 后台常驻没开时退回自连, 并在离线条里引导去开</text>
+<text x="20" y="520" fill="#555">额度: 休眠中的连接 (含自动 pong) 不唤醒 DO; 每次建连 = Worker 请求 + DO 请求 + welcome/补发读行。少建连就是省额度。</text>
+</svg>
