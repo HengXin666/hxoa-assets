@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13">
+  <rect width="960" height="470" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <text x="480" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">#1194 议题 8 对孪生路由: 改前两份处理, 改后一份处理两扇门</text>
+
+  <!-- 改前 -->
+  <rect x="20" y="48" width="440" height="330" rx="10" fill="#fff5f5" stroke="#d9534f"/>
+  <text x="240" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#b52b27">改前</text>
+  <rect x="40" y="90" width="180" height="56" rx="6" fill="#fff" stroke="#888"/>
+  <text x="130" y="112" text-anchor="middle">/chats/{群}/topics…</text>
+  <text x="130" y="132" text-anchor="middle" fill="#666">人: 主人, 子号, key</text>
+  <rect x="260" y="90" width="180" height="56" rx="6" fill="#fff" stroke="#888"/>
+  <text x="350" y="112" text-anchor="middle">/ctx/topics…</text>
+  <text x="350" y="132" text-anchor="middle" fill="#666">外接令牌</text>
+  <rect x="40" y="180" width="180" height="80" rx="6" fill="#fde2e1" stroke="#d9534f"/>
+  <text x="130" y="204" text-anchor="middle" font-weight="bold">topic/api.ts</text>
+  <text x="130" y="224" text-anchor="middle">8 个处理函数</text>
+  <text x="130" y="244" text-anchor="middle" fill="#666">鉴权, 参数, 出参混写</text>
+  <rect x="260" y="180" width="180" height="80" rx="6" fill="#fde2e1" stroke="#d9534f"/>
+  <text x="350" y="204" text-anchor="middle" font-weight="bold">ctx/topics.ts</text>
+  <text x="350" y="224" text-anchor="middle">又 8 个处理函数</text>
+  <text x="350" y="244" text-anchor="middle" fill="#666">分页, 起点参数各抄一份</text>
+  <rect x="150" y="300" width="180" height="50" rx="6" fill="#eef" stroke="#557"/>
+  <text x="240" y="330" text-anchor="middle">topic/service.ts</text>
+  <line x1="130" y1="146" x2="130" y2="178" stroke="#555" marker-end="url(#a)"/>
+  <line x1="350" y1="146" x2="350" y2="178" stroke="#555" marker-end="url(#a)"/>
+  <line x1="130" y1="260" x2="215" y2="298" stroke="#555" marker-end="url(#a)"/>
+  <line x1="350" y1="260" x2="265" y2="298" stroke="#555" marker-end="url(#a)"/>
+
+  <!-- 改后 -->
+  <rect x="500" y="48" width="440" height="330" rx="10" fill="#f3fbf3" stroke="#3c9a3c"/>
+  <text x="720" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#2a7a2a">改后 (URL, 权限, 响应, 错误码不变)</text>
+  <rect x="520" y="90" width="180" height="56" rx="6" fill="#fff" stroke="#888"/>
+  <text x="610" y="112" text-anchor="middle">/chats/{群}/topics…</text>
+  <text x="610" y="132" text-anchor="middle" fill="#666">人: 主人, 子号, key</text>
+  <rect x="740" y="90" width="180" height="56" rx="6" fill="#fff" stroke="#888"/>
+  <text x="830" y="112" text-anchor="middle">/ctx/topics…</text>
+  <text x="830" y="132" text-anchor="middle" fill="#666">外接令牌</text>
+  <rect x="520" y="168" width="180" height="44" rx="6" fill="#fff8e1" stroke="#c9a227"/>
+  <text x="610" y="187" text-anchor="middle" font-weight="bold">chatDoor</text>
+  <text x="610" y="204" text-anchor="middle" fill="#666">canRead, 账号才写</text>
+  <rect x="740" y="168" width="180" height="44" rx="6" fill="#fff8e1" stroke="#c9a227"/>
+  <text x="830" y="187" text-anchor="middle" font-weight="bold">ctxDoor</text>
+  <text x="830" y="204" text-anchor="middle" fill="#666">read.guard, 议题范围, topic.write</text>
+  <rect x="580" y="232" width="280" height="50" rx="6" fill="#dff3df" stroke="#3c9a3c"/>
+  <text x="720" y="252" text-anchor="middle" font-weight="bold">topic/api.ts 一份处理 (8 个)</text>
+  <text x="720" y="271" text-anchor="middle" fill="#666">list create get patch close edits revert anchor</text>
+  <rect x="630" y="310" width="180" height="50" rx="6" fill="#eef" stroke="#557"/>
+  <text x="720" y="340" text-anchor="middle">topic/service.ts</text>
+  <line x1="610" y1="146" x2="610" y2="166" stroke="#555" marker-end="url(#a)"/>
+  <line x1="830" y1="146" x2="830" y2="166" stroke="#555" marker-end="url(#a)"/>
+  <line x1="610" y1="212" x2="670" y2="230" stroke="#555" marker-end="url(#a)"/>
+  <line x1="830" y1="212" x2="770" y2="230" stroke="#555" marker-end="url(#a)"/>
+  <line x1="720" y1="282" x2="720" y2="308" stroke="#555" marker-end="url(#a)"/>
+
+  <!-- 数字 -->
+  <text x="40" y="408" font-weight="bold" fill="#222">巡检尺子 (pnpm run patrol:arch)</text>
+  <text x="40" y="430" fill="#333">routes.twins (两份实现的成对路由): 12 → 4 (剩 messages 1 契约不同, msg-pins 3 不在本次)</text>
+  <text x="40" y="452" fill="#333">routes.total 475 → 475 · 议题处理函数 16 → 8 · 文件 2 → 1 · 钉子 168 行状态码 + 全部回应逐字相同</text>
+</svg>
