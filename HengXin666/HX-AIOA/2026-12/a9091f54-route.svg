@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" font-family="sans-serif" font-size="12">
+<rect width="640" height="360" fill="#fff"/>
+<text x="320" y="24" text-anchor="middle" font-size="15" font-weight="bold">路由分发: 改前 vs 改后 (内核路由表 264 条)</text>
+<text x="20" y="56" font-weight="bold">一次请求平均要试的路由正则</text>
+<rect x="20" y="66" width="552" height="22" fill="#f04438"/><text x="580" y="82">36.8</text>
+<rect x="20" y="92" width="33" height="22" fill="#12b76a"/><text x="60" y="108">2.2</text>
+<text x="20" y="140" font-weight="bold">最坏一次要试的路由正则</text>
+<rect x="20" y="150" width="561" height="22" fill="#f04438"/><text x="586" y="166">102</text>
+<rect x="20" y="176" width="77" height="22" fill="#12b76a"/><text x="104" y="192">14</text>
+<text x="20" y="224" font-weight="bold">各自编路径正则的地方 (routes.mechanisms)</text>
+<rect x="20" y="234" width="390" height="22" fill="#f04438"/><text x="418" y="250">13 (3 套助手 + 10 处手写)</text>
+<rect x="20" y="260" width="90" height="22" fill="#12b76a"/><text x="118" y="276">3 (都是常量比较, 不编正则)</text>
+<rect x="20" y="300" width="14" height="14" fill="#f04438"/><text x="40" y="312">改前: 每张表整表顺序扫, 各自 new RegExp</text>
+<rect x="20" y="322" width="14" height="14" fill="#12b76a"/><text x="40" y="334">改后: RouteTable 按方法 + 分桶段查, compilePath 一处编正则, 命中与整表扫一致</text>
+</svg>
