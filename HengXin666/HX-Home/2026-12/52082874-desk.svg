@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" font-family="sans-serif" font-size="13">
+<rect width="760" height="190" fill="#fff"/>
+<text x="20" y="22" font-weight="bold">腾讯会议: 原生 Wayland 下点「开启会议」崩溃</text>
+<rect x="20" y="32" width="170" height="34" fill="#cde"/><text x="28" y="54">wemeet-dgpu (Wayland)</text>
+<rect x="200" y="32" width="230" height="34" fill="#fcc"/><text x="208" y="54">x_utils::SetWindowInputFocus</text>
+<rect x="440" y="32" width="150" height="34" fill="#f99"/><text x="448" y="54">XSetInputFocus(NULL)</text>
+<rect x="600" y="32" width="140" height="34" fill="#cfc"/><text x="608" y="54">LD_PRELOAD 兜底</text>
+<text x="20" y="112" font-weight="bold">OBS: 4K 外屏 (缩放 1.7) 录不出原生 4K</text>
+<rect x="20" y="122" width="230" height="34" fill="#fcc"/><text x="28" y="144">画布 4518x2542, 输出 4516x2542</text>
+<rect x="260" y="122" width="200" height="34" fill="#fcc"/><text x="268" y="144">采集源放大 1.1768 倍</text>
+<rect x="470" y="122" width="270" height="34" fill="#cfc"/><text x="478" y="144">画布/输出 3840x2160, 源 1:1</text>
+</svg>
