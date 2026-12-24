@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker>
+  </defs>
+  <rect width="980" height="520" fill="#ffffff"/>
+  <text x="24" y="36" font-size="20" font-weight="700" fill="#0f172a">#1159 按群调度统计: 读时算, 不建表, 不轮询</text>
+  <text x="24" y="60" font-size="13" fill="#64748b">派活路径一行不改 (每次派活新增写入 0 行); 打开 / 回前台 / 点刷新各读一次</text>
+
+  <!-- 写路径 (已有) -->
+  <rect x="24" y="88" width="200" height="64" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="124" y="114" font-size="14" text-anchor="middle" fill="#0f172a">群 / 议题里 @ 网关 Agent</text>
+  <text x="124" y="136" font-size="12" text-anchor="middle" fill="#64748b">议题的 ev.channel 就是所属群</text>
+  <line x1="224" y1="120" x2="290" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="292" y="80" width="260" height="140" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="422" y="104" font-size="14" font-weight="700" text-anchor="middle" fill="#312e81">Hub DO SQLite: ctx_bridge</text>
+  <text x="422" y="124" font-size="12" text-anchor="middle" fill="#4338ca">一次 @ 转给一个 Agent = 一行, 留 7 天</text>
+  <rect x="308" y="138" width="228" height="32" rx="6" fill="#ffffff" stroke="#a5b4fc"/>
+  <text x="422" y="159" font-size="12" text-anchor="middle" fill="#1e1b4b">ctx_bridge_settled (done) 已有</text>
+  <rect x="308" y="176" width="228" height="32" rx="6" fill="#ffffff" stroke="#a5b4fc"/>
+  <text x="422" y="197" font-size="12" text-anchor="middle" fill="#1e1b4b">ctx_bridge_open (room) 已有</text>
+
+  <!-- 读路径 -->
+  <rect x="292" y="262" width="260" height="96" rx="10" fill="#fff7ed" stroke="#f97316"/>
+  <text x="422" y="286" font-size="14" font-weight="700" text-anchor="middle" fill="#7c2d12">一条 SQL (UNION ALL, INDEXED BY)</text>
+  <text x="422" y="308" font-size="12" text-anchor="middle" fill="#9a3412">近 3 天落定: done &gt; since AND at &gt; since</text>
+  <text x="422" y="328" font-size="12" text-anchor="middle" fill="#9a3412">此刻开着: forwarded / watching / queued</text>
+  <text x="422" y="348" font-size="12" text-anchor="middle" fill="#9a3412">读行 ≈ 3 天落定数 + 开着数</text>
+  <line x1="422" y1="220" x2="422" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="604" y="262" width="168" height="96" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="688" y="288" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">协议归总</text>
+  <text x="688" y="310" font-size="12" text-anchor="middle" fill="#334155">dispatchStatsCount</text>
+  <text x="688" y="330" font-size="12" text-anchor="middle" fill="#334155">超时 / 在跑按</text>
+  <text x="688" y="348" font-size="12" text-anchor="middle" fill="#334155">ctxBridgeTurnOpen</text>
+  <line x1="552" y1="310" x2="602" y2="310" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="604" y="88" width="352" height="132" rx="10" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="780" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#14532d">切点 dispatch.stats.read</text>
+  <text x="780" y="134" font-size="12" text-anchor="middle" fill="#166534">入参 { uid, since, now } → DispatchStats</text>
+  <text x="780" y="154" font-size="12" text-anchor="middle" fill="#166534">core:bridge-window = 下方 SQL + 归总</text>
+  <text x="780" y="174" font-size="12" text-anchor="middle" fill="#166534">插件可改口径 / 加列</text>
+  <text x="780" y="200" font-size="12" text-anchor="middle" fill="#166534">出口再按看的人收窄: 主人全部, 成员只看所在群</text>
+  <line x1="688" y1="262" x2="688" y2="222" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 端 -->
+  <rect x="604" y="398" width="352" height="96" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="780" y="424" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">云 Agent 页 · 调度统计</text>
+  <text x="780" y="446" font-size="12" text-anchor="middle" fill="#334155">Web 弹窗 / 安卓子页: 群 | 派活 | 完成 | 失败 | 超时 | 在跑</text>
+  <text x="780" y="466" font-size="12" text-anchor="middle" fill="#334155">GET /api/v1/dispatch/stats (外接令牌 /ctx/dispatch/stats)</text>
+  <text x="780" y="484" font-size="12" text-anchor="middle" fill="#334155">打开 / 回前台 / 点刷新各 1 次, 没有定时器</text>
+  <path d="M956 154 C 975 260, 975 330, 958 410" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="24" y="398" width="528" height="96" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-dasharray="6 4"/>
+  <text x="288" y="424" font-size="14" font-weight="700" text-anchor="middle" fill="#14532d">已有推送: 群在线状态 presence (typing.work)</text>
+  <text x="288" y="446" font-size="12" text-anchor="middle" fill="#166534">桥接 Agent 工作中 / 超时由服务端 refreshWork 推, 端上到 due 自己翻</text>
+  <text x="288" y="466" font-size="12" text-anchor="middle" fill="#166534">表开着时 "在跑" 按它在本地去重计数, 不发新请求</text>
+  <line x1="552" y1="446" x2="602" y2="446" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+</svg>
