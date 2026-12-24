@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="20" y="30" width="160" height="50" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/><text x="100" y="52" text-anchor="middle">看板读 / 回合落定</text><text x="100" y="70" text-anchor="middle">follow + reconcile</text>
+<rect x="240" y="30" width="170" height="50" rx="8" fill="#fff4e0" stroke="#d1904a"/><text x="325" y="52" text-anchor="middle">pdata.withPrefix</text><text x="325" y="70" text-anchor="middle">查 (账号,插件) 最大 rev</text>
+<rect x="480" y="10" width="250" height="40" rx="8" fill="#e6f6ea" stroke="#3a9a5a"/><text x="605" y="35" text-anchor="middle">rev 没变: 回内存快照 (约 5 行读)</text>
+<rect x="480" y="70" width="250" height="40" rx="8" fill="#fde8e8" stroke="#c94a4a"/><text x="605" y="95" text-anchor="middle">rev 变了: 扫整组 (≤500 行), 存快照</text>
+<line x1="180" y1="55" x2="240" y2="55" stroke="#333" marker-end="url(#a)"/>
+<line x1="410" y1="50" x2="480" y2="30" stroke="#333" marker-end="url(#a)"/>
+<line x1="410" y1="62" x2="480" y2="90" stroke="#333" marker-end="url(#a)"/>
+<rect x="240" y="140" width="170" height="50" rx="8" fill="#fff4e0" stroke="#d1904a"/><text x="325" y="162" text-anchor="middle">put / remove 写成功</text><text x="325" y="180" text-anchor="middle">就地改快照那一行 + rev</text>
+<line x1="325" y1="140" x2="325" y2="82" stroke="#333" stroke-dasharray="4" marker-end="url(#a)"/>
+<rect x="20" y="220" width="160" height="50" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/><text x="100" y="242" text-anchor="middle">agents / 选人闸门</text><text x="100" y="260" text-anchor="middle">withBridges, agentGate</text>
+<rect x="240" y="220" width="170" height="50" rx="8" fill="#fff4e0" stroke="#d1904a"/><text x="325" y="242" text-anchor="middle">failRows 按颁发人缓存</text><text x="325" y="260" text-anchor="middle">noteFail 写时失效</text>
+<rect x="480" y="225" width="250" height="40" rx="8" fill="#e6f6ea" stroke="#3a9a5a"/><text x="605" y="250" text-anchor="middle">ctx_fail 每个状态只读一次</text>
+<line x1="180" y1="245" x2="240" y2="245" stroke="#333" marker-end="url(#a)"/>
+<line x1="410" y1="245" x2="480" y2="245" stroke="#333" marker-end="url(#a)"/>
+</svg>
