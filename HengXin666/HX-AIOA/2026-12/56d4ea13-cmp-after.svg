@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" font-family="-apple-system,Segoe UI,Noto Sans SC,sans-serif" font-size="12">
+<rect width="760" height="310" fill="#fff"/>
+<text x="16" y="26" font-size="15" font-weight="600" fill="#111">每小时 DO 行读: 改前 13:49-14:10 vs 改后 14:24-14:42 UTC (线上实测)</text>
+<rect x="16" y="38" width="12" height="12" fill="#E5484D"/><text x="32" y="49" fill="#333">改前</text>
+<rect x="206" y="38" width="12" height="12" fill="#30A46C"/><text x="222" y="49" fill="#333">改后</text>
+<text x="142" y="88" text-anchor="end" fill="#111">合计</text>
+<rect x="150" y="70" width="460.0" height="12" fill="#E5484D"/><text x="616.0" y="81" fill="#333">855,367</text>
+<rect x="150" y="84" width="129.6" height="12" fill="#30A46C"/><text x="285.6" y="95" fill="#333">240,948</text>
+<text x="142" y="130" text-anchor="end" fill="#111">议题汇总</text>
+<rect x="150" y="112" width="37.7" height="12" fill="#E5484D"/><text x="193.7" y="123" fill="#333">70,021</text>
+<rect x="150" y="126" width="13.4" height="12" fill="#30A46C"/><text x="169.4" y="137" fill="#333">24,869</text>
+<text x="142" y="172" text-anchor="end" fill="#111">成员合并</text>
+<rect x="150" y="154" width="28.8" height="12" fill="#E5484D"/><text x="184.8" y="165" fill="#333">53,528</text>
+<rect x="150" y="168" width="1.2" height="12" fill="#30A46C"/><text x="157.2" y="179" fill="#333">2,156</text>
+<text x="142" y="214" text-anchor="end" fill="#111">群位置</text>
+<rect x="150" y="196" width="15.5" height="12" fill="#E5484D"/><text x="171.5" y="207" fill="#333">28,774</text>
+<rect x="150" y="210" width="1.0" height="12" fill="#30A46C"/><text x="157.0" y="221" fill="#333">1,259</text>
+<text x="142" y="256" text-anchor="end" fill="#111">群资料</text>
+<rect x="150" y="238" width="1.0" height="12" fill="#E5484D"/><text x="157.0" y="249" fill="#333">451</text>
+<rect x="150" y="252" width="1.0" height="12" fill="#30A46C"/><text x="157.0" y="263" fill="#333">10</text>
+<text x="16" y="300" fill="#666">单位: 行/小时, hxaioa ctx cf 两次快照相减折算。合计 855,367 → 240,948 (-72%)</text></svg>
