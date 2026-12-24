@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="403" viewBox="0 0 932 403" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, Source Han Sans SC, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3b8"/></marker></defs>
+<rect width="932" height="403" fill="#1e2230" rx="12"/>
+<text x="24" y="34" fill="#e6e8ef" font-size="18" font-weight="700">#1169 F · ctx ask/reply 等回复改推送 (本 PR 实测)</text>
+<text x="24" y="58" font-size="12" fill="#9aa3b8"><tspan fill="#e5737a">┅ 删/改掉</tspan>  <tspan fill="#5fcf95">━ 新增/改后</tspan>  <tspan fill="#7aa2f7">━ 保留</tspan></text>
+<text x="24" y="92" fill="#e5737a" font-size="15" font-weight="700">改前</text>
+<rect x="24" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="128" fill="#e6e8ef" font-size="13">ctx ask / reply / MCP gateway_ask: 发出后 GET /ctx/</text>
+<text x="36" y="146" fill="#e6e8ef" font-size="13">dispatch/{id} 3s 起翻倍封顶 30s 一直问</text>
+<line x1="239.0" y1="158" x2="239.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="170" width="430" height="32" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="192" fill="#e6e8ef" font-size="13">服务端对直连 ask 不推任何帧 (只有群里桥接回合有 ctx_op)</text>
+<line x1="239.0" y1="204" x2="239.0" y2="213" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="24" y="216" width="430" height="32" rx="8" fill="#262b3b" stroke="#e5737a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="36" y="238" fill="#e6e8ef" font-size="13">ops 表 ask/reply 标 COST_POLL</text>
+<text x="478" y="92" fill="#5fcf95" font-size="15" font-weight="700">改后</text>
+<rect x="478" y="106" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="128" fill="#e6e8ef" font-size="13">网关回调 deliver / 跟进落定时, 经新切点 ctx.stream.ask </text>
+<text x="490" y="146" fill="#e6e8ef" font-size="13">推 ctx_ask 帧, 只给发起这次 ask 的令牌</text>
+<line x1="693.0" y1="158" x2="693.0" y2="167" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="170" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="192" fill="#e6e8ef" font-size="13">CLI 挂一条 /ctx/stream (kind=ask_reply) 等帧, 帧到取</text>
+<text x="490" y="210" fill="#e6e8ef" font-size="13">1 次; WS 不通才 GET ?wait= 长轮询 (≤55s, 事件唤醒)</text>
+<line x1="693.0" y1="222" x2="693.0" y2="231" stroke="#9aa3b8" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="478" y="234" width="430" height="50" rx="8" fill="#262b3b" stroke="#5fcf95" stroke-width="1.6"/>
+<text x="490" y="256" fill="#e6e8ef" font-size="13">旧服务端 (hello 无 ask) 自动退回旧退避, 旧 CLI 连新服务端</text>
+<text x="490" y="274" fill="#e6e8ef" font-size="13">行为不变</text>
+<line x1="24" y1="304" x2="908" y2="304" stroke="#3a4157"/>
+<text x="24" y="328" fill="#e6e8ef" font-size="14" font-weight="700">量化指标 (改前 → 改后 · 怎么测)</text>
+<text x="24" y="347" fill="#9aa3b8" font-size="12.5">• CLI 等待类轮询 cliWaitOps 6 → 4, 剩下 4 项都是 WS 连不上时的长轮询回退; ops 表轮询 2 → 0</text>
+<text x="24" y="366" fill="#9aa3b8" font-size="12.5">• 一次 600s 的 ask: GET 约 24 次 → 2 次 (连上对账 1 + 帧到取 1); 回复延迟 ≤ 30s → 推送即到</text>
+<text x="24" y="385" fill="#9aa3b8" font-size="12.5">• 测: pnpm run patrol:arch --diff; server test/ctx-ask-push.test.ts 5/5; cli ctx-dispatch 14/14</text>
+</svg>
