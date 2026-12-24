@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="sans-serif" font-size="14">
+  <rect width="880" height="300" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect x="20" y="40" width="200" height="80" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="120" y="70" text-anchor="middle">hxoad workLog</text>
+  <text x="120" y="95" text-anchor="middle" font-size="12">30 天工作时段 (UTC+8 分日)</text>
+  <rect x="300" y="40" width="240" height="80" rx="8" fill="#fef7e0" stroke="#f9ab00"/>
+  <text x="420" y="65" text-anchor="middle">workDays</text>
+  <text x="420" y="88" text-anchor="middle" font-size="12">改前: 只有 days[0] 带 segs</text>
+  <text x="420" y="106" text-anchor="middle" font-size="12" fill="#188038">改后: days[0] 与 days[1] 都带 segs</text>
+  <rect x="620" y="40" width="240" height="80" rx="8" fill="#e6f4ea" stroke="#188038"/>
+  <text x="740" y="65" text-anchor="middle">/v1/overview (+stream)</text>
+  <text x="740" y="88" text-anchor="middle" font-size="12">Web BotChart / 安卓 BotChartKit</text>
+  <text x="740" y="106" text-anchor="middle" font-size="12">收 days[].segs 画进时间轴</text>
+  <line x1="220" y1="80" x2="298" y2="80" stroke="#555" marker-end="url(#a)"/>
+  <line x1="540" y1="80" x2="618" y2="80" stroke="#555" marker-end="url(#a)"/>
+  <text x="20" y="170" font-weight="bold">近 3h 视图, 现在 00:40 (北京时间)</text>
+  <rect x="20" y="185" width="840" height="30" fill="#f1f3f4" stroke="#bbb"/>
+  <line x1="440" y1="180" x2="440" y2="222" stroke="#d93025" stroke-dasharray="4 3"/>
+  <text x="440" y="240" text-anchor="middle" font-size="12" fill="#d93025">0 点</text>
+  <rect x="250" y="192" width="180" height="16" rx="3" fill="#1a73e8"/>
+  <text x="340" y="262" text-anchor="middle" font-size="12" fill="#188038">昨天 23:00–23:58 (改后画得出)</text>
+  <rect x="450" y="192" width="90" height="16" rx="3" fill="#1a73e8"/>
+  <line x1="580" y1="180" x2="580" y2="222" stroke="#f9ab00" stroke-width="2"/>
+  <text x="580" y="240" text-anchor="middle" font-size="12">现在</text>
+  <text x="20" y="290" font-size="12" fill="#555">安卓放大后: 刻度标签只画在可见窗口里, 并夹在两边以内, 不再被截半</text>
+</svg>
