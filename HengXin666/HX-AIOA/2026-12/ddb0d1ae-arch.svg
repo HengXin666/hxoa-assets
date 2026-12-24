@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" font-family="sans-serif" font-size="14">
+<rect width="900" height="460" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker>
+<marker id="r" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c62828"/></marker></defs>
+<text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold">hxaioa direct: CLI 直连 BotArk, 直连路径 CF 请求为零</text>
+<rect x="40" y="70" width="220" height="150" rx="10" fill="#e3f2fd" stroke="#1565c0"/>
+<text x="150" y="95" text-anchor="middle" font-weight="bold">hxaioa CLI (direct)</text>
+<text x="150" y="120" text-anchor="middle">direct send / listen</text>
+<text x="150" y="142" text-anchor="middle">direct pool / quota</text>
+<text x="150" y="164" text-anchor="middle">direct login / cache</text>
+<text x="150" y="196" text-anchor="middle" font-size="12">选人默认排除「本地锁定」</text>
+<rect x="40" y="280" width="220" height="140" rx="10" fill="#fff8e1" stroke="#f9a825"/>
+<text x="150" y="305" text-anchor="middle" font-weight="bold">本地 ~/.hxaioa (600)</text>
+<text x="150" y="330" text-anchor="middle">direct.json: base + 管理密钥</text>
+<text x="150" y="352" text-anchor="middle">direct-cache.json:</text>
+<text x="150" y="372" text-anchor="middle">工作区 10 分钟, 额度 5 分钟</text>
+<text x="150" y="394" text-anchor="middle" font-size="12">命中时不发任何请求</text>
+<rect x="620" y="70" width="240" height="190" rx="10" fill="#e8f5e9" stroke="#2e7d32"/>
+<text x="740" y="95" text-anchor="middle" font-weight="bold">BotArk 网关 (VPS)</text>
+<text x="740" y="120" text-anchor="middle" font-size="12">REST v1, Bearer 管理密钥</text>
+<text x="740" y="145" text-anchor="middle" font-size="12">GET /api/v1/workspace</text>
+<text x="740" y="165" text-anchor="middle" font-size="12">GET /api/v1/accounts/:id/quota</text>
+<text x="740" y="185" text-anchor="middle" font-size="12">GET|POST .../projects(/:pid/messages)</text>
+<text x="740" y="205" text-anchor="middle" font-size="12">GET /api/v1/events (SSE)</text>
+<text x="740" y="228" text-anchor="middle" font-size="12">message_delta done:true 去重</text>
+<rect x="620" y="310" width="240" height="110" rx="10" fill="#fce4ec" stroke="#c62828"/>
+<text x="740" y="335" text-anchor="middle" font-weight="bold">CF (Worker + Hub DO)</text>
+<text x="740" y="360" text-anchor="middle" font-size="12">旧 ctx agents/dispatch/pool/</text>
+<text x="740" y="380" text-anchor="middle" font-size="12">swap/watch/listen 照旧走这里</text>
+<text x="740" y="402" text-anchor="middle" font-size="12">direct 命令: 0 个请求</text>
+<line x1="260" y1="130" x2="618" y2="130" stroke="#2e7d32" stroke-width="3" marker-end="url(#a)"/>
+<text x="440" y="120" text-anchor="middle" fill="#2e7d32">缓存失效 / 发送 / 听事件: 直连</text>
+<line x1="618" y1="175" x2="262" y2="175" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="440" y="195" text-anchor="middle" fill="#2e7d32">回复 / 终局事件 (SSE)</text>
+<line x1="150" y1="220" x2="150" y2="278" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="180" y1="278" x2="180" y2="222" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="275" y="255" font-size="12">读缓存 / 写回</text>
+<line x1="262" y1="370" x2="618" y2="370" stroke="#c62828" stroke-width="2" stroke-dasharray="3 5" marker-end="url(#r)"/>
+<text x="440" y="358" text-anchor="middle" fill="#c62828">direct 不经过: 没有密钥时报错给配置指引, 不回退打 CF</text>
+</svg>
