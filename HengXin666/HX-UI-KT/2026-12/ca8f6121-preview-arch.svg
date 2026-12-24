@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="Inter, 'Noto Sans SC', sans-serif">
+  <rect width="880" height="420" fill="#0B0B0D"/>
+  <text x="32" y="44" fill="#F4F4F5" font-size="20" font-weight="600">HX-UI-KT 安卓预览端: 一份页面, 两个出口</text>
+  <text x="32" y="68" fill="#A1A1AA" font-size="13">页面只用库里的件拼; 手机上装 APK 体验, 桌面按手机尺寸画同一份页面出截图</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6E6E76"/></marker>
+  </defs>
+  <!-- library -->
+  <rect x="32" y="170" width="190" height="96" rx="16" fill="#141417" stroke="#26262B"/>
+  <text x="52" y="202" fill="#F4F4F5" font-size="15" font-weight="600">:hx-ui-kt</text>
+  <text x="52" y="226" fill="#A1A1AA" font-size="12">令牌 · HxMotion · 组件</text>
+  <text x="52" y="246" fill="#6E6E76" font-size="12">公开 API 不动</text>
+  <!-- preview-ui -->
+  <rect x="290" y="120" width="250" height="196" rx="16" fill="#141417" stroke="#8B8DF9"/>
+  <text x="310" y="152" fill="#F4F4F5" font-size="15" font-weight="600">:preview-ui  (KMP)</text>
+  <text x="310" y="174" fill="#A1A1AA" font-size="12">PreviewState 导航栈 + KitPages 转场</text>
+  <rect x="310" y="188" width="100" height="30" rx="10" fill="#232328"/><text x="322" y="208" fill="#F4F4F5" font-size="12">首页 · 外观</text>
+  <rect x="420" y="188" width="100" height="30" rx="10" fill="#232328"/><text x="432" y="208" fill="#F4F4F5" font-size="12">组件 8 类</text>
+  <rect x="310" y="226" width="100" height="30" rx="10" fill="#232328"/><text x="322" y="246" fill="#F4F4F5" font-size="12">令牌 4 页</text>
+  <rect x="420" y="226" width="100" height="30" rx="10" fill="#232328"/><text x="432" y="246" fill="#F4F4F5" font-size="12">动效 6 档</text>
+  <text x="310" y="290" fill="#6E6E76" font-size="12">Ink / Indigo / HX-UI 暗 / 亮 · 减弱动效</text>
+  <!-- outputs -->
+  <rect x="610" y="104" width="238" height="96" rx="16" fill="#141417" stroke="#26262B"/>
+  <text x="630" y="136" fill="#F4F4F5" font-size="15" font-weight="600">:preview  (安卓壳)</text>
+  <text x="630" y="160" fill="#A1A1AA" font-size="12">MainActivity · 系统返回 · 沉浸</text>
+  <text x="630" y="182" fill="#42C070" font-size="12">→ preview-release.apk</text>
+  <rect x="610" y="236" width="238" height="96" rx="16" fill="#141417" stroke="#26262B"/>
+  <text x="630" y="268" fill="#F4F4F5" font-size="15" font-weight="600">:gallery:previewShots</text>
+  <text x="630" y="292" fill="#A1A1AA" font-size="12">桌面渲染 412×915dp</text>
+  <text x="630" y="314" fill="#42C070" font-size="12">→ 15 张页面截图</text>
+  <path d="M222,218 L284,218" stroke="#6E6E76" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M540,190 L604,160" stroke="#6E6E76" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M540,250 L604,280" stroke="#6E6E76" stroke-width="2" marker-end="url(#a)"/>
+  <text x="32" y="380" fill="#A1A1AA" font-size="12">构建与截图都在执行者自己的容器 (aarch64, aapt2 经 qemu) 跑; CI 同样产出 apk 与截图产物</text>
+</svg>
