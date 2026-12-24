@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="sans-serif" font-size="13">
+<rect width="980" height="560" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">board / 没接成 派生状态: 改前 vs 改后 (每次读的行数)</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g>
+<rect x="20" y="50" width="200" height="44" rx="6" fill="#eef3ff" stroke="#4a6fd1"/><text x="120" y="70" text-anchor="middle">GET /ctx/board (巡检)</text><text x="120" y="86" text-anchor="middle" fill="#555">回合落定 turnSettled</text>
+<rect x="270" y="50" width="200" height="44" rx="6" fill="#fff" stroke="#888"/><text x="370" y="70" text-anchor="middle">boardReconcile / boardFollow</text><text x="370" y="86" text-anchor="middle" fill="#555">+ board 列表 / upsert</text>
+<rect x="520" y="50" width="200" height="44" rx="6" fill="#fff" stroke="#888"/><text x="620" y="70" text-anchor="middle">TodoStore.list</text><text x="620" y="86" text-anchor="middle" fill="#555">(hengxin666.todo 插件)</text>
+<rect x="770" y="50" width="190" height="44" rx="6" fill="#fff" stroke="#888"/><text x="865" y="70" text-anchor="middle">PDataStore.withPrefix</text><text x="865" y="86" text-anchor="middle" fill="#555">插件数据后端 pdata</text>
+<line x1="220" y1="72" x2="268" y2="72" stroke="#555" marker-end="url(#a)"/><line x1="470" y1="72" x2="518" y2="72" stroke="#555" marker-end="url(#a)"/><line x1="720" y1="72" x2="768" y2="72" stroke="#555" marker-end="url(#a)"/>
+</g>
+<rect x="20" y="120" width="455" height="150" rx="8" fill="#fff4f4" stroke="#d14a4a"/>
+<text x="36" y="144" font-weight="bold" fill="#b33">改前</text>
+<text x="36" y="168">每次 withPrefix 都按主键范围读整组行 (每群上限 500)</text>
+<text x="36" y="190">GET /ctx/board: 对账 1 遍 + 列表 1 遍 = 2N 行</text>
+<text x="36" y="212">回合落定: boardFollow 1 遍 + boardReconcile 1 遍 = 2N 行</text>
+<text x="36" y="234">状态没变也重读; 计数口径: 扫过的行都算读</text>
+<text x="36" y="256" fill="#555">N = 看板组行数 (估, 100 到 500)</text>
+<rect x="505" y="120" width="455" height="150" rx="8" fill="#f1fbf1" stroke="#3f9d4a"/>
+<text x="521" y="144" font-weight="bold" fill="#2a7a34">改后</text>
+<text x="521" y="168">内存里按 (账号, 插件, 集合, 前缀) 记一份整组行</text>
+<text x="521" y="190">读前只查一次 MAX(rev) 走 pdata_coll_rev: 1 行</text>
+<text x="521" y="212">rev 相同直接用内存; 本实例的写把变化行就地换进去</text>
+<text x="521" y="234">rev 不同 (回滚, 别处写, 清除) 才重扫整组</text>
+<text x="521" y="256" fill="#555">同一状态重复读: 2N 行 → 2 行</text>
+<rect x="20" y="295" width="940" height="110" rx="8" fill="#fffbe8" stroke="#c9a227"/>
+<text x="36" y="319" font-weight="bold" fill="#8a6d00">同一招用在没接成表 ctx_fail (ctx 核心, 一人一类一行)</text>
+<text x="36" y="343">改前: agents 接口每个网关 withBridges → refusedOf → failRows 整份读 + JSON 解析; agentGate 每次选人再读一遍</text>
+<text x="36" y="365">改后: 每个存储按颁发人缓存解析好的行, noteFail 写入 / 存量复核删除时作废; 重复读 0 行</text>
+<text x="36" y="387" fill="#555">写入路径不变 (一次失败仍写 1 行), 落库内容与主人勾选清除的语义都不变</text>
+<rect x="20" y="430" width="940" height="110" rx="8" fill="#f4f4f4" stroke="#999"/>
+<text x="36" y="454" font-weight="bold">归位路径 (本 issue 只写清, 不搬)</text>
+<text x="36" y="478">board 数据属 hengxin666.todo 插件 → 随 todo 迁插件自己后端 / VPS (排在 github 趋势与 hxoa 审计之后)</text>
+<text x="36" y="500">人员池 / 额度属 cloud-agent 插件 + VPS 网关: VPS 记忆, CF 只合并桥接状态 (已有内存缓存, 不重复)</text>
+<text x="36" y="522">回执统计 / 调度统计: 读时现算的派生量 → 下一步按落定版本号缓存或迁 VPS 聚合; 弹窗改走插槽注册点</text>
+</svg>
