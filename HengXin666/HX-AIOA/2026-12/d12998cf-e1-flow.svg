@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" font-family="sans-serif" font-size="14">
+<rect width="920" height="400" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">#1168 E1: 最小版 run() → aop.run</text>
+<text x="20" y="62" font-weight="bold" fill="#b33">改前</text>
+<rect x="20" y="75" width="190" height="50" rx="6" fill="#fde2e2" stroke="#b33"/><text x="32" y="105">94 个服务端切点调用</text>
+<rect x="250" y="75" width="250" height="50" rx="6" fill="#fde2e2" stroke="#b33"/><text x="262" y="97">run(): 任一账号启用就进链</text><text x="262" y="116">按插件 id 排, 无 subject/reach</text>
+<rect x="540" y="75" width="170" height="50" rx="6" fill="#eee" stroke="#666"/><text x="552" y="105">core: 默认实现</text>
+<text x="730" y="97" fill="#b33">契约 38/95 (40%)</text><text x="730" y="116" fill="#b33">aop.run 调用 0</text>
+<line x1="210" y1="100" x2="250" y2="100" stroke="#333" marker-end="url(#a)"/><line x1="500" y1="100" x2="540" y2="100" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="175" font-weight="bold" fill="#272">改后</text>
+<rect x="20" y="190" width="190" height="60" rx="6" fill="#e2f5e2" stroke="#272"/><text x="32" y="215">aop.run(core, 切点,</text><text x="32" y="235">入参, core)</text>
+<rect x="250" y="190" width="250" height="160" rx="6" fill="#e2f5e2" stroke="#272"/>
+<text x="262" y="212">组链: 主体账号 (subjectAt)</text><text x="262" y="232">+ reach: 群主 / 部署主人</text><text x="262" y="252">mode: observe/modify/around/replace</text><text x="262" y="272">claim 守短路边界</text><text x="262" y="292">writes 合并: ctx 还原, scalar/list</text><text x="262" y="312">按声明收, trail 追加</text><text x="262" y="332">next 至多一次, 出错隔离降级</text>
+<rect x="540" y="190" width="170" height="60" rx="6" fill="#eee" stroke="#666"/><text x="552" y="225">core: 默认实现</text>
+<text x="730" y="212" fill="#272">契约 95/95 (100%)</text><text x="730" y="232" fill="#272">aop.run 调用 95</text><text x="730" y="252" fill="#272">外部行为不变</text>
+<line x1="210" y1="220" x2="250" y2="220" stroke="#333" marker-end="url(#a)"/><line x1="500" y1="220" x2="540" y2="220" stroke="#333" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
