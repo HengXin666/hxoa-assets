@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" font-family="sans-serif" font-size="11">
+<rect width="600" height="420" fill="#fff"/>
+<text x="150" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#b42318">改前</text>
+<text x="450" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#067647">改后</text>
+<line x1="300" y1="10" x2="300" y2="410" stroke="#ddd"/>
+<g fill="#fef3f2" stroke="#b42318">
+<rect x="10" y="40" width="280" height="150" rx="6"/>
+<rect x="10" y="210" width="280" height="190" rx="6"/>
+</g>
+<text x="18" y="60" font-weight="bold">加列: 19 个文件各写一份</text>
+<text x="18" y="82">feed / chat / rooms / ctx / hxoa / cloud-agent…</text>
+<text x="18" y="102">pragma_table_info(...) .some(name==x)</text>
+<text x="18" y="120">  → ALTER TABLE ... ADD COLUMN</text>
+<text x="18" y="142">ev / mail / file 用 PRAGMA table_info:</text>
+<text x="18" y="160">  SchemaVer 不缓存, 每次唤醒读 30 行</text>
+<text x="18" y="180" fill="#b42318">尺子 pragmaTableInfo = 23</text>
+<text x="18" y="230" font-weight="bold">Hub 启动: 5 段串行, 4 个标记各查</text>
+<text x="18" y="254">migrateGroupIds → 查 grp_ids_v1</text>
+<text x="18" y="274">migrateProjects → 查 notify_v1, projects_v1</text>
+<text x="18" y="294">  (都做完也每次读设置删 chatFolders)</text>
+<text x="18" y="314">grantRead → 查 feed_read_v1</text>
+<text x="18" y="334">prompts.load</text>
+<text x="18" y="354">adoptSettingsAvatar → 每次读母号</text>
+<text x="18" y="384" fill="#b42318">都做完时: 4 条标记读 + 读设置 + 读母号</text>
+<g fill="#ecfdf3" stroke="#067647">
+<rect x="310" y="40" width="280" height="150" rx="6"/>
+<rect x="310" y="210" width="280" height="190" rx="6"/>
+</g>
+<text x="318" y="60" font-weight="bold">加列: schema.ts 一处</text>
+<text x="318" y="82">ensureColumns(sql, 表, [[列, 类型]])</text>
+<text x="318" y="102">hasTable / columnsOf</text>
+<text x="318" y="120">返回补上的列 → 调用方按它回填</text>
+<text x="318" y="142">一种 pragma_table_info(?) 语句</text>
+<text x="318" y="160">  经 SchemaVer 缓存: 唤醒读 0 行</text>
+<text x="318" y="180" fill="#067647">尺子 pragmaTableInfo 23 → 2</text>
+<text x="318" y="230" font-weight="bold">MIGRATIONS 账本 (startup-migrations.ts)</text>
+<text x="318" y="254">[grp_ids_v1] 群 id</text>
+<text x="318" y="274">[notify_v1, projects_v1] 项目</text>
+<text x="318" y="294">[feed_read_v1] 读反馈权限</text>
+<text x="318" y="314">[avatar_v1] 主人头像</text>
+<text x="318" y="334">runMigrations: 一条 IN (...) 读全部标记</text>
+<text x="318" y="354">没做完不写标记, 下次唤醒再跑</text>
+<text x="318" y="384" fill="#067647">都做完时: 1 条读, 一段不跑</text>
+</svg>
