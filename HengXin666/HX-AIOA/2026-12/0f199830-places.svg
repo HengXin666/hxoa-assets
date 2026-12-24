@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" font-family="Noto Sans CJK SC, sans-serif" font-size="15">
+<rect width="900" height="470" fill="#fff"/>
+<text x="20" y="32" font-size="19" font-weight="bold">同一个接入 Agent (ctx:令牌) 在安卓上的四处头像</text>
+<text x="230" y="68" font-weight="bold" fill="#b42318">改前</text><text x="640" y="68" font-weight="bold" fill="#067647">改后</text>
+<g id="rows">
+<text x="20" y="112">① 消息气泡</text><text x="20" y="182">② 工作中胶囊</text><text x="20" y="252">③ 正在输入 (•••)</text><text x="20" y="322">④ 点头像的资料卡</text>
+</g>
+<g fill="#7a5af8"><circle cx="250" cy="106" r="20"/><circle cx="250" cy="176" r="20"/></g>
+<text x="280" y="111">二次元头像 (服务端 AgentFace)</text><text x="280" y="181">二次元头像 (同一张)</text>
+<g fill="#98a2b3"><circle cx="250" cy="246" r="20"/><circle cx="250" cy="316" r="20"/></g>
+<text x="280" y="251" fill="#b42318">中性人形 (按"人"画)</text><text x="280" y="321" fill="#b42318">中性人形 + "还没登记, 只能看"</text>
+<g fill="#7a5af8"><circle cx="640" cy="106" r="20"/><circle cx="640" cy="176" r="20"/><circle cx="640" cy="246" r="20"/><circle cx="640" cy="316" r="20"/></g>
+<text x="670" y="111">同一张</text><text x="670" y="181">同一张</text><text x="670" y="251">同一张</text><text x="670" y="321">同一张 + 名字 / 头像 / 信息</text>
+<line x1="20" y1="350" x2="880" y2="350" stroke="#d0d5dd"/>
+<text x="20" y="380" font-weight="bold">根因 (待复现确认)</text>
+<text x="20" y="406">③ 正在输入的 Who 只在 agentSids 里才算 Agent, ctx: 来源不在里面, 落成 Person → SourceFace 画人形</text>
+<text x="20" y="430">④ SenderEditSheet 只查 senders 登记表 (系统来源 / 定时巡群), 不认 ctx: 接入 Agent → 人形 + 还没登记</text>
+<text x="20" y="454">改法: 所有处取同一个 AgentFace (owners / ctx 成员); 资料卡对 ctx: 走接入 Agent 的改名换头像, 名字与头像一个入口</text>
+</svg>
