@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14">
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#111">#1194 H7 死接口与孪生路由对账 (main 6a819c68)</text>
+<text x="24" y="58" fill="#555">routes.dead 32 → 30: 尺子误判的 2 条归位; 剩下 30 条逐条有去处, 不靠删凑数</text>
+<rect x="24" y="80" width="200" height="300" rx="10" fill="#fef3f2" stroke="#f04438"/>
+<text x="124" y="110" text-anchor="middle" font-weight="600" fill="#b42318">改前 dead 32</text>
+<text x="124" y="140" text-anchor="middle" fill="#555">#1232 计量名单 29</text>
+<text x="124" y="166" text-anchor="middle" fill="#555">e2e-rooms 误判 2</text>
+<text x="124" y="192" text-anchor="middle" fill="#555">github/heatmap 新增 1</text>
+<line x1="224" y1="166" x2="300" y2="110" stroke="#12b76a" stroke-width="2"/>
+<line x1="224" y1="140" x2="300" y2="210" stroke="#98a2b3" stroke-width="2"/>
+<line x1="224" y1="192" x2="300" y2="300" stroke="#f79009" stroke-width="2"/>
+<rect x="300" y="84" width="300" height="56" rx="8" fill="#ecfdf3" stroke="#12b76a"/>
+<text x="450" y="107" text-anchor="middle" fill="#027a48">尺子修好: ${room()}/messages 认得出</text>
+<text x="450" y="127" text-anchor="middle" fill="#555">2 条归到 e2eOnly (#1195 刚上线)</text>
+<rect x="300" y="170" width="300" height="80" rx="8" fill="#f9fafb" stroke="#98a2b3"/>
+<text x="450" y="194" text-anchor="middle" fill="#111">等 12-30 计量满 7 天 (#1232)</text>
+<text x="450" y="214" text-anchor="middle" fill="#555">29 条按计量删或进白名单</text>
+<text x="450" y="234" text-anchor="middle" fill="#555">含 msg-pins 群侧 3 条 (别人在收)</text>
+<rect x="300" y="272" width="300" height="56" rx="8" fill="#fffaeb" stroke="#f79009"/>
+<text x="450" y="295" text-anchor="middle" fill="#b54708">github/heatmap: 仓里只剩 Web mock 引用</text>
+<text x="450" y="315" text-anchor="middle" fill="#555">补进 #1232, 同一天按计量定</text>
+<rect x="650" y="80" width="286" height="300" rx="10" fill="#eef4ff" stroke="#3b82f6"/>
+<text x="793" y="110" text-anchor="middle" font-weight="600" fill="#111">twins 4</text>
+<text x="793" y="146" text-anchor="middle" fill="#555">msg-pins 3 对: 别人在收, 不碰</text>
+<text x="793" y="176" text-anchor="middle" fill="#555">messages 1 对: 两边契约不同</text>
+<text x="793" y="198" text-anchor="middle" fill="#555">(群侧 since/slim/备忘,</text>
+<text x="793" y="220" text-anchor="middle" fill="#555">ctx 侧 anchor/范围/text)</text>
+<text x="793" y="246" text-anchor="middle" fill="#555">合并就得改接口形状, 不合</text>
+<text x="24" y="406" fill="#555">ctx/topic-anchor 是议题孪生合并后的 ctx 半边, 也在 #1232 名单里, 12-30 一起定。</text>
+</svg>
