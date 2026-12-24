@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="300" viewBox="0 0 620 300" font-family="sans-serif" font-size="12">
+<rect width="620" height="300" fill="#fff"/>
+<text x="310" y="24" text-anchor="middle" font-size="15" font-weight="bold">#1188 存储写法与缓存清理: 改前 → 改后</text>
+<text x="20" y="52" font-weight="bold" fill="#b42318">改前</text><text x="330" y="52" font-weight="bold" fill="#067647">改后</text>
+<rect x="20" y="62" width="280" height="56" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="82">INSERT OR REPLACE × 37 (先删后插)</text><text x="30" y="102">改已有行: 写 2 行, 带二级索引 3 行</text>
+<rect x="330" y="62" width="270" height="56" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="82">ON CONFLICT (主键) DO UPDATE × 37</text><text x="340" y="102">改已有行: 写 1 行, 带二级索引 2 行</text>
+<rect x="20" y="130" width="280" height="56" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="150">bgm 每次搜索 2 遍 k LIKE 'p%' 全表扫</text><text x="30" y="170">3,000 行缓存: 一次搜索读 6,000 行</text>
+<rect x="330" y="130" width="270" height="56" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="150">主键区间 [p, p+1), 每小时最多一次</text><text x="340" y="170">搜索读 0 行; 清理一次读 401 行</text>
+<rect x="20" y="198" width="280" height="56" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="218">详情缓存只进不出; 无行数门禁</text><text x="30" y="238">超 500 行文件 11 个, 可继续变长</text>
+<rect x="330" y="198" width="270" height="56" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="218">详情 30 天未刷新即清</text><text x="340" y="238">check-lines 棘轮: 11 个只许变短</text>
+<text x="310" y="284" text-anchor="middle" fill="#555">miniflare (workerd SQLite) 游标 rowsRead / rowsWritten 实测; 接口与表结构不变</text>
+</svg>
