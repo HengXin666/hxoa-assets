@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="1120" height="760" fill="#ffffff"/>
+  <text x="560" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">#1158 派活挑人: 现状 vs 方案</text>
+
+  <!-- 左: 现状 -->
+  <rect x="20" y="52" width="520" height="690" rx="10" fill="#fff6f4" stroke="#e0b4aa"/>
+  <text x="280" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#a33">现状</text>
+  <g fill="#fff" stroke="#999">
+    <rect x="60" y="100" width="440" height="58" rx="6"/>
+    <rect x="60" y="188" width="440" height="58" rx="6"/>
+    <rect x="60" y="276" width="440" height="58" rx="6"/>
+    <rect x="60" y="364" width="440" height="58" rx="6"/>
+    <rect x="60" y="452" width="440" height="58" rx="6" fill="#fde2dc" stroke="#d66"/>
+    <rect x="60" y="540" width="440" height="72" rx="6"/>
+    <rect x="60" y="642" width="440" height="72" rx="6" fill="#fde2dc" stroke="#d66"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="280" y="124">调度方 (AI) 自己读 ctx agents [--quota] 列表</text>
+    <text x="280" y="145" font-size="12" fill="#666">ctx-dispatch.mjs agents / dispatch.ts agentsCore</text>
+    <text x="280" y="212">凭名字/职位挑一个, 对不上就挑别的 (常是 未使用 里的)</text>
+    <text x="280" y="233" font-size="12" fill="#666">pickAgent 只按名字或 id 找; 没有 "先用已接入" 的排序</text>
+    <text x="280" y="300">"在线 · 待命" 只看连通, 不看额度</text>
+    <text x="280" y="321" font-size="12" fill="#666">gateway-online.ts ctxOnlineOf; 额度用完的照样留在 AIOA使用中</text>
+    <text x="280" y="388">dispatch-bridge: 移组改名 → 发接入说明</text>
+    <text x="280" y="409" font-size="12" fill="#666">bridgeCore → placeCore → issueAs → deliver</text>
+    <text x="280" y="476">上游 402 → service.ts 记成 502 "云端接口返回 402"</text>
+    <text x="280" y="497" font-size="12" fill="#666">PASS 不含 402; deliver 再包一层 502</text>
+    <text x="280" y="564">CLI 按 502 原样重试同一个一次</text>
+    <text x="280" y="585" font-size="12" fill="#666">failCause → "502"; failCore 先 retry</text>
+    <text x="280" y="602" font-size="12" fill="#666">再换: 只限同组 + quotaLeft 读得出</text>
+    <text x="280" y="666">没人记 "它额度用完", 下次还会挑中它</text>
+    <text x="280" y="687" font-size="12" fill="#666">额度只在内存缓存 30 秒 (cachedQuota) / 10 分钟 (lastLeft)</text>
+    <text x="280" y="704" font-size="12" fill="#666">同组没候选 → 派活卡住</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="280" y1="158" x2="280" y2="186"/><line x1="280" y1="246" x2="280" y2="274"/><line x1="280" y1="334" x2="280" y2="362"/>
+    <line x1="280" y1="422" x2="280" y2="450"/><line x1="280" y1="510" x2="280" y2="538"/><line x1="280" y1="612" x2="280" y2="640"/>
+  </g>
+
+  <!-- 右: 方案 -->
+  <rect x="580" y="52" width="520" height="690" rx="10" fill="#f2faf3" stroke="#a9d3ae"/>
+  <text x="840" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#276b2f">方案</text>
+  <g fill="#fff" stroke="#999">
+    <rect x="620" y="100" width="440" height="58" rx="6"/>
+    <rect x="620" y="188" width="440" height="72" rx="6" fill="#e1f3e3" stroke="#5a5"/>
+    <rect x="620" y="290" width="440" height="58" rx="6"/>
+    <rect x="620" y="378" width="440" height="58" rx="6"/>
+    <rect x="620" y="466" width="440" height="72" rx="6" fill="#e1f3e3" stroke="#5a5"/>
+    <rect x="620" y="568" width="440" height="58" rx="6"/>
+    <rect x="620" y="656" width="440" height="58" rx="6" fill="#e1f3e3" stroke="#5a5"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="840" y="124">ctx agents --pick / ctx dispatch auto</text>
+    <text x="840" y="145" font-size="12" fill="#666">服务端一次列表 + 一次 /quota, 不新增轮询</text>
+    <text x="840" y="212">切点 ctx.dispatch.pick 排序 (名字/职位不参与)</text>
+    <text x="840" y="233" font-size="12" fill="#666">1 已接入·空闲·有额度 → 2 已接入·额度未知</text>
+    <text x="840" y="250" font-size="12" fill="#666">→ 3 未使用·有额度 → 4 未使用·未知; 忙/额度用完不进</text>
+    <text x="840" y="314">取第一个, --name 照旧改名 (复用不新接)</text>
+    <text x="840" y="335" font-size="12" fill="#666">bridgeCore 不变</text>
+    <text x="840" y="402">上游 402 原样透传 (状态码 402)</text>
+    <text x="840" y="423" font-size="12" fill="#666">service.ts PASS 加 402; deliver 保留原状态码</text>
+    <text x="840" y="490">记 "额度用完" (恢复时刻 / 默认 1 小时)</text>
+    <text x="840" y="511" font-size="12" fill="#666">切点 ctx.dispatch.recycle: 移到 未使用/平台/额度用完</text>
+    <text x="840" y="528" font-size="12" fill="#666">列表/右栏标 "额度用完, HH:MM 恢复"</text>
+    <text x="840" y="592">CLI 402/429 归 "无额度", 不原样重试</text>
+    <text x="840" y="613" font-size="12" fill="#666">failCause 认 402; 立刻换 pick 排序的下一个</text>
+    <text x="840" y="680">前后对比: 接入数 / 空闲有额度数 / 复用率</text>
+    <text x="840" y="701" font-size="12" fill="#666">stats 字段 + 可复跑的模拟脚本出图</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="840" y1="158" x2="840" y2="186"/><line x1="840" y1="260" x2="840" y2="288"/><line x1="840" y1="348" x2="840" y2="376"/>
+    <line x1="840" y1="436" x2="840" y2="464"/><line x1="840" y1="538" x2="840" y2="566"/><line x1="840" y1="626" x2="840" y2="654"/>
+  </g>
+</svg>
