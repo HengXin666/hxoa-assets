@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="270" viewBox="0 0 620 270" font-family="sans-serif" font-size="12">
+<rect width="620" height="270" fill="#fff"/>
+<text x="310" y="24" text-anchor="middle" font-size="15" font-weight="bold">#1190 webhook 健康时跳过定时同步: 改前 → 改后</text>
+<text x="20" y="52" font-weight="bold" fill="#b42318">改前</text><text x="330" y="52" font-weight="bold" fill="#067647">改后</text>
+<rect x="20" y="62" width="280" height="76" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="82">cron 每 30 分钟: 每个关注仓库 REST 同步</text><text x="30" y="102">(仓库, PR, issue, CI 共 4 个子请求)</text><text x="30" y="122">webhook 已推过来也照拉: 48 轮/天</text>
+<rect x="330" y="62" width="270" height="76" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="82">仓库近 2 小时收到过 webhook → 本轮跳过</text><text x="340" y="102">离上次全量满 8 小时 → 照样全量对账</text><text x="340" y="122">webhook 健康时: 3 轮/天</text>
+<rect x="20" y="150" width="280" height="56" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="170">gh 关联待办的 issue 对账: 每轮全部</text><text x="30" y="190">12-23 仓库同步计量: 读 18,681 写 394</text>
+<rect x="330" y="150" width="270" height="56" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="340" y="170">同一规则, 只对账没被 webhook 覆盖的仓库</text><text x="340" y="190">按 3/48 折算: 读约 1,170 写约 25</text>
+<text x="310" y="236" text-anchor="middle" fill="#555">复用现有 cron, 不加定时器; 时间戳一条 KV, 每仓库每 30 分钟最多写一次; 动态与走势照旧每轮</text>
+</svg>
