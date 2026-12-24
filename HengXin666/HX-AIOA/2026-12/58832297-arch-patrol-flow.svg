@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+<rect width="1200" height="360" fill="#0f172a"/>
+<text x="40" y="52" fill="#f8fafc" font-size="30" font-family="sans-serif">周期性架构巡检</text>
+<g font-family="sans-serif" font-size="20" fill="#e2e8f0" text-anchor="middle">
+<rect x="40" y="110" width="200" height="120" rx="16" fill="#1e3a5f"/><text x="140" y="160">五项巡检</text><text x="140" y="192" font-size="16">接口 / 冗余 / 性能</text><text x="140" y="214" font-size="16">插件 / 量化</text>
+<rect x="300" y="110" width="200" height="120" rx="16" fill="#14532d"/><text x="400" y="160">先规划</text><text x="400" y="192" font-size="16">前后 diff SVG</text><text x="400" y="214" font-size="16">量化指标</text>
+<rect x="560" y="110" width="200" height="120" rx="16" fill="#713f12"/><text x="660" y="160">拆成独立部分</text><text x="660" y="192" font-size="16">一人一份</text><text x="660" y="214" font-size="16">并行实现</text>
+<rect x="820" y="110" width="200" height="120" rx="16" fill="#581c87"/><text x="920" y="160">合入部署</text><text x="920" y="192" font-size="16">门禁绿</text><text x="920" y="214" font-size="16">实测复核</text>
+</g>
+<g stroke="#94a3b8" stroke-width="4" fill="#94a3b8">
+<path d="M240 170 H292"/><polygon points="292,160 312,170 292,180"/>
+<path d="M500 170 H552"/><polygon points="552,160 572,170 552,180"/>
+<path d="M760 170 H812"/><polygon points="812,160 832,170 812,180"/>
+</g>
+<text x="40" y="300" fill="#cbd5e1" font-size="19" font-family="sans-serif">没事做就反复巡检; 有变更先规划, 不直接乱改; 非轮询优先, 省 CF 额度</text>
+</svg>
