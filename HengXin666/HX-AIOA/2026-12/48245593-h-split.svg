@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="434" viewBox="0 0 640 434" font-family="sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="320" y="26" text-anchor="middle" font-size="15" font-weight="bold">#1171 (#1144 H) 拆分: 子单与依赖</text>
+<rect x="20" y="36" width="120" height="332" rx="6" fill="#f2f4f7" stroke="#667085"/><text x="80" y="222.0" text-anchor="middle" font-weight="bold">#1171 H</text>
+<line x1="140" y1="60" x2="170" y2="60" stroke="#667085"/>
+<rect x="170" y="46" width="310" height="28" rx="5" fill="#fff" stroke="#067647"/><text x="180" y="64"><tspan font-weight="bold">H1</tspan> 存储写法与缓存清理, 500 行门禁</text>
+<rect x="490" y="46" width="130" height="28" rx="5" fill="#067647" opacity="0.12"/><text x="555" y="64" text-anchor="middle" fill="#067647">本批做</text>
+<line x1="140" y1="96" x2="170" y2="96" stroke="#667085"/>
+<rect x="170" y="82" width="310" height="28" rx="5" fill="#fff" stroke="#175cd3"/><text x="180" y="100"><tspan font-weight="bold">H2</tspan> metro 推送化, everySec 需预算</text>
+<rect x="490" y="82" width="130" height="28" rx="5" fill="#175cd3" opacity="0.12"/><text x="555" y="100" text-anchor="middle" fill="#175cd3">可独立</text>
+<line x1="140" y1="132" x2="170" y2="132" stroke="#667085"/>
+<rect x="170" y="118" width="310" height="28" rx="5" fill="#fff" stroke="#175cd3"/><text x="180" y="136"><tspan font-weight="bold">H3</tspan> gh/github cron 在 webhook 健康时跳过</text>
+<rect x="490" y="118" width="130" height="28" rx="5" fill="#175cd3" opacity="0.12"/><text x="555" y="136" text-anchor="middle" fill="#175cd3">可独立</text>
+<line x1="140" y1="168" x2="170" y2="168" stroke="#667085"/>
+<rect x="170" y="154" width="310" height="28" rx="5" fill="#fff" stroke="#175cd3"/><text x="180" y="172"><tspan font-weight="bold">H4</tspan> 计量按插件 + 每插件写配额</text>
+<rect x="490" y="154" width="130" height="28" rx="5" fill="#175cd3" opacity="0.12"/><text x="555" y="172" text-anchor="middle" fill="#175cd3">可独立</text>
+<line x1="140" y1="204" x2="170" y2="204" stroke="#667085"/>
+<rect x="170" y="190" width="310" height="28" rx="5" fill="#fff" stroke="#175cd3"/><text x="180" y="208"><tspan font-weight="bold">H5</tspan> bgm/metro 共享</text>
+<rect x="490" y="190" width="130" height="28" rx="5" fill="#175cd3" opacity="0.12"/><text x="555" y="208" text-anchor="middle" fill="#175cd3">依赖 #204 授权表 (已合)</text>
+<line x1="140" y1="240" x2="170" y2="240" stroke="#667085"/>
+<rect x="170" y="226" width="310" height="28" rx="5" fill="#fff" stroke="#b54708"/><text x="180" y="244"><tspan font-weight="bold">H6</tspan> 死接口: 先计量 7 天再删</text>
+<rect x="490" y="226" width="130" height="28" rx="5" fill="#b54708" opacity="0.12"/><text x="555" y="244" text-anchor="middle" fill="#b54708">先计量</text>
+<line x1="140" y1="276" x2="170" y2="276" stroke="#667085"/>
+<rect x="170" y="262" width="310" height="28" rx="5" fill="#fff" stroke="#175cd3"/><text x="180" y="280"><tspan font-weight="bold">H7</tspan> 路由/推送注册表, 迁移账本, gen:paths, legacy</text>
+<rect x="490" y="262" width="130" height="28" rx="5" fill="#175cd3" opacity="0.12"/><text x="555" y="280" text-anchor="middle" fill="#175cd3">可独立, 量大</text>
+<line x1="140" y1="312" x2="170" y2="312" stroke="#667085"/>
+<rect x="170" y="298" width="310" height="28" rx="5" fill="#fff" stroke="#b42318"/><text x="180" y="316"><tspan font-weight="bold">H8</tspan> 收消息通道收敛</text>
+<rect x="490" y="298" width="130" height="28" rx="5" fill="#b42318" opacity="0.12"/><text x="555" y="316" text-anchor="middle" fill="#b42318">等 F (#1169)</text>
+<line x1="140" y1="348" x2="170" y2="348" stroke="#667085"/>
+<rect x="170" y="334" width="310" height="28" rx="5" fill="#fff" stroke="#175cd3"/><text x="180" y="352"><tspan font-weight="bold">H9</tspan> todo/gh/github 界面迁 views</text>
+<rect x="490" y="334" width="130" height="28" rx="5" fill="#175cd3" opacity="0.12"/><text x="555" y="352" text-anchor="middle" fill="#175cd3">可独立, 要截图</text>
+<text x="320" y="404" text-anchor="middle" fill="#555">约束: 不加轮询, 不改接口形状; 删接口前先确认仓外调用; 收消息通道等 F 合入</text>
+</svg>
