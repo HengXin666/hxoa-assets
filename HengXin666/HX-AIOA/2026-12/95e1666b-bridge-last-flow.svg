@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" font-family="sans-serif" font-size="14">
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">ctx_bridge 汇总查询 bridgeLatestMany: 改前 / 改后</text>
+<g>
+<rect x="20" y="50" width="200" height="50" rx="6" fill="#e8f0fe" stroke="#4a6fd8"/>
+<text x="120" y="72" text-anchor="middle">GET /ctx/bridges</text><text x="120" y="90" text-anchor="middle">GET /ctx/agents (人员池)</text>
+<line x1="220" y1="75" x2="270" y2="75" stroke="#555" marker-end="url(#a)"/>
+<rect x="270" y="50" width="210" height="50" rx="6" fill="#fdecea" stroke="#d84a4a"/>
+<text x="375" y="72" text-anchor="middle">改前: 每次全部令牌 (约 130 把)</text><text x="375" y="90" text-anchor="middle">json_each 读表 约 264 行</text>
+</g>
+<g>
+<rect x="20" y="130" width="200" height="50" rx="6" fill="#e8f0fe" stroke="#4a6fd8"/>
+<text x="120" y="152" text-anchor="middle">GET /ctx/bridges</text><text x="120" y="170" text-anchor="middle">GET /ctx/agents (人员池)</text>
+<line x1="220" y1="155" x2="270" y2="155" stroke="#555" marker-end="url(#a)"/>
+<rect x="270" y="130" width="210" height="50" rx="6" fill="#e6f4ea" stroke="#3a9a5a"/>
+<text x="375" y="152" text-anchor="middle">改后: BridgeLast 内存表</text><text x="375" y="170" text-anchor="middle">记住的直接给, 0 行</text>
+<line x1="480" y1="155" x2="530" y2="155" stroke="#555" marker-end="url(#a)"/>
+<rect x="530" y="130" width="210" height="50" rx="6" fill="#fff8e1" stroke="#c9a227"/>
+<text x="635" y="152" text-anchor="middle">没记住的 (作废的, 新实例)</text><text x="635" y="170" text-anchor="middle">只这几把读表, 约 2 行/把</text>
+</g>
+<rect x="20" y="210" width="720" height="50" rx="6" fill="#f3f3f3" stroke="#888"/>
+<text x="380" y="232" text-anchor="middle">作废: 记转发 bridge / 动态 bridgeDoing / 落定 bridgeDone / 还在跑 bridgeAlive / 盯梢 bridgeSeen / bridgeEnd 按 gid</text>
+<text x="380" y="250" text-anchor="middle">每天清理 prune 整表作废; 写 ctx_bridge 的都在 CtxStore 里</text>
+<text x="20" y="295">今天 (00:00 到 15:21 UTC): /ctx/bridges 73 次 19,639 行 + /ctx/agents 67 次 18,010 行 = 37,649 行, 每次 269 行</text>
+<text x="20" y="317">不加轮询, 不改接口形状, 不加写入</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+</svg>
