@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" font-family="sans-serif" font-size="14">
+<rect width="920" height="360" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">#1168 E2: 核心行为成切点, Agent 路由经 runOp</text>
+<text x="20" y="62" font-weight="bold" fill="#b33">改前</text>
+<rect x="20" y="75" width="200" height="50" rx="6" fill="#fde2e2" stroke="#b33"/><text x="32" y="105">47 条 Agent 路由</text>
+<rect x="260" y="75" width="260" height="50" rx="6" fill="#fde2e2" stroke="#b33"/><text x="272" y="97">处理函数直接写死</text><text x="272" y="116">入库/推送/触发/@ 解析不可切</text>
+<text x="560" y="97" fill="#b33">核心切点 1/19</text><text x="560" y="116" fill="#b33">不经 runOp 47</text>
+<line x1="220" y1="100" x2="260" y2="100" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="170" font-weight="bold" fill="#272">改后</text>
+<rect x="20" y="185" width="200" height="50" rx="6" fill="#e2f5e2" stroke="#272"/><text x="32" y="215">47 条 Agent 路由</text>
+<rect x="260" y="185" width="200" height="50" rx="6" fill="#e2f5e2" stroke="#272"/><text x="272" y="207">runOp → aop.run</text><text x="272" y="226">op.&lt;id&gt;.run</text>
+<rect x="500" y="175" width="250" height="150" rx="6" fill="#e2f5e2" stroke="#272"/>
+<text x="512" y="198">message.beforeSave (同步)</text><text x="512" y="218">agent.mention.parse (同步)</text><text x="512" y="238">agent.trigger.fire (同步)</text><text x="512" y="258">push.decide (同步)</text><text x="512" y="278">push.deliver / agent.kinds</text><text x="512" y="298">msg.recall / trigger.deliver</text><text x="512" y="318" fill="#555">插件切面 → core: 原实现</text>
+<text x="770" y="207" fill="#272">核心切点 8/19</text><text x="770" y="227" fill="#272">不经 runOp 0</text><text x="770" y="247" fill="#272">行为不变</text>
+<line x1="220" y1="210" x2="260" y2="210" stroke="#333" marker-end="url(#a)"/><line x1="460" y1="210" x2="500" y2="210" stroke="#333" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
