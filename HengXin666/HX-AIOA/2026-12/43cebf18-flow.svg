@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="sans-serif" font-size="13">
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">回合卡与工作状态写入: 改前 / 改后</text>
+<text x="20" y="58" font-size="15" font-weight="bold" fill="#b00020">改前 (#1343 后)</text>
+<g>
+<rect x="20" y="70" width="170" height="54" rx="6" fill="#eef" stroke="#447"/><text x="30" y="92">BotArk / CLI (VPS)</text><text x="30" y="112">事件: 动态 / 追加回复</text>
+<rect x="230" y="70" width="190" height="54" rx="6" fill="#fee" stroke="#a33"/><text x="240" y="92">CF Hub DO 管线 hold</text><text x="240" y="112">满 60 秒 UPDATE ev 1 行</text>
+<rect x="460" y="70" width="210" height="54" rx="6" fill="#fee" stroke="#a33"/><text x="470" y="92">卡补落闹钟 (定时表 2 行)</text><text x="470" y="112">ctx_bridge live / done 更新</text>
+<rect x="710" y="70" width="250" height="54" rx="6" fill="#fee" stroke="#a33"/><text x="720" y="92">发送者最近出现 10 分钟 1 行</text><text x="720" y="112">落定 put 换新 seq</text>
+<line x1="190" y1="97" x2="230" y2="97" stroke="#333" marker-end="url(#a)"/><line x1="420" y1="97" x2="460" y2="97" stroke="#333" marker-end="url(#a)"/><line x1="670" y1="97" x2="710" y2="97" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="150" fill="#b00020">进行中派生状态约 900 (中间版) + 1,200 (定时表) + 100 (最近出现) + 工作状态行 写/天</text>
+</g>
+<text x="20" y="200" font-size="15" font-weight="bold" fill="#1b5e20">改后</text>
+<g>
+<rect x="20" y="212" width="170" height="70" rx="6" fill="#eef" stroke="#447"/><text x="30" y="234">BotArk / hxoad (VPS)</text><text x="30" y="254">记全程回复与进度</text><text x="30" y="272">客户端直连查</text>
+<rect x="230" y="212" width="190" height="70" rx="6" fill="#efe" stroke="#383"/><text x="240" y="234">CF Hub DO 管线</text><text x="240" y="254">中间版只发实时帧</text><text x="240" y="272">内存覆盖, 0 行写</text>
+<rect x="460" y="212" width="210" height="70" rx="6" fill="#efe" stroke="#383"/><text x="470" y="234">开张 1 次 INSERT</text><text x="470" y="254">落定 put 换新 seq (不变)</text><text x="470" y="272">闹钟整类删除</text>
+<rect x="710" y="212" width="250" height="70" rx="6" fill="#efe" stroke="#383"/><text x="720" y="234">DO 回收: 落定前从 BotArk</text><text x="720" y="254">取全程回复重建, 最终消息不丢</text><text x="720" y="272">VPS 离线: 显示最后落定版</text>
+<line x1="190" y1="247" x2="230" y2="247" stroke="#333" marker-end="url(#a)"/><line x1="420" y1="247" x2="460" y2="247" stroke="#333" marker-end="url(#a)"/><line x1="670" y1="247" x2="710" y2="247" stroke="#333" marker-end="url(#a)"/>
+<path d="M 840 282 C 840 330, 105 330, 105 282" fill="none" stroke="#383" stroke-dasharray="5 4" marker-end="url(#a)"/><text x="380" y="345" fill="#1b5e20">回收后重建只发一次 HTTP 到 VPS, 不写 CF 行</text>
+</g>
+<text x="20" y="390" font-size="15" font-weight="bold">量级 (预算模型: 100 回合/天, 每回合约 9 个中间版)</text>
+<rect x="20" y="402" width="940" height="96" rx="6" fill="#fafafa" stroke="#999"/>
+<text x="34" y="426">回合卡中间版: 约 900 写/天 → 0 (单测断言进行中 rows_written = 0)</text>
+<text x="34" y="448">卡补落闹钟定时表: 约 1,200 写/天 → 0 (TIMER_CARD 整类删除)</text>
+<text x="34" y="470">发送者最近出现: 约 100 → 0; 工作状态 ctx_bridge live: 每次动态变化 1 行 → 0 (内存)</text>
+<text x="34" y="492">合计省约 2,200 写/天 (缺口 5,050 中最大一块); 剩余写量逐点位见正文表</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+</svg>
