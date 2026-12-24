@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" font-family="sans-serif" font-size="13">
+<rect width="900" height="430" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">插件清单从哪来, 宿主怎么读 (本 issue 改动用蓝色)</text>
+<rect x="20" y="50" width="240" height="70" rx="8" fill="#f3f3f3" stroke="#999"/><text x="32" y="74">plugins/&lt;id&gt;/plugin.json</text><text x="32" y="94" fill="#555">公开市场: bgm gh github kit metro todo</text>
+<rect x="20" y="140" width="240" height="70" rx="8" fill="#f3f3f3" stroke="#999"/><text x="32" y="164">aioa-private-plugins</text><text x="32" y="184" fill="#555">私有源: cloud-agent 2.3.0, hxoa 2.4.0</text>
+<rect x="20" y="240" width="240" height="80" rx="8" fill="#e6f0ff" stroke="#2f6fde" stroke-width="2"/><text x="32" y="264" fill="#2f6fde" font-weight="bold">server/src/&lt;插件&gt;/manifest.json</text><text x="32" y="284" fill="#2f6fde">新: cloud-agent, hxoa 随部署清单</text><text x="32" y="304" fill="#2f6fde">内容 = 私有源同版本副本</text>
+<rect x="330" y="95" width="230" height="70" rx="8" fill="#f3f3f3" stroke="#999"/><text x="342" y="120">白名单行 (放行快照)</text><text x="342" y="140" fill="#555">kernel.register: mounts/widgets/扩展点</text>
+<rect x="330" y="240" width="230" height="80" rx="8" fill="#e6f0ff" stroke="#2f6fde" stroke-width="2"/><text x="342" y="264">defineServerPlugin({manifest})</text><text x="342" y="284" fill="#555">出网权限, viewPoll 兜底, listens</text><text x="342" y="304" fill="#2f6fde">单测: 代码 views/actions ⇔ 清单</text>
+<rect x="630" y="95" width="250" height="70" rx="8" fill="#f3f3f3" stroke="#999"/><text x="642" y="120">GET plugin-slot / plugin-view</text><text x="642" y="140" fill="#555">Web 与安卓通用渲染</text>
+<rect x="630" y="240" width="250" height="80" rx="8" fill="#fff4e0" stroke="#d68a00"/><text x="642" y="264">安卓写死页逐页登记</text><text x="642" y="284" fill="#555">改: 删 hxoa 死码, CaHxoa 跳对挂载</text><text x="642" y="304" fill="#555">例外: 写清理由 + 后续 issue</text>
+<line x1="260" y1="85" x2="330" y2="120" stroke="#555" marker-end="url(#a)"/>
+<line x1="260" y1="175" x2="330" y2="140" stroke="#555" marker-end="url(#a)"/>
+<line x1="260" y1="280" x2="330" y2="280" stroke="#2f6fde" stroke-width="2" marker-end="url(#a)"/>
+<line x1="560" y1="130" x2="630" y2="130" stroke="#555" marker-end="url(#a)"/>
+<line x1="755" y1="165" x2="755" y2="240" stroke="#d68a00" stroke-dasharray="4" marker-end="url(#a)"/>
+<text x="20" y="360" fill="#b00020">不做: 把 cloud-agent/hxoa 放进 plugins/ (进公开 index 会让私有源同 id 条目被跳过 = 改放行来源)</text>
+<text x="20" y="382" fill="#b00020">不做: 加进 BUNDLED/seedBuiltins (refreshBuiltins 会不经管理员替换白名单快照)</text>
+<text x="20" y="404" fill="#555">不动: 一级导航骨架, 放行/信任语义, 主人密码三道门, Web 侧栏 Sidebar.tsx / nav.tsx</text>
+</svg>
