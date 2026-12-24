@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" font-family="sans-serif" font-size="12">
+<rect width="640" height="280" fill="#fff"/>
+<text x="320" y="24" text-anchor="middle" font-size="15" font-weight="bold">#1191 SQL 计量按插件分: 改前 → 改后</text>
+<text x="20" y="52" font-weight="bold" fill="#b42318">改前</text><text x="340" y="52" font-weight="bold" fill="#067647">改后</text>
+<rect x="20" y="62" width="290" height="76" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="82">计量只按 "入口 + 语句"</text><text x="30" y="102">cron halfHourly 一行混着全部插件</text><text x="30" y="122">pdata/{plugin} 模板化后看不出是谁</text>
+<rect x="340" y="62" width="280" height="76" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="350" y="82">行带插件: ctx.sql / ctx.storage 代理记名</text><text x="350" y="102">插件路由 ({plugin}, plugin-view/{id},</text><text x="350" y="122">插件注册的路由) 整个入口记在插件名下</text>
+<rect x="20" y="150" width="290" height="56" rx="6" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="170">按插件可看用量 0/6</text><text x="30" y="190">有写配额 0/6</text>
+<rect x="340" y="150" width="280" height="56" rx="6" fill="#ecfdf3" stroke="#067647"/>
+<text x="350" y="170">ctx cf "按插件" 段: 6/6</text><text x="350" y="190">每插件每日写 5,000 行, 超了标出 (先不拦)</text>
+<text x="320" y="236" text-anchor="middle" fill="#555">零新增读写: 只在已有计量行上多一段插件名, 落库频率不变 (20 分钟)</text>
+<text x="320" y="256" text-anchor="middle" fill="#555">接口只加可选字段 plugins / plugin, 原字段不变</text>
+</svg>
