@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif" font-size="14">
+<rect width="860" height="300" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="20" y="40" width="200" height="80" rx="10" fill="#eef3ff" stroke="#5b7bd5"/>
+<text x="120" y="70" text-anchor="middle">服务端 notice()</text>
+<text x="120" y="92" text-anchor="middle" font-size="12">来源 system:guide「指令更新」</text>
+<text x="120" y="110" text-anchor="middle" font-size="12">无 data.feed, 无 by</text>
+<line x1="220" y1="80" x2="300" y2="80" stroke="#555" marker-end="url(#a)"/>
+<rect x="300" y="40" width="220" height="80" rx="10" fill="#fff6e5" stroke="#d59a2b"/>
+<text x="410" y="66" text-anchor="middle">feedEntries / feedItems</text>
+<text x="410" y="88" text-anchor="middle" font-size="12">无 feed 的旧格式消息整条当一项</text>
+<text x="410" y="106" text-anchor="middle" font-size="12">只过 feedIsRelease (版本号正则)</text>
+<line x1="520" y1="80" x2="600" y2="80" stroke="#555" marker-end="url(#a)"/>
+<rect x="600" y="40" width="240" height="80" rx="10" fill="#ffecec" stroke="#d55b5b"/>
+<text x="720" y="66" text-anchor="middle">信息流里出现</text>
+<text x="720" y="88" text-anchor="middle" font-size="12">「X 的专属指令已更新到 3f9c2a1e…」</text>
+<text x="720" y="106" text-anchor="middle" font-size="12">版本是哈希, 不像 1.2.3, 漏过</text>
+<rect x="300" y="170" width="220" height="90" rx="10" fill="#eaf7ee" stroke="#3f9e5e"/>
+<text x="410" y="196" text-anchor="middle">修: 成流前先认来源</text>
+<text x="410" y="218" text-anchor="middle" font-size="12">feedIsNotice(source.id)</text>
+<text x="410" y="236" text-anchor="middle" font-size="12">system:guide 一律不进流 (Web+安卓)</text>
+<text x="410" y="252" text-anchor="middle" font-size="12">按消息过滤, 存量一起消失</text>
+<line x1="410" y1="120" x2="410" y2="168" stroke="#3f9e5e" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="20" y="24" font-size="16" font-weight="bold">#18843 指令更新为什么还在信息流里</text>
+</svg>
