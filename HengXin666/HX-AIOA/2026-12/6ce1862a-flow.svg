@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="14">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">现在: 点头像 → 资料卡 → 绕到群资料 → 群里的 Agent → 管理</text>
+<g fill="#f3f4f6" stroke="#9ca3af">
+<rect x="20" y="45" width="120" height="44" rx="8"/><rect x="165" y="45" width="120" height="44" rx="8"/><rect x="310" y="45" width="120" height="44" rx="8"/><rect x="455" y="45" width="130" height="44" rx="8"/><rect x="610" y="45" width="130" height="44" rx="8"/>
+</g>
+<g text-anchor="middle"><text x="80" y="72">点头像</text><text x="225" y="72">资料卡 (只读)</text><text x="370" y="72">关卡, 进群资料</text><text x="520" y="72">群里的 Agent</text><text x="675" y="72">点行 → 管理</text></g>
+<g stroke="#9ca3af" stroke-width="2"><line x1="140" y1="67" x2="165" y2="67"/><line x1="285" y1="67" x2="310" y2="67"/><line x1="430" y1="67" x2="455" y2="67"/><line x1="585" y1="67" x2="610" y2="67"/></g>
+<text x="20" y="140" font-size="16" font-weight="bold">改后: 点头像就是设置 (Web 与安卓一样)</text>
+<g stroke="#2563eb" fill="#eff6ff"><rect x="20" y="158" width="150" height="44" rx="8"/><rect x="230" y="150" width="250" height="60" rx="8"/><rect x="230" y="225" width="250" height="44" rx="8"/></g>
+<g text-anchor="middle"><text x="95" y="185">点 Agent 头像</text><text x="355" y="175">我接入的 / 群主的定时巡群:</text><text x="355" y="196">直接打开它的设置</text><text x="355" y="252">别人接入的: 资料卡 (只读, @TA)</text></g>
+<g stroke="#2563eb" stroke-width="2" fill="none"><path d="M170 180 L230 180"/><path d="M200 180 L200 247 L230 247"/></g>
+<rect x="510" y="150" width="230" height="119" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+<g font-size="13"><text x="522" y="172">设置里一处改完:</text><text x="522" y="194">· 名称 (就地改) 与头像</text><text x="522" y="214">· 接的账号, 回复归档, 信息流</text><text x="522" y="234">· 范围, 权限, 重置</text><text x="522" y="256">长按头像仍是 @TA</text></g>
+<line x1="480" y1="180" x2="510" y2="180" stroke="#16a34a" stroke-width="2"/>
+</svg>
