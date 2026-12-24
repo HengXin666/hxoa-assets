@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" font-family="sans-serif" font-size="14">
+<rect width="720" height="300" fill="#fff"/>
+<text x="20" y="30" font-size="17" font-weight="bold">ctx_bridge 汇总查询 (bridgeLatestMany) 每小时行读, 同口径</text>
+<text x="20" y="52" fill="#555">GET /ctx/cf 两次快照相减; 语句所有入口合计 (监控, 人员池, 派活, 看板, 闹钟, ws ack ...)</text>
+<text x="20" y="100">改前 15:22-15:42 UTC</text>
+<rect x="190" y="82" width="480" height="28" fill="#d84a4a"/>
+<text x="600" y="101" fill="#fff" font-weight="bold">57,384</text>
+<text x="20" y="160">改后 15:44-15:59 UTC</text>
+<rect x="190" y="142" width="11" height="28" fill="#3a9a5a"/>
+<text x="210" y="161" font-weight="bold">1,324 (-97.7%)</text>
+<text x="20" y="215">每次执行读行: 改前 71 次 19,424 行 (274/次) → 改后 22 次 337 行 (15/次, 只读作废的令牌)</text>
+<text x="20" y="240">改后同窗口 /ctx/bridges 34 次, /ctx/agents 49 次请求, 其余全部走内存 0 行</text>
+<text x="20" y="275" fill="#555">PR #1307 合入 6ce06a3d, 服务端部署 15:43 UTC 成功; 不加轮询, 不改接口形状, 不加写入</text>
+</svg>
