@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="200" font-family="sans-serif" font-size="13">
+<rect width="820" height="200" fill="#fff"/>
+<g fill="#eef4ff" stroke="#3b6fd8"><rect x="10" y="70" width="150" height="60" rx="8"/><rect x="210" y="70" width="180" height="60" rx="8"/><rect x="440" y="10" width="170" height="55" rx="8"/><rect x="440" y="80" width="170" height="55" rx="8"/><rect x="440" y="150" width="170" height="45" rx="8"/><rect x="660" y="70" width="150" height="60" rx="8"/></g>
+<g text-anchor="middle" fill="#111"><text x="85" y="95">① Kit 看板节点</text><text x="85" y="113">kanban (两端)</text>
+<text x="300" y="95">② 待办看板迁 views</text><text x="300" y="113">TodoBoard/model/Kanban/Tree</text>
+<text x="525" y="33">③ 编辑与详情</text><text x="525" y="51">TodoEdit/TodoSheet → form</text>
+<text x="525" y="103">④ 精简列表/接下来/共享</text><text x="525" y="121">Compact/Next/Shared</text>
+<text x="525" y="177">保留: 闹钟/缓存 (系统能力)</text>
+<text x="735" y="95">两端 6/6 纯 views</text><text x="735" y="113">#1196 验收</text></g>
+<g stroke="#555" fill="none" marker-end="url(#a)"><path d="M160 100H208"/><path d="M390 90L438 40"/><path d="M390 105L438 105"/><path d="M610 40L658 90"/><path d="M610 108L658 105"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#555"/></marker></defs>
+</svg>
