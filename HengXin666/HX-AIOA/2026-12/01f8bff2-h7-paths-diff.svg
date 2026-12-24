@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" font-family="sans-serif" font-size="13">
+<rect width="920" height="440" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">#1194 H7 第 4 块 gen:paths: 改前 / 改后</text>
+<text x="20" y="58" font-weight="bold" fill="#b33">改前: 三份各写各的</text>
+<rect x="20" y="70" width="190" height="60" rx="6" fill="#f5f5f5" stroke="#666"/>
+<text x="30" y="92" font-weight="bold">protocol/src</text><text x="30" y="112">338 条 /api 路径常量</text>
+<rect x="20" y="150" width="190" height="60" rx="6" fill="#fdecea" stroke="#b33"/>
+<text x="30" y="172" font-weight="bold">cli/src 手抄 34</text><text x="30" y="192">31 条与协议同值</text>
+<rect x="20" y="230" width="190" height="80" rx="6" fill="#fdecea" stroke="#b33"/>
+<text x="30" y="252" font-weight="bold">安卓手抄 99</text><text x="30" y="272">84 条与协议同值</text><text x="30" y="292">9 个值各抄 2–5 遍</text>
+<text x="230" y="200" fill="#b33">改协议要人记得</text><text x="230" y="218" fill="#b33">同步两端, 漏了没人拦</text>
+<line x1="460" y1="50" x2="460" y2="330" stroke="#ccc" stroke-dasharray="4"/>
+<text x="480" y="58" font-weight="bold" fill="#272">改后: 协议是唯一真源</text>
+<rect x="480" y="70" width="190" height="60" rx="6" fill="#f5f5f5" stroke="#666"/>
+<text x="490" y="92" font-weight="bold">protocol/src</text><text x="490" y="112">338 条 /api 路径常量</text>
+<rect x="700" y="70" width="200" height="60" rx="6" fill="#e3f2fd" stroke="#1565c0"/>
+<text x="710" y="92" font-weight="bold">pnpm run gen:paths</text><text x="710" y="112">--check 进 CI 组件库守卫</text>
+<line x1="670" y1="100" x2="700" y2="100" stroke="#555" marker-end="url(#a)"/>
+<rect x="480" y="160" width="200" height="60" rx="6" fill="#e8f5e9" stroke="#272"/>
+<text x="490" y="182" font-weight="bold">cli/src/paths.gen.mjs</text><text x="490" y="202">31 处改为 import</text>
+<rect x="700" y="160" width="200" height="60" rx="6" fill="#e8f5e9" stroke="#272"/>
+<text x="710" y="182" font-weight="bold">proto/ApiPaths.kt</text><text x="710" y="202">84 处改为 = ApiPaths.X</text>
+<line x1="800" y1="130" x2="580" y2="160" stroke="#555" marker-end="url(#a)"/>
+<line x1="800" y1="130" x2="800" y2="160" stroke="#555" marker-end="url(#a)"/>
+<text x="480" y="252" fill="#272">剩 18 条是协议里还没有的路径 (CLI 3, 安卓 15)</text>
+<rect x="20" y="340" width="880" height="84" rx="6" fill="#fafafa" stroke="#999"/>
+<text x="30" y="364" font-weight="bold">pnpm run patrol:arch --diff</text>
+<text x="30" y="386">dup.pathConstCopies 133 → 18 · 与协议同值 115 → 0 (CLI 31 → 0, 安卓 84 → 0) · 安卓重复值 9 → 0</text>
+<text x="30" y="408">routes.dead 32 → 32, e2eOnly 20 → 20, 调用方逐条一致 · 接口形状不变 · 没加轮询</text>
+</svg>
