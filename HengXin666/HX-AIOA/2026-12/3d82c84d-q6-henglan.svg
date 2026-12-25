@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" font-family="sans-serif" font-size="13">
+<rect width="860" height="330" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">#1435 议题汇总: 改前 (触发器) vs 改后 (put 分情况 + 读时补)</text>
+<text x="20" y="60" font-weight="bold" fill="#b42318">改前: 每次覆盖写 = DELETE + INSERT, 触发器各写一遍</text>
+<g fill="#fde8e7" stroke="#b42318">
+<rect x="20" y="72" width="150" height="40" rx="6"/><rect x="200" y="72" width="150" height="40" rx="6"/><rect x="380" y="72" width="150" height="40" rx="6"/><rect x="560" y="72" width="150" height="40" rx="6"/></g>
+<g text-anchor="middle"><text x="95" y="97">开张 +1 行</text><text x="275" y="97">接正文 +3 行</text><text x="455" y="97">落定 +3 行</text><text x="635" y="97">回执 +3 行</text></g>
+<text x="730" y="97" font-weight="bold" fill="#b42318">= 10 行</text>
+<text x="20" y="150" font-weight="bold" fill="#067647">改后: EventStore.put → TopicStore.statMove(旧行, 新行)</text>
+<g fill="#e7f6ec" stroke="#067647">
+<rect x="20" y="162" width="200" height="56" rx="6"/><rect x="250" y="162" width="240" height="56" rx="6"/><rect x="520" y="162" width="320" height="56" rx="6"/></g>
+<text x="30" y="185">新消息 → UPSERT 1 行</text><text x="30" y="205">撤回 / 换议题 / 换人 → drop</text>
+<text x="260" y="185">同议题同发送者覆盖, rewrite,</text><text x="260" y="205">rewriteGoing → 0 行, 只 statTouch</text>
+<text x="530" y="185">列表 stats(): 作废过的沿 ev_topic 读 2 行</text><text x="530" y="205">补 last/name/type (内存); first 悬空落 1 行</text>
+<text x="20" y="250" font-weight="bold" fill="#067647">一个回合: 1 行 (+ 下次列表最多 1 行) ; 列表与整段扫逐字段一致</text>
+<text x="20" y="280">估算: 每回合省 8~9 行 × 每天 25~45 回合 ≈ 省 200~400 行写 / 天 (红线 1 万的 2~4%)</text>
+<text x="20" y="305" fill="#555">口径: 单测 meterWrites 按表数 topic_stat 行写; 回合数取 #1423 估计, 未重跑线上计量</text>
+</svg>
