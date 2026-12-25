@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1000" viewBox="0 0 1520 1000" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="6" stroke="#94a3b8" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="1520" height="1000" fill="#f8fafc"/>
+  <text x="24" y="40" font-size="22" font-weight="700" fill="#0f172a">CF 用量按接口: 界面长什么样, 数据从哪来</text>
+  <text x="24" y="64" font-size="13" fill="#64748b">左: Web "资源 → CF 额度" 新增 "按接口" 区块 (数字是示意)。右: 数据链路, 实线 = 已有, 绿色 = 本次新加, 都不新增轮询, 不写 CF 库。</text>
+
+  <!-- ===== 左: 界面 ===== -->
+  <rect x="20" y="84" width="760" height="896" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="118" font-size="17" font-weight="700" fill="#0f172a">按接口</text>
+  <text x="112" y="118" font-size="12" fill="#64748b">今天 (UTC 日) 每个入口用了多少, 满载跑一天会到多少</text>
+  <!-- 维度 tab -->
+  <g font-size="13">
+    <rect x="44" y="134" width="96" height="30" rx="15" fill="#1e293b"/><text x="92" y="154" text-anchor="middle" fill="#fff">行写</text>
+    <rect x="148" y="134" width="96" height="30" rx="15" fill="#f1f5f9" stroke="#cbd5e1"/><text x="196" y="154" text-anchor="middle" fill="#334155">行读</text>
+    <rect x="252" y="134" width="96" height="30" rx="15" fill="#f1f5f9" stroke="#cbd5e1"/><text x="300" y="154" text-anchor="middle" fill="#334155">DO 请求</text>
+    <rect x="356" y="134" width="96" height="30" rx="15" fill="#f1f5f9" stroke="#cbd5e1"/><text x="404" y="154" text-anchor="middle" fill="#334155">DO 时长</text>
+    <rect x="460" y="134" width="112" height="30" rx="15" fill="#f1f5f9" stroke="#cbd5e1"/><text x="516" y="154" text-anchor="middle" fill="#334155">Worker 请求</text>
+    <rect x="610" y="134" width="70" height="30" rx="6" fill="#1e293b"/><text x="645" y="154" text-anchor="middle" fill="#fff">今天</text>
+    <rect x="684" y="134" width="74" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="721" y="154" text-anchor="middle" fill="#334155">近 7 天</text>
+  </g>
+  <!-- 摘要 -->
+  <rect x="44" y="178" width="714" height="58" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="60" y="202" font-size="14" font-weight="700" fill="#991b1b">最费: POST /api/v1/messages, 占今天行写 31%</text>
+  <text x="60" y="224" font-size="12.5" fill="#7f1d1d">满载估算 (近 7 天最忙的一小时 × 24): 全天 8,900 行写, 红线 10,000 的 89%</text>
+  <!-- 图例 -->
+  <g font-size="12" fill="#334155">
+    <rect x="44" y="250" width="12" height="12" rx="2" fill="#2563eb"/><text x="62" y="261">HTTP 接口</text>
+    <rect x="140" y="250" width="12" height="12" rx="2" fill="#7c3aed"/><text x="158" y="261">长连接帧</text>
+    <rect x="236" y="250" width="12" height="12" rx="2" fill="#ea580c"/><text x="254" y="261">定时 / 闹钟 / RPC</text>
+    <rect x="378" y="250" width="12" height="12" rx="2" fill="#0d9488"/><text x="396" y="261">唤醒 init</text>
+    <rect x="478" y="250" width="12" height="12" rx="2" fill="url(#hatch)" stroke="#94a3b8"/><text x="496" y="261">未计量 (CF 账单 − 计量)</text>
+  </g>
+  <!-- 表头 -->
+  <g font-size="12" fill="#64748b">
+    <text x="44" y="290">接口 (入口)</text>
+    <text x="566" y="290" text-anchor="end">今天</text>
+    <text x="660" y="290" text-anchor="end">满载 / 天</text>
+    <text x="752" y="290" text-anchor="end">占红线</text>
+  </g>
+  <line x1="44" y1="298" x2="758" y2="298" stroke="#e2e8f0"/>
+  <!-- 排行 -->
+  <g font-size="12.5" fill="#0f172a">
+    <text x="44" y="322">POST /api/v1/messages</text><rect x="250" y="311" width="236" height="14" rx="3" fill="#2563eb"/>
+    <text x="566" y="322" text-anchor="end">1,742</text><text x="660" y="322" text-anchor="end">4,100</text><text x="752" y="322" text-anchor="end" fill="#b91c1c">41%</text>
+
+    <text x="44" y="352">ws send</text><rect x="250" y="341" width="170" height="14" rx="3" fill="#7c3aed"/>
+    <text x="566" y="352" text-anchor="end">1,255</text><text x="660" y="352" text-anchor="end">2,300</text><text x="752" y="352" text-anchor="end">23%</text>
+
+    <text x="44" y="382">cron halfHourly</text><rect x="250" y="371" width="90" height="14" rx="3" fill="#ea580c"/>
+    <text x="566" y="382" text-anchor="end">660</text><text x="660" y="382" text-anchor="end">1,080</text><text x="752" y="382" text-anchor="end">11%</text>
+
+    <text x="44" y="412">init (每次唤醒)</text><rect x="250" y="401" width="60" height="14" rx="3" fill="#0d9488"/>
+    <text x="566" y="412" text-anchor="end">440</text><text x="660" y="412" text-anchor="end">960</text><text x="752" y="412" text-anchor="end">10%</text>
+
+    <text x="44" y="442">POST /api/v1/ctx/send</text><rect x="250" y="431" width="44" height="14" rx="3" fill="#2563eb"/>
+    <text x="566" y="442" text-anchor="end">320</text><text x="660" y="442" text-anchor="end">720</text><text x="752" y="442" text-anchor="end">7%</text>
+
+    <text x="44" y="472" fill="#64748b">其他 23 个入口 (点开)</text><rect x="250" y="461" width="30" height="14" rx="3" fill="#94a3b8"/>
+    <text x="566" y="472" text-anchor="end">210</text><text x="660" y="472" text-anchor="end">-</text><text x="752" y="472" text-anchor="end">-</text>
+
+    <text x="44" y="502" fill="#64748b">未计量</text><rect x="250" y="491" width="80" height="14" rx="3" fill="url(#hatch)" stroke="#94a3b8"/>
+    <text x="566" y="502" text-anchor="end">590</text><text x="660" y="502" text-anchor="end">-</text><text x="752" y="502" text-anchor="end">-</text>
+  </g>
+  <line x1="44" y1="516" x2="758" y2="516" stroke="#e2e8f0"/>
+  <text x="44" y="536" font-size="12" fill="#64748b">条长 = 今天用量; 满载 / 天 = 该入口近 7 天最高的一小时 × 24 (没任务的小时不进); 占红线按 cf-budget 红线。</text>
+
+  <!-- 展开一行 -->
+  <rect x="44" y="552" width="714" height="330" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="578" font-size="14" font-weight="700" fill="#0f172a">点开 POST /api/v1/messages</text>
+  <text x="300" y="578" font-size="12" fill="#64748b">每小时用量柱 + 满载线, 下面是最费的语句</text>
+  <!-- 小时柱 -->
+  <line x1="70" y1="720" x2="740" y2="720" stroke="#94a3b8"/>
+  <line x1="70" y1="616" x2="740" y2="616" stroke="#dc2626" stroke-dasharray="6 4"/>
+  <text x="740" y="610" font-size="11.5" text-anchor="end" fill="#dc2626">满载 171 / 小时 (12-24 15:00 那一小时)</text>
+  <g fill="#2563eb">
+    <rect x="80" y="690" width="18" height="30"/><rect x="104" y="680" width="18" height="40"/><rect x="128" y="700" width="18" height="20"/>
+    <rect x="152" y="712" width="18" height="8"/><rect x="176" y="714" width="18" height="6"/><rect x="200" y="660" width="18" height="60"/>
+    <rect x="224" y="640" width="18" height="80"/><rect x="248" y="630" width="18" height="90"/><rect x="272" y="650" width="18" height="70"/>
+    <rect x="296" y="672" width="18" height="48"/><rect x="320" y="666" width="18" height="54"/><rect x="344" y="690" width="18" height="30"/>
+    <rect x="368" y="700" width="18" height="20"/><rect x="392" y="676" width="18" height="44"/><rect x="416" y="660" width="18" height="60"/>
+    <rect x="440" y="684" width="18" height="36"/><rect x="464" y="700" width="18" height="20"/><rect x="488" y="694" width="18" height="26"/>
+  </g>
+  <g fill="#e2e8f0"><rect x="512" y="716" width="18" height="4"/><rect x="536" y="716" width="18" height="4"/><rect x="560" y="716" width="18" height="4"/><rect x="584" y="716" width="18" height="4"/><rect x="608" y="716" width="18" height="4"/><rect x="632" y="716" width="18" height="4"/></g>
+  <g font-size="11" fill="#64748b"><text x="80" y="736">00</text><text x="224" y="736">06</text><text x="368" y="736">12</text><text x="512" y="736">18 (还没到)</text></g>
+  <text x="60" y="764" font-size="12.5" font-weight="700" fill="#0f172a">最费的语句 (今天, 来自 Hub 计量)</text>
+  <g font-size="12" fill="#334155">
+    <text x="60" y="788">INSERT INTO ev (…) VALUES (…)</text><text x="740" y="788" text-anchor="end">写 870 · 读 0 · 174 次</text>
+    <text x="60" y="810">INSERT INTO ev_cid …</text><text x="740" y="810" text-anchor="end">写 348 · 读 0</text>
+    <text x="60" y="832">SELECT … FROM ev WHERE grp = ? AND seq &gt; ?</text><text x="740" y="832" text-anchor="end">读 2,610 · 写 0</text>
+    <text x="60" y="860" fill="#64748b">近 7 天视图下: 柱变成每天一根, 满载线不变; 语句表仍只给今天 (VPS 只存入口级小时桶)。</text>
+  </g>
+  <text x="44" y="910" font-size="12" fill="#64748b">底部状态: "历史来自 VPS hxoad, 最后归档 18:30"。VPS 不在线时只画今天 (Hub 内存计量),</text>
+  <text x="44" y="930" font-size="12" fill="#64748b">满载线写 "VPS 不在线, 只按今天最忙的一小时算", 不退回轮询。</text>
+  <text x="44" y="958" font-size="12" fill="#64748b">打开页面读一次; 不自动刷新, 只有右上角 "刷新" 再读一次。</text>
+
+  <!-- ===== 右: 数据链路 ===== -->
+  <rect x="800" y="84" width="700" height="896" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="824" y="118" font-size="17" font-weight="700" fill="#0f172a">数据从哪来</text>
+
+  <!-- CF 泳道 -->
+  <rect x="820" y="134" width="660" height="370" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="836" y="156" font-size="13" font-weight="700" fill="#1e40af">Cloudflare (Worker + Hub DO)</text>
+
+  <rect x="840" y="170" width="300" height="140" rx="8" fill="#fff" stroke="#475569"/>
+  <text x="854" y="194" font-size="14" font-weight="700" fill="#0f172a">Hub · SQL 计量 (已有)</text>
+  <g font-size="12" fill="#334155">
+    <text x="854" y="216">每个入口跑完累计: 次数, 行读, 行写,</text>
+    <text x="854" y="234">活跃毫秒 (DO 时长), 冷唤醒</text>
+    <text x="854" y="256">小时桶留 26 小时, 在内存 + 边缘缓存</text>
+    <text x="854" y="278">已按 cron 落一行 KV, 本次不加写</text>
+    <text x="854" y="298" fill="#64748b">server/src/sql-meter*.ts</text>
+  </g>
+
+  <rect x="1160" y="170" width="300" height="140" rx="8" fill="#fff" stroke="#475569"/>
+  <text x="1174" y="194" font-size="14" font-weight="700" fill="#0f172a">CF 账单 GraphQL (已有)</text>
+  <g font-size="12" fill="#334155">
+    <text x="1174" y="216">GET /api/v1/cf/usage, 缓存 10 分钟</text>
+    <text x="1174" y="238">给每项全天总量 (按 worker 拆)</text>
+    <text x="1174" y="260">用途: 总量 − 计量合计 = "未计量"</text>
+    <text x="1174" y="282">额度页本来就读它, 不多查</text>
+    <text x="1174" y="298" fill="#64748b">server/src/api-cf.ts</text>
+  </g>
+
+  <rect x="840" y="330" width="300" height="94" rx="8" fill="#fff" stroke="#475569"/>
+  <text x="854" y="354" font-size="14" font-weight="700" fill="#0f172a">cron halfHourly (已有, 每 30 分钟)</text>
+  <g font-size="12" fill="#334155">
+    <text x="854" y="376">已经在跑, 本次不多一次 DO 请求</text>
+    <text x="854" y="396" fill="#15803d">新: 收完的小时桶按入口合计, 交 VPS</text>
+    <text x="854" y="414" fill="#15803d">切点 cf.meter.archive</text>
+  </g>
+  <line x1="990" y1="310" x2="990" y2="328" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="1160" y="330" width="300" height="160" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="1174" y="354" font-size="14" font-weight="700" fill="#14532d">新: GET /api/v1/cf/endpoints</text>
+  <g font-size="12" fill="#14532d">
+    <text x="1174" y="376">主人, 页面打开读一次, 切点 cf.endpoints.read</text>
+    <text x="1174" y="396">今天: 现读 Hub 内存计量 (按入口 + 语句)</text>
+    <text x="1174" y="416">历史: store.vps.call 列近 N 天小时桶</text>
+    <text x="1174" y="436">0 行读写 (不碰 SQLite)</text>
+    <text x="1174" y="456">VPS 不在线: 只回今天, 标 vps: off</text>
+    <text x="1174" y="478" fill="#64748b">新文件 server/src/cf-endpoints.ts</text>
+  </g>
+  <line x1="1240" y1="310" x2="1240" y2="328" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+
+  <!-- VPS 泳道 -->
+  <rect x="820" y="522" width="660" height="150" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="836" y="544" font-size="13" font-weight="700" fill="#9a3412">VPS (主人的 hxoad, 已有 pstore)</text>
+  <rect x="840" y="556" width="620" height="104" rx="8" fill="#fff" stroke="#16a34a"/>
+  <text x="854" y="580" font-size="14" font-weight="700" fill="#14532d">命名空间 aioa.cf_meter (新, 存在 VPS)</text>
+  <g font-size="12" fill="#334155">
+    <text x="854" y="602">每小时一条, 键 h:&lt;小时起点&gt;, 值 {入口: 次数, 行读, 行写, 活跃毫秒, 冷唤醒}</text>
+    <text x="854" y="622">同一小时重复交只覆盖 (幂等); 留 30 天, 约 720 条; 不存语句 (语句只看今天)</text>
+    <text x="854" y="644">Hub → hxoad 是出站子请求, 不算 Worker / DO 请求, 不占 CF 行写</text>
+  </g>
+  <line x1="1100" y1="424" x2="1100" y2="554" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="1110" y="500" font-size="12" fill="#15803d">put (每 30 分钟 1 次)</text>
+  <line x1="1330" y1="554" x2="1330" y2="492" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="1340" y="526" font-size="12" fill="#15803d">list (页面打开时)</text>
+
+  <!-- 浏览器 -->
+  <rect x="820" y="690" width="660" height="170" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="836" y="712" font-size="13" font-weight="700" fill="#5b21b6">浏览器 (Web CF 额度页)</text>
+  <rect x="840" y="724" width="620" height="124" rx="8" fill="#fff" stroke="#16a34a"/>
+  <text x="854" y="748" font-size="14" font-weight="700" fill="#14532d">算在浏览器: 排行, 未计量, 满载估算</text>
+  <g font-size="12" fill="#334155">
+    <text x="854" y="770">满载 / 天 = 该入口在窗口内最高的一小时 × 24; 全天合计同理 (按小时合计取最高)</text>
+    <text x="854" y="790">DO 时长 = 活跃秒 × 0.125 GB; Worker 请求只数 HTTP 入口, 静态资源等进 "未计量"</text>
+    <text x="854" y="810">占红线对 cf-budget 红线 (10%); 只取最忙的小时, 空闲小时不拉低估算</text>
+    <text x="854" y="832" fill="#64748b">新文件 client/web/src/ui/resources/CfEndpoints.tsx + cf-endpoints-model.ts</text>
+  </g>
+  <line x1="1310" y1="490" x2="1310" y2="722" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+
+  <!-- 成本 -->
+  <rect x="820" y="876" width="660" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="836" y="898" font-size="13" font-weight="700" fill="#0f172a">本次新增 CF 开销 (满载估)</text>
+  <g font-size="12" fill="#334155">
+    <text x="836" y="918">归档: 0 Worker 请求, 0 DO 请求, 0 行读写; DO 时长每次多等一次出站约 0.3 秒, 48 次 / 天约 2 GB-s (0.015%)</text>
+    <text x="836" y="938">看页面: 每次 1 Worker + 1 DO 请求, 0 行; 不轮询, 不加长连接</text>
+    <text x="836" y="958">另: 按时段页的 "预计" 改为按今天最忙的一小时算 (满载), 不再用最近 3 小时平均</text>
+  </g>
+</svg>
