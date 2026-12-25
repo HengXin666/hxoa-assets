@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" font-family="sans-serif" font-size="14">
+<rect width="980" height="520" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#333"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold">改前: GET /ctx/agents 在 Hub (DO) 里串行等网关, 每次约 6 秒都按 DO 时长计费</text>
+<g stroke="#333" fill="none">
+<rect x="20" y="50" width="130" height="50" rx="6"/><rect x="200" y="50" width="130" height="50" rx="6"/>
+<rect x="380" y="50" width="560" height="170" rx="6" stroke="#c0392b" stroke-width="2"/>
+<line x1="150" y1="75" x2="200" y2="75" marker-end="url(#a)"/><line x1="330" y1="75" x2="380" y2="75" marker-end="url(#a)"/>
+</g>
+<text x="40" y="80">CLI / Agent</text><text x="225" y="80">Worker 转发</text>
+<text x="395" y="75" fill="#c0392b" font-weight="bold">Hub DO 活着等 (计 DO 时长)</text>
+<text x="395" y="100">1. 鉴权, 列接入 (本地)</text>
+<text x="395" y="122">2. GET 网关 /workspace  ≈1-2 s</text>
+<text x="395" y="144">3. 额度过期时 GET 网关 /quota  ≈1.2 s</text>
+<text x="395" y="166">4. 回收用完额度的: 再 GET 一次 /workspace  ≈1-2 s</text>
+<text x="395" y="188">5. 拼人员池, 标额度, 回包</text>
+<text x="395" y="210" fill="#c0392b">峰值小时 113 次 × 约 6 s = 681 s 活跃 → 85 GB-s/h, 满载 2,044 GB-s/天</text>
+<text x="20" y="270" font-size="18" font-weight="bold">改后: 网关 GET 由 Worker 代取 (Worker 不按墙钟计费), Hub 只做两次毫秒级处理</text>
+<g stroke="#333" fill="none">
+<rect x="20" y="290" width="130" height="50" rx="6"/><rect x="200" y="290" width="180" height="210" rx="6" stroke="#27ae60" stroke-width="2"/>
+<rect x="440" y="290" width="500" height="80" rx="6"/><rect x="440" y="410" width="500" height="90" rx="6"/>
+<line x1="150" y1="315" x2="200" y2="315" marker-end="url(#a)"/>
+<line x1="380" y1="320" x2="440" y2="320" marker-end="url(#a)"/><line x1="440" y1="350" x2="380" y2="350" marker-end="url(#a)"/>
+<line x1="380" y1="450" x2="440" y2="450" marker-end="url(#a)"/><line x1="440" y1="480" x2="380" y2="480" marker-end="url(#a)"/>
+</g>
+<text x="40" y="320">CLI / Agent</text>
+<text x="212" y="315" fill="#27ae60" font-weight="bold">Worker</text>
+<text x="212" y="380">并行 GET 网关</text><text x="212" y="400">/workspace, /quota</text><text x="212" y="420">(超时与报错原样带回)</text>
+<text x="455" y="315">① 内部头 plan: Hub 鉴权 + 列出要取的网关 GET</text>
+<text x="455" y="340">  (只回给 Worker, 外部同名头在 Worker 剥掉)  ~ms</text>
+<text x="455" y="362" fill="#555">鉴权失败等照常直接回包</text>
+<text x="455" y="435">② 内部头 fill + 取到的原文: Hub 原样走切点</text>
+<text x="455" y="458">  ctx.dispatch.agents, 网关读先用代取的, 没有才自己取  ~ms</text>
+<text x="455" y="480" fill="#27ae60">回包内容与改前一致; 改分组 (回收) 仍在 Hub 现取现写</text>
+</svg>
