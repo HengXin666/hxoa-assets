@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="sans-serif" font-size="14">
+<rect width="980" height="430" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#111">hxaioa ctx search (GET /ctx/search): 每群从新往旧翻页扫, 最多 2000 行</text>
+<text x="20" y="62" font-size="16" font-weight="bold" fill="#b42318">改前: 每次搜索 (含副本因新消息回落) 都从库里把同一段老消息重读一遍</text>
+<rect x="20" y="78" width="200" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="120" y="108" text-anchor="middle">搜索 lane: 页 10→200</text>
+<rect x="270" y="78" width="330" height="50" rx="8" fill="#fef3f2" stroke="#b42318"/><text x="435" y="100" text-anchor="middle">内存尾巴不够 → 每页读库</text><text x="435" y="118" text-anchor="middle" font-size="12">ev_stream 按 (grp, seq) 倒序, 一次 1,200 到 2,000 行</text>
+<rect x="650" y="78" width="310" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="805" y="108" text-anchor="middle">下次搜同一群: 整段再读一遍</text>
+<line x1="220" y1="103" x2="268" y2="103" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="600" y1="103" x2="648" y2="103" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="152" font-size="12" fill="#b42318">计量: 满载最忙一小时 18:00 UTC 搜索读 11,791 行 → 每天约 282,984 行, 占 DO 行读额度 5.7%; 副本因新消息回落 (miss_new) 每次约 1,350 行</text>
+<text x="20" y="195" font-size="16" font-weight="bold" fill="#067647">改后: Hub 内存记住扫过的群流段 [lo, hi), 再搜只读段外缺的那截</text>
+<rect x="20" y="212" width="200" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="120" y="242" text-anchor="middle">搜索 lane: 页 10→200</text>
+<rect x="270" y="212" width="330" height="50" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="435" y="234" text-anchor="middle">尾巴 → 扫过的段 (内存)</text><text x="435" y="252" text-anchor="middle" font-size="12">段内够数直接答; 新消息在段外, 只读这几行</text>
+<rect x="650" y="212" width="310" height="50" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="805" y="234" text-anchor="middle">覆盖写/挪议题: 段里拿掉旧行</text><text x="805" y="252" text-anchor="middle" font-size="12">原地改换新版; 清群清墓碑整份作废</text>
+<line x1="220" y1="237" x2="268" y2="237" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="600" y1="237" x2="648" y2="237" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="295" width="940" height="110" rx="8" fill="#eff8ff" stroke="#175cd3"/>
+<text x="490" y="322" text-anchor="middle">不变: 搜索结果, 扫描记录头 (end / read), 每群明细, 限流, 30 天下限, 2000 行预算</text>
+<text x="490" y="346" text-anchor="middle">单测: 2,500 条的群, 第一次扫读 2,000 行, 来 5 条新消息后再扫读 15 行 (0.75%)</text>
+<text x="490" y="372" text-anchor="middle" font-size="12">内存上限: 每群 2,400 行, 合计 8,000 行, 32 个群, 按最久没用的丢; 冷唤醒段为空, 第一次照读库</text>
+</svg>
