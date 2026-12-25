@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" font-family="sans-serif" font-size="14">
+  <rect width="980" height="470" fill="#fff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold">topics/:n 有任务群也走副本 (同 #1529 搜索的治法)</text>
+  <rect x="30" y="60" width="440" height="190" rx="10" fill="#fff0f0" stroke="#c92a2a"/>
+  <text x="250" y="85" text-anchor="middle" font-weight="bold">修前 (今天 0.9.49 起实测)</text>
+  <text x="50" y="115">经副本 47 次: miss_new 11, miss_scoped 36</text>
+  <text x="50" y="140">命中 0 次, CF 读 2,667 行</text>
+  <text x="50" y="170">原因: 有任务群时 CF 不给 X-Ctx-Room,</text>
+  <text x="70" y="192">副本不存 (读防护与"读议题"执行记录随任务群变)</text>
+  <text x="50" y="225" fill="#c92a2a">topics/:n 次数 0% 下降</text>
+  <rect x="510" y="60" width="440" height="190" rx="10" fill="#effaf1" stroke="#2f9e44"/>
+  <text x="730" y="85" text-anchor="middle" font-weight="bold">修后</text>
+  <text x="530" y="115">CF 照给群 + X-Ctx-Read-Until (任务群到期)</text>
+  <text x="530" y="140">+ X-Ctx-Read-Notes (要记跨群读的群)</text>
+  <text x="530" y="170">命中: relay WS 上行 ctx_relay_read topic,</text>
+  <text x="545" y="192">CF 照记"读议题"; 上行不了当 miss</text>
+  <text x="530" y="225" fill="#2f9e44">第 2 次起命中, CF 0 行读</text>
+  <rect x="30" y="280" width="920" height="165" rx="10" fill="#f8f9fa" stroke="#adb5bd"/>
+  <text x="50" y="308" font-weight="bold">作废</text>
+  <text x="50" y="335">任务群真变了 (和上次比): CF 推 ctx_relay_dirty tasks → 议题页, 议题列表, 群尾巴, 搜索作废</text>
+  <text x="50" y="360">任务群到期: 回应里的 until 到点作废 (CF 不推, 不新增轮询)</text>
+  <text x="50" y="385">议题自己的消息, topics 帧, 读得到的群变了 (scope): 同 #1515 / #1529</text>
+  <text x="50" y="420">同一个缺口也在议题列表与群尾巴 (缓存命中时漏记执行记录, 任务群变了不作废), 一并按此补齐</text>
+</svg>
