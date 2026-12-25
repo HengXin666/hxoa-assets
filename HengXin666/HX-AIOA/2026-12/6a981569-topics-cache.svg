@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">GET /chats/{channel}/topics: 每次整段读 → 按议题缓存, 只重读变了的</text>
+<rect x="20" y="50" width="340" height="220" rx="8" fill="#fdecea" stroke="#d9534f"/>
+<text x="36" y="76" font-weight="bold">现在 (每次调用, 约 380 行读)</text>
+<text x="36" y="102">topic WHERE room: 全部议题 ~36 行</text>
+<text x="36" y="124">topic_stat IN json_each: ~245 行</text>
+<text x="36" y="146">每议题最新一条 (TIP): ~100 行</text>
+<text x="36" y="168">countOther / mine: 另读</text>
+<text x="36" y="200">峰值 17:00 18 次 = 6,829 行/h</text>
+<text x="36" y="222">满载 163,896 行/天 = 读红线 33%</text>
+<text x="36" y="250" fill="#d9534f">没变的议题每次也重读</text>
+<rect x="400" y="50" width="340" height="220" rx="8" fill="#e8f5e9" stroke="#4caf50"/>
+<text x="416" y="76" font-weight="bold">改后 (Hub DO 内存, 不落库)</text>
+<text x="416" y="102">议题列表按群缓存: 议题表写时作废</text>
+<text x="416" y="124">汇总 + 最新一条按议题缓存:</text>
+<text x="436" y="146">消息进出议题 (statMove) 作废该议题</text>
+<text x="436" y="168">原地改 (进行中, 落定, 表情) 作废该议题</text>
+<text x="436" y="190">清群, 撤回群流 @, 清墓碑: 全部作废</text>
+<text x="416" y="218">热实例: 只读变了的议题 (常为 0 到几个)</text>
+<text x="416" y="240">冷实例: 第一次照旧整读, 结果不变</text>
+<text x="416" y="262" fill="#2e7d32">目标: 满载 ≤ 原来 20% (≤ 32,779 行/天)</text>
+<line x1="362" y1="160" x2="398" y2="160" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
