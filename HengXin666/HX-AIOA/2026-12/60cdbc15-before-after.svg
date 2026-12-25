@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="15">
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="450" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">议题关联上限: 改前 / 改后</text>
+<g transform="translate(30,60)">
+<rect width="400" height="330" rx="12" fill="#fff4f4" stroke="#e0a0a0"/>
+<text x="20" y="32" font-size="17" font-weight="bold" fill="#b42318">改前 (线上 2026-12-25 实测)</text>
+<text x="20" y="66" fill="#333">协议 TOPIC_LINKS_MAX = 20, 服务端是唯一闸口</text>
+<text x="20" y="92" fill="#333">Web / 安卓 / CLI 都把整份 links 交给服务端</text>
+<rect x="20" y="110" width="360" height="40" rx="6" fill="#fff" stroke="#ccc"/>
+<text x="34" y="136" fill="#333">议题挂满 20 项 → 再挂第 21 个号</text>
+<rect x="20" y="164" width="360" height="40" rx="6" fill="#fde2e2" stroke="#e0a0a0"/>
+<text x="34" y="190" fill="#b42318">400「links 须是最多 20 项的列表」</text>
+<text x="20" y="236" fill="#333">改卡记录: 每次挂一个号存整份前后列表</text>
+<text x="20" y="260" fill="#333">→ 记录总量随关联数平方增长</text>
+<text x="20" y="300" fill="#666" font-size="13">(20 项时不明显, 放宽后会拖慢安卓详情页)</text>
+</g>
+<g transform="translate(470,60)">
+<rect width="400" height="330" rx="12" fill="#f0faf3" stroke="#8fd0a5"/>
+<text x="20" y="32" font-size="17" font-weight="bold" fill="#067647">改后</text>
+<text x="20" y="66" fill="#333">TOPIC_LINKS_MAX = 200 (协议一处改, 四端同口径)</text>
+<text x="20" y="92" fill="#333">Web / 安卓 / CLI 无本地上限, 不用改</text>
+<rect x="20" y="110" width="360" height="40" rx="6" fill="#fff" stroke="#ccc"/>
+<text x="34" y="136" fill="#333">议题已有 20 项 → 挂第 21, 22 … 个号</text>
+<rect x="20" y="164" width="360" height="40" rx="6" fill="#dcf3e4" stroke="#8fd0a5"/>
+<text x="34" y="190" fill="#067647">200 成功, 列表与详情照常读一行</text>
+<text x="20" y="236" fill="#333">改卡记录: 关联只记增删的那几项</text>
+<text x="20" y="260" fill="#333">→ 记录总量随关联数线性增长, 回退照旧</text>
+<text x="20" y="300" fill="#666" font-size="13">不加轮询, 列表/详情读行数不变</text>
+</g>
+</svg>
