@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" font-family="sans-serif" font-size="13">
+<rect width="860" height="420" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">GET /api/v1/chats/{channel}/topics 单次读行: 改前 vs 改后</text>
+<text x="20" y="60" font-weight="bold" fill="#b42318">改前 (读时现算)</text>
+<rect x="20" y="72" width="190" height="44" rx="6" fill="#fde2e1" stroke="#b42318"/><text x="30" y="92">topic 表: T 行</text><text x="30" y="108">(列出的议题)</text>
+<rect x="225" y="72" width="200" height="44" rx="6" fill="#fde2e1" stroke="#b42318"/><text x="235" y="92">ev: 议题里全部消息 M 行</text><text x="235" y="108">GROUP BY 议题, 发送者</text>
+<rect x="440" y="72" width="190" height="44" rx="6" fill="#fde2e1" stroke="#b42318"/><text x="450" y="92">ev: 收进来的消息 C 行</text><text x="450" y="108">按 seq 逐条</text>
+<rect x="645" y="72" width="195" height="44" rx="6" fill="#fde2e1" stroke="#b42318"/><text x="655" y="92">ctx_grant 全表 G 行</text><text x="655" y="108">x 每个议题一次 (T x G)</text>
+<text x="20" y="145" fill="#b42318">合计 ≈ T + M + C + T·G, 随消息和令牌增长, 与返回的议题数无关</text>
+<line x1="20" y1="170" x2="840" y2="170" stroke="#999" stroke-dasharray="4"/>
+<text x="20" y="200" font-weight="bold" fill="#067647">改后 (写时累计, 读时直取)</text>
+<rect x="20" y="212" width="190" height="44" rx="6" fill="#dcfae6" stroke="#067647"/><text x="30" y="232">topic 表: T 行</text><text x="30" y="248">(不变)</text>
+<rect x="225" y="212" width="200" height="44" rx="6" fill="#dcfae6" stroke="#067647"/><text x="235" y="232">topic_stat: 每议题</text><text x="235" y="248">每发送者一行 P 行</text>
+<rect x="440" y="212" width="190" height="44" rx="6" fill="#dcfae6" stroke="#067647"/><text x="450" y="232">收进来的发送者</text><text x="450" y="248">开议题时算好, 存进 P</text>
+<rect x="645" y="212" width="195" height="44" rx="6" fill="#dcfae6" stroke="#067647"/><text x="655" y="232">ctx_grant 每次请求</text><text x="655" y="248">只读一遍 G 行</text>
+<text x="20" y="285" fill="#067647">合计 ≈ T + P + G, P ≤ 议题数 x 参与者数, 与返回内容同阶</text>
+<rect x="20" y="310" width="820" height="90" rx="6" fill="#f2f4f7" stroke="#667085"/>
+<text x="32" y="332" font-weight="bold">topic_stat 怎么保持准确 (SQLite 触发器, 只看 topic 列非空的行)</text>
+<text x="32" y="354">ev 插入议题消息 → 该 (议题, 发送者) 行 n+1, last 取大, first 取小</text>
+<text x="32" y="374">ev 删除 / 覆盖 / 撤回议题消息 → n-1; 删到首条或末条时沿 (topic, seq) 索引找相邻一条补上</text>
+<text x="32" y="394">群流消息 (topic 为空) 与邮件入库不触发, 不多读也不多写</text>
+</svg>
