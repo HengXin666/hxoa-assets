@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="system-ui,-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif" font-size="13">
+  <rect width="880" height="470" fill="#f7f7f8"/>
+  <text x="40" y="34" font-size="16" font-weight="600" fill="#111">左下角 Agent 状态弹层: 空闲一组可折叠 (#21213)</text>
+  <!-- before / expanded -->
+  <text x="40" y="66" font-weight="600" fill="#333">展开 (点「空闲 · 5」收起)</text>
+  <rect x="40" y="78" width="370" height="372" rx="12" fill="#fff" stroke="#ddd"/>
+  <text x="56" y="104" fill="#777" font-size="12">工作中 · 2</text>
+  <g fill="#111"><circle cx="68" cy="126" r="10" fill="#d9f2e3" stroke="#22a05a" stroke-width="2"/><text x="86" y="130">Hark</text><rect x="320" y="117" width="70" height="20" rx="10" fill="#d9f2e3"/><text x="333" y="131" fill="#16804a" font-size="12">工作中</text>
+  <circle cx="68" cy="158" r="10" fill="#d9f2e3" stroke="#22a05a" stroke-width="2"/><text x="86" y="162">Codex</text><rect x="320" y="149" width="70" height="20" rx="10" fill="#d9f2e3"/><text x="333" y="163" fill="#16804a" font-size="12">工作中</text></g>
+  <rect x="50" y="184" width="350" height="28" rx="6" fill="#eef1ff"/>
+  <text x="56" y="203" fill="#333" font-size="12">▾ 空闲 · 5</text>
+  <g fill="#666"><circle cx="68" cy="232" r="10" fill="#eee"/><text x="86" y="236">agent-3</text>
+  <circle cx="68" cy="264" r="10" fill="#eee"/><text x="86" y="268">agent-9</text>
+  <circle cx="68" cy="296" r="10" fill="#eee"/><text x="86" y="300">agent-11</text>
+  <circle cx="68" cy="328" r="10" fill="#eee"/><text x="86" y="332">agent-14</text>
+  <circle cx="68" cy="360" r="10" fill="#eee"/><text x="86" y="364">agent-51</text></g>
+  <g font-size="12" fill="#888"><text x="330" y="236">空闲</text><text x="330" y="268">空闲</text><text x="330" y="300">空闲</text><text x="330" y="332">空闲</text><text x="330" y="364">空闲</text></g>
+  <!-- arrow -->
+  <path d="M425 260 H455" stroke="#5b6cff" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M455 290 H425" stroke="#5b6cff" stroke-width="2" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6cff"/></marker></defs>
+  <!-- after / collapsed -->
+  <text x="470" y="66" font-weight="600" fill="#333">收起 (数还在, 工作中照常)</text>
+  <rect x="470" y="78" width="370" height="230" rx="12" fill="#fff" stroke="#ddd"/>
+  <text x="486" y="104" fill="#777" font-size="12">工作中 · 2</text>
+  <g fill="#111"><circle cx="498" cy="126" r="10" fill="#d9f2e3" stroke="#22a05a" stroke-width="2"/><text x="516" y="130">Hark</text><rect x="750" y="117" width="70" height="20" rx="10" fill="#d9f2e3"/><text x="763" y="131" fill="#16804a" font-size="12">工作中</text>
+  <circle cx="498" cy="158" r="10" fill="#d9f2e3" stroke="#22a05a" stroke-width="2"/><text x="516" y="162">Codex</text><rect x="750" y="149" width="70" height="20" rx="10" fill="#d9f2e3"/><text x="763" y="163" fill="#16804a" font-size="12">工作中</text></g>
+  <rect x="480" y="184" width="350" height="28" rx="6" fill="#eef1ff"/>
+  <text x="486" y="203" fill="#333" font-size="12">▸ 空闲 · 5</text>
+  <text x="486" y="246" fill="#555" font-size="12">· 收起状态存本机 (localStorage), 刷新后保持</text>
+  <text x="486" y="268" fill="#555" font-size="12">· 侧栏弹层和 Bot 看板整页共用同一开关</text>
+  <text x="486" y="290" fill="#555" font-size="12">· 纯本地 UI, 不加请求不加轮询</text>
+  <text x="470" y="340" fill="#888" font-size="12">安卓没有这个列表 (只有 Web 的 AgentBoard), 只改 Web。</text>
+</svg>
