@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Noto Sans SC, sans-serif">
+<style>.t{font-size:20px;font-weight:700;fill:#1f2937}.h{font-size:15px;font-weight:700}.s{font-size:13px;fill:#374151}.m{font-size:12px;fill:#6b7280}.bad{fill:#fef2f2;stroke:#ef4444}.ok{fill:#f0fdf4;stroke:#22c55e}.n{fill:#f8fafc;stroke:#94a3b8}</style>
+<rect width="960" height="540" fill="#fff"/>
+<text x="24" y="36" class="t">云 Agent 回调一回合: 同几条消息按 seq 反复读库</text>
+<rect x="24" y="56" width="912" height="56" rx="8" class="n"/>
+<text x="40" y="80" class="s">POST /cloud-agent/hook (网关回调) → 转发, 回合卡, 回执, 补充, 议题: 每步各自 core.store.bySeq(那条 @ / 回合卡)</text>
+<text x="40" y="100" class="m">线上 12-25: hook 入口 `SELECT seq, body FROM ev WHERE seq = ?` 17 时 829, 18 时 849, 19 时 2,214, 20 时 849 行; 全部入口合计 19 时 2,214 行 → 满载约 5.3 万行/天</text>
+<rect x="24" y="128" width="448" height="270" rx="8" class="bad"/>
+<text x="40" y="154" class="h" fill="#b91c1c">改前: 每次单查都读库</text>
+<text x="40" y="182" class="s">一回合约 19 次按 seq 查, 多是同一条 @ 与回合卡:</text>
+<text x="56" y="204" class="m">sendMention, turnTopic, quoteAnchor, 回合标题,</text>
+<text x="56" y="222" class="m">turnAnchor, forwardTopic, postTurn, 回执 ...</text>
+<text x="40" y="250" class="s">这些消息都是刚写的, 本来就在 EventStore 内存尾巴里</text>
+<text x="56" y="272" class="m">(尾巴: 最近 300 条, 跟着 put / 原地改 / 清群走, #1389 #1534)</text>
+<text x="40" y="380" class="h" fill="#b91c1c">单测 30 回合: 570 行 (每回合 19)</text>
+<rect x="488" y="128" width="448" height="270" rx="8" class="ok"/>
+<text x="504" y="154" class="h" fill="#15803d">改后: 落在尾巴里的先查尾巴</text>
+<text x="504" y="182" class="s">bySeq: 尾巴装着且 seq ≥ 尾巴第一条 → 二分查尾巴</text>
+<text x="520" y="204" class="m">查不到即库里没这行 (覆盖换 seq, 不存在) 回 null</text>
+<text x="504" y="230" class="s">返回副本 (structuredClone), 调用方改不污染尾巴</text>
+<text x="504" y="256" class="s">尾巴之前或没装尾巴: 照旧读库</text>
+<text x="504" y="282" class="s">盖进行中版 (held) 照旧</text>
+<text x="504" y="380" class="h" fill="#15803d">单测 30 回合: 0 行</text>
+<rect x="24" y="414" width="912" height="108" rx="8" class="n"/>
+<text x="40" y="440" class="h">不变: 返回内容 (含撤回, 原地改, 覆盖后旧 seq 为空), 不新增写, 不新增轮询, 不加索引</text>
+<text x="40" y="466" class="s">满载: 按 seq 单查最忙小时 2,214 × 24 ≈ 5.3 万行/天 → 只剩尾巴之前的旧消息与没装尾巴的冷实例</text>
+<text x="40" y="490" class="s">冷唤醒打折: 冷实例尾巴没装 (第一次 recent 才装) 时照旧读库; 部署后按小时桶实测剩余行与占比</text>
+<text x="40" y="512" class="m">顺带受益: GET /chats/{channel}/mentions/{seq}, ctx/send, ctx/topics/:n 等同一句</text>
+</svg>
