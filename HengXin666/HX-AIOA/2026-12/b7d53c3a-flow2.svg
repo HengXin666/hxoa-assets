@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" font-family="sans-serif" font-size="13">
+<rect width="860" height="360" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<text x="20" y="26" font-size="16" font-weight="bold">直授补开撞主键 (grant, key): 新加的绑定之间没去重</text>
+<rect x="20" y="45" width="260" height="80" rx="6" fill="#eef4ff" stroke="#4a6fd1"/>
+<text x="32" y="68">映射绑定 (同一仓库两台机器)</text><text x="32" y="88">本机 a1  key = github.com/x/hx-aioa</text><text x="32" y="108">VPS  b1  key = github.com/x/hx-aioa</text>
+<rect x="320" y="45" width="240" height="80" rx="6" fill="#fff7e6" stroke="#d1914a"/>
+<text x="332" y="68">directAtIssue 修前</text><text x="332" y="88">只和已有直授行比</text><text x="332" y="108">两项都进 add, 键相同</text>
+<line x1="280" y1="85" x2="318" y2="85" stroke="#444" marker-end="url(#a)"/>
+<rect x="600" y="45" width="240" height="80" rx="6" fill="#fdeeee" stroke="#c44"/>
+<text x="612" y="68">INSERT 第二行</text><text x="612" y="88">UNIQUE constraint failed</text><text x="612" y="108">dispatch-bridge 回 502</text>
+<line x1="560" y1="85" x2="598" y2="85" stroke="#444" marker-end="url(#a)"/>
+<rect x="320" y="180" width="240" height="100" rx="6" fill="#e9f8ee" stroke="#3a9a5a"/>
+<text x="332" y="203" font-weight="bold">修后</text><text x="332" y="223">已有行 + 已收的新项一起比</text><text x="332" y="243">同键或同接入同工作区只记一行</text><text x="332" y="263">没有新项不写库</text>
+<line x1="440" y1="125" x2="440" y2="178" stroke="#444" marker-end="url(#a)"/>
+<rect x="600" y="180" width="240" height="100" rx="6" fill="#eef4ff" stroke="#4a6fd1"/>
+<text x="612" y="203">has() 按键认: 一行直授</text><text x="612" y="223">两台绑定都算直授</text><text x="612" y="243">清单给登录, 能连上推分支</text>
+<line x1="560" y1="230" x2="598" y2="230" stroke="#444" marker-end="url(#a)"/>
+<text x="20" y="320">影响: #1485 的复用补开, 也影响 #1479 的手动接入当场直授 (同一个 directAtIssue)</text>
+</svg>
