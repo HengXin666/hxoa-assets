@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="sans-serif" font-size="13">
+<rect width="980" height="520" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#444"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="bold">P4 邮件索引搬出 Hub: 改前 / 改后</text>
+<text x="20" y="58" font-weight="bold" fill="#b03030">改前: 一封新 HTML 信 Hub 写 23 行</text>
+<rect x="20" y="70" width="140" height="44" rx="6" fill="#eef" stroke="#557"/><text x="34" y="97">Worker email()</text>
+<rect x="210" y="70" width="190" height="44" rx="6" fill="#fee" stroke="#a55"/><text x="222" y="90">Hub mailIn (内核)</text><text x="222" y="106" font-size="11">core.mail 写死在 hub.ts</text>
+<rect x="450" y="62" width="500" height="120" rx="6" fill="#fff6f6" stroke="#a55"/>
+<text x="462" y="82" font-weight="bold">Hub DO SQLite</text>
+<text x="462" y="102">ev 6 + file 行 4 + file 记账 4 (留)</text>
+<text x="462" y="122" fill="#b03030">mail 索引 6 + mail_facet 3 (触发器挂在 ev 上)</text>
+<text x="462" y="142" fill="#b03030">mail_conf / mail_fwd</text>
+<text x="462" y="162" font-size="11">MAIL_ROUTES / MAIL_RULE_ROUTES 写死在 api.ts</text>
+<line x1="160" y1="92" x2="208" y2="92" stroke="#444" marker-end="url(#a)"/>
+<line x1="400" y1="92" x2="448" y2="92" stroke="#444" marker-end="url(#a)"/>
+<text x="20" y="232" font-weight="bold" fill="#207030">改后: Hub 写 14 行, 索引进临时邮箱 D1 (另一个额度池)</text>
+<rect x="20" y="250" width="140" height="44" rx="6" fill="#eef" stroke="#557"/><text x="34" y="277">Worker email()</text>
+<rect x="210" y="250" width="190" height="64" rx="6" fill="#efe" stroke="#585"/><text x="222" y="270">内核 mailIn</text><text x="222" y="287" font-size="11">切点 mail.ingest 的 core:</text><text x="222" y="302" font-size="11">只写 ev + R2 原文 + 记账</text>
+<rect x="450" y="244" width="250" height="70" rx="6" fill="#f6fff6" stroke="#585"/><text x="462" y="266" font-weight="bold">Hub DO SQLite</text><text x="462" y="286">ev 6 + file 4 + 记账 4 = 14</text><text x="462" y="304" font-size="11">验证码 / 推送 / 冒充 不动</text>
+<rect x="210" y="360" width="250" height="120" rx="6" fill="#fffbe8" stroke="#b90"/>
+<text x="222" y="382" font-weight="bold">L2a 插件 hengxin666.mail</text>
+<text x="222" y="402" font-size="12">around mail.ingest: 前查已转发,</text>
+<text x="222" y="418" font-size="12">后写索引 + facet, 跑转发规则</text>
+<text x="222" y="436" font-size="12">msg.recall / core.chat.deleted 同步删</text>
+<text x="222" y="454" font-size="12">routes: 列表 搜索 facets 规则 偏好</text>
+<text x="222" y="470" font-size="12">daily: 对账 + 清 fwd</text>
+<rect x="560" y="360" width="390" height="120" rx="6" fill="#eef6ff" stroke="#57a"/>
+<text x="572" y="382" font-weight="bold">D1 temp-email-db (TEMP_MAIL_DB)</text>
+<text x="572" y="404">aioa_mail (索引) / aioa_mail_facet (计数)</text>
+<text x="572" y="424">aioa_mail_conf (偏好与规则) / aioa_mail_fwd</text>
+<text x="572" y="446" font-size="12">每封新信约 10 行写; 存量一次迁移</text>
+<text x="572" y="464" font-size="12">D1 账号日额度: 写 10 万, 读 500 万</text>
+<line x1="160" y1="272" x2="208" y2="272" stroke="#444" marker-end="url(#a)"/>
+<line x1="400" y1="280" x2="448" y2="280" stroke="#444" marker-end="url(#a)"/>
+<line x1="305" y1="316" x2="305" y2="358" stroke="#b90" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="312" y="342" font-size="11" fill="#875">切面包住</text>
+<line x1="460" y1="420" x2="558" y2="420" stroke="#444" marker-end="url(#a)"/>
+<rect x="20" y="360" width="160" height="60" rx="6" fill="#f4f4f4" stroke="#888"/><text x="30" y="384">邮件页 Web/安卓</text><text x="30" y="402" font-size="11">GET /api/v1/mail*</text>
+<line x1="180" y1="390" x2="208" y2="400" stroke="#444" marker-end="url(#a)"/>
+</svg>
