@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" font-family="sans-serif" font-size="14">
+<rect width="980" height="420" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold">改前: 推送查询按 ts 索引扫全部动态, 逐行解 JSON 再丢掉非推送</text>
+<rect x="20" y="50" width="200" height="60" rx="8" fill="#eef" stroke="#557"/><text x="30" y="75">热力图 refreshHeatmap</text><text x="30" y="97">/ heatmap 实时两天</text>
+<rect x="290" y="50" width="300" height="60" rx="8" fill="#fee" stroke="#a55"/><text x="300" y="75">gh_activity_ts (ts) 索引: 窗口内全部行</text><text x="300" y="97">json_extract(body,'$.kind')='push' 逐行过滤</text>
+<rect x="660" y="50" width="300" height="60" rx="8" fill="#fee" stroke="#a55"/><text x="670" y="75">读 10,811 行, 返回 1,777 (16%)</text><text x="670" y="97">实时两天: 读 1,367, 返回 124 (9%)</text>
+<line x1="220" y1="80" x2="288" y2="80" stroke="#444" marker-end="url(#a)"/><line x1="590" y1="80" x2="658" y2="80" stroke="#444" marker-end="url(#a)"/>
+<text x="20" y="190" font-size="18" font-weight="bold">改后: 只含推送的部分索引, 读多少行 ≈ 返回多少行</text>
+<rect x="20" y="210" width="200" height="60" rx="8" fill="#eef" stroke="#557"/><text x="30" y="235">热力图 refreshHeatmap</text><text x="30" y="257">/ heatmap 实时两天</text>
+<rect x="290" y="210" width="300" height="60" rx="8" fill="#efe" stroke="#5a5"/><text x="300" y="235">gh_activity_push (ts) WHERE kind='push'</text><text x="300" y="257">部分索引, 只有推送行进索引</text>
+<rect x="660" y="210" width="300" height="60" rx="8" fill="#efe" stroke="#5a5"/><text x="670" y="235">读 ≈ 返回: 约 1,777 (≤16%)</text><text x="670" y="257">实时两天: 约 124 (约 9%)</text>
+<line x1="220" y1="240" x2="288" y2="240" stroke="#444" marker-end="url(#a)"/><line x1="590" y1="240" x2="658" y2="240" stroke="#444" marker-end="url(#a)"/>
+<text x="20" y="320">不变: 查询结果, 热力图, 议题关联与展示, 动态列表; 不加轮询, 不加表; 建索引每个账号一次 (读一遍表), 之后每条新推送多 1 行索引写</text>
+<text x="20" y="345">与 #1544 叠加: 每天 cron 只扫有新动态的那几天, 再只读其中的推送行</text>
+</svg>
