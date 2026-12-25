@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="Noto Sans SC, sans-serif">
+<style>
+.t{font-size:20px;font-weight:700;fill:#1f2937}.h{font-size:15px;font-weight:700}.s{font-size:13px;fill:#374151}.m{font-size:12px;fill:#6b7280}
+.bad{fill:#fef2f2;stroke:#ef4444}.ok{fill:#f0fdf4;stroke:#22c55e}.n{fill:#f8fafc;stroke:#94a3b8}
+</style>
+<rect width="960" height="560" fill="#fff"/>
+<text x="24" y="36" class="t">Hub 冷唤醒后落一条消息: 全局流长连重建订阅读多少行</text>
+<rect x="24" y="56" width="912" height="56" rx="8" class="n"/>
+<text x="40" y="80" class="s">rpc mailIn (或任一入口) 冷唤醒 → pipeline 落库 → StreamHub.onSaved → 每条休眠的全局流长连订阅缓存为空, 先重建订阅再判这条</text>
+<text x="40" y="100" class="m">12-25 线上: mailIn 每次冷唤醒 chat_meta 整表 53 行 + chat_place 整表 2×20 行 (+ project 单查), 表随群数长大</text>
+<rect x="24" y="128" width="448" height="300" rx="8" class="bad"/>
+<text x="40" y="154" class="h" fill="#b91c1c">改前 subFor: 先算整个可读范围</text>
+<text x="40" y="182" class="s">1. ctxRooms(grant): 范围里所有候选群</text>
+<text x="56" y="202" class="m">placeOf / places → chat_place 整表 (N 行)</text>
+<text x="40" y="228" class="s">2. 每个候选群 ctxCanSee → ctxClosed → chats.chat(群)</text>
+<text x="56" y="248" class="m">单查过 3 个群就整表读 chat_meta (C 行)</text>
+<text x="40" y="274" class="s">3. readGuard(全部群) → 群资料再查一遍</text>
+<text x="40" y="300" class="s">4. ctx.stream.subscribe(rooms = 全部可读群)</text>
+<text x="40" y="326" class="s">5. 群密钥长连: core.chats.chats() 整表</text>
+<text x="40" y="360" class="s">然后才判这一条: rd.sees(这条的群)</text>
+<text x="40" y="404" class="h" fill="#b91c1c">读 ≈ N + C 行 / 每条长连 / 每次冷唤醒</text>
+<rect x="488" y="128" width="448" height="300" rx="8" class="ok"/>
+<text x="504" y="154" class="h" fill="#15803d">改后 pushSubFor: 判到哪个群算哪个群</text>
+<text x="504" y="182" class="s">1. 开订阅只判 filter.rooms (通常为空)</text>
+<text x="520" y="202" class="m">subscribe 的拒绝照旧: 指定的群不可读就断</text>
+<text x="504" y="228" class="s">2. eventOf / op / dirty / 快照 / 回执观测:</text>
+<text x="520" y="248" class="m">subSees(sub, 群) → widen(群) 只算这一个群</text>
+<text x="504" y="274" class="s">3. placeOf 单查: chat_place WHERE channel = ? (1 行)</text>
+<text x="504" y="300" class="s">4. chats.chat(群) 单查 (1 行); readGuard([群])</text>
+<text x="504" y="326" class="s">5. 群密钥长连: 白名单逐群判, 不整表读</text>
+<text x="504" y="360" class="s">同一订阅里判过的群记住 (60 秒订阅缓存不变)</text>
+<text x="504" y="404" class="h" fill="#15803d">读 ≈ 2 行 / 每条长连 / 每次冷唤醒, 与群数无关</text>
+<rect x="24" y="444" width="912" height="96" rx="8" class="n"/>
+<text x="40" y="470" class="h">不变的: 谁收得到哪条 (范围, 读防护, 订阅切点拒绝, 吊销即断, 60 秒重算) 不变; 不新增轮询, 不新增写</text>
+<text x="40" y="496" class="s">单测 (范围 61 个群, 1 条长连, 冷唤醒推 1 条): 群资料 64 → 1 行, 群位置 61 → 1 行</text>
+<text x="40" y="520" class="s">线上 12-25 (53 个群, 20 个群位置): 每次冷唤醒 93 → 约 2 行 / 每条长连</text>
+</svg>
