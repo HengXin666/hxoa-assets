@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+  <rect width="900" height="430" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#111">Hub 唤醒时 init 进库的建删语句 (CREATE / DROP ... IF [NOT] EXISTS)</text>
+  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#555">真 workerd 量具 server/test/init-ddl-live.test.ts, 每个 DO 一次唤醒</text>
+  <!-- flow -->
+  <g font-size="13">
+    <rect x="30" y="80" width="150" height="44" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="105" y="107" text-anchor="middle">DO 唤醒, Hub init</text>
+    <rect x="215" y="80" width="190" height="44" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="310" y="100" text-anchor="middle">SchemaVer 读 schema_ver 一行</text>
+    <text x="310" y="116" text-anchor="middle" fill="#555">epoch = CF_VERSION_METADATA.id</text>
+    <rect x="440" y="72" width="200" height="60" rx="8" fill="#fff7ed" stroke="#f97316"/>
+    <text x="540" y="96" text-anchor="middle">部署版本变了?</text>
+    <text x="540" y="116" text-anchor="middle" fill="#9a3412">#1452: 存在性 x 一起作废</text>
+    <rect x="675" y="72" width="200" height="60" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="775" y="96" text-anchor="middle">#1465: 只作废稳定结果 d</text>
+    <text x="775" y="116" text-anchor="middle" fill="#065f46">存在性按语句原文留着</text>
+    <path d="M180 102 H215 M405 102 H440 M640 102 H675" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  </g>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+  <!-- bars -->
+  <g font-size="13">
+    <text x="30" y="175" font-size="15" font-weight="700">每个 DO 每次唤醒进库的建删语句 (条)</text>
+    <line x1="230" y1="190" x2="230" y2="400" stroke="#999"/>
+    <!-- scale: 135 -> 520px -->
+    <text x="30" y="212">新库首建 (改前=改后)</text>
+    <rect x="230" y="198" width="520" height="22" fill="#9ca3af"/><text x="758" y="214">135</text>
+    <text x="30" y="250">同部署稳态 (#1452 后)</text>
+    <rect x="230" y="236" width="2" height="22" fill="#10b981"/><text x="240" y="252">0</text>
+    <text x="30" y="288">换部署首唤醒 主 Hub 改前</text>
+    <rect x="230" y="274" width="485" height="22" fill="#f97316"/><text x="723" y="290">126</text>
+    <text x="30" y="318">换部署首唤醒 子号 Hub 改前</text>
+    <rect x="230" y="304" width="485" height="22" fill="#f97316"/><text x="723" y="320">126</text>
+    <text x="30" y="356">换部署首唤醒 主/子 Hub 改后</text>
+    <rect x="230" y="342" width="2" height="22" fill="#10b981"/><text x="240" y="358">0  (写 3 行 = schema_ver 本身, 改前也是 3)</text>
+    <text x="30" y="398" fill="#555" font-size="12">12-25 14:46-20:42 (UTC+8) main 合入 25 次: 改前每部署 × 每个活跃 DO 各 126 条; 改后 0 条。缺索引的旧库只补缺的那一条。</text>
+  </g>
+</svg>
