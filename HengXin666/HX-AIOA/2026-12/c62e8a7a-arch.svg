@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, Noto Sans CJK SC, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="1200" height="640" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" font-weight="bold" fill="#0f172a">cloud-agent 回合派生态: 改前写 Hub 库, 改后交 VPS 上的 hxoad</text>
+<text x="40" y="70" font-size="13" fill="#475569">回合派生态 = 发送登记 sent (谁发了什么, 进行中 / 完成 / 出错, 回复 id, 归档标记) + 投递记录 delivery (#1360 起已不写, 只剩空表与清理)</text>
+<rect x="40" y="96" width="540" height="250" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="60" y="126" font-size="17" font-weight="bold" fill="#0f172a">改前 (main 6a83b423)</text>
+<rect x="60" y="146" width="150" height="54" rx="10" fill="#fff" stroke="#94a3b8"/><text x="135" y="170" font-size="13" text-anchor="middle" fill="#0f172a">发送 / 桥接转发</text><text x="135" y="189" font-size="11" text-anchor="middle" fill="#64748b">recordSent</text>
+<rect x="60" y="214" width="150" height="54" rx="10" fill="#fff" stroke="#94a3b8"/><text x="135" y="238" font-size="13" text-anchor="middle" fill="#0f172a">网关回调</text><text x="135" y="257" font-size="11" text-anchor="middle" fill="#64748b">sentOf / finishRun / claimArchive</text>
+<rect x="60" y="282" width="150" height="50" rx="10" fill="#fff" stroke="#94a3b8"/><text x="135" y="304" font-size="13" text-anchor="middle" fill="#0f172a">每日清理 cron</text><text x="135" y="322" font-size="11" text-anchor="middle" fill="#64748b">删 7 天前</text>
+<rect x="330" y="170" width="230" height="130" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.5"/><text x="445" y="198" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">Hub DO SQLite (CF)</text><text x="445" y="222" font-size="12" text-anchor="middle" fill="#475569">p_..._cloud_agent_sent (+2 索引)</text><text x="445" y="242" font-size="12" text-anchor="middle" fill="#475569">p_..._cloud_agent_delivery</text><text x="445" y="270" font-size="13" text-anchor="middle" fill="#dc2626">约 1,000~1,600 行写 / 天</text>
+<path d="M210 173L326 210" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#r)"/><path d="M210 241L326 241" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#r)"/><path d="M210 307L326 275" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#r)"/>
+<rect x="620" y="96" width="540" height="250" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+<text x="640" y="126" font-size="17" font-weight="bold" fill="#0f172a">改后</text>
+<rect x="640" y="146" width="150" height="54" rx="10" fill="#fff" stroke="#94a3b8"/><text x="715" y="170" font-size="13" text-anchor="middle" fill="#0f172a">发送 / 回调</text><text x="715" y="189" font-size="11" text-anchor="middle" fill="#64748b">同一套读写口径</text>
+<rect x="640" y="230" width="150" height="80" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.5"/><text x="715" y="256" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">RunStore 内存</text><text x="715" y="278" font-size="11" text-anchor="middle" fill="#475569">DO 活着时读写都在这</text><text x="715" y="296" font-size="11" text-anchor="middle" fill="#475569">没命中才问后端</text>
+<path d="M715 200L715 226" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="850" y="146" width="290" height="80" rx="10" fill="#fff" stroke="#16a34a" stroke-width="1.5"/><text x="995" y="172" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">切点 cloud-agent.runs.store</text><text x="995" y="194" font-size="11" text-anchor="middle" fill="#475569">hxoa 切面: 推送开着且在线的 hxoad</text><text x="995" y="212" font-size="11" text-anchor="middle" fill="#475569">PUT / GET /v1/admin/pstore/cloud-agent.runs</text>
+<rect x="850" y="246" width="290" height="80" rx="10" fill="#fff" stroke="#94a3b8"/><text x="995" y="272" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">core: Hub 表 (兜底)</text><text x="995" y="294" font-size="11" text-anchor="middle" fill="#475569">没接 hxoad 的账号, 或那一刻都离线</text><text x="995" y="312" font-size="11" text-anchor="middle" fill="#475569">与改前同表同口径</text>
+<path d="M790 255L846 196" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#g)"/><path d="M790 285L846 285" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="40" y="376" width="1120" height="118" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="60" y="404" font-size="16" font-weight="bold" fill="#0f172a">VPS 上的 hxoad (HengXin666/hxoa 新接口)</text>
+<text x="60" y="430" font-size="13" fill="#475569">PUT /v1/admin/pstore/{ns}: 一批记录 [{key, at, value}] 覆盖写; GET /v1/admin/pstore/{ns}?key= 或 ?since=&amp;prefix=&amp;limit=: 读; DELETE ?prefix=: 删</text>
+<text x="60" y="452" font-size="13" fill="#475569">存 &lt;数据目录&gt;/pstore/{ns}.json (0600), 写后 2 秒合并落盘; 每个 ns 按 ttl 过期 (cloud-agent.runs 7 天), 条数与体积有上限</text>
+<text x="60" y="474" font-size="13" fill="#475569">管理令牌鉴权, 与 /v1/admin/watch 同一套; 插件的其他派生态 (#1423 Q7a-c) 以后也能用同一个口</text>
+<path d="M995 226C995 300 1160 330 1100 372" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<rect x="40" y="520" width="1120" height="94" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+<text x="60" y="548" font-size="16" font-weight="bold" fill="#0f172a">存量一次迁移</text>
+<text x="60" y="574" font-size="13" fill="#475569">账号第一次拿到在线 hxoad 时: 读 Hub 表里这个账号近 7 天的发送行 → 一批 PUT 给 hxoad → 成功后删掉这些 Hub 行; delivery 表 (#1360 起只剩旧行) 直接删空</text>
+<text x="60" y="596" font-size="13" fill="#475569">每个账号只做一次 (Hub 表里没有它的行就跳过), 失败不删, 下次再搬; 读的时候 内存 → hxoad → Hub 表 依次找, 迁移中途也读得到</text>
+</svg>
