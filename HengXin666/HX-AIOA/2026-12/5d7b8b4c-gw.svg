@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="Noto Sans SC, sans-serif">
+<style>.t{font-size:20px;font-weight:700;fill:#1f2937}.h{font-size:15px;font-weight:700}.s{font-size:13px;fill:#374151}.m{font-size:12px;fill:#6b7280}.bad{fill:#fef2f2;stroke:#ef4444}.ok{fill:#f0fdf4;stroke:#22c55e}.n{fill:#f8fafc;stroke:#94a3b8}</style>
+<rect width="960" height="520" fill="#fff"/>
+<text x="24" y="36" class="t">云 Agent 接入行: 每次按令牌读库 → 同一实例放内存, 写就作废</text>
+<rect x="24" y="56" width="912" height="56" rx="8" class="n"/>
+<text x="40" y="80" class="s">群右栏 GET /chats/{channel}/ctx 每次把在读令牌各过一遍切面, 云 Agent 插件按接入 id 取接入行 (CloudAgentService.row)</text>
+<text x="40" y="100" class="m">线上 12-25: 这句全天约 1.7 万行, 最忙 13 时 5,055 行 (满载约 12.1 万/天); 其中群右栏 1.5 万, 另有 ctx/agents, 云 Agent 回调</text>
+<rect x="24" y="128" width="448" height="250" rx="8" class="bad"/>
+<text x="40" y="154" class="h" fill="#b91c1c">改前: 每次都读</text>
+<text x="40" y="182" class="s">右栏刷新 → 每条在读令牌 → notifyState / runEvents ...</text>
+<text x="56" y="204" class="m">→ SELECT ... FROM gateway WHERE id = ? AND u = ?</text>
+<text x="40" y="232" class="s">列表 / 回合 / 回调 → rows(): WHERE u = ? ORDER BY at</text>
+<text x="40" y="260" class="s">接入行只在加接入, 改名, 开关提醒时才变</text>
+<text x="40" y="360" class="h" fill="#b91c1c">单测: 30 次右栏 × 2 条接入 = 60 行</text>
+<rect x="488" y="128" width="448" height="250" rx="8" class="ok"/>
+<text x="504" y="154" class="h" fill="#15803d">改后: 同一实例按 id 记住</text>
+<text x="504" y="182" class="s">row(id): 内存有就用 (整份列表读过就从列表找)</text>
+<text x="504" y="206" class="s">rows(): 读一次放内存; 都给副本, 调用方改不脏</text>
+<text x="504" y="232" class="s">接入表只由本服务按账号写 (8 处 INSERT / UPDATE / DELETE)</text>
+<text x="520" y="254" class="m">都改走 write(): 先作废内存再写</text>
+<text x="504" y="360" class="h" fill="#15803d">单测: 60 行 → 2 行 (每条接入一次)</text>
+<rect x="24" y="394" width="912" height="108" rx="8" class="n"/>
+<text x="40" y="420" class="h">不变: 接入, 提醒状态, 改名 / 开关后立刻读到; 不新增写, 不新增轮询, 不改接口</text>
+<text x="40" y="446" class="s">满载: 最忙小时 5,055 × 24 ≈ 12.1 万行/天 → 每实例每条接入读一次 (冷唤醒次数 × 接入数)</text>
+<text x="40" y="470" class="s">打折: 冷实例第一次取每条接入仍读 1 行</text>
+<text x="40" y="492" class="m">接入令牌是密文, 只在 CF 主库; 这里只少读, 不搬 VPS</text>
+</svg>
