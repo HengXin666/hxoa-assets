@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" font-family="sans-serif" font-size="13">
+<rect width="980" height="470" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="17" font-weight="bold">各令牌最近一回合 (人员池 / 桥接监控 / 看板跟随): Hub 冷唤醒后的读</text>
+<text x="20" y="65" font-size="15" font-weight="bold" fill="#b23">改前: 每次冷唤醒整批读表, 约 2 行 × 令牌数 (线上约 106 行/次, 峰值 3,518 行/时)</text>
+<rect x="20" y="80" width="200" height="60" rx="6" fill="#f3f3f3" stroke="#888"/><text x="30" y="104">DO 休眠/部署后唤醒</text><text x="30" y="124">内存表清空</text>
+<rect x="280" y="80" width="250" height="60" rx="6" fill="#fde8e8" stroke="#b23"/><text x="290" y="104">GET /ctx/agents, /ctx/bridges,</text><text x="290" y="124">alarm 看板跟随 → bridgeLatestMany</text>
+<rect x="590" y="80" width="370" height="60" rx="6" fill="#fde8e8" stroke="#b23"/><text x="600" y="104" font-weight="bold">json_each 整批读 ctx_bridge</text><text x="600" y="124">每把令牌按 (gid, seq DESC) 取一行</text>
+<line x1="220" y1="110" x2="278" y2="110" stroke="#555" marker-end="url(#a)"/><line x1="530" y1="110" x2="588" y2="110" stroke="#555" marker-end="url(#a)"/>
+<text x="20" y="200" font-size="15" font-weight="bold" fill="#173">改后: 冷唤醒从边缘缓存 (Cache API, 不占 DO 行) 装回底, 并上 bridge-open 内存</text>
+<rect x="20" y="215" width="200" height="80" rx="6" fill="#e6f4ea" stroke="#173"/><text x="30" y="239">唤醒: blockConcurrencyWhile</text><text x="30" y="259">读边缘那份 (存下 &lt; 33 分钟)</text><text x="30" y="279">0 行 DO 读</text>
+<rect x="280" y="215" width="250" height="80" rx="6" fill="#e6f4ea" stroke="#173"/><text x="290" y="239">最近一回合 = seq 最大的</text><text x="290" y="259">{ 底, 这把令牌开着的行,</text><text x="290" y="279">  刚落定的行 } (都在内存)</text>
+<rect x="590" y="215" width="370" height="80" rx="6" fill="#e6f4ea" stroke="#173"/><text x="600" y="239">算完写回边缘 (热实例每 10 分钟一次)</text><text x="600" y="259">没底 / 过期 / 版本不对 / 清理过 → 照旧读表</text><text x="600" y="279">新令牌 (底里没有) 只读它自己</text>
+<line x1="220" y1="255" x2="278" y2="255" stroke="#555" marker-end="url(#a)"/><line x1="530" y1="255" x2="588" y2="255" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="320" width="940" height="130" rx="6" fill="#f7f7ff" stroke="#447"/>
+<text x="35" y="345" font-weight="bold">为什么底 + 内存就是对的</text>
+<text x="35" y="367">存下之后改过的转发行, 要么还开着 (排队, 等回调, 盯梢), 要么刚落定 (done = 改的时刻); bridge-open 常驻开着的与 35 分钟内落定的。</text>
+<text x="35" y="389">底只在 33 分钟内有效, 所以改过的行一定在内存里, 取 seq 最大的就是库里的最近一回合。</text>
+<text x="35" y="411">例外都删边缘那份: 写出 done 早于现在的落定行 (改旧行标签), 每天的清理 (删行)。</text>
+<text x="35" y="433">不新增表, 不新增轮询, 不新增 DO 写; 人员池 / 监控 / 看板看到的状态逐字不变。</text>
+</svg>
