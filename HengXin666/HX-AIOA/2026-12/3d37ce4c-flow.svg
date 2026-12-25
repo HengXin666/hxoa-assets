@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="sans-serif" font-size="13">
+<rect width="960" height="520" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">cron halfHourly 单次行写: 改前 407 → 改后约 40 (GitHub 动态部分)</text>
+<text x="240" y="62" font-size="15" font-weight="bold" text-anchor="middle" fill="#b42318">改前</text>
+<text x="720" y="62" font-size="15" font-weight="bold" text-anchor="middle" fill="#067647">改后</text>
+<line x1="480" y1="45" x2="480" y2="505" stroke="#999" stroke-dasharray="4 4"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g>
+<rect x="40" y="80" width="400" height="44" rx="6" fill="#f2f4f7" stroke="#667085"/>
+<text x="240" y="107" text-anchor="middle">GitHub /users/:login/events 拉 100 条 (ETag 变了)</text>
+<rect x="40" y="150" width="400" height="56" rx="6" fill="#fee4e2" stroke="#b42318"/>
+<text x="240" y="172" text-anchor="middle">逐条 INSERT … ON CONFLICT DO UPDATE WHERE body!=</text>
+<text x="240" y="192" text-anchor="middle">100 条 × 3 行 (表+主键+ts 索引) = 300 写</text>
+<rect x="40" y="232" width="400" height="56" rx="6" fill="#fee4e2" stroke="#b42318"/>
+<text x="240" y="254" text-anchor="middle">DELETE ts &lt; 30 天前: 刚插进的旧事件又删掉</text>
+<text x="240" y="274" text-anchor="middle">读 55 写 54, 下一轮再插再删</text>
+<rect x="40" y="314" width="400" height="56" rx="6" fill="#fee4e2" stroke="#b42318"/>
+<text x="240" y="336" text-anchor="middle">gh_run 一超 30 条就截 (每轮 COUNT+子查询读 237)</text>
+<text x="240" y="356" text-anchor="middle">market_cache 每轮重写 3 行 + COUNT 全表 112 读</text>
+<rect x="40" y="396" width="400" height="56" rx="6" fill="#fee4e2" stroke="#b42318"/>
+<text x="240" y="418" text-anchor="middle">KV 每轮写: 动态同步时间, gh_hook_seen,</text>
+<text x="240" y="438" text-anchor="middle">githubRepoIdx (每个仓库一次 = 3)</text>
+<line x1="240" y1="124" x2="240" y2="150" stroke="#555" marker-end="url(#a)"/>
+<line x1="240" y1="206" x2="240" y2="232" stroke="#555" marker-end="url(#a)"/>
+</g>
+<g>
+<rect x="520" y="80" width="400" height="44" rx="6" fill="#f2f4f7" stroke="#667085"/>
+<text x="720" y="107" text-anchor="middle">同一次拉取 (VPS hxoad 另有一份供直连)</text>
+<rect x="520" y="150" width="400" height="56" rx="6" fill="#dcfae6" stroke="#067647"/>
+<text x="720" y="172" text-anchor="middle">一条 json_each 读回已有 body, 只写新增/变了的;</text>
+<text x="720" y="192" text-anchor="middle">早于 30 天的事件不插 → 只写新事件 × 3</text>
+<rect x="520" y="232" width="400" height="56" rx="6" fill="#dcfae6" stroke="#067647"/>
+<text x="720" y="254" text-anchor="middle">过期删除挪到每天 cron (一天 1 次)</text>
+<text x="720" y="274" text-anchor="middle">30 分钟这轮 0 读 0 写</text>
+<rect x="520" y="314" width="400" height="56" rx="6" fill="#dcfae6" stroke="#067647"/>
+<text x="720" y="336" text-anchor="middle">gh_run 超 40 条才截回 30 (攒批)</text>
+<text x="720" y="356" text-anchor="middle">market_cache 内容没变不写, 新键才 COUNT</text>
+<rect x="520" y="396" width="400" height="56" rx="6" fill="#dcfae6" stroke="#067647"/>
+<text x="720" y="418" text-anchor="middle">同步时间放内存 3 小时落 1 次, hook_seen 2 小时,</text>
+<text x="720" y="438" text-anchor="middle">仓库目录一轮同步合并成 1 次 put</text>
+<line x1="720" y1="124" x2="720" y2="150" stroke="#555" marker-end="url(#a)"/>
+<line x1="720" y1="206" x2="720" y2="232" stroke="#555" marker-end="url(#a)"/>
+</g>
+<text x="20" y="490" fill="#475467">清理 / 同步 / 提醒职责不变: 过期动态每天仍删, CI 仍保留最近 30 条以上, 仓库同步, 授权到期, 自动放行照旧每 30 分钟跑。</text>
+</svg>
