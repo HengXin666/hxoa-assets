@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" font-family="sans-serif" font-size="13">
+<rect width="760" height="360" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<rect x="20" y="20" width="170" height="50" rx="6" fill="#eef" stroke="#557"/><text x="105" y="42" text-anchor="middle">入口跑完 leave()</text><text x="105" y="60" text-anchor="middle">acc 入口+语句行读写</text>
+<rect x="250" y="20" width="200" height="50" rx="6" fill="#eef" stroke="#557"/><text x="350" y="42" text-anchor="middle">merged(): 并进当天行 (≤800)</text><text x="350" y="60" text-anchor="middle">intoHour(): 并进小时桶 (≤80)</text>
+<line x1="190" y1="45" x2="250" y2="45" stroke="#555" marker-end="url(#a)"/>
+<rect x="500" y="20" width="240" height="50" rx="6" fill="#fef6e4" stroke="#a80"/><text x="620" y="42" text-anchor="middle">满了: 按 r + 50·w 淘汰最小</text><text x="620" y="60" text-anchor="middle">(改前 r + w, 写被读挤掉)</text>
+<line x1="450" y1="45" x2="500" y2="45" stroke="#555" marker-end="url(#a)"/>
+<rect x="40" y="130" width="300" height="70" rx="6" fill="#fdecea" stroke="#b33"/><text x="190" y="155" text-anchor="middle">改前: 并进一行「其他 | 其他」</text><text x="190" y="175" text-anchor="middle">入口与语句都丢 (12-25 21-23 时占写 74%)</text>
+<rect x="420" y="130" width="320" height="70" rx="6" fill="#e8f5e9" stroke="#383"/><text x="580" y="152" text-anchor="middle">改后: rest[入口] 累计 n/r/w</text><text x="580" y="170" text-anchor="middle">+ 最重一条语句及其 r/w</text><text x="580" y="188" text-anchor="middle">每小时 ≤24 入口, 再多才进「其他」</text>
+<line x1="620" y1="70" x2="300" y2="130" stroke="#b33" stroke-dasharray="4" marker-end="url(#a)"/>
+<line x1="620" y1="70" x2="580" y2="130" stroke="#383" marker-end="url(#a)"/>
+<rect x="420" y="250" width="320" height="80" rx="6" fill="#eef" stroke="#557"/><text x="580" y="275" text-anchor="middle">同一行 KV sql_meter 落库 (≤72 次/天)</text><text x="580" y="295" text-anchor="middle">不新增 put / get, 行写 +0</text><text x="580" y="315" text-anchor="middle">ctx cf: 「其他」拆分 + 计量自耗</text>
+<line x1="580" y1="200" x2="580" y2="250" stroke="#555" marker-end="url(#a)"/>
+<rect x="40" y="250" width="300" height="80" rx="6" fill="#eef" stroke="#557"/><text x="190" y="275" text-anchor="middle">对账 explain 大头</text><text x="190" y="295" text-anchor="middle">rest 计入真实入口, 按写排序</text><text x="190" y="315" text-anchor="middle">检查点直接指出谁在写</text>
+<line x1="420" y1="290" x2="340" y2="290" stroke="#555" marker-end="url(#a)"/>
+</svg>
