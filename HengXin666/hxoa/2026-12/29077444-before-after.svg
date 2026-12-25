@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" font-family="sans-serif" font-size="14">
+<rect width="980" height="520" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">#1423 Q5 改前</text>
+<text x="500" y="30" font-size="18" font-weight="bold">#1423 Q5 改后</text>
+<line x1="485" y1="10" x2="485" y2="510" stroke="#999" stroke-dasharray="4"/>
+<g>
+<rect x="20" y="50" width="130" height="40" fill="#fde2e2" stroke="#c33"/><text x="30" y="75">探针 probe.mjs</text>
+<rect x="300" y="50" width="160" height="40" fill="#e8f0fe" stroke="#36c"/><text x="310" y="75">Hub DO (ws metric)</text>
+<line x1="150" y1="70" x2="300" y2="70" stroke="#c33" stroke-width="2" marker-end="url(#a)"/>
+<text x="160" y="62" fill="#c33">每 5 秒一帧 = 720 次/时/台</text>
+<rect x="20" y="180" width="130" height="40" fill="#f3f3f3" stroke="#666"/><text x="30" y="205">hxoad 盯会话</text>
+<rect x="300" y="180" width="160" height="40" fill="#e8f0fe" stroke="#36c"/><text x="310" y="205">Hub DO 桥接盯梢</text>
+<line x1="150" y1="200" x2="300" y2="200" stroke="#666" stroke-width="2" marker-end="url(#a)"/>
+<text x="160" y="192">签名回调 (只有 replyTo)</text>
+<rect x="300" y="300" width="160" height="40" fill="#fde2e2" stroke="#c33"/><text x="315" y="325">BotArk 会话接口</text>
+<line x1="380" y1="220" x2="380" y2="300" stroke="#c33" stroke-width="2" marker-end="url(#a)"/>
+<text x="250" y="265" fill="#c33">每次回调 DO 出网取 1 次</text>
+<line x1="85" y1="220" x2="300" y2="315" stroke="#666" stroke-dasharray="3"/>
+<text x="40" y="290">hxoad 自己也在取 (指纹)</text>
+</g>
+<g transform="translate(480,0)">
+<rect x="20" y="50" width="130" height="40" fill="#e2f5e2" stroke="#393"/><text x="30" y="75">探针 probe.mjs</text>
+<rect x="300" y="50" width="160" height="40" fill="#e8f0fe" stroke="#36c"/><text x="310" y="75">Hub DO (ws metric)</text>
+<line x1="150" y1="70" x2="300" y2="70" stroke="#393" stroke-width="2" marker-end="url(#b)"/>
+<text x="160" y="62" fill="#393">每 30 秒一帧 = 120 次/时/台</text>
+<text x="160" y="110" font-size="12">Hub demand 帧下发 intervalMs=30000, 探针不用重装</text>
+<rect x="20" y="180" width="130" height="40" fill="#e2f5e2" stroke="#393"/><text x="30" y="205">hxoad 盯会话</text>
+<rect x="300" y="180" width="160" height="40" fill="#e8f0fe" stroke="#36c"/><text x="310" y="205">Hub DO 桥接盯梢</text>
+<line x1="150" y1="200" x2="300" y2="200" stroke="#393" stroke-width="2" marker-end="url(#b)"/>
+<text x="155" y="192" fill="#393">签名回调 + messages 正文</text>
+<rect x="300" y="300" width="160" height="40" fill="#f3f3f3" stroke="#999"/><text x="315" y="325" fill="#999">BotArk 会话接口</text>
+<text x="300" y="265" fill="#393">取会话 0 次</text>
+<rect x="20" y="300" width="130" height="40" fill="#f3f3f3" stroke="#999"/><text x="30" y="325">BotArk 网关回调</text>
+<line x1="150" y1="320" x2="300" y2="215" stroke="#999" stroke-dasharray="3"/>
+<text x="20" y="365" font-size="12" fill="#666">网关自己的回调不变: 照旧取会话</text>
+<line x1="85" y1="220" x2="300" y2="315" stroke="#666" stroke-dasharray="3"/>
+<text x="20" y="290" font-size="12">hxoad 取一次, 指纹变了连正文一起回调</text>
+</g>
+<text x="20" y="440" font-size="13">签名口径不变: sha256=HMAC(secret, ts + "." + raw), raw 里多一个 messages 字段; 超 1MiB 不带, CF 退回出网取</text>
+<text x="20" y="465" font-size="13">指标历史图不变: 历史点仍按 60 秒采样, 只是有人看时的实时点从 5 秒变 30 秒</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c33"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#393"/></marker></defs>
+</svg>
