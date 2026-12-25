@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13">
+  <rect width="980" height="430" fill="#ffffff"/>
+  <text x="20" y="30" font-size="17" font-weight="700" fill="#111">#20295 Agent 工作状态链路: 上报 → 下发 → 渲染</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <!-- 上报 -->
+  <rect x="20" y="60" width="270" height="150" rx="10" fill="#ecfdf5" stroke="#059669"/>
+  <text x="34" y="84" font-weight="700" fill="#065f46">① 上报 (服务端, 正常)</text>
+  <text x="34" y="108" fill="#111">桥接: CtxService.refreshWork</text>
+  <text x="34" y="126" fill="#444">转发/回调/盯梢/落定都 rework</text>
+  <text x="34" y="144" fill="#444">切点 agent.mention.work → CtxWork</text>
+  <text x="34" y="168" fill="#111">读写: POST /ctx/working</text>
+  <text x="34" y="186" fill="#444">typing 无 work, TTL 120 秒</text>
+  <text x="34" y="202" fill="#b45309">修: 补 at (最后活动) 与 topic</text>
+  <!-- 下发 -->
+  <rect x="355" y="60" width="270" height="150" rx="10" fill="#ecfdf5" stroke="#059669"/>
+  <text x="369" y="84" font-weight="700" fill="#065f46">② 下发 (WS presence 帧, 正常)</text>
+  <text x="369" y="108" fill="#111">Presence.touch → toChannel(群成员)</text>
+  <text x="369" y="126" fill="#444">只在状态变化时推一帧</text>
+  <text x="369" y="144" fill="#444">重连 snapshot 含 workRooms()</text>
+  <text x="369" y="168" fill="#111">本地复现: 成员连接收到</text>
+  <text x="369" y="186" fill="#444">typing[].work.state = working</text>
+  <!-- 渲染 -->
+  <rect x="690" y="60" width="270" height="150" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="704" y="84" font-weight="700" fill="#991b1b">③ 渲染 (Web, 根因)</text>
+  <text x="704" y="108" fill="#111">侧栏只有「N 个 Agent 工作中」</text>
+  <text x="704" y="126" fill="#444">没人在跑时整块不画 → 空白</text>
+  <text x="704" y="144" fill="#444">出错/超时/待命/空闲全局看不到</text>
+  <text x="704" y="162" fill="#444">working() 要求 e.work, 丢读写 Agent</text>
+  <text x="704" y="180" fill="#444">agentStatus 无工作中, 活跃=24h</text>
+  <text x="704" y="198" fill="#444">没有议题与最后活动时间</text>
+  <line x1="290" y1="135" x2="352" y2="135" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="625" y1="135" x2="687" y2="135" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <!-- 修法 -->
+  <rect x="20" y="245" width="940" height="160" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="34" y="270" font-weight="700" fill="#1e3a8a">修法: 复用同一份 presence 帧, 不加轮询</text>
+  <text x="34" y="296" fill="#111">协议 agentBoard (切点 ui.shell.agent.board): presence 各群 typing / listening + 我接入的令牌 → 每个 Agent 一行</text>
+  <text x="34" y="318" fill="#444">状态: 工作中 (有 work 或读写 Agent 自报) / 出错 / 超时 / 在线 · 待命 / 空闲; 带群, 议题, 最后活动时间</text>
+  <text x="34" y="344" fill="#111">侧栏「Agent 状态」常驻 (切点 ui.shell.work.global): 头像光环 + 计数, 点开分组列出, 点一行进群</text>
+  <text x="34" y="366" fill="#444">我接入的令牌只在弹层打开时读一次 (已有 GET /ctx/grants), 状态变化全靠已有 WS 推送</text>
+  <text x="34" y="390" fill="#444">working() 与协议 ctxWorkOf 一致: 无 work 的 ctx: 条目算工作中; 真人输入中不算</text>
+</svg>
