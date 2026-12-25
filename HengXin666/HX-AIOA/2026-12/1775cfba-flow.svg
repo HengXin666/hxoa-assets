@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" font-family="sans-serif" font-size="13">
+<rect width="980" height="470" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="bold" fill="#111">账号额度读取: 改前 vs 改后 (每个在线界面 × 每个右栏账号)</text>
+<text x="20" y="62" font-size="15" font-weight="bold" fill="#b42318">改前</text>
+<rect x="20" y="75" width="180" height="70" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="30" y="98">右栏 / 插件页 / 接入窗口</text><text x="30" y="118">每 2 分钟轮询</text><text x="30" y="136">回合开始 + 落定各失效一次</text>
+<rect x="250" y="75" width="200" height="70" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="260" y="98">Hub: GET 单账号额度</text><text x="260" y="118">每次都打网关 (均 1.24 s)</text><text x="260" y="136">无服务端缓存</text>
+<rect x="500" y="75" width="200" height="70" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="510" y="98">quotaSeen 每次都跑</text><text x="510" y="118">回收后状态丢: 扫群里</text><text x="510" y="136">最近 100 条 ev 找额度行</text>
+<rect x="750" y="75" width="210" height="70" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="760" y="98">实测 3 小时 989 次</text><text x="760" y="118">读 10,657 行 (约 10.8 行/次)</text><text x="760" y="136">满载估算 每天 86,400 次</text>
+<g stroke="#b42318" stroke-width="2" fill="none"><path d="M200 110 H248"/><path d="M450 110 H498"/><path d="M700 110 H748"/></g>
+<text x="20" y="200" font-size="15" font-weight="bold" fill="#067647">改后</text>
+<rect x="20" y="213" width="180" height="110" rx="8" fill="#ecfdf3" stroke="#067647"/>
+<text x="30" y="236">在看的每 10 分钟</text><text x="30" y="256">不在看的 30 分钟</text><text x="30" y="276">只在回合落定后失效</text><text x="30" y="296">离上次读数不足 10 分钟</text><text x="30" y="314">就顺延到 10 分钟</text>
+<rect x="250" y="213" width="200" height="110" rx="8" fill="#ecfdf3" stroke="#067647"/>
+<text x="260" y="236">Hub 内存缓存 60 秒</text><text x="260" y="256">同账号并发只打一次网关</text><text x="260" y="276">右栏 / 派活候选 / 用完复查</text><text x="260" y="296">共用这一份, 不落库</text>
+<rect x="500" y="213" width="200" height="110" rx="8" fill="#ecfdf3" stroke="#067647"/>
+<text x="510" y="236">只有新读数才跑 quotaSeen</text><text x="510" y="256">档位 (线下/预警/用完) 没变</text><text x="510" y="276">不判, 不读库</text><text x="510" y="296">恢复改走 dedupe 索引</text><text x="510" y="314">点查 1 行, 不扫 ev</text>
+<rect x="750" y="213" width="210" height="110" rx="8" fill="#ecfdf3" stroke="#067647"/>
+<text x="760" y="236">满载估算 每天 ≤ 5,760 次</text><text x="760" y="256">每次约 2 行 (鉴权 + 网关行)</text><text x="760" y="276">行读 约 11.5k/天</text><text x="760" y="296">(改前满载约 933k/天)</text>
+<g stroke="#067647" stroke-width="2" fill="none"><path d="M200 268 H248"/><path d="M450 268 H498"/><path d="M700 268 H748"/></g>
+<rect x="20" y="350" width="940" height="100" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="30" y="373" font-weight="bold">满载假设 (估算口径)</text>
+<text x="30" y="395">每人右栏 10 个自己接入的云 Agent, 4 个界面同时在线且在前台, 每个 Agent 每小时 30 个回合 (连续干活)。</text>
+<text x="30" y="415">改前每账号每界面每小时 = 轮询 30 + 失效 60 = 90 次; 改后 ≤ 6 次 (10 分钟下限)。</text>
+<text x="30" y="435">不新增轮询, 不动 warden; CLI 直连 BotArk 的额度路径本来就不经 CF, 不变。</text>
+</svg>
