@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="26" font-size="15" font-weight="bold">#21649 P5: 各令牌最近一回合 (BridgeLast) 写后就地更新</text>
+<text x="20" y="56" font-weight="bold" fill="#b00">改前</text>
+<rect x="20" y="66" width="150" height="40" rx="6" fill="#fde8e8" stroke="#b00"/><text x="30" y="91">写 ctx_bridge (转发/落定/盯梢)</text>
+<rect x="210" y="66" width="150" height="40" rx="6" fill="#fde8e8" stroke="#b00"/><text x="228" y="91">stale(gid) 作废</text>
+<rect x="400" y="66" width="330" height="40" rx="6" fill="#fde8e8" stroke="#b00"/><text x="410" y="84">下次 ctx/agents, ctx/bridges, hook, 闹钟</text><text x="410" y="100">按 json_each 重读这些令牌 (约 2 行/令牌)</text>
+<line x1="170" y1="86" x2="210" y2="86" stroke="#333" marker-end="url(#a)"/><line x1="360" y1="86" x2="400" y2="86" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="146" font-weight="bold" fill="#070">改后</text>
+<rect x="20" y="156" width="150" height="40" rx="6" fill="#e6f4e6" stroke="#070"/><text x="30" y="181">写 ctx_bridge ... RETURNING *</text>
+<rect x="210" y="156" width="150" height="40" rx="6" fill="#e6f4e6" stroke="#070"/><text x="220" y="175">put(落库后的行)</text><text x="220" y="190">seq 不小于记住的才换</text>
+<rect x="400" y="156" width="330" height="40" rx="6" fill="#e6f4e6" stroke="#070"/><text x="410" y="174">读的地方直接拿内存 (盖同一份瞬时字段)</text><text x="410" y="190">只有换实例后头一次读表</text>
+<line x1="170" y1="176" x2="210" y2="176" stroke="#333" marker-end="url(#a)"/><line x1="360" y1="176" x2="400" y2="176" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="236">不变: 落库次数, 轮询, 返回内容 (单测逐步对比从库重读的结果); 清理仍整表作废。</text>
+<text x="20" y="258">验收: hxaioa ctx cf 按令牌一节, 对比部署前后同时段 NeKo-PM 与 系统 的 ctx/agents 行读。</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
