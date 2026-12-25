@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="840" viewBox="0 0 1180 840" font-family="sans-serif" font-size="13">
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="19" font-weight="bold">hxoa 插件在 Hub 库的表: 派生态交回 hxoad, 其余补插件前缀 (手绘)</text>
+<text x="20" y="56" fill="#555">左: 现在的表名 · 中: 一行是什么 · 右: 处理。绿 = 交回 hxoad (Hub 0 写); 蓝 = 改名进插件计量; 灰 = 遗留</text>
+<text x="30" y="80" font-weight="bold">现表</text><text x="250" y="80" font-weight="bold">内容</text><text x="620" y="80" font-weight="bold">处理</text>
+<rect x="20" y="92" width="1140" height="26" rx="4" fill="#d9f2df"/>
+<text x="30" y="110" font-family="monospace">hxoa_seen</text><text x="250" y="110">派生态: 每个 Agent 上次查看基线</text><text x="600" y="110">→</text><text x="620" y="110" font-family="monospace">交回 hxoad (pstore), Hub 写 0</text>
+<rect x="20" y="122" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="140" font-family="monospace">hxoa_session</text><text x="250" y="140">云 Agent 派活轮次 (AIOA 自己产生)</text><text x="600" y="140">→</text><text x="620" y="140" font-family="monospace">p_hengxin666_hxoa_session</text>
+<rect x="20" y="152" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="170" font-family="monospace">hxoa_conn</text><text x="250" y="170">接入: 地址 + 管理令牌密文 + 断线标记</text><text x="600" y="170">→</text><text x="620" y="170" font-family="monospace">p_hengxin666_hxoa_conn</text>
+<rect x="20" y="182" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="200" font-family="monospace">hxoa_mapping</text><text x="250" y="200">工作区映射</text><text x="600" y="200">→</text><text x="620" y="200" font-family="monospace">p_hengxin666_hxoa_mapping</text>
+<rect x="20" y="212" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="230" font-family="monospace">hxoa_links</text><text x="250" y="230">授权 ↔ 连接令牌</text><text x="600" y="230">→</text><text x="620" y="230" font-family="monospace">p_hengxin666_hxoa_links</text>
+<rect x="20" y="242" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="260" font-family="monospace">hxoa_unrevoked</text><text x="250" y="260">离线没删成的令牌</text><text x="600" y="260">→</text><text x="620" y="260" font-family="monospace">p_hengxin666_hxoa_unrevoked</text>
+<rect x="20" y="272" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="290" font-family="monospace">hxoa_flag</text><text x="250" y="290">一次性迁移标记</text><text x="600" y="290">→</text><text x="620" y="290" font-family="monospace">p_hengxin666_hxoa_flag</text>
+<rect x="20" y="302" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="320" font-family="monospace">hxoa_card</text><text x="250" y="320">进度卡</text><text x="600" y="320">→</text><text x="620" y="320" font-family="monospace">p_hengxin666_hxoa_card</text>
+<rect x="20" y="332" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="350" font-family="monospace">hxoa_order</text><text x="250" y="350">机器顺序</text><text x="600" y="350">→</text><text x="620" y="350" font-family="monospace">p_hengxin666_hxoa_order</text>
+<rect x="20" y="362" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="380" font-family="monospace">hxoa_push</text><text x="250" y="380">推送通道</text><text x="600" y="380">→</text><text x="620" y="380" font-family="monospace">p_hengxin666_hxoa_push</text>
+<rect x="20" y="392" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="410" font-family="monospace">hxoa_push_audit</text><text x="250" y="410">推送审计</text><text x="600" y="410">→</text><text x="620" y="410" font-family="monospace">p_hengxin666_hxoa_push_audit</text>
+<rect x="20" y="422" width="1140" height="26" rx="4" fill="#dde8fb"/>
+<text x="30" y="440" font-family="monospace">hxoa_grant_ws</text><text x="250" y="440">按 Agent 授权的工作区</text><text x="600" y="440">→</text><text x="620" y="440" font-family="monospace">p_hengxin666_hxoa_grant_ws</text>
+<rect x="20" y="452" width="1140" height="26" rx="4" fill="#eeeeee"/>
+<text x="30" y="470" font-family="monospace">hxoa_link / hxoa_login</text><text x="250" y="470">#700 前旧表 (只在迁移里)</text><text x="600" y="470">→</text><text x="620" y="470" font-family="monospace">并进 links 后删除, 不再建</text>
+<text x="20" y="512" font-size="15" font-weight="bold">改前: 打开活动页 / 标为已看</text>
+<text x="610" y="512" font-size="15" font-weight="bold">改后</text>
+<rect x="20" y="527" width="150" height="60" rx="8" fill="#fff" stroke="#333"/>
+<text x="95.0" y="549" text-anchor="middle">hxoad (VPS)</text>
+<text x="95.0" y="567" text-anchor="middle">算出活动计数</text>
+<rect x="230" y="527" width="150" height="60" rx="8" fill="#fff" stroke="#333"/>
+<text x="305.0" y="549" text-anchor="middle">AIOA Hub DO</text>
+<text x="305.0" y="567" text-anchor="middle">活动页 / 已看</text>
+<rect x="430" y="647" width="150" height="60" rx="8" fill="#fde2e2" stroke="#333"/>
+<text x="505.0" y="669" text-anchor="middle">Hub SQLite</text>
+<text x="505.0" y="687" text-anchor="middle">hxoa_seen</text>
+<line x1="170" y1="557" x2="230" y2="557" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<text x="200.0" y="551.0" text-anchor="middle" fill="#333">GET activity</text>
+<line x1="330" y1="587" x2="480" y2="647" stroke="#c00" stroke-width="2" marker-end="url(#m)"/>
+<text x="405.0" y="611.0" text-anchor="middle" fill="#c00">INSERT OR REPLACE</text>
+<text x="230" y="727" fill="#c00">每个 Agent 每次约 4 行写 (先删后插 + 主键索引)</text>
+<rect x="610" y="527" width="170" height="60" rx="8" fill="#fff" stroke="#333"/>
+<text x="695.0" y="549" text-anchor="middle">hxoad (VPS)</text>
+<text x="695.0" y="567" text-anchor="middle">活动 + pstore</text>
+<rect x="870" y="527" width="170" height="60" rx="8" fill="#fff" stroke="#333"/>
+<text x="955.0" y="549" text-anchor="middle">AIOA Hub DO</text>
+<text x="955.0" y="567" text-anchor="middle">内存缓存 seen</text>
+<rect x="1000" y="647" width="150" height="60" rx="8" fill="#d9f2df" stroke="#333"/>
+<text x="1075.0" y="669" text-anchor="middle">Hub SQLite</text>
+<text x="1075.0" y="687" text-anchor="middle">派生态 0 行</text>
+<line x1="780" y1="547" x2="870" y2="547" stroke="#333" stroke-width="2" marker-end="url(#m)"/>
+<text x="825.0" y="541.0" text-anchor="middle" fill="#333">GET activity / pstore</text>
+<line x1="870" y1="572" x2="780" y2="572" stroke="#080" stroke-width="2" marker-end="url(#m)"/>
+<text x="825.0" y="566.0" text-anchor="middle" fill="#080">PUT pstore (已看)</text>
+<text x="610" y="637" fill="#080">hxoad 没有 pstore (旧版): 只在 DO 内存,</text><text x="610" y="655" fill="#080">读旧 Hub 行兜底, 仍不写 CF</text>
+<text x="610" y="727">其余 11 张: ALTER TABLE RENAME (只改表结构, 不搬数据), 一次性, pragma_table_info 守卫</text>
+</svg>
