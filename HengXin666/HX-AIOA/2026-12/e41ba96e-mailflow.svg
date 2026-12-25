@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="380" font-family="sans-serif" font-size="13">
+<rect width="940" height="380" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker></defs>
+<text x="20" y="28" font-size="15" font-weight="bold">改前: 每封信 = 1 条 ev (Hub DO), 列表从 D1 取 id 再回 ev 取正文</text>
+<g fill="#f3f4f6" stroke="#9ca3af"><rect x="20" y="45" width="150" height="50" rx="6"/><rect x="200" y="45" width="190" height="50" rx="6"/><rect x="420" y="45" width="200" height="50" rx="6"/><rect x="650" y="45" width="270" height="50" rx="6"/></g>
+<text x="32" y="75">收信 mailIn</text><text x="212" y="68">切点 ingest.mail core:</text><text x="212" y="86" fill="#b91c1c">INSERT INTO ev 每封 ~5 行</text>
+<text x="432" y="68">邮件插件: D1 索引</text><text x="432" y="86">(id, 筛选, 计数)</text>
+<text x="662" y="68">列表/正文/转发/删信</text><text x="662" y="86">D1 id -> Hub ev 取; 对账 join ev</text>
+<g stroke="#6b7280" marker-end="url(#a)"><line x1="170" y1="70" x2="198" y2="70"/><line x1="390" y1="70" x2="418" y2="70"/><line x1="620" y1="70" x2="648" y2="70"/></g>
+<text x="20" y="150" font-size="15" font-weight="bold">改后: 信存邮件插件后端 (VPS pstore, 不通降级 D1 回灌), 群里一张原地更新的聚合卡</text>
+<g fill="#ecfdf5" stroke="#10b981"><rect x="20" y="170" width="150" height="50" rx="6"/><rect x="200" y="170" width="220" height="50" rx="6"/><rect x="450" y="170" width="220" height="50" rx="6"/><rect x="700" y="170" width="220" height="50" rx="6"/></g>
+<text x="32" y="200">收信 mailIn</text>
+<text x="212" y="192">邮件插件盖住 ingest.mail</text><text x="212" y="210">解析同内核, 不写 ev</text>
+<text x="462" y="192">整封信 -> VPS pstore</text><text x="462" y="210">aioa.mail (失败写 D1 doc)</text>
+<text x="712" y="192">D1 索引照旧 (id 筛选计数)</text><text x="712" y="210">不再 join ev</text>
+<g stroke="#6b7280" marker-end="url(#a)"><line x1="170" y1="195" x2="198" y2="195"/><line x1="420" y1="195" x2="448" y2="195"/><line x1="670" y1="195" x2="698" y2="195"/></g>
+<g fill="#eff6ff" stroke="#3b82f6"><rect x="200" y="260" width="220" height="70" rx="6"/><rect x="450" y="260" width="220" height="70" rx="6"/><rect x="700" y="260" width="220" height="70" rx="6"/></g>
+<text x="212" y="282">聚合卡「新邮件 N 封」</text><text x="212" y="300">主人读过才新插 1 条</text><text x="212" y="318">其余 fill 原地改 (不换 seq)</text>
+<text x="462" y="282">推送照旧: 卡过 push.decide</text><text x="462" y="300">验证码信 need_me 响铃</text><text x="462" y="318">标题带验证码</text>
+<text x="712" y="282">列表/正文/转发/删信</text><text x="712" y="300">D1 id -> VPS 取整封信</text><text x="712" y="318">旧信仍回 ev 取 (不迁)</text>
+<g stroke="#6b7280" marker-end="url(#a)"><line x1="310" y1="222" x2="310" y2="258"/></g>
+<text x="20" y="365" fill="#065f46">满载 (cf-load, 18 封/小时): INSERT INTO ev 2,160 -> 约 120 行/天; 另原地改约 400 行/天 (UPDATE, 每次 1 行)</text>
+</svg>
