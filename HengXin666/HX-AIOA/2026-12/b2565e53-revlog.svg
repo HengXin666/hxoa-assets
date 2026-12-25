@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Noto Sans SC, sans-serif">
+<style>.t{font-size:20px;font-weight:700;fill:#1f2937}.h{font-size:15px;font-weight:700}.s{font-size:13px;fill:#374151}.m{font-size:12px;fill:#6b7280}.bad{fill:#fef2f2;stroke:#ef4444}.ok{fill:#f0fdf4;stroke:#22c55e}.n{fill:#f8fafc;stroke:#94a3b8}</style>
+<rect width="960" height="540" fill="#fff"/>
+<text x="24" y="36" class="t">按游标补拉一个群: 原地落定的旧行怎么找</text>
+<rect x="24" y="56" width="912" height="56" rx="8" class="n"/>
+<text x="40" y="80" class="s">GET /chats/{channel}/messages?since= (接口轮询) → inChannelSince: seq 之后的新行 + rev 在游标之后的原地落定旧行 (#1463)</text>
+<text x="40" y="100" class="m">线上 12-25: `ev INDEXED BY ev_rev WHERE rev &gt; ? AND seq &lt;= ? AND grp = ?` 20 时 27 次 1,329 行 (约 49 行/次), 满载约 3.2 万行/天</text>
+<rect x="24" y="128" width="448" height="270" rx="8" class="bad"/>
+<text x="40" y="154" class="h" fill="#b91c1c">改前: 走 ev_rev 扫全部群</text>
+<text x="40" y="182" class="s">ev_rev 只按 rev 建 (部分索引), 群不在索引里:</text>
+<text x="56" y="204" class="m">游标之后全部群落定过的回合卡都回表看一遍,</text>
+<text x="56" y="222" class="m">再按 seq 与群丢掉别的群的</text>
+<text x="40" y="250" class="s">读行 ≈ 游标之后全账号原地落定数 (与本群无关)</text>
+<text x="40" y="380" class="h" fill="#b91c1c">单测 20 群 × 2 卡, 每群读两次: 1,600 行</text>
+<rect x="488" y="128" width="448" height="270" rx="8" class="ok"/>
+<text x="504" y="154" class="h" fill="#15803d">改后: 原地落定记在内存</text>
+<text x="504" y="182" class="s">RevLog: 起点 = 第一次用时 MAX(rev) (1 行读)</text>
+<text x="520" y="204" class="m">之后每次 settleInPlace 记 (seq, rev, 群, 是否议题行)</text>
+<text x="504" y="230" class="s">游标 ≥ 起点: 内存里先按群与议题筛</text>
+<text x="520" y="252" class="m">再 bySeq 取行 (多半在尾巴里, #1546), 删了的跳过</text>
+<text x="504" y="278" class="s">游标 &lt; 起点 (冷实例第一次): 照旧读库</text>
+<text x="504" y="304" class="s">最多记 5000 条, 超了起点后移</text>
+<text x="504" y="380" class="h" fill="#15803d">单测同场景: 0 行, 结果与读库一致</text>
+<rect x="24" y="414" width="912" height="108" rx="8" class="n"/>
+<text x="40" y="440" class="h">不变: 返回的行, 顺序, limit 截断, 群流 / 议题筛选; 不新增写, 不新增轮询, 不加索引</text>
+<text x="40" y="466" class="s">满载: 1,329 × 24 ≈ 3.2 万行/天 → 只剩游标早于实例起点的那次 (每实例每个轮询方约一次)</text>
+<text x="40" y="490" class="s">冷唤醒打折: 换实例后游标早于起点的第一次照旧读库; 部署后按小时桶实测</text>
+<text x="40" y="512" class="m">加 (grp, rev) 索引也能治, 但每次落定多写一行索引; 这里不加写</text>
+</svg>
