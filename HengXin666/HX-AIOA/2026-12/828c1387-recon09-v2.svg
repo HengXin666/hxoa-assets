@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" font-family="sans-serif" font-size="14"><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="34" font-size="18" font-weight="bold">09 时 (01:00–02:00 UTC) 账单读 57,782 逐项归因</text>
+<text x="40" y="58" fill="#555">子号 Hub 0 · 整点口径 0 · 没进计量的语句 0 (代码审计 + 修后小时残差在底噪量级)</text>
+<rect x="40.0" y="80" width="30.4" height="46" fill="#4C8DF6"/>
+<rect x="70.4" y="80" width="515.5" height="46" fill="#E5484D"/>
+<rect x="585.9" y="80" width="27.1" height="46" fill="#F2994A"/>
+<rect x="613.0" y="80" width="29.8" height="46" fill="#9B8AFB"/>
+<rect x="642.8" y="80" width="217.2" height="46" fill="#C4C4C4"/>
+<rect x="40" y="148" width="14" height="14" fill="#4C8DF6"/><text x="62" y="160">现存计量 (副本 B)</text><text x="520" y="160" text-anchor="end">2,139</text><text x="600" y="160" text-anchor="end">4%</text>
+<rect x="40" y="176" width="14" height="14" fill="#E5484D"/><text x="62" y="188">修前丢数·已证 (副本 A 整支)</text><text x="520" y="188" text-anchor="end">36,327</text><text x="600" y="188" text-anchor="end">63%</text>
+<rect x="40" y="204" width="14" height="14" fill="#F2994A"/><text x="62" y="216">A 09:57–10:00 尾巴 (估)</text><text x="520" y="216" text-anchor="end">1,912</text><text x="600" y="216" text-anchor="end">3%</text>
+<rect x="40" y="232" width="14" height="14" fill="#9B8AFB"/><text x="62" y="244">唤醒底噪 (估, 中值)</text><text x="520" y="244" text-anchor="end">2,100</text><text x="600" y="244" text-anchor="end">4%</text>
+<rect x="40" y="260" width="14" height="14" fill="#C4C4C4"/><text x="62" y="272">修前未证 (6 次部署重启, 残差)</text><text x="520" y="272" text-anchor="end">15,304</text><text x="600" y="272" text-anchor="end">26%</text>
+<text x="40" y="314" font-weight="bold">盲区 47,333 → 50,613 是留一法底噪重标定, 不是回退:</text>
+<text x="40" y="338">12:00 样本 = 00, 02 UTC → 09 时估算 8,310 (= 10,449 − 2,139); 12:26 加进 03 UTC → 5,030</text>
+<text x="40" y="362">改后: 估算与底噪只用修后可比小时, 修前小时单列, 全天账本闭合</text>
+</svg>
