@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="sans-serif" font-size="14">
+<rect width="980" height="430" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#111">PATCH /ctx/topics/:n 改卡写路径 (k = 这次真变了的字段数)</text>
+<text x="20" y="62" font-size="16" font-weight="bold" fill="#b42318">改前: 2 + 3k 行写 (k=1 时 5 行)</text>
+<rect x="20" y="75" width="200" height="56" rx="8" fill="#f2f4f7" stroke="#667085"/>
+<text x="120" y="100" text-anchor="middle">topicApply</text><text x="120" y="120" text-anchor="middle" font-size="12">算出新卡 + k 条改卡记录</text>
+<rect x="270" y="75" width="300" height="56" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="420" y="98" text-anchor="middle">topic UPSERT (SET status, body)</text><text x="420" y="118" text-anchor="middle" font-size="12">行 1 + 索引 topic_room 删插 = 2 行</text>
+<rect x="620" y="75" width="340" height="56" rx="8" fill="#fef3f2" stroke="#b42318"/>
+<text x="790" y="98" text-anchor="middle">topic_edit INSERT × k (AUTOINCREMENT)</text><text x="790" y="118" text-anchor="middle" font-size="12">每条: 行 + 索引 topic_edit_topic + sqlite_sequence = 3 行</text>
+<line x1="220" y1="103" x2="268" y2="103" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="570" y1="103" x2="618" y2="103" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="190" font-size="16" font-weight="bold" fill="#067647">改后: 1 行写 (改了状态时 2 行)</text>
+<rect x="20" y="205" width="200" height="56" rx="8" fill="#f2f4f7" stroke="#667085"/>
+<text x="120" y="230" text-anchor="middle">topicApply</text><text x="120" y="250" text-anchor="middle" font-size="12">同上, 语义不变</text>
+<rect x="270" y="205" width="690" height="56" rx="8" fill="#ecfdf3" stroke="#067647"/>
+<text x="615" y="228" text-anchor="middle">一条 UPDATE topic SET body, edits [, status 只在真变了时] WHERE id</text><text x="615" y="248" text-anchor="middle" font-size="12">改卡记录并进议题行的 edits 列 (同一行, 不碰索引, 不用 sqlite_sequence); id 按议题递增</text>
+<line x1="220" y1="233" x2="268" y2="233" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<rect x="270" y="285" width="330" height="56" rx="8" fill="#fffaeb" stroke="#b54708"/>
+<text x="435" y="308" text-anchor="middle">edits 超过 256 KB 时整段归档</text><text x="435" y="328" text-anchor="middle" font-size="12">topic_log (topic, part) WITHOUT ROWID +1 行, 极少发生</text>
+<rect x="630" y="285" width="330" height="56" rx="8" fill="#f2f4f7" stroke="#667085"/>
+<text x="795" y="308" text-anchor="middle">读改卡记录 / 回退</text><text x="795" y="328" text-anchor="middle" font-size="12">旧 topic_edit 行 ++ 归档段 ++ edits 列, 按 id 排</text>
+<line x1="435" y1="261" x2="435" y2="283" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="365" width="940" height="50" rx="8" fill="#eff8ff" stroke="#175cd3"/>
+<text x="490" y="387" text-anchor="middle">不变: 议题卡在群流里照常原地更新 (postCard, 不在本次范围); 改卡记录接口与 CLI 照常列出与回退</text>
+<text x="490" y="406" text-anchor="middle" font-size="12">workerd (miniflare 3.20250718) 实测: 旧 UPSERT 2 行, 旧 INSERT 3 行; 新 UPDATE 1 行, 带 status 2 行, 归档 1 行</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+</svg>
