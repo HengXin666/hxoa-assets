@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="sans-serif" font-size="13">
+<rect width="860" height="360" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<g fill="#eef4ff" stroke="#3366cc">
+<rect x="20" y="30" width="190" height="120" rx="8"/>
+<rect x="250" y="30" width="200" height="120" rx="8"/>
+<rect x="490" y="30" width="170" height="120" rx="8"/>
+<rect x="250" y="210" width="200" height="120" rx="8"/>
+<rect x="490" y="210" width="350" height="120" rx="8"/>
+</g>
+<text x="30" y="52" font-weight="bold">入口 (meterHub 包装)</text>
+<text x="30" y="74">HTTP 路径 / ws 帧</text>
+<text x="30" y="92">alarm &lt;名&gt; / cron</text>
+<text x="30" y="110">rpc &lt;方法&gt;</text>
+<text x="30" y="132">记 [t0, t1] + 是否冷唤醒</text>
+<text x="260" y="52" font-weight="bold">SqlMeter 内存 (不写库)</text>
+<text x="260" y="74">spans: 入口, t0, t1, cold</text>
+<text x="260" y="92">冷唤醒 t0 前推到构造时刻</text>
+<text x="260" y="110">relabel 后的名字 (闹钟名)</text>
+<text x="260" y="132">leave() 时并入</text>
+<text x="500" y="52" font-weight="bold">小时桶 (同一行 KV)</text>
+<text x="500" y="74">act[入口] = {ms, cold}</text>
+<text x="500" y="92">actMs = 全入口并集</text>
+<text x="500" y="110">e / actEnd 跨批去重</text>
+<text x="500" y="132">alarmW = setAlarm 写行</text>
+<text x="260" y="232" font-weight="bold">落库: 原 sql_meter 行</text>
+<text x="260" y="254">不新增行写, 不改频率</text>
+<text x="260" y="272">边缘缓存照旧</text>
+<text x="260" y="290">不加 CF 请求</text>
+<text x="500" y="232" font-weight="bold">hxaioa ctx cf</text>
+<text x="500" y="254">每小时: 账单 GB-s vs 计量秒 × 0.125 GB</text>
+<text x="500" y="272">冷唤醒数 = 恢复计数, 每唤醒空转尾巴</text>
+<text x="500" y="290">前 5 时长入口 (活跃秒, 冷唤醒)</text>
+<text x="500" y="308">行写残差 vs setAlarm 写行</text>
+<g stroke="#444" fill="none" marker-end="url(#a)">
+<line x1="210" y1="90" x2="248" y2="90"/>
+<line x1="450" y1="90" x2="488" y2="90"/>
+<line x1="575" y1="150" x2="400" y2="208"/>
+<line x1="450" y1="270" x2="488" y2="270"/>
+</g>
+</svg>
