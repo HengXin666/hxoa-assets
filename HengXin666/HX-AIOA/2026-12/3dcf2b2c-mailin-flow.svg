@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" font-family="sans-serif" font-size="14">
+<rect width="980" height="470" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">mailIn 改前: 每封信都重跑迁移 (#1417)</text>
+<g>
+<rect x="20" y="50" width="130" height="44" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="85" y="77" text-anchor="middle">新信 mailIn</text>
+<rect x="180" y="50" width="160" height="44" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="260" y="77" text-anchor="middle">MailService.init</text>
+<rect x="370" y="50" width="250" height="44" rx="6" fill="#fde8e8" stroke="#c0392b"/><text x="495" y="70" text-anchor="middle">mail JOIN ev 全表</text><text x="495" y="87" text-anchor="middle" font-size="12">读 2N = 8,196 行</text>
+<rect x="650" y="50" width="300" height="44" rx="6" fill="#fde8e8" stroke="#c0392b"/><text x="800" y="70" text-anchor="middle">按字符数切 9 万 → 中文超 100KB</text><text x="800" y="87" text-anchor="middle" font-size="12">D1 batch 报错, 旧表不删, ready=null</text>
+<line x1="150" y1="72" x2="180" y2="72" stroke="#333" marker-end="url(#a)"/>
+<line x1="340" y1="72" x2="370" y2="72" stroke="#333" marker-end="url(#a)"/>
+<line x1="620" y1="72" x2="650" y2="72" stroke="#333" marker-end="url(#a)"/>
+<path d="M800 94 V130 H85 V94" fill="none" stroke="#c0392b" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="440" y="150" text-anchor="middle" fill="#c0392b">下一封信再来一遍: 14 时 8 次 = 65,568 行 (该小时 89%)</text>
+</g>
+<text x="20" y="210" font-size="18" font-weight="bold">改后: 只搬一次, 失败也不拖垮收信</text>
+<g>
+<rect x="20" y="230" width="130" height="44" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="85" y="257" text-anchor="middle">新信 mailIn</text>
+<rect x="180" y="230" width="160" height="44" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="260" y="257" text-anchor="middle">init (不再抛)</text>
+<rect x="370" y="230" width="190" height="44" rx="6" fill="#fff6e0" stroke="#d4a017"/><text x="465" y="250" text-anchor="middle">旧表在? 6h 内失败过?</text><text x="465" y="267" text-anchor="middle" font-size="12">pragma 1 行 + ev_meta 1 行</text>
+<rect x="590" y="230" width="170" height="44" rx="6" fill="#e6f6ea" stroke="#2e8b57"/><text x="675" y="250" text-anchor="middle">设置/转发先搬先删</text><text x="675" y="267" text-anchor="middle" font-size="12">小批, 规则不受影响</text>
+<rect x="790" y="230" width="170" height="44" rx="6" fill="#e6f6ea" stroke="#2e8b57"/><text x="875" y="250" text-anchor="middle">mail 不联 ev, 读 N 行</text><text x="875" y="267" text-anchor="middle" font-size="12">按 UTF-8 字节切 ≤9 万</text>
+<line x1="150" y1="252" x2="180" y2="252" stroke="#333" marker-end="url(#a)"/>
+<line x1="340" y1="252" x2="370" y2="252" stroke="#333" marker-end="url(#a)"/>
+<line x1="560" y1="252" x2="590" y2="252" stroke="#333" marker-end="url(#a)"/>
+<line x1="760" y1="252" x2="790" y2="252" stroke="#333" marker-end="url(#a)"/>
+<rect x="590" y="320" width="370" height="44" rx="6" fill="#e6f6ea" stroke="#2e8b57"/><text x="775" y="340" text-anchor="middle">成功: 删旧表与触发器, 之后每封信 0 行迁移读</text><text x="775" y="357" text-anchor="middle" font-size="12">已删消息的索引行交给每日 reconcile</text>
+<rect x="180" y="320" width="380" height="44" rx="6" fill="#fff6e0" stroke="#d4a017"/><text x="370" y="340" text-anchor="middle">失败: ev_meta 记时间, 6 小时内跳过</text><text x="370" y="357" text-anchor="middle" font-size="12">收信 / 去重 / 验证码 / 转发照常</text>
+<line x1="875" y1="274" x2="875" y2="320" stroke="#2e8b57" marker-end="url(#a)"/>
+<line x1="465" y1="274" x2="465" y2="320" stroke="#d4a017" marker-end="url(#a)"/>
+<text x="20" y="420" font-size="13" fill="#555">N = Hub 旧 mail 表行数 (生产约 4,098)。改前: 每封信 2N 读且失败重试; 改后: 一次 N 读, 之后 0。</text>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
