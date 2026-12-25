@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="sans-serif" font-size="13">
+<rect width="900" height="420" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">09 时 (01:00-02:00 UTC) 账单行读 57,782 怎么来的</text>
+<g transform="translate(20,50)">
+<rect x="0" y="0" width="146" height="44" fill="#4caf50"/><text x="6" y="27" fill="#fff">计量 10,449 (18%)</text>
+<rect x="146" y="0" width="363" height="44" fill="#e57373"/><text x="152" y="27" fill="#fff">修前回退丢数 ≥25,878 (45%) 有副本快照为证</text>
+<rect x="509" y="0" width="301" height="44" fill="#ffb74d"/><text x="515" y="27">待分 21,455 (37%)</text>
+<text x="0" y="64" fill="#555">09:57 查的副本 A 该小时已计 36,327; 修后接上的副本只剩 10,449。差额是 #1396 修掉的回退, 已无法补回。</text>
+</g>
+<text x="20" y="160" font-size="17" font-weight="bold">cover.readAll 17.2% = 计量 32,812 / 全天账单 190,766, 分母里有什么</text>
+<g transform="translate(20,180)">
+<rect x="0" y="0" width="327" height="44" fill="#9e9e9e"/><text x="6" y="27" fill="#fff">窗口外 76,977 (40%) 计量起点前</text>
+<rect x="327" y="0" width="381" height="44" fill="#e57373"/><text x="333" y="27" fill="#fff">修前小时 08+09: 89,825 (47%)</text>
+<rect x="708" y="0" width="46" height="44" fill="#ffb74d"/><text x="711" y="27" font-size="11">10时混</text>
+<rect x="754" y="0" width="56" height="44" fill="#90caf9"/><text x="757" y="27" font-size="11">未结算</text>
+<text x="0" y="64" fill="#555">10 时 10,931 (02:35 才部署修复, 前 35 分钟是修前); 11 时 13,033 账单未结算, 但分子已含到查询时刻的计量。</text>
+<text x="0" y="84" fill="#555">截至 12:00 (UTC+8) 可比的修后已结算小时 = 0, 17.2% 没有可比分母。</text>
+</g>
+<text x="20" y="300" font-size="17" font-weight="bold">改法: 只比可比段, 其余分项相加等于全天</text>
+<g transform="translate(20,315)" font-size="12">
+<rect x="0" y="0" width="230" height="40" rx="6" fill="#e3f2fd" stroke="#1976d2"/><text x="8" y="24">可比小时 = 该小时计量行全带 ret</text>
+<path d="M230 20 H255" stroke="#333" marker-end="url(#a)"/>
+<rect x="255" y="0" width="250" height="40" rx="6" fill="#e8f5e9" stroke="#388e3c"/><text x="263" y="24">覆盖率与解释率只用可比已结算小时</text>
+<path d="M505 20 H530" stroke="#333" marker-end="url(#a)"/>
+<rect x="530" y="0" width="330" height="40" rx="6" fill="#fff3e0" stroke="#f57c00"/><text x="538" y="17">全天 = 窗口外+修前+可比+未结算+未计量</text><text x="538" y="33">每小时按实例拆账单与计量</text>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
