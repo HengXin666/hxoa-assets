@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="sans-serif" font-size="13">
+<rect width="880" height="420" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">ctx board 挂父项: 写入与读取</text>
+<rect x="20" y="50" width="200" height="70" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+<text x="32" y="74">hxaioa ctx board set</text><text x="32" y="94">cf-plan-3 --parent</text><text x="32" y="112">cf-optimization-plan</text>
+<rect x="290" y="40" width="300" height="160" rx="8" fill="#f4fbf0" stroke="#5a9a3c"/>
+<text x="302" y="62" font-weight="bold">POST /api/v1/ctx/board</text>
+<text x="302" y="84">1. 盖章 id: b.&lt;令牌&gt;.cf-plan-3</text>
+<text x="302" y="104">2. 一次整组读 rows (缓存, 原本就有)</text>
+<text x="302" y="124">3. parent/after 活 id -&gt; 本组整行 id</text>
+<text x="302" y="144">4. 校验: 本组存在 / 非自己 / 不成环</text>
+<text x="302" y="164">5. 按 id 合并, 只写 1 行</text>
+<text x="302" y="184" fill="#b03030">不合规: 400 写明原因</text>
+<rect x="660" y="60" width="200" height="110" rx="8" fill="#fff6e8" stroke="#c28a2a"/>
+<text x="672" y="84" font-weight="bold">pdata 待办行</text><text x="672" y="106">parent: b.&lt;令牌&gt;.cf-opt..</text><text x="672" y="126">after: [b.&lt;令牌&gt;.cf-plan-2]</text><text x="672" y="146">标题/状态/备注不动</text>
+<line x1="220" y1="85" x2="288" y2="110" stroke="#444" marker-end="url(#a)"/>
+<line x1="590" y1="115" x2="658" y2="115" stroke="#444" marker-end="url(#a)"/>
+<rect x="40" y="260" width="250" height="120" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+<text x="52" y="284" font-weight="bold">GET /ctx/board (默认)</text><text x="52" y="306">父项在板上的子节点不列</text><text x="52" y="326">顶层只剩 cf-optimization-plan</text>
+<rect x="320" y="260" width="250" height="120" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+<text x="332" y="284" font-weight="bold">GET /ctx/board?all=1</text><text x="332" y="306">16 条全列</text><text x="332" y="326">parent/after 还原成活 id</text><text x="332" y="346">回读验证用</text>
+<rect x="600" y="260" width="260" height="120" rx="8" fill="#f4fbf0" stroke="#5a9a3c"/>
+<text x="612" y="284" font-weight="bold">点子待办界面</text><text x="612" y="306">Web 树按 channel:parent 嵌套</text><text x="612" y="326">关系图按整行 after 连线</text><text x="612" y="346">不改界面代码, 只核实</text>
+<line x1="760" y1="170" x2="165" y2="258" stroke="#444" marker-end="url(#a)"/>
+<line x1="760" y1="170" x2="445" y2="258" stroke="#444" marker-end="url(#a)"/>
+<line x1="760" y1="170" x2="730" y2="258" stroke="#444" marker-end="url(#a)"/>
+</svg>
