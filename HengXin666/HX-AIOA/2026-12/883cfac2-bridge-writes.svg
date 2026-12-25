@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="sans-serif" font-size="13">
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" font-weight="bold">发消息 @ 桥接 Agent 一次: ctx_bridge 行写 (workerd 实测 rowsWritten)</text>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="65" font-size="15" font-weight="bold" fill="#b23">改前: 每次转发 8 行</text>
+<rect x="20" y="80" width="210" height="70" rx="6" fill="#fde8e8" stroke="#b23"/>
+<text x="30" y="102">① 判坑位后占坑</text><text x="30" y="120">upsert 整行 (mid='')</text><text x="30" y="140" font-weight="bold">4 行: 行+mid+rseq+gopen</text>
+<rect x="290" y="80" width="230" height="70" rx="6" fill="#fde8e8" stroke="#b23"/>
+<text x="300" y="102">② 网关收下, 记 mid</text><text x="300" y="120">再 upsert 整行 (SET 全部列)</text><text x="300" y="140" font-weight="bold">4 行: 所有索引都重写</text>
+<rect x="580" y="80" width="170" height="70" rx="6" fill="#f3f3f3" stroke="#888"/>
+<text x="590" y="102">③ 回调 → 盯梢</text><text x="590" y="120">UPDATE 状态</text><text x="590" y="140">2 行 (不动)</text>
+<rect x="800" y="80" width="160" height="70" rx="6" fill="#f3f3f3" stroke="#888"/>
+<text x="810" y="102">④ 盯梢结束 replied</text><text x="810" y="120">UPDATE 状态</text><text x="810" y="140">2 行 (不动)</text>
+<line x1="230" y1="115" x2="288" y2="115" stroke="#555" marker-end="url(#a)"/><line x1="520" y1="115" x2="578" y2="115" stroke="#555" marker-end="url(#a)"/><line x1="750" y1="115" x2="798" y2="115" stroke="#555" marker-end="url(#a)"/>
+<text x="20" y="180" fill="#555">排队的: 入队 upsert 4 行, 放行时再 upsert 4 行; 失败落定 upsert 4 行。原因: ON CONFLICT DO UPDATE 把 room/gateway/mid/state/done 全放进 SET, SQLite 照 SET 列重写每个相关索引, 值没变也写。</text>
+<text x="20" y="235" font-size="15" font-weight="bold" fill="#173">改后: 每次转发 5 行 (同样的行, 同样的状态, 同样的推送)</text>
+<rect x="20" y="250" width="210" height="88" rx="6" fill="#e6f4ea" stroke="#173"/>
+<text x="30" y="272">① 占坑 (新行仍是 INSERT)</text><text x="30" y="290">mid 索引改成部分索引</text><text x="30" y="308">WHERE mid != ''</text><text x="30" y="328" font-weight="bold">3 行: 行+rseq+gopen</text>
+<rect x="290" y="250" width="230" height="88" rx="6" fill="#e6f4ea" stroke="#173"/>
+<text x="300" y="272">② 记 mid: 内存里有现行</text><text x="300" y="290">(bridge-open) 就只 SET 变了的列</text><text x="300" y="308">UPDATE SET mid=? WHERE 主键</text><text x="300" y="328" font-weight="bold">2 行: 行+mid</text>
+<rect x="580" y="250" width="170" height="88" rx="6" fill="#f3f3f3" stroke="#888"/>
+<text x="590" y="272">③ 回调 → 盯梢</text><text x="590" y="290">2 行 (不动)</text>
+<rect x="800" y="250" width="160" height="88" rx="6" fill="#f3f3f3" stroke="#888"/>
+<text x="810" y="272">④ replied</text><text x="810" y="290">2 行 (不动)</text>
+<line x1="230" y1="294" x2="288" y2="294" stroke="#555" marker-end="url(#a)"/><line x1="520" y1="294" x2="578" y2="294" stroke="#555" marker-end="url(#a)"/><line x1="750" y1="294" x2="798" y2="294" stroke="#555" marker-end="url(#a)"/>
+<text x="20" y="368" fill="#555">排队放行与失败落定同样只 SET 变了的列: 4 → 2 行。内存里没有这一行 (冷实例, 一周前的旧行) 时照旧整行 upsert, 结果相同。</text>
+<rect x="20" y="395" width="940" height="105" rx="6" fill="#f7f7ff" stroke="#447"/>
+<text x="35" y="420" font-weight="bold">读的那头不变</text>
+<text x="35" y="442">按 mid 找 (回调对上转发): 先读内存, 回库查询加 AND mid != '' 走新部分索引; 发送列表 bridgesOn 本来就带 mid != ''。</text>
+<text x="35" y="464">落库后的整行 (RETURNING) 仍交给 bridge-open / bridge-last, 回合卡, 回执, 实时帧 (stream.op, pushMention) 照旧; 不新增轮询, 不新增表。</text>
+<text x="35" y="486">一次性: 每个 Hub DO 换一次 mid 索引 (DROP + CREATE 部分索引, 只含有 mid 的行)。</text>
+</svg>
