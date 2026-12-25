@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">CF 夜间峰值小时 (2026-12-25 18:00 UTC) 改前 / 改后估算 / 目标</text>
+<text x="20" y="68">hook 峰值小时写</text>
+<rect x="200" y="54" width="476" height="22" fill="#c0504d"/><text x="682" y="70">改前 490 行/小时</text>
+<rect x="200" y="82" width="446" height="22" fill="#4f81bd"/><text x="652" y="98">改后 459 行/小时</text>
+<line x1="346" y1="50" x2="346" y2="110" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5,3"/><text x="350" y="122" fill="#2e7d32">目标 150</text>
+<text x="20" y="158">hook 峰值小时读</text>
+<rect x="200" y="144" width="476" height="22" fill="#c0504d"/><text x="682" y="160">改前 6665 行/小时</text>
+<rect x="200" y="172" width="213" height="22" fill="#4f81bd"/><text x="419" y="188">改后 2983 行/小时</text>
+<line x1="343" y1="140" x2="343" y2="200" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5,3"/><text x="347" y="212" fill="#2e7d32">目标 2000</text>
+<text x="20" y="248">hook 读 (+P2 权限缓存)</text>
+<rect x="200" y="234" width="476" height="22" fill="#c0504d"/><text x="682" y="250">改前 6665 行/小时</text>
+<rect x="200" y="262" width="115" height="22" fill="#4f81bd"/><text x="321" y="278">改后 1615 行/小时</text>
+<line x1="343" y1="230" x2="343" y2="290" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5,3"/><text x="347" y="302" fill="#2e7d32">目标 2000</text>
+<text x="20" y="338">send 每条消息写</text>
+<rect x="200" y="324" width="476" height="22" fill="#c0504d"/><text x="682" y="340">改前 12.7 行/条</text>
+<rect x="200" y="352" width="439" height="22" fill="#4f81bd"/><text x="645" y="368">改后 11.7 行/条</text>
+</svg>
