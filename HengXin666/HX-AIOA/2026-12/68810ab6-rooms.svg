@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Noto Sans SC, sans-serif">
+<style>.t{font-size:20px;font-weight:700;fill:#1f2937}.h{font-size:15px;font-weight:700}.s{font-size:13px;fill:#374151}.m{font-size:12px;fill:#6b7280}.bad{fill:#fef2f2;stroke:#ef4444}.ok{fill:#f0fdf4;stroke:#22c55e}.n{fill:#f8fafc;stroke:#94a3b8}</style>
+<rect width="960" height="540" fill="#fff"/>
+<text x="24" y="36" class="t">冷实例问一个群的成员: 整表合并 → 按群 / 按人合并</text>
+<rect x="24" y="56" width="912" height="56" rx="8" class="n"/>
+<text x="40" y="80" class="s">RoomStore 成员 = room_member ∪ 经项目进群的人 (chat_place JOIN project_member), 合并结果放内存 (#1281), 换实例 / 结构写入后重读</text>
+<text x="40" y="100" class="m">线上 12-25: 合并整表一次 89 行; 全天约 1.95 万行, 最忙 05 时 2,848 行 (满载约 6.8 万/天), 20 时 715, 21 时前 36 分钟 567 (alarm, 回调, GET /chats ...)</text>
+<rect x="24" y="128" width="448" height="270" rx="8" class="bad"/>
+<text x="40" y="154" class="h" fill="#b91c1c">改前: 头一次问谁都整表合并</text>
+<text x="40" y="182" class="s">member(群, 人) / members(群) / shared / count / roomsOf(人)</text>
+<text x="56" y="204" class="m">都先 all(): 全部群的直接成员 + 全部群位置 JOIN 项目成员</text>
+<text x="40" y="232" class="s">冷唤醒后 (每小时十几到三十几次) 每次 89 行</text>
+<text x="56" y="254" class="m">多数冷唤醒只为一两个群判权限或发消息</text>
+<text x="40" y="380" class="h" fill="#b91c1c">单测 30 群: 整表合并 39 行</text>
+<rect x="488" y="128" width="448" height="270" rx="8" class="ok"/>
+<text x="504" y="154" class="h" fill="#15803d">改后: 按键合并, 同一结构版本内记住</text>
+<text x="504" y="182" class="s">按群: room_member 主键 + chat_place 主键 JOIN project_member</text>
+<text x="504" y="206" class="s">按人: room_member_by_user + project_member_by_user</text>
+<text x="520" y="228" class="m">JOIN chat_place_by_project; 同一 SQL 合并规则 (merged)</text>
+<text x="504" y="254" class="s">整表只在 sharedGroups 真要全部时读; 读过就都从整表答</text>
+<text x="504" y="280" class="s">已读等 prefs 原地改内存里的每份; 结构写入 (placeGen) 后作废</text>
+<text x="504" y="380" class="h" fill="#15803d">单测: 问一个群 1 行; 4 群 2 人 15 行</text>
+<rect x="24" y="414" width="912" height="108" rx="8" class="n"/>
+<text x="40" y="440" class="h">不变: 成员, 身份合并, 顺序, prefs, 结构写入后重读; 不新增写, 不新增轮询, 不加索引 (都是已有索引)</text>
+<text x="40" y="466" class="s">满载: 每次冷唤醒 89 行 → 只读用到的群 / 人 (常见 1 到几行); 最忙小时 2,848 × 24 ≈ 6.8 万/天 → 两成以内</text>
+<text x="40" y="490" class="s">打折: 冷实例里问到 sharedGroups (主人列全部多人群) 的那次照旧整表</text>
+<text x="40" y="512" class="m">数据只在 CF 主库 (成员与位置是权限依据), 这里不搬 VPS, 只少读</text>
+</svg>
