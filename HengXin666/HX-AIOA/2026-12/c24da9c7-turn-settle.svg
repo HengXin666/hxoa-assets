@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="sans-serif" font-size="14">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1000" height="560" fill="#fff"/>
+<text x="20" y="32" font-size="18" font-weight="bold">回合卡落定: 改前删插换 seq → 改后原地写 + rev 游标</text>
+<text x="20" y="66" font-size="15" font-weight="bold" fill="#c0392b">改前 (put)</text>
+<rect x="20" y="80" width="460" height="200" rx="8" fill="#fdecea" stroke="#c0392b"/>
+<text x="36" y="106">群流: … #100 开张卡(going) · #101 · #102 …</text>
+<text x="36" y="132">落定: DELETE id (1 行写) + INSERT (6 行写)</text>
+<text x="52" y="154" fill="#555">表 1 + id, dedupe, grp, stream|topic 4 索引 + sqlite_sequence 1</text>
+<text x="36" y="180">→ 卡变成 #103, 跳到底部; #100 消失</text>
+<text x="36" y="206">→ 引用 #100 的: bySeq 取不到, 引用链断</text>
+<text x="36" y="232">→ 清群后 put 可能以新 seq 插回 (复活)</text>
+<text x="36" y="262" font-weight="bold">每张卡 7 行写 (workerd 实测)</text>
+<text x="520" y="66" font-size="15" font-weight="bold" fill="#1e8449">改后 (settleInPlace)</text>
+<rect x="520" y="80" width="460" height="200" rx="8" fill="#eafaf1" stroke="#1e8449"/>
+<text x="536" y="106">群流: … #100 落定卡(done, rev=103) · #101 · #102 …</text>
+<text x="536" y="132">UPDATE ev SET body, rev (表 1 + ev_rev 索引 1)</text>
+<text x="536" y="154">sqlite_sequence 取号 103 (1)</text>
+<text x="536" y="180">→ seq 不变, 不挪位; 引用 #100 一直有效</text>
+<text x="536" y="206">→ 条件 gone IS NULL 且 going, 没命中就丢弃</text>
+<text x="536" y="232">→ 中间版仍只在内存 (held), 不写库</text>
+<text x="536" y="262" font-weight="bold">每张卡 3 行写 (workerd 实测)</text>
+<text x="20" y="318" font-size="15" font-weight="bold">补拉与订阅: 游标 = evCursor = max(seq, rev)</text>
+<rect x="20" y="332" width="960" height="200" rx="8" fill="#f4f6f7" stroke="#7f8c8d"/>
+<rect x="40" y="352" width="200" height="56" rx="6" fill="#fff" stroke="#555"/><text x="52" y="376">客户端 / Agent</text><text x="52" y="398" fill="#555">游标 c = 102</text>
+<rect x="390" y="352" width="260" height="56" rx="6" fill="#fff" stroke="#555"/><text x="402" y="376">since(c): seq &gt; c ∪ rev &gt; c</text><text x="402" y="398" fill="#555">按 evCursor 排序, 截断安全</text>
+<rect x="760" y="352" width="200" height="56" rx="6" fill="#fff" stroke="#555"/><text x="772" y="376">返回 #100 (rev 103)</text><text x="772" y="398" fill="#555">游标推进到 103</text>
+<line x1="240" y1="380" x2="388" y2="380" stroke="#555" marker-end="url(#a)"/>
+<line x1="650" y1="380" x2="758" y2="380" stroke="#555" marker-end="url(#a)"/>
+<text x="40" y="440">实时: 落定帧照旧经 deliver 推 ws; ctx stream 的 marks 与帧 cursor 按 evCursor, 不再因 seq 小被丢</text>
+<text x="40" y="466">提醒: Web 页面提醒与安卓通知按 evCursor / going→落定 判新, 同改前一样提醒一次</text>
+<text x="40" y="492">旧客户端不认 rev: 实时帧按 id 原地替换; 重连会再收一次同一版 (按 id 幂等), 直到游标越过 rev</text>
+<text x="40" y="518">一次性: ADD COLUMN rev 1 行写; CREATE INDEX ev_rev 读全表 N 行写 1 行, 只在补列那次; 之后唤醒 0 读 0 写</text>
+</svg>
