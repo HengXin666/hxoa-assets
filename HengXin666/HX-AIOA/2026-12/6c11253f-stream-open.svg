@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="Noto Sans SC, sans-serif">
+<style>.t{font-size:20px;font-weight:700;fill:#1f2937}.h{font-size:15px;font-weight:700}.s{font-size:13px;fill:#374151}.m{font-size:12px;fill:#6b7280}.bad{fill:#fef2f2;stroke:#ef4444}.ok{fill:#f0fdf4;stroke:#22c55e}.n{fill:#f8fafc;stroke:#94a3b8}</style>
+<rect width="960" height="560" fill="#fff"/>
+<text x="24" y="36" class="t">GET /ctx/stream 开流 (WS 连上, 长轮询每次请求): 建订阅读多少行</text>
+<rect x="24" y="56" width="912" height="56" rx="8" class="n"/>
+<text x="40" y="80" class="s">hxaioa watch / next --wait 每次重连, 长轮询每次请求 → serveStream → open(filter) 建订阅 → scan 从游标补一批 (最多 100 条)</text>
+<text x="40" y="100" class="m">12-25 20:00 UTC 线上: GET /api/v1/ctx/stream 开流 2 次, chat_meta 整表 2×56 行; 范围令牌另有 chat_place 整表</text>
+<rect x="24" y="128" width="448" height="300" rx="8" class="bad"/>
+<text x="40" y="154" class="h" fill="#b91c1c">改前: 建订阅先算整个可读范围</text>
+<text x="40" y="182" class="s">1. 外接令牌 subFor → ctxRooms(范围全部群)</text>
+<text x="56" y="202" class="m">chat_place 整表 (P 行) + 每群 ctxClosed 查群资料</text>
+<text x="56" y="222" class="m">单查过 3 个群就 chat_meta 整表 (C 行)</text>
+<text x="40" y="248" class="s">2. readGuard(全部群), 订阅切点 rooms = 全部</text>
+<text x="40" y="274" class="s">3. 群密钥 subForKey → core.chats.chats() 整表</text>
+<text x="40" y="300" class="s">4. scan 补发: 每条判群, 群名再查群资料</text>
+<text x="56" y="320" class="m">补发涉及过 3 个群又整表读一次</text>
+<text x="40" y="404" class="h" fill="#b91c1c">读 ≈ P + C 行 / 每次开流, 随群数长</text>
+<rect x="488" y="128" width="448" height="300" rx="8" class="ok"/>
+<text x="504" y="154" class="h" fill="#15803d">改后: 只读这批消息涉及的群</text>
+<text x="504" y="182" class="s">1. subFor 只判 filter.rooms (订阅切点拒绝照旧)</text>
+<text x="520" y="202" class="m">开流, 长轮询, Hub 唤醒后长连重建共用一个 (#1521 的懒判)</text>
+<text x="504" y="228" class="s">2. 群密钥 subForKey 同样只判指定的群</text>
+<text x="504" y="254" class="s">3. scan: 这批 ≤100 条涉及的群, 群资料按主键</text>
+<text x="520" y="274" class="m">IN 一次取齐 (chats.preload), 判过的群不再凑整表</text>
+<text x="504" y="300" class="s">4. 判到哪个群 widen 那个群: 群位置单查 1 行</text>
+<text x="504" y="326" class="s">5. 范围令牌首次接入不再空查群资料</text>
+<text x="504" y="404" class="h" fill="#15803d">读 ≈ 2 × 这批涉及的群数, 与群总数无关</text>
+<rect x="24" y="444" width="912" height="96" rx="8" class="n"/>
+<text x="40" y="470" class="h">不变: 谁收得到哪条, 读防护, 指定看不到的群 403 / 断开, 吊销, gap, 游标; 不新增轮询, 不新增写</text>
+<text x="40" y="496" class="s">单测 (范围 61 个群, 冷实例长轮询补 3 条 / 涉及 3 个群): 群资料 63 → 3 行, 群位置 61 → 3 行</text>
+<text x="40" y="520" class="s">线上 12-25: 每次开流 chat_meta 56 + chat_place 20 ≈ 76 → 约 2 × 涉及群数 (空闲重连 0 条补发时约 0)</text>
+</svg>
