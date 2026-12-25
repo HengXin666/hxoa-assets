@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="240" viewBox="0 0 760 240" font-family="sans-serif" font-size="13">
+<rect width="760" height="240" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">每天清理 cron 开冷迁移数候选: 整表扫 file → 走部分索引</text>
+<rect x="20" y="46" width="340" height="175" rx="8" fill="#fdecea" stroke="#d9534f"/>
+<text x="36" y="72" font-weight="bold">现在</text>
+<text x="36" y="96">rpc fileSweep → migrator.start(cfd, 冷)</text>
+<text x="36" y="118">COUNT(*) FROM file WHERE done=1 AND</text>
+<text x="36" y="138">store != cfd AND 没下载天数 &gt; coldDays</text>
+<text x="36" y="160">没索引可用: 整表扫 4,427 行, 结果 1 行</text>
+<text x="36" y="186">满载 106,248 行读/天 (读红线 21%)</text>
+<rect x="400" y="46" width="340" height="175" rx="8" fill="#e8f5e9" stroke="#4caf50"/>
+<text x="416" y="72" font-weight="bold">改后</text>
+<text x="416" y="96">部分索引 file_cold (最后下载时间)</text>
+<text x="436" y="118">WHERE done=1 AND store='r2'</text>
+<text x="416" y="140">冷迁移只搬到 Drive: 不在 Drive 即在 R2</text>
+<text x="416" y="162">只读真正变冷的那几行</text>
+<text x="416" y="186">代价: R2 文件传完时多写 1 行索引</text>
+<line x1="362" y1="134" x2="398" y2="134" stroke="#333" stroke-width="2"/>
+</svg>
