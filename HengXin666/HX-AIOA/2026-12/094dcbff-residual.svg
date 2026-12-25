@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" font-family="sans-serif" font-size="14">
+<rect width="900" height="520" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">CF 计量残差构成 (12-25 08:30-09:00 UTC+8 已结算窗口)</text>
+<rect x="20" y="60" width="260" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/>
+<text x="35" y="88">账单 (15 分钟桶, 已结算)</text>
+<text x="35" y="112">读 32,043 / 写 1,497</text>
+<rect x="340" y="40" width="260" height="70" rx="8" fill="#e6f4ea" stroke="#2e8b57"/>
+<text x="355" y="68">计量 = cursor.rowsRead/Written</text>
+<text x="355" y="92">读 5,363 (16.7%) / 写 691 (46.2%)</text>
+<rect x="340" y="130" width="260" height="70" rx="8" fill="#fdecea" stroke="#c0392b"/>
+<text x="355" y="158">残差</text>
+<text x="355" y="182">读 26,680 / 写 806</text>
+<line x1="280" y1="95" x2="340" y2="75" stroke="#333"/><line x1="280" y1="95" x2="340" y2="165" stroke="#333"/>
+<text x="620" y="62" font-size="12">口径已对齐: cursor 值即 CF 计费值,</text>
+<text x="620" y="80" font-size="12">含扫描行与索引行 (CF 文档, workerd sqlite.c++)</text>
+<text x="620" y="98" font-size="12">→ "扫描/索引没计" 不成立, 量级 0</text>
+<g font-size="13">
+<rect x="20" y="250" width="200" height="110" rx="8" fill="#fff4e5" stroke="#e67e22"/>
+<text x="30" y="275" font-weight="bold">A 冷唤醒并发丢并入</text>
+<text x="30" y="297">两入口同时首次并入,</text>
+<text x="30" y="317">后者覆盖前者: init+首批</text>
+<text x="30" y="337">读写与 wakes 一起丢</text>
+<text x="30" y="355" fill="#c0392b">实锤 (单测复现), 修</text>
+<rect x="235" y="250" width="200" height="110" rx="8" fill="#fff4e5" stroke="#e67e22"/>
+<text x="245" y="275" font-weight="bold">B 旧边缘副本回退</text>
+<text x="245" y="297">冷唤醒只认边缘缓存,</text>
+<text x="245" y="317">不比库里落库时刻;</text>
+<text x="245" y="337">旧副本接上即静默回退</text>
+<text x="245" y="355" fill="#c0392b">疑 9,295→5,363, 修</text>
+<rect x="450" y="250" width="200" height="110" rx="8" fill="#eef" stroke="#6c5ce7"/>
+<text x="460" y="275" font-weight="bold">C 唤醒底噪 (估算)</text>
+<text x="460" y="297">按其他已结算小时</text>
+<text x="460" y="317">(留一法) 每唤醒残差</text>
+<text x="460" y="337">× 本小时唤醒, 标估算</text>
+<text x="460" y="355">校准不足则不报</text>
+<rect x="665" y="250" width="215" height="110" rx="8" fill="#f2f2f2" stroke="#777"/>
+<text x="675" y="275" font-weight="bold">D 剩余盲区</text>
+<text x="675" y="297">账单 − 计量 − 估算</text>
+<text x="675" y="317">按小时给量级, 列该小时</text>
+<text x="675" y="337">计量大头入口作归属候选</text>
+<text x="675" y="355">整类未进计量语句: 0 处</text>
+</g>
+<line x1="470" y1="200" x2="120" y2="250" stroke="#c0392b"/><line x1="470" y1="200" x2="335" y2="250" stroke="#c0392b"/><line x1="470" y1="200" x2="550" y2="250" stroke="#c0392b"/><line x1="470" y1="200" x2="770" y2="250" stroke="#c0392b"/>
+<rect x="20" y="400" width="860" height="95" rx="8" fill="#fafafa" stroke="#bbb"/>
+<text x="35" y="425">口径: 解释率 = (计量+估算)/同窗口账单; 估算单列写校准依据; 盲区按小时与入口列, 不进 cover。</text>
+<text x="35" y="450">归桶: 小时桶按并入时刻记; 09:00 的 9,295 是 since 到查询时刻的合计, 含 09:00 桶已入部分,</text>
+<text x="35" y="475">与 08:00 桶 5,363 不同口径; 是否另有 B 类回退, 部署后看 restores.stale 计数核实。</text>
+</svg>
