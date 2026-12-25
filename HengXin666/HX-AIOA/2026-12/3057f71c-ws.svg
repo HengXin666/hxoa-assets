@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" font-family="sans-serif" font-size="14">
+<rect width="980" height="470" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#111">GET /ctx/workspaces (hxaioa workspaces): 读各台 hxoad 状态的等待放在哪</text>
+<text x="20" y="62" font-size="16" font-weight="bold" fill="#b42318">改前: Hub (DO) 自己出网等 /state, 离线那台等满 6 秒, 全程算 DO 时长</text>
+<rect x="20" y="75" width="150" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="95" y="105" text-anchor="middle">CLI / Agent</text>
+<rect x="210" y="75" width="150" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="285" y="105" text-anchor="middle">Worker 转发</text>
+<rect x="400" y="75" width="300" height="50" rx="8" fill="#fef3f2" stroke="#b42318"/><text x="550" y="97" text-anchor="middle">Hub: 切点 agent.workspaces</text><text x="550" y="115" text-anchor="middle" font-size="12">machinesOf 并行 GET 每台 /state, 等最慢的 (≤6 s)</text>
+<rect x="740" y="75" width="220" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="850" y="97" text-anchor="middle">hxoad × N 台</text><text x="850" y="115" text-anchor="middle" font-size="12">一台离线 = 超时 6 s</text>
+<line x1="170" y1="100" x2="208" y2="100" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="360" y1="100" x2="398" y2="100" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="700" y1="100" x2="738" y2="100" stroke="#b42318" stroke-width="2" marker-end="url(#a)"/>
+<text x="400" y="148" font-size="12" fill="#b42318">计量: 满载最忙一小时 22 次, Hub 活跃 155,658 ms (每次约 7 s) → 每天约 3,736 s × 0.125 GB = 467 GB-s, 占 DO 时长额度 3.6%</text>
+<text x="20" y="195" font-size="16" font-weight="bold" fill="#067647">改后: Worker 先问清单, 自己等 /state, 再把原文交 Hub 重放 (同 #1569 人员池)</text>
+<rect x="20" y="210" width="150" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="95" y="240" text-anchor="middle">CLI / Agent</text>
+<rect x="210" y="210" width="200" height="130" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="310" y="232" text-anchor="middle">Worker</text>
+<text x="310" y="256" text-anchor="middle" font-size="12">1 带 plan 头问 Hub</text><text x="310" y="278" text-anchor="middle" font-size="12">3 并行 GET /state (≤6 s,</text><text x="310" y="294" text-anchor="middle" font-size="12">Worker 墙钟不计费)</text><text x="310" y="318" text-anchor="middle" font-size="12">4 带 fill 头 POST 原文</text>
+<rect x="460" y="210" width="260" height="56" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="590" y="232" text-anchor="middle">2 Hub: 切点 agent.workspaces.prefetch</text><text x="590" y="252" text-anchor="middle" font-size="12">回要读的 /state 清单, 毫秒级</text>
+<rect x="460" y="284" width="260" height="56" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="590" y="306" text-anchor="middle">5 Hub: 原路跑 agent.workspaces</text><text x="590" y="326" text-anchor="middle" font-size="12">出网 GET 按地址重放, 不再等外部</text>
+<rect x="760" y="250" width="200" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="860" y="280" text-anchor="middle">hxoad × N 台</text>
+<line x1="170" y1="235" x2="208" y2="235" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="410" y1="245" x2="458" y2="238" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="410" y1="310" x2="458" y2="312" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<path d="M410,285 C600,380 760,360 800,300" stroke="#067647" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="20" y="380" width="940" height="70" rx="8" fill="#eff8ff" stroke="#175cd3"/>
+<text x="490" y="405" text-anchor="middle">不变: 回包与原来逐字段相同 (工作区, 选机, 登录, 离线原因); 建令牌, 收令牌等写请求照旧由 Hub 自己发</text>
+<text x="490" y="428" text-anchor="middle" font-size="12">代价: 每次多 1 个 DO 请求 (满载约 +528 / 天, 额度 0.5%); 收益: DO 时长约 467 → 约 3 GB-s / 天</text>
+</svg>
