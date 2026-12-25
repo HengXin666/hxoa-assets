@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" font-family="sans-serif" font-size="13">
+<rect width="1000" height="520" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">#1423 Q7b 信息流已读信号与标签交 VPS hxoad (改前 / 改后)</text>
+<g>
+<text x="20" y="60" font-size="15" font-weight="bold" fill="#b33">改前</text>
+<rect x="20" y="72" width="170" height="60" rx="8" fill="#eef" stroke="#557"/><text x="105" y="98" text-anchor="middle">Web / 安卓</text><text x="105" y="116" text-anchor="middle" font-size="11">POST/GET feed-signals</text>
+<rect x="20" y="148" width="170" height="50" rx="8" fill="#eef" stroke="#557"/><text x="105" y="170" text-anchor="middle">推送 Agent</text><text x="105" y="187" text-anchor="middle" font-size="11">读增量 / 追加标签</text>
+<rect x="250" y="72" width="230" height="126" rx="8" fill="#fde" stroke="#a35"/><text x="365" y="94" text-anchor="middle" font-weight="bold">CF Hub DO (SQLite)</text>
+<text x="265" y="118" font-size="12">feed_signal 每次标记写 1 行</text>
+<text x="265" y="138" font-size="12">chat_meta 里存标签表</text>
+<text x="265" y="158" font-size="12">改标签重写整行元数据</text>
+<text x="265" y="182" font-size="12" fill="#a35">插件数据混在原生库里</text>
+<line x1="190" y1="102" x2="250" y2="110" stroke="#333" marker-end="url(#a)"/>
+<line x1="190" y1="173" x2="250" y2="165" stroke="#333" marker-end="url(#a)"/>
+</g>
+<g>
+<text x="520" y="60" font-size="15" font-weight="bold" fill="#272">改后</text>
+<rect x="520" y="72" width="140" height="60" rx="8" fill="#eef" stroke="#557"/><text x="590" y="98" text-anchor="middle">Web / 安卓</text><text x="590" y="116" text-anchor="middle" font-size="11">接口与口径不变</text>
+<rect x="520" y="148" width="140" height="50" rx="8" fill="#eef" stroke="#557"/><text x="590" y="170" text-anchor="middle">推送 Agent</text><text x="590" y="187" text-anchor="middle" font-size="11">游标不变</text>
+<rect x="700" y="72" width="130" height="126" rx="8" fill="#efe" stroke="#383"/><text x="765" y="94" text-anchor="middle" font-weight="bold">CF Hub DO</text>
+<text x="710" y="116" font-size="11">只做鉴权与状态表</text>
+<text x="710" y="134" font-size="11">applyFeedSignal</text>
+<text x="710" y="152" font-size="11">标签只在内存缓存</text>
+<text x="710" y="176" font-size="12" fill="#383" font-weight="bold">Hub 写 0 行</text>
+<rect x="860" y="72" width="125" height="126" rx="8" fill="#ffd" stroke="#995"/><text x="922" y="94" text-anchor="middle" font-weight="bold">VPS hxoad</text>
+<text x="868" y="116" font-size="11">/v1/admin/store</text>
+<text x="868" y="134" font-size="11">aioa.feed_signal</text>
+<text x="868" y="152" font-size="11">aioa.feed_tags</text>
+<text x="868" y="176" font-size="11">store/*.json 0600</text>
+<line x1="660" y1="102" x2="700" y2="110" stroke="#333" marker-end="url(#a)"/>
+<line x1="660" y1="173" x2="700" y2="165" stroke="#333" marker-end="url(#a)"/>
+<line x1="830" y1="120" x2="860" y2="120" stroke="#383" stroke-width="2" marker-end="url(#a)"/>
+<line x1="860" y1="150" x2="830" y2="150" stroke="#383" stroke-width="2" marker-end="url(#a)"/>
+<text x="832" y="112" font-size="10">get/put</text><text x="832" y="166" font-size="10">rows</text>
+</g>
+<text x="20" y="240" font-size="15" font-weight="bold">写一批已读的流程 (改后)</text>
+<g font-size="12">
+<rect x="20" y="255" width="150" height="44" rx="6" fill="#eef" stroke="#557"/><text x="95" y="282" text-anchor="middle">客户端 POST patches</text>
+<rect x="200" y="255" width="150" height="44" rx="6" fill="#efe" stroke="#383"/><text x="275" y="274" text-anchor="middle">Hub 鉴权 canRead</text><text x="275" y="290" text-anchor="middle" font-size="11">按群, 0 读写</text>
+<rect x="380" y="255" width="150" height="44" rx="6" fill="#ffd" stroke="#995"/><text x="455" y="274" text-anchor="middle">store get keys</text><text x="455" y="290" text-anchor="middle" font-size="11">1 次出网</text>
+<rect x="560" y="255" width="150" height="44" rx="6" fill="#efe" stroke="#383"/><text x="635" y="274" text-anchor="middle">applyFeedSignal</text><text x="635" y="290" text-anchor="middle" font-size="11">没变的不写</text>
+<rect x="740" y="255" width="150" height="44" rx="6" fill="#ffd" stroke="#995"/><text x="815" y="274" text-anchor="middle">store put 变了的</text><text x="815" y="290" text-anchor="middle" font-size="11">hxoad 发 rev</text>
+<line x1="170" y1="277" x2="200" y2="277" stroke="#333" marker-end="url(#a)"/><line x1="350" y1="277" x2="380" y2="277" stroke="#333" marker-end="url(#a)"/><line x1="530" y1="277" x2="560" y2="277" stroke="#333" marker-end="url(#a)"/><line x1="710" y1="277" x2="740" y2="277" stroke="#333" marker-end="url(#a)"/>
+</g>
+<text x="20" y="340" font-size="15" font-weight="bold">存量迁移 (一次, 首次用到时)</text>
+<g font-size="12">
+<rect x="20" y="355" width="200" height="44" rx="6" fill="#fde" stroke="#a35"/><text x="120" y="374" text-anchor="middle">Hub 读 feed_signal 全表</text><text x="120" y="390" text-anchor="middle" font-size="11">+ chat_meta 里的 feedTags</text>
+<rect x="250" y="355" width="200" height="44" rx="6" fill="#ffd" stroke="#995"/><text x="350" y="374" text-anchor="middle">分批 put 带原 rev</text><text x="350" y="390" text-anchor="middle" font-size="11">Agent 游标照旧可续</text>
+<rect x="480" y="355" width="200" height="44" rx="6" fill="#efe" stroke="#383"/><text x="580" y="374" text-anchor="middle">全部成功才 DROP 表</text><text x="580" y="390" text-anchor="middle" font-size="11">去掉 meta 里的标签</text>
+<rect x="710" y="355" width="270" height="44" rx="6" fill="#fff" stroke="#999" stroke-dasharray="4"/><text x="845" y="374" text-anchor="middle">VPS 连不上: 不删旧表, 回 503</text><text x="845" y="390" text-anchor="middle" font-size="11">下次整份重搬 (幂等)</text>
+<line x1="220" y1="377" x2="250" y2="377" stroke="#333" marker-end="url(#a)"/><line x1="450" y1="377" x2="480" y2="377" stroke="#333" marker-end="url(#a)"/><line x1="680" y1="377" x2="710" y2="377" stroke="#999" marker-end="url(#a)"/>
+</g>
+<text x="20" y="440" font-size="12">选哪台: 主人账号 hxoa 接入里推送已登记的那台, 名字含 VPS 的优先 (固定一台, 数据不分叉); 本机下线不影响。</text>
+<text x="20" y="460" font-size="12">VPS 离线: 写回 503 (客户端照旧本地先改, 稍后重试); 读回 503; 标签退回默认四类显示, 恢复后自动重取。</text>
+<text x="20" y="480" font-size="12">切点: store.vps (core 回 503, hxoa 插件一层接上 hxoad); 信号表与标签不再进 Hub SQLite。</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
