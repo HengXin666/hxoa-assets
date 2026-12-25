@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" font-family="sans-serif" font-size="13">
+<rect width="900" height="420" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">CF SQL 计量: 入口 x 语句 之外加一层 "谁" (令牌 / Agent / 账号)</text>
+<text x="20" y="60" font-weight="bold" fill="#a33">改前</text>
+<rect x="20" y="72" width="150" height="40" rx="6" fill="#eef" stroke="#557"/><text x="32" y="97">请求 / 长连接帧</text>
+<rect x="210" y="72" width="170" height="40" rx="6" fill="#eef" stroke="#557"/><text x="222" y="97">meter.enter(入口)</text>
+<rect x="420" y="72" width="200" height="40" rx="6" fill="#eef" stroke="#557"/><text x="432" y="97">按 入口+语句 累计行读写</text>
+<rect x="660" y="72" width="220" height="40" rx="6" fill="#fee" stroke="#a33"/><text x="672" y="92">报表: 只看得到入口总量</text><text x="672" y="107" fill="#a33">看不出哪把令牌在烧</text>
+<path d="M170 92h40M380 92h40M620 92h40" stroke="#557" marker-end="url(#a)"/>
+<text x="20" y="160" font-weight="bold" fill="#272">改后</text>
+<rect x="20" y="172" width="150" height="40" rx="6" fill="#efe" stroke="#272"/><text x="32" y="197">请求 / 长连接帧</text>
+<rect x="210" y="172" width="170" height="40" rx="6" fill="#efe" stroke="#272"/><text x="222" y="197">meter.enter(入口)</text>
+<rect x="210" y="232" width="170" height="56" rx="6" fill="#ffd" stroke="#995"/><text x="220" y="252">鉴权后 meter.as(谁)</text><text x="220" y="268" font-size="11">ctx:令牌 / key:Agent</text><text x="220" y="282" font-size="11">user:子号 / owner / 系统</text>
+<rect x="420" y="172" width="200" height="40" rx="6" fill="#efe" stroke="#272"/><text x="432" y="197">入口+语句 (不变)</text>
+<rect x="420" y="232" width="200" height="56" rx="6" fill="#ffd" stroke="#995"/><text x="430" y="252">按 谁 另记一份: 次数</text><text x="430" y="268">行读 行写 毫秒 前几入口</text><text x="430" y="282" font-size="11">小时桶里也按谁 (满载用)</text>
+<rect x="660" y="172" width="220" height="116" rx="6" fill="#efe" stroke="#272"/><text x="672" y="194">同一行 KV / 边缘缓存</text><text x="672" y="212" font-size="12">不新增落库, 不新增轮询</text><text x="672" y="240">报表 byWho + hxaioa ctx cf</text><text x="672" y="258" font-size="12">按满载 (最忙一小时 x 24) 排行</text><text x="672" y="276" font-size="12">合计 = 原 rowsRead (账单口径不变)</text>
+<path d="M170 192h40M380 192h40M620 192h40M295 212v20M380 260h40M620 260h40" stroke="#272" marker-end="url(#a)"/>
+<text x="20" y="340" font-size="12" fill="#555">谁在鉴权那一刻确定: HTTP 经 handleHttp / handleCtx, 长连接帧读连接附件 (ctx, keyId, uid); RPC, 闹钟, cron 记为 系统。</text>
+<text x="20" y="360" font-size="12" fill="#555">计量自己的读写记在 系统 名下, 所以各 "谁" 之和与原合计逐行相等。</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+</svg>
