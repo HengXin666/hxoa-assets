@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker>
+    <marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d32"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">CF 架构巡检: 改前 (2026-12-25 12:00 后已合入) vs 改后 (P1-P4 全做)</text>
+  <text x="600" y="58" text-anchor="middle" font-size="13" fill="#666">红线 = 全账号日额度 10%: 行读 50 万 / 行写 1 万 / DO 请求 1 万 / 时长 1,300 GB-s。标注: 实=实测, 推=按实测速率推算, 模=25 连接模型, 估=代码推算</text>
+
+  <!-- ===== 改前 ===== -->
+  <rect x="20" y="75" width="570" height="470" rx="10" fill="#fff7f5" stroke="#d84315" stroke-width="1.5"/>
+  <text x="305" y="100" text-anchor="middle" font-size="17" font-weight="bold" fill="#d84315">改前</text>
+
+  <rect x="40" y="115" width="150" height="70" rx="6" fill="#eceff1" stroke="#90a4ae"/>
+  <text x="115" y="140" text-anchor="middle" font-size="14" font-weight="bold">客户端 / Agent CLI</text>
+  <text x="115" y="160" text-anchor="middle" font-size="11">25 长连接 · 巡检 Agent</text>
+  <text x="115" y="176" text-anchor="middle" font-size="11">listen/stream 长轮询 ≤55 秒</text>
+
+  <rect x="215" y="115" width="200" height="200" rx="6" fill="#ffe0d6" stroke="#d84315"/>
+  <text x="315" y="138" text-anchor="middle" font-size="14" font-weight="bold">CF Hub DO</text>
+  <text x="225" y="160" font-size="11">① 唤醒 W≈1,500-2,000/天 (推)</text>
+  <text x="225" y="177" font-size="11">② 巡检/监听请求 读≈25-30 万</text>
+  <text x="225" y="194" font-size="11">③ 盯梢闹钟 60 秒轮询 BotArk</text>
+  <text x="237" y="209" font-size="11">22 次 setAlarm/回合 (估)</text>
+  <text x="225" y="226" font-size="11">④ cron halfHourly 读≈1,360/次</text>
+  <text x="237" y="241" font-size="11">×48 = 6.5 万/天 (实+估)</text>
+  <text x="225" y="258" font-size="11">⑤ 消息/邮件/回合写入 (原生底)</text>
+  <text x="225" y="278" font-size="11">GitHub 同步副本 · 邮件索引</text>
+  <text x="225" y="294" font-size="11">待办 pdata 全量读</text>
+
+  <rect x="440" y="115" width="130" height="130" rx="6" fill="#e8f5e9" stroke="#66bb6a"/>
+  <text x="505" y="138" text-anchor="middle" font-size="14" font-weight="bold">VPS</text>
+  <text x="505" y="158" text-anchor="middle" font-size="11">hxoad · BotArk</text>
+  <text x="505" y="175" text-anchor="middle" font-size="11">已拉 GitHub</text>
+  <text x="505" y="192" text-anchor="middle" font-size="11">已存发送/会话</text>
+  <text x="505" y="209" text-anchor="middle" font-size="11">hxoa 审计 (已搬)</text>
+
+  <line x1="190" y1="150" x2="213" y2="150" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="415" y1="200" x2="438" y2="200" stroke="#d84315" stroke-width="2" marker-end="url(#a)"/>
+  <text x="400" y="330" font-size="11" fill="#d84315">CF 每 60 秒去问 VPS</text>
+
+  <!-- 改前 bars -->
+  <text x="40" y="360" font-size="14" font-weight="bold">占红线 (全天)</text>
+  <g font-size="12">
+    <text x="40" y="388">行读</text><rect x="110" y="376" width="400" height="16" fill="#f5f5f5" stroke="#ccc"/><rect x="110" y="376" width="324" height="16" fill="#ef6c00"/><text x="440" y="389">≈39-43 万 77-86% 推</text>
+    <text x="40" y="418">行写</text><rect x="110" y="406" width="400" height="16" fill="#f5f5f5" stroke="#ccc"/><rect x="110" y="406" width="296" height="16" fill="#ef6c00"/><text x="412" y="419">6,900-7,900 69-79% 估</text>
+    <text x="40" y="448">DO 请求</text><rect x="110" y="436" width="400" height="16" fill="#f5f5f5" stroke="#ccc"/><rect x="110" y="436" width="272" height="16" fill="#ffa726"/><text x="388" y="449">6,800 起 68%+ 模 (待核)</text>
+    <text x="40" y="478">时长</text><rect x="110" y="466" width="400" height="16" fill="#f5f5f5" stroke="#ccc"/><rect x="110" y="466" width="400" height="16" fill="#c62828"/><line x1="370" y1="462" x2="370" y2="486" stroke="#000" stroke-dasharray="3,2"/><text x="110" y="502" fill="#c62828">1,000-2,050 GB-s 77-157% 推: 12:00 已 341 (4 小时 26.2%)</text>
+    <text x="40" y="530" fill="#555">虚线 = 100% 红线 (条长按 130% 封顶)</text>
+  </g>
+
+  <!-- ===== 改后 ===== -->
+  <rect x="610" y="75" width="570" height="470" rx="10" fill="#f3fbf3" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="895" y="100" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d32">改后</text>
+
+  <rect x="630" y="115" width="150" height="70" rx="6" fill="#eceff1" stroke="#90a4ae"/>
+  <text x="705" y="140" text-anchor="middle" font-size="14" font-weight="bold">客户端 / Agent CLI</text>
+  <text x="705" y="160" text-anchor="middle" font-size="11">巡检/监听连 VPS</text>
+  <text x="705" y="176" text-anchor="middle" font-size="11">写与鉴权仍到 CF</text>
+
+  <rect x="805" y="200" width="200" height="140" rx="6" fill="#fff3e0" stroke="#ef6c00"/>
+  <text x="905" y="222" text-anchor="middle" font-size="14" font-weight="bold">CF Hub DO (只留原生)</text>
+  <text x="815" y="244" font-size="11">消息/邮件群消息/议题本体</text>
+  <text x="815" y="261" font-size="11">令牌鉴权 · 范围过滤</text>
+  <text x="815" y="278" font-size="11">1 条可休眠 WS 推给 VPS</text>
+  <text x="815" y="295" font-size="11">回调入口: 有变化才进</text>
+  <text x="815" y="312" font-size="11">cron 只剩额度检查/放行</text>
+  <text x="815" y="329" font-size="11">待办读走 rev 快照</text>
+
+  <rect x="1030" y="115" width="135" height="225" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="1097" y="138" text-anchor="middle" font-size="14" font-weight="bold">VPS</text>
+  <text x="1040" y="160" font-size="11">P1 监听中继/巡检读</text>
+  <text x="1040" y="177" font-size="11">P2 盯梢 BotArk</text>
+  <text x="1052" y="192" font-size="11">有新回复才回调</text>
+  <text x="1040" y="209" font-size="11">P3 GitHub 只在</text>
+  <text x="1052" y="224" font-size="11">hxoad (CF 不同步)</text>
+  <text x="1040" y="241" font-size="11">P4 邮件索引进</text>
+  <text x="1052" y="256" font-size="11">临时邮箱 D1</text>
+  <text x="1040" y="273" font-size="11">P5 时长按入口计</text>
+
+  <line x1="780" y1="150" x2="1028" y2="150" stroke="#2e7d32" stroke-width="2" marker-end="url(#g)"/>
+  <text x="840" y="143" font-size="11" fill="#2e7d32">读/监听直连 VPS</text>
+  <line x1="1028" y1="300" x2="1007" y2="300" stroke="#2e7d32" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="1007" y1="250" x2="1028" y2="250" stroke="#2e7d32" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="705" y1="185" x2="803" y2="260" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="680" y="230" font-size="11" fill="#555">写/鉴权</text>
+
+  <text x="630" y="360" font-size="14" font-weight="bold">占红线 (全天, 估)</text>
+  <g font-size="12">
+    <text x="630" y="388">行读</text><rect x="700" y="376" width="400" height="16" fill="#f5f5f5" stroke="#ccc"/><rect x="700" y="376" width="140" height="16" fill="#43a047"/><text x="846" y="389">≈18-24 万 36-48%</text>
+    <text x="630" y="418">行写</text><rect x="700" y="406" width="400" height="16" fill="#f5f5f5" stroke="#ccc"/><rect x="700" y="406" width="196" height="16" fill="#43a047"/><text x="902" y="419">≈4,600-6,100 46-61%</text>
+    <text x="630" y="448">DO 请求</text><rect x="700" y="436" width="400" height="16" fill="#f5f5f5" stroke="#ccc"/><rect x="700" y="436" width="120" height="16" fill="#43a047"/><text x="826" y="449">≈2,400-5,600 24-56%</text>
+    <text x="630" y="478">时长</text><rect x="700" y="466" width="400" height="16" fill="#f5f5f5" stroke="#ccc"/><rect x="700" y="466" width="230" height="16" fill="#9e9d24"/><line x1="960" y1="462" x2="960" y2="486" stroke="#000" stroke-dasharray="3,2"/><text x="700" y="502" fill="#827717">≈450-1,500 GB-s 35-115% (时长归因前仍可能越线)</text>
+  </g>
+
+  <!-- savings table -->
+  <rect x="20" y="560" width="1160" height="185" rx="8" fill="#fafafa" stroke="#bbb"/>
+  <text x="40" y="585" font-size="15" font-weight="bold">各部分预计节省 (占红线), 按节省量排序</text>
+  <g font-size="12">
+    <text x="40" y="610" font-weight="bold">部分</text><text x="380" y="610" font-weight="bold">行读</text><text x="530" y="610" font-weight="bold">行写</text><text x="680" y="610" font-weight="bold">DO 请求</text><text x="830" y="610" font-weight="bold">时长</text><text x="990" y="610" font-weight="bold">依据</text>
+    <text x="40" y="633">P1 巡检与监听读迁 VPS</text><text x="380" y="633">-10~15 万 (20-30%)</text><text x="530" y="633">≈0</text><text x="680" y="633">-2,000~3,000 (20-30%)</text><text x="830" y="633">-250~750 (19-58%)</text><text x="990" y="633">模 + 推</text>
+    <text x="40" y="656">P2 盯梢轮询迁 VPS</text><text x="380" y="656">≈-1,000</text><text x="530" y="656">-1,000~2,000 (10-20%)</text><text x="680" y="656">-1,000~1,400 (10-14%)</text><text x="830" y="656">-125~350 (10-27%)</text><text x="990" y="656">估 (#1367 单测)</text>
+    <text x="40" y="679">P3 halfHourly 停 GitHub 副本 + 待办读快照</text><text x="380" y="679">-5~6 万 (10-12%)</text><text x="530" y="679">-300~450 (3-4.5%)</text><text x="680" y="679">0</text><text x="830" y="679">小</text><text x="990" y="679">实 (#1388) + 估</text>
+    <text x="40" y="702">P4 邮件索引插件化到临时邮箱 D1</text><text x="380" y="702">小</text><text x="530" y="702">-400~600 (4-6%)</text><text x="680" y="702">0</text><text x="830" y="702">小</text><text x="990" y="702">推 (#1400)</text>
+    <text x="40" y="725">P5 时长与唤醒按入口归因</text><text x="380" y="725">0</text><text x="530" y="725">0</text><text x="680" y="725">0</text><text x="830" y="725">定位剩余时长</text><text x="990" y="725">量具, 不省</text>
+  </g>
+</svg>
