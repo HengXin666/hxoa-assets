@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" font-family="sans-serif" font-size="13">
+<rect width="860" height="470" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<text x="20" y="26" font-size="16" font-weight="bold">带工作区接入 (ctx dispatch-bridge, workspace: true) 修复后的流向</text>
+<rect x="20" y="45" width="230" height="56" rx="6" fill="#eef4ff" stroke="#4a6fd1"/>
+<text x="32" y="68">主人的令牌 (dispatch, register,</text><text x="32" y="88">provision) 调 dispatch-bridge</text>
+<rect x="310" y="45" width="210" height="56" rx="6" fill="#fff7e6" stroke="#d1914a"/>
+<text x="322" y="68">切点 ctx.dispatch.bridge</text><text x="322" y="88">core: 复用 / 待报到 / 新接</text>
+<line x1="250" y1="73" x2="308" y2="73" stroke="#444" marker-end="url(#a)"/>
+<rect x="20" y="150" width="250" height="92" rx="6" fill="#f3f3f3" stroke="#888"/>
+<text x="32" y="172" font-weight="bold">新接 (issueAs)</text>
+<text x="32" y="192">perms = read,send + dispatch</text><text x="32" y="210">(只在调度方自己有 dispatch 时)</text><text x="32" y="230">grant.issue 切面当场记直授</text>
+<rect x="300" y="150" width="250" height="92" rx="6" fill="#f3f3f3" stroke="#888"/>
+<text x="312" y="172" font-weight="bold">复用 / 待报到 (旧令牌)</text>
+<text x="312" y="192">不铸新令牌, 不收回</text><text x="312" y="210">不经 "议题进行中" 的收回闸门</text><text x="312" y="230">原样回到切面</text>
+<line x1="380" y1="101" x2="160" y2="148" stroke="#444" marker-end="url(#a)"/>
+<line x1="420" y1="101" x2="425" y2="148" stroke="#444" marker-end="url(#a)"/>
+<rect x="590" y="150" width="250" height="110" rx="6" fill="#e9f8ee" stroke="#3a9a5a"/>
+<text x="602" y="172" font-weight="bold">hxoa 切面 (next 之后, 就地补开)</text>
+<text x="602" y="192">1. 补 dispatch (不超过调度方)</text><text x="602" y="210">2. 补工作区标记</text><text x="602" y="228">3. 映射绑定记直授, 旧直授保留</text><text x="602" y="246">不调 hxoad, 不新增轮询</text>
+<line x1="550" y1="196" x2="588" y2="196" stroke="#444" marker-end="url(#a)"/>
+<path d="M145,242 L145,280 L715,280 L715,262" fill="none" stroke="#444" marker-end="url(#a)"/>
+<rect x="150" y="320" width="560" height="70" rx="6" fill="#eef4ff" stroke="#4a6fd1"/>
+<text x="162" y="345">被接入的 Agent: hxaioa ctx workspaces</text><text x="162" y="367">直授项给登录与提示词 (缺令牌时 topUp 补建一把) → 连上推分支开 PR</text>
+<line x1="715" y1="260" x2="530" y2="318" stroke="#444" marker-end="url(#a)"/>
+<rect x="20" y="410" width="820" height="44" rx="6" fill="#fdeeee" stroke="#c44"/>
+<text x="32" y="430">不变: 没带工作区的桥接仍 read,send 无登录; 只读只发的手动接入仍只列名称; 调度方没有的权限一项不给</text>
+<text x="32" y="447">修前: 两条路都只有 read,send, 不记直授, 清单只列名称 (#1316 #1327), 旧令牌只能收回重颁却被议题闸门挡</text>
+</svg>
