@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="sans-serif" font-size="13">
+<style>.b{fill:#fff;stroke:#555;stroke-width:1.2}.r{fill:#fde2e2;stroke:#c0392b}.g{fill:#e3f5e1;stroke:#27ae60}.t{font-weight:bold;font-size:16px}a{}</style>
+<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="28" class="t">改前: 每条响铃消息</text>
+<rect x="20" y="45" width="130" height="40" class="b" rx="6"/><text x="35" y="70">deliver 响铃</text>
+<rect x="180" y="45" width="190" height="40" class="r" rx="6"/><text x="190" y="64">KV put ackedSeq + pendingSeq</text><text x="190" y="79">(~2 行写)</text>
+<rect x="400" y="45" width="190" height="40" class="r" rx="6"/><text x="410" y="64">timers.set: KV 定时表 + setAlarm</text><text x="410" y="79">(~1 行写 + 1 次 DO 请求)</text>
+<rect x="620" y="45" width="160" height="40" class="r" rx="6"/><text x="630" y="64">1.5 s 后 alarm 唤醒</text><text x="630" y="79">runFallback</text>
+<rect x="810" y="45" width="150" height="40" class="r" rx="6"/><text x="820" y="64">读 KV, delete pending</text><text x="820" y="79">改定时表 (~2 行写)</text>
+<line x1="150" y1="65" x2="180" y2="65" stroke="#555" marker-end="url(#m)"/><line x1="370" y1="65" x2="400" y2="65" stroke="#555" marker-end="url(#m)"/><line x1="590" y1="65" x2="620" y2="65" stroke="#555" marker-end="url(#m)"/><line x1="780" y1="65" x2="810" y2="65" stroke="#555" marker-end="url(#m)"/>
+<text x="20" y="115">安卓 ack 来时若在等兜底: 再 KV put ackedSeq。约 5 行写 + 1 次闹钟请求 / 条</text>
+<text x="20" y="175" class="t">改后: 内存</text>
+<rect x="20" y="195" width="130" height="40" class="b" rx="6"/><text x="35" y="220">deliver 响铃</text>
+<rect x="190" y="195" width="170" height="40" class="b" rx="6"/><text x="200" y="214">sockets.androidOnline()?</text><text x="200" y="229">(主人的安卓连接)</text>
+<line x1="150" y1="215" x2="190" y2="215" stroke="#555" marker-end="url(#m)"/>
+<rect x="420" y="160" width="250" height="40" class="g" rx="6"/><text x="430" y="179">在线: 内存 pendingMem +</text><text x="430" y="194">setTimeout 1.5 s (不落库, 不排闹钟)</text>
+<rect x="420" y="250" width="250" height="40" class="g" rx="6"/><text x="430" y="269">不在线: 马上 runFallback (不等)</text><text x="430" y="284">1.5 s 内再来的合并成一次尾推</text>
+<line x1="360" y1="208" x2="420" y2="182" stroke="#555" marker-end="url(#m)"/><text x="372" y="186">是</text>
+<line x1="360" y1="222" x2="420" y2="268" stroke="#555" marker-end="url(#m)"/><text x="372" y="262">否</text>
+<rect x="720" y="160" width="240" height="40" class="g" rx="6"/><text x="730" y="179">onAck: ackedMem/doneMem 内存</text><text x="730" y="194">到点 pending≤done 就不推</text>
+<line x1="670" y1="180" x2="720" y2="180" stroke="#555" marker-end="url(#m)"/>
+<rect x="720" y="250" width="240" height="40" class="b" rx="6"/><text x="730" y="269">Pipeline.push → 切点 push.deliver</text><text x="730" y="284">(厂商 / 插件通道 / Web Push, 不变)</text>
+<line x1="670" y1="270" x2="720" y2="270" stroke="#555" marker-end="url(#m)"/><line x1="840" y1="200" x2="840" y2="250" stroke="#555" marker-end="url(#m)"/><text x="846" y="230">没 ack</text>
+<text x="20" y="335">KV 写 0, setAlarm 0。主人看不到的群照旧在 deliver 处就返回; 冷实例 doneMem 从首条 seq-1 起, 不扫旧历史。</text>
+<text x="20" y="358">pending 的 setTimeout 期间 DO 不休眠; 风险: 1.5 s 窗口里实例被回收会漏这批 (方案 Q4 已认)。</text>
+<text x="20" y="381">旧闹钟名 fallback: 部署前排下的到点直接丢 (timer-jobs)。</text>
+</svg>
