@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="sans-serif" font-size="14">
+  <rect width="980" height="560" fill="#fff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold">多群令牌搜索走副本: 修掉 miss_scoped 与读行预算误判</text>
+  <rect x="30" y="60" width="440" height="200" rx="10" fill="#fff0f0" stroke="#c92a2a"/>
+  <text x="250" y="85" text-anchor="middle" font-weight="bold">修前 (Heng_Xin 实测, CLI 0.9.49)</text>
+  <text x="50" y="115">第 1 次: miss_new → CF 读 1,619 行</text>
+  <text x="50" y="140">第 2 次: miss_scoped → CF 又读 1,619 行</text>
+  <text x="50" y="170">原因 1: 有任务群 → scoped=1, 副本一律不存</text>
+  <text x="50" y="195">原因 2: read 1,619 + 400 余量 &gt; 2,000</text>
+  <text x="70" y="218">→ 任何一条新群消息都作废</text>
+  <text x="50" y="245" fill="#c92a2a">命中 0 次, CF search 次数 0% 下降</text>
+  <rect x="510" y="60" width="440" height="200" rx="10" fill="#effaf1" stroke="#2f9e44"/>
+  <text x="730" y="85" text-anchor="middle" font-weight="bold">修后</text>
+  <text x="530" y="115">任务群: CF 给 until (到期) + 任务群变了推 tasks</text>
+  <text x="530" y="140">跨群读执行记录: 命中时经 relay WS 上行</text>
+  <text x="545" y="160">ctx_relay_read, CF 照记 (1/20 个请求)</text>
+  <text x="530" y="190">读行: CF 给每群明细, 副本按分页精确算</text>
+  <text x="545" y="210">看不到的群消息 CF 推 row 帧计数, 不留余量</text>
+  <text x="530" y="245" fill="#2f9e44">第 2 次起命中, CF 0 行读</text>
+  <rect x="30" y="290" width="920" height="240" rx="10" fill="#f8f9fa" stroke="#adb5bd"/>
+  <text x="50" y="318" font-weight="bold">每群分页 (同 search.ts): 10, 20, 40, 80, 160, 200 …  累计 10, 30, 70, 150, 310, 510 …</text>
+  <rect x="50" y="340" width="40" height="30" fill="#a5d8ff" stroke="#1c7ed6"/><text x="70" y="360" text-anchor="middle" font-size="12">10</text>
+  <rect x="90" y="340" width="80" height="30" fill="#a5d8ff" stroke="#1c7ed6"/><text x="130" y="360" text-anchor="middle" font-size="12">20</text>
+  <rect x="170" y="340" width="160" height="30" fill="#d0ebff" stroke="#1c7ed6" stroke-dasharray="4,3"/><text x="250" y="360" text-anchor="middle" font-size="12">40 (取到第 25 条停, 读 30)</text>
+  <line x1="150" y1="335" x2="150" y2="380" stroke="#e8590c" stroke-width="3"/>
+  <text x="150" y="398" text-anchor="middle" font-size="12" fill="#e8590c">取出 25 条</text>
+  <text x="50" y="430">新进 1 到 5 条不命中的消息: 停点挪到第 26 到 30 条, 还在已读的 30 行里, 多读 0 行 → 结果与 CF 现搜逐条一致</text>
+  <text x="50" y="455">第 6 条: 要读第三页, 多读 40 行; 各群合计仍 ≤ 2,000 才保留, 否则作废回 CF</text>
+  <text x="50" y="490">语义不变: search.ts 的过滤脱敏顺序, 每分钟 10 次, 30 天, 2,000 行都不动; 不新增轮询, 副本只靠已有 relay WS 的推帧</text>
+</svg>
