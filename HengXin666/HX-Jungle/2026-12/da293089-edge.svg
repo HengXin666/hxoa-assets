@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="170" font-family="sans-serif" font-size="14">
+<rect width="760" height="170" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#333"/></marker></defs>
+<rect x="10" y="60" width="150" height="50" rx="8" fill="#e8f0fe" stroke="#333"/><text x="85" y="82" text-anchor="middle">harkfs-cloudflared</text><text x="85" y="100" text-anchor="middle">DoH edges x8</text>
+<rect x="210" y="60" width="150" height="50" rx="8" fill="#e8f0fe" stroke="#333"/><text x="285" y="82" text-anchor="middle">Mihomo TUN</text><text x="285" y="100" text-anchor="middle">IP-CIDR 198.41</text>
+<rect x="410" y="60" width="150" height="50" rx="8" fill="#e6f4ea" stroke="#333"/><text x="485" y="90" text-anchor="middle">CF-Tunnel group</text>
+<rect x="610" y="60" width="140" height="50" rx="8" fill="#e8f0fe" stroke="#333"/><text x="680" y="90" text-anchor="middle">CF edge 4 conns</text>
+<line x1="160" y1="85" x2="208" y2="85" stroke="#333" marker-end="url(#a)"/>
+<line x1="360" y1="85" x2="408" y2="85" stroke="#333" marker-end="url(#a)"/>
+<line x1="560" y1="85" x2="608" y2="85" stroke="#333" marker-end="url(#a)"/>
+<text x="10" y="150" fill="#a00">before: fake-ip gives 2 addrs (198.18.x), only 2 conns</text>
+</svg>
