@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="sans-serif" font-size="14">
+<rect width="900" height="420" fill="#0f1115"/>
+<text x="450" y="34" fill="#e6e6e6" font-size="18" text-anchor="middle">文档维护巡检 · 第一轮: 文档逐条对照代码</text>
+<g fill="#1c2230" stroke="#4a90e2"><rect x="30" y="70" width="250" height="300" rx="8"/></g>
+<text x="155" y="95" fill="#9cc3ff" text-anchor="middle">文档 (261 份 .md)</text>
+<g fill="#e6e6e6" font-size="13">
+<text x="45" y="125">A AGENTS.md / 根文档 / .agents</text>
+<text x="45" y="160">B docs/api 接口文档</text>
+<text x="45" y="195">C docs/client, deploy, features</text>
+<text x="45" y="230">D skills, plugins, prompts</text>
+<text x="45" y="265">E1 docs/design (非 ui-spec)</text>
+<text x="45" y="300">E2 docs/design/ui-spec</text>
+<text x="45" y="345" fill="#999">不含 tools/fixtures 测试夹具</text>
+</g>
+<g fill="#1c2230" stroke="#50c878"><rect x="330" y="120" width="240" height="200" rx="8"/></g>
+<text x="450" y="148" fill="#8fe3a8" text-anchor="middle">逐条核 (依据 = 代码)</text>
+<g fill="#e6e6e6" font-size="13">
+<text x="345" y="180">路径 / 组件 / 函数名</text>
+<text x="345" y="205">接口路径, 方法, 字段, 错误码</text>
+<text x="345" y="230">命令, 脚本, 环境变量</text>
+<text x="345" y="255">切点, 常量, 默认值</text>
+<text x="345" y="290" fill="#f0c674">拿不准: 删过期说法, 不编</text>
+</g>
+<g fill="#1c2230" stroke="#f0c674"><rect x="620" y="90" width="250" height="260" rx="8"/></g>
+<text x="745" y="118" fill="#f0c674" text-anchor="middle">处理</text>
+<g fill="#e6e6e6" font-size="13">
+<text x="635" y="150">过期 → 按代码改</text>
+<text x="635" y="180">缺失 → 只补有依据的</text>
+<text x="635" y="210">对不上 → 按代码改</text>
+<text x="635" y="240">拿不准 → 删或列待定</text>
+<text x="635" y="285">一个 PR, 只动 .md</text>
+<text x="635" y="310">不动代码逻辑</text>
+</g>
+<g stroke="#888" stroke-width="2" fill="none"><path d="M280 220 L330 220"/><path d="M570 220 L620 220"/></g>
+<polygon points="330,220 320,215 320,225" fill="#888"/><polygon points="620,220 610,215 610,225" fill="#888"/>
+</svg>
