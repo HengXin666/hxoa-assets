@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect width="1100" height="470" fill="#fff"/>
+  <text x="550" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#222">同一份 server/, 两种部署目标</text>
+  <rect x="380" y="56" width="340" height="70" rx="10" fill="#dbe4f0" stroke="#8aa0bf"/>
+  <text x="550" y="84" text-anchor="middle" font-weight="700">server/ (Worker + Hub DO + 切点)</text>
+  <text x="550" y="108" text-anchor="middle" font-size="12">wrangler.toml 是唯一配置真源</text>
+  <g stroke="#555" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M460 126 L260 168"/><path d="M640 126 L840 168"/>
+  </g>
+  <text x="300" y="150" font-size="12" fill="#555">wrangler deploy</text>
+  <text x="700" y="150" font-size="12" fill="#555">gen-docker-config + docker compose up</text>
+  <rect x="30" y="170" width="460" height="230" rx="10" fill="#f6f7f9" stroke="#d5d9e0"/>
+  <text x="260" y="196" text-anchor="middle" font-size="16" font-weight="700">target = cf (现状不变)</text>
+  <text x="260" y="226" text-anchor="middle" font-size="13">Cloudflare Workers + DO + D1 + R2 + KV</text>
+  <text x="260" y="252" text-anchor="middle" font-size="13">邮件路由 email(), 网盘 service binding</text>
+  <text x="260" y="278" text-anchor="middle" font-size="13">CF 额度面板, SQL 计量, 10% 红线</text>
+  <rect x="80" y="300" width="360" height="80" rx="8" fill="#fde3c8" stroke="#d99a5b"/>
+  <text x="260" y="326" text-anchor="middle" font-weight="700">只在 CF 有的能力</text>
+  <text x="260" y="350" text-anchor="middle" font-size="12">邮件入站: 自托管时也可以留一个</text>
+  <text x="260" y="368" text-anchor="middle" font-size="12">CF 邮件 Worker 转 HTTP 过去 (后续)</text>
+  <rect x="610" y="170" width="460" height="230" rx="10" fill="#f6f7f9" stroke="#d5d9e0"/>
+  <text x="840" y="196" text-anchor="middle" font-size="16" font-weight="700">target = docker (新增)</text>
+  <text x="840" y="226" text-anchor="middle" font-size="13">cloudflare/workerd 镜像, 同一个 V8 运行时</text>
+  <text x="840" y="252" text-anchor="middle" font-size="13">DO SQLite, D1, R2, cron 存在 /data 卷</text>
+  <text x="840" y="278" text-anchor="middle" font-size="13">Web 静态资源随镜像, 前面套反代加 TLS</text>
+  <rect x="660" y="300" width="360" height="80" rx="8" fill="#dbe4f0" stroke="#8aa0bf"/>
+  <text x="840" y="326" text-anchor="middle" font-weight="700">切点 deploy.caps</text>
+  <text x="840" y="350" text-anchor="middle" font-size="12">按绑定推出能力表, CF 专属功能自动关;</text>
+  <text x="840" y="368" text-anchor="middle" font-size="12">管理员页展示部署目标与能力</text>
+</svg>
