@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" font-family="sans-serif" font-size="14">
+<rect width="980" height="440" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#111">调度接人带工作区 (POST /ctx/dispatch-bridge): 给 Agent 建 hxoa 连接令牌</text>
+<text x="20" y="62" font-size="16" font-weight="bold" fill="#b42318">改前: 每建一把先 GET 整份 /state 只为挑没人用的名字, hxoad 忙时这一读要 6 到 10 秒, DO 干等</text>
+<rect x="20" y="78" width="170" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="105" y="108" text-anchor="middle">Hub: 每个绑定</text>
+<rect x="240" y="78" width="300" height="50" rx="8" fill="#fef3f2" stroke="#b42318"/><text x="390" y="100" text-anchor="middle">GET /v1/admin/state (整份, 慢)</text><text x="390" y="118" text-anchor="middle" font-size="12">取这个工作区已有的身份名</text>
+<rect x="590" y="78" width="370" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="775" y="100" text-anchor="middle">POST /workspaces/{ws}/tokens</text><text x="775" y="118" text-anchor="middle" font-size="12">用挑出的空名字 (撞名再换下一个)</text>
+<line x1="190" y1="103" x2="238" y2="103" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="540" y1="103" x2="588" y2="103" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="152" font-size="12" fill="#b42318">计量: 满载最忙一小时 22:00 UTC 32 次, Hub 活跃 360,409 ms (每次约 11 秒; 平常小时每次约 0.6 秒) → 每天约 8,650 s × 0.125 GB = 1,081 GB-s, 占 DO 时长额度 8.3%</text>
+<text x="20" y="195" font-size="16" font-weight="bold" fill="#067647">改后: 先直接用本来的名字建; 名字已被占 (hxoad 回 "已经有叫") 才读一次 /state, 再按原规则挑</text>
+<rect x="20" y="212" width="170" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="105" y="242" text-anchor="middle">Hub: 每个绑定</text>
+<rect x="240" y="212" width="330" height="50" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="405" y="234" text-anchor="middle">POST /workspaces/{ws}/tokens</text><text x="405" y="252" text-anchor="middle" font-size="12">名字 = 本来就会挑中的那个 (没人用时就是它)</text>
+<rect x="620" y="212" width="340" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="790" y="234" text-anchor="middle">撞名才: GET /state, 按原规则挑下一个</text><text x="790" y="252" text-anchor="middle" font-size="12">结果名字与改前逐字相同</text>
+<line x1="190" y1="237" x2="238" y2="237" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="570" y1="237" x2="618" y2="237" stroke="#344054" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="20" y="300" width="940" height="110" rx="8" fill="#eff8ff" stroke="#175cd3"/>
+<text x="490" y="326" text-anchor="middle">不变: 建出的令牌, 身份名 (含撞名后缀), 临时标记, 失败与回报文字</text>
+<text x="490" y="350" text-anchor="middle">同一处也被 hxaioa workspaces 补登录, 开通, 补开工作区复用, 都少一次整份 /state</text>
+<text x="490" y="378" text-anchor="middle" font-size="12">满载估算: 每次约 11 s → 约 1 s (只剩 POST 与网关往返), DO 时长约 1,081 → 约 100 GB-s / 天; 部署后按下一个整点计量核对</text>
+</svg>
