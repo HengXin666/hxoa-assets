@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="300" font-family="sans-serif" font-size="13">
+<rect width="780" height="300" fill="#fff"/>
+<text x="20" y="26" font-size="15" font-weight="bold">群里 before 之前一页 (groupBefore): 改前每次读库, 改后尾巴够数先答</text>
+<text x="20" y="54" font-weight="bold">改前</text>
+<rect x="20" y="64" width="200" height="50" rx="6" fill="#eef3fb" stroke="#36c"/><text x="30" y="84">ctx messages 最新页 / 搜索回落</text><text x="30" y="102">群页翻页 / 引用前文 / kb</text>
+<rect x="260" y="64" width="230" height="50" rx="6" fill="#fde8e8" stroke="#b00"/><text x="270" y="84">ev_stream (+ ev_grp_topic) 倒序</text><text x="270" y="102">读 limit 行 (每次 50–100 行)</text>
+<rect x="530" y="64" width="230" height="50" rx="6" fill="#fde8e8" stroke="#b00"/><text x="540" y="84">今天峰值小时 20,604 行</text><text x="540" y="102">近两小时 1,622–3,238 行/h</text>
+<line x1="220" y1="89" x2="260" y2="89" stroke="#333" marker-end="url(#a)"/><line x1="490" y1="89" x2="530" y2="89" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="152" font-weight="bold">改后</text>
+<rect x="20" y="162" width="200" height="50" rx="6" fill="#eef3fb" stroke="#36c"/><text x="30" y="182">同样的调用</text><text x="30" y="200">groupBefore(群, before, limit)</text>
+<rect x="260" y="162" width="230" height="50" rx="6" fill="#e6f4e6" stroke="#070"/><text x="270" y="182">内存尾巴 (ev 的连续后缀, 300–1000)</text><text x="270" y="200">这个群 before 前已有 limit 条?</text>
+<rect x="530" y="150" width="230" height="34" rx="6" fill="#e6f4e6" stroke="#070"/><text x="540" y="172">够: 直接给 (拷贝), 0 行</text>
+<rect x="530" y="192" width="230" height="34" rx="6" fill="#fdf3e6" stroke="#c80"/><text x="540" y="214">不够或没尾巴: 照旧读库</text>
+<line x1="220" y1="187" x2="260" y2="187" stroke="#333" marker-end="url(#a)"/><line x1="490" y1="180" x2="530" y2="167" stroke="#333" marker-end="url(#a)"/><line x1="490" y1="195" x2="530" y2="209" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="256">结果与读库逐条一致 (随机 300 轮入库, 覆盖, 进议题, 原地改, 撤回, 多群交错对拍); 不加请求, 不落库, 不装尾巴 (冷实例照旧读库)。</text>
+<text x="20" y="278">不碰: 搜索与议题副本回落本身, POST /ctx/topics, /ctx/me 写, 回调反查, receipts/stats, 冷实例整读。</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
