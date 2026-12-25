@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="Noto Sans SC, sans-serif">
+<style>.t{font-size:20px;font-weight:700;fill:#1f2937}.h{font-size:15px;font-weight:700}.s{font-size:13px;fill:#374151}.m{font-size:12px;fill:#6b7280}.bad{fill:#fef2f2;stroke:#ef4444}.ok{fill:#f0fdf4;stroke:#22c55e}.n{fill:#f8fafc;stroke:#94a3b8}</style>
+<rect width="960" height="560" fill="#fff"/>
+<text x="24" y="36" class="t">GET /ctx/receipts/stats 回执观测: 每次读多少行</text>
+<rect x="24" y="56" width="912" height="56" rx="8" class="n"/>
+<text x="40" y="80" class="s">Agent (PM) 查 "谁在听回执, 回执几条, 漏发哪些" → receiptStatsLoad: 窗口 3 天内落定的回合 × 每回合按去重键查回执</text>
+<text x="40" y="100" class="m">12-25 20:00 UTC 小时桶: 2 次调用读 2,193 行 (落定行 862 + 回执 853 (1,743 次查) + 冷唤醒尾巴 300 + 其它); 满载约 5.3 万行/天, 随回合数长</text>
+<rect x="24" y="128" width="448" height="290" rx="8" class="bad"/>
+<text x="40" y="154" class="h" fill="#b91c1c">改前: 每次整窗重读</text>
+<text x="40" y="182" class="s">1. SELECT ... FROM ctx_bridge INDEXED BY ctx_bridge_settled</text>
+<text x="56" y="202" class="m">WHERE done &gt; 3 天前: 窗口内全部落定行 (N 行)</text>
+<text x="40" y="228" class="s">2. 每回合 × 2 种状态 byDedupe(回执键)</text>
+<text x="56" y="248" class="m">找到的回执各 1 行 (约 N 行), 2N 次查询</text>
+<text x="40" y="274" class="s">3. 漏发的回合读原消息 (少数)</text>
+<text x="40" y="394" class="h" fill="#b91c1c">读 ≈ 2N 行 / 次 (线上约 860 行)</text>
+<rect x="488" y="128" width="448" height="290" rx="8" class="ok"/>
+<text x="504" y="154" class="h" fill="#15803d">改后: 跟着写入留在内存</text>
+<text x="504" y="182" class="s">1. BridgeOpen 加 3 天长窗口: 头一次读一遍,</text>
+<text x="520" y="202" class="m">之后每次写转发行 (put, 已有的 RETURNING 整行) 跟上, 清理删行整个作废</text>
+<text x="504" y="228" class="s">2. 找到的回执按去重键记在内存 (落库后不变)</text>
+<text x="520" y="248" class="m">改或撤回经 onSaved 换成新版本; 没找到的照旧查 (查不到读 0 行)</text>
+<text x="504" y="274" class="s">3. 漏发回合的原消息照旧读 (少数)</text>
+<text x="504" y="300" class="s">4. 换实例 (冷唤醒) 头一次照旧整窗读一遍</text>
+<text x="504" y="394" class="h" fill="#15803d">热: ≈ 漏发数 行 / 次; 冷: 同改前 2N</text>
+<rect x="24" y="434" width="912" height="108" rx="8" class="n"/>
+<text x="40" y="460" class="h">不变: 窗口, 分母 (并成一回合, 窗口前的不算), 漏发, 订阅中不算漏发, 谁在听, 切点 receipt.stats.read; 不新增轮询, 不新增写</text>
+<text x="40" y="486" class="s">单测 30 回合: 改前每次 60 行 (落定 30 + 回执 30), 改后第二次起 0 行; 新落定与漏发照算, 换实例结果一样</text>
+<text x="40" y="510" class="s">冷唤醒打折: 第一次调用落在冷实例上照旧 2N; 满载 = 冷次数 × 2N + 热次数 × 漏发数</text>
+<text x="40" y="530" class="m">满载 ≈ 改前 × 冷调用占比: 冷占比 ≤ 20% 时降到两成以内; 12-25 线上 3 次调用 1 次落在冷实例 (带尾巴 300 行), 部署后按小时桶实测冷占比</text>
+</svg>
