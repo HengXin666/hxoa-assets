@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker>
+    <marker id="m" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#b45309"/></marker>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0f172a">工作流数据搬进插件自己的 D1 (#1423 Q7e)</text>
+  <text x="24" y="58" fill="#475569">三张表从 Hub DO SQLite (CF 核心库) 搬进插件自己的 D1, Hub 只剩原生消息</text>
+
+  <!-- callers -->
+  <rect x="24" y="90" width="250" height="300" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="40" y="116" font-weight="700" fill="#0f172a">调用方 (行为不变)</text>
+  <text x="40" y="146" fill="#334155">设置 / 群里的工作流页</text>
+  <text x="40" y="166" fill="#64748b" font-size="12">FLOW_ROUTES 增删改查, 运行列表</text>
+  <text x="40" y="198" fill="#334155">群消息落库 → 关键词触发</text>
+  <text x="40" y="218" fill="#64748b" font-size="12">flowKeyword (按群缓存在内存)</text>
+  <text x="40" y="250" fill="#334155">桥接回合落定 → 推进运行</text>
+  <text x="40" y="270" fill="#64748b" font-size="12">flowSettled / 确认 / 停止</text>
+  <text x="40" y="302" fill="#334155">独立评审节点 #769</text>
+  <text x="40" y="322" fill="#64748b" font-size="12">POST /workflow/review 开评审</text>
+  <text x="40" y="342" fill="#64748b" font-size="12">网关回复 → reviewArchive 落定</text>
+  <text x="40" y="372" fill="#64748b" font-size="12">FlowStore / WfStore 改 async</text>
+
+  <!-- before -->
+  <rect x="340" y="90" width="270" height="170" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="356" y="116" font-weight="700" fill="#991b1b">改前: Hub DO SQLite</text>
+  <text x="356" y="144" fill="#334155">flow (+2 索引)</text>
+  <text x="356" y="166" fill="#334155">flow_run (+2 索引)</text>
+  <text x="356" y="188" fill="#334155">wf_run (+2 索引)</text>
+  <text x="356" y="216" fill="#991b1b" font-size="12">占 CF 核心库行写红线 (1 万 / 天)</text>
+  <text x="356" y="236" fill="#991b1b" font-size="12">一次评审约 12 行, 一次运行 6+6k 行</text>
+
+  <!-- after -->
+  <rect x="340" y="290" width="270" height="200" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="356" y="316" font-weight="700" fill="#065f46">改后: D1 hx-aioa-workflow</text>
+  <text x="356" y="340" fill="#64748b" font-size="12">绑定 WORKFLOW_DB, 插件自己的库</text>
+  <text x="356" y="366" fill="#334155">aioa_flow (+2 索引)</text>
+  <text x="356" y="388" fill="#334155">aioa_flow_run (+2 索引)</text>
+  <text x="356" y="410" fill="#334155">aioa_wf_run (+2 索引)</text>
+  <text x="356" y="438" fill="#065f46" font-size="12">同表结构, 同语句, 同条件更新</text>
+  <text x="356" y="458" fill="#065f46" font-size="12">Hub 写 0 行 (单测断言)</text>
+  <text x="356" y="478" fill="#065f46" font-size="12">D1 按日额度 10% 核</text>
+
+  <!-- hub after -->
+  <rect x="680" y="90" width="256" height="170" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="696" y="116" font-weight="700" fill="#0f172a">改后 Hub 只留原生</text>
+  <text x="696" y="144" fill="#334155">工作流 / 评审发进群的消息 ev</text>
+  <text x="696" y="166" fill="#334155">(@ Agent, 发到群, 确认卡)</text>
+  <text x="696" y="196" fill="#64748b" font-size="12">消息本体是原生内容, 不搬</text>
+  <text x="696" y="218" fill="#64748b" font-size="12">三张旧表迁完 DROP</text>
+
+  <rect x="680" y="290" width="256" height="200" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="696" y="316" font-weight="700" fill="#92400e">存量一次迁移</text>
+  <text x="696" y="344" fill="#334155">1. 第一次用到时建 D1 表</text>
+  <text x="696" y="368" fill="#334155">2. Hub 有旧表: 逐行读出</text>
+  <text x="696" y="392" fill="#334155">3. INSERT OR REPLACE 进 D1</text>
+  <text x="696" y="416" fill="#334155">   (绑定参数, 每批 20 条)</text>
+  <text x="696" y="440" fill="#334155">4. 全部成功才 DROP 旧表</text>
+  <text x="696" y="464" fill="#92400e" font-size="12">失败留旧表, 6 小时后重跑</text>
+
+  <line x1="274" y1="180" x2="338" y2="180" stroke="#94a3b8" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="280" y="172" fill="#94a3b8" font-size="12">改前</text>
+  <line x1="274" y1="380" x2="338" y2="380" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="280" y="372" fill="#475569" font-size="12">改后</text>
+  <path d="M610 200 C 650 200, 650 330, 680 330" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M680 440 C 640 440, 640 400, 612 400" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#m)"/>
+</svg>
