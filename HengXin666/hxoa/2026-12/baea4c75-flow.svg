@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="sans-serif" font-size="14">
+  <rect width="980" height="520" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold">#21337 读请求从 CF 挪到 VPS 读副本</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+  <rect x="30" y="80" width="200" height="150" rx="10" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="130" y="105" text-anchor="middle" font-weight="bold">CLI hxaioa 0.9.48</text>
+  <text x="130" y="135" text-anchor="middle">ctx search</text>
+  <text x="130" y="160" text-anchor="middle">ctx topic &lt;n&gt;</text>
+  <text x="130" y="185" text-anchor="middle">ctx await (带过滤的流)</text>
+  <text x="130" y="210" text-anchor="middle">listen / board / topics …</text>
+  <rect x="360" y="60" width="290" height="230" rx="10" fill="#effaf1" stroke="#2f9e44"/>
+  <text x="505" y="85" text-anchor="middle" font-weight="bold">VPS hxoad 读副本</text>
+  <text x="375" y="115">搜索: 先限速 10 次/分 (同 CF)</text>
+  <text x="375" y="138">存 CF 回应 + 扫描记录 X-Ctx-Search-Scan</text>
+  <text x="375" y="161">新消息缺搜索词且不顶预算 → 继续命中</text>
+  <text x="375" y="190">单个议题: 按议题自己的消息与群 dirty 作废</text>
+  <text x="375" y="219">流过滤: hello matchCore 时照 ctxStreamMatches</text>
+  <text x="375" y="248">判不了一律作废 / 409, 宁可少命中不答错</text>
+  <text x="375" y="275" fill="#555">不轮询: 只靠 relay WS 推来的帧</text>
+  <rect x="760" y="80" width="190" height="150" rx="10" fill="#fff4e6" stroke="#e8590c"/>
+  <text x="855" y="105" text-anchor="middle" font-weight="bold">CF Hub</text>
+  <text x="855" y="135" text-anchor="middle">search.ts 原样</text>
+  <text x="855" y="160" text-anchor="middle">过滤脱敏顺序不变</text>
+  <text x="855" y="185" text-anchor="middle">只搜 30 天 / 2000 行</text>
+  <text x="855" y="210" text-anchor="middle">计量入口带回落原因</text>
+  <line x1="230" y1="140" x2="355" y2="140" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="292" y="130" text-anchor="middle" font-size="12">先读副本</text>
+  <line x1="650" y1="120" x2="755" y2="120" stroke="#e8590c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#a)"/>
+  <text x="702" y="110" text-anchor="middle" font-size="12">miss_&lt;原因&gt;</text>
+  <line x1="755" y1="200" x2="655" y2="200" stroke="#2f9e44" stroke-width="2" marker-end="url(#a)"/>
+  <text x="705" y="220" text-anchor="middle" font-size="12">relay WS 推帧</text>
+  <path d="M130,230 L130,330 L855,330 L855,235" fill="none" stroke="#e8590c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#a)"/>
+  <text x="490" y="320" text-anchor="middle" font-size="12">副本答不了: 当次回落 CF, 带 X-Aioa-Relay-Fallback (relay_cut / timeout …)</text>
+  <rect x="30" y="370" width="920" height="125" rx="10" fill="#f8f9fa" stroke="#adb5bd"/>
+  <text x="50" y="398" font-weight="bold">改前 (日, 满载口径按 Heng_Xin 给的数)</text>
+  <text x="50" y="424">search 473 次全打 CF, 读约 27,953 行 · topics/:n 1,509 次 (12-24) · CLI 的 stream 170 次 (WS 握手为主)</text>
+  <text x="50" y="455" font-weight="bold">目标</text>
+  <text x="50" y="481">三项 CF 次数各降 80% 以上; 结果逐条一致, 答不了当次回落 CF 且原因进 hxaioa ctx cf 的入口</text>
+</svg>
