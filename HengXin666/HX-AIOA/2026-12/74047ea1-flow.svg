@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+  <rect width="900" height="430" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">GET /chats/{channel}/ctx 每把在读令牌的库读 (改前 → 改后)</text>
+  <rect x="20" y="50" width="420" height="360" rx="10" fill="#fdecea" stroke="#d93025"/>
+  <text x="230" y="76" text-anchor="middle" font-weight="bold" fill="#d93025">改前: 每次请求 × 每把令牌都打库</text>
+  <rect x="40" y="92" width="380" height="40" rx="6" fill="#fff" stroke="#999"/>
+  <text x="230" y="117" text-anchor="middle">chatBots: 本群在读令牌 N 把 (约 50)</text>
+  <rect x="40" y="150" width="380" height="54" rx="6" fill="#fff" stroke="#d93025"/>
+  <text x="230" y="172" text-anchor="middle">agent.gateway.online (云 Agent 插件)</text>
+  <text x="230" y="194" text-anchor="middle" font-size="12" fill="#555">ownerOf: SELECT u WHERE id=? + list(): WHERE u=?</text>
+  <rect x="40" y="220" width="380" height="54" rx="6" fill="#fff" stroke="#d93025"/>
+  <text x="230" y="242" text-anchor="middle">agent.work.card (hxoa 插件)</text>
+  <text x="230" y="264" text-anchor="middle" font-size="12" fill="#555">openIn: hxoa_card WHERE grant=? + linksByGrant</text>
+  <rect x="40" y="290" width="380" height="40" rx="6" fill="#fff" stroke="#999"/>
+  <text x="230" y="315" text-anchor="middle">每把 3 到 4 条单行 SQL</text>
+  <text x="230" y="360" text-anchor="middle" font-weight="bold" fill="#d93025">实测 190 次请求: 37,616 条语句 / 32,800 行</text>
+  <text x="230" y="384" text-anchor="middle" font-size="12" fill="#555">2026-12-25 00:30 到 16:52 UTC, hxaioa ctx cf</text>
+  <line x1="420" y1="230" x2="478" y2="230" stroke="#333" stroke-width="2"/>
+  <polygon points="478,224 490,230 478,236" fill="#333"/>
+  <rect x="460" y="50" width="420" height="360" rx="10" fill="#e6f4ea" stroke="#188038"/>
+  <text x="670" y="76" text-anchor="middle" font-weight="bold" fill="#188038">改后: 唤醒后按键读一次, 写时作废</text>
+  <rect x="480" y="92" width="380" height="40" rx="6" fill="#fff" stroke="#999"/>
+  <text x="670" y="117" text-anchor="middle">chatBots 不变, 接口形状不变, 不加轮询</text>
+  <rect x="480" y="150" width="380" height="54" rx="6" fill="#fff" stroke="#188038"/>
+  <text x="670" y="172" text-anchor="middle">CloudAgentHub.gateway(id) 内存表</text>
+  <text x="670" y="194" text-anchor="middle" font-size="12" fill="#555">add / remove / purge 时作废</text>
+  <rect x="480" y="220" width="380" height="54" rx="6" fill="#fff" stroke="#188038"/>
+  <text x="670" y="242" text-anchor="middle">CardStore 按令牌留开着的卡 + 关联按令牌留</text>
+  <text x="670" y="264" text-anchor="middle" font-size="12" fill="#555">put / purge, link / unlink / dropLink 时更新或作废</text>
+  <rect x="480" y="290" width="380" height="40" rx="6" fill="#fff" stroke="#999"/>
+  <text x="670" y="315" text-anchor="middle">同一次唤醒内重复请求: 0 条</text>
+  <text x="670" y="360" text-anchor="middle" font-weight="bold" fill="#188038">估算: 每把令牌每次唤醒最多 4 条</text>
+  <text x="670" y="384" text-anchor="middle" font-size="12" fill="#555">估算, 部署后用 ctx cf 增量实测回填</text>
+</svg>
