@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="980" height="560" fill="#ffffff"/>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c0392b"/></marker>
+  </defs>
+  <text x="490" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">待办 pdata 换后端: Hub SQLite 0 行, D1 为准, DO 内存热副本</text>
+
+  <!-- callers -->
+  <rect x="20" y="70" width="210" height="170" rx="10" fill="#eef5ff" stroke="#3b6fb6"/>
+  <text x="125" y="94" text-anchor="middle" font-size="14" font-weight="bold" fill="#3b6fb6">调用方 (不改)</text>
+  <text x="36" y="120" font-size="12.5" fill="#333">· pdata 接口 /api/v1/pdata/…</text>
+  <text x="36" y="142" font-size="12.5" fill="#333">· 旧接口 /chats/{群}/todos</text>
+  <text x="36" y="164" font-size="12.5" fill="#333">· TodoStore / 看板跟随</text>
+  <text x="36" y="186" font-size="12.5" fill="#333">· 到点提醒 due()</text>
+  <text x="36" y="208" font-size="12.5" fill="#333">· 动作 / MCP / 视图</text>
+  <text x="36" y="230" font-size="12" fill="#777">同步调用, 口径不变</text>
+
+  <!-- PDataStore router -->
+  <rect x="290" y="70" width="230" height="170" rx="10" fill="#fff8e6" stroke="#c78a00"/>
+  <text x="405" y="94" text-anchor="middle" font-size="14" font-weight="bold" fill="#a06d00">PDataStore (按插件声明分流)</text>
+  <text x="306" y="122" font-size="12.5" fill="#333">插件清单 pdata.store = "d1"</text>
+  <text x="306" y="144" font-size="12.5" fill="#333">→ 内存引擎 (待办)</text>
+  <text x="306" y="166" font-size="12.5" fill="#333">其余插件 → SQLite 引擎 (原样)</text>
+  <text x="306" y="188" font-size="12.5" fill="#333">ver 乐观锁 / rev / 墓碑 /</text>
+  <text x="306" y="208" font-size="12.5" fill="#333">配额回收 / 到点索引 同一套</text>
+  <line x1="230" y1="155" x2="288" y2="155" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- Hub SQLite -->
+  <rect x="290" y="300" width="230" height="110" rx="10" fill="#fbeaea" stroke="#c0392b"/>
+  <text x="405" y="326" text-anchor="middle" font-size="14" font-weight="bold" fill="#c0392b">Hub DO SQLite</text>
+  <text x="306" y="352" font-size="12.5" fill="#333">pdata / pdata_at / pdata_seq</text>
+  <text x="306" y="374" font-size="12.5" fill="#333">待办: 300~600 行写/天 → 0</text>
+  <text x="306" y="396" font-size="12" fill="#777">别的插件照旧</text>
+  <line x1="405" y1="240" x2="405" y2="298" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="414" y="275" font-size="12" fill="#c0392b">待办不再走这条</text>
+
+  <!-- memory engine -->
+  <rect x="580" y="70" width="380" height="170" rx="10" fill="#eaf7ee" stroke="#2e8b57"/>
+  <text x="770" y="94" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e8b57">内存引擎 (Hub DO 内, 同步读写)</text>
+  <text x="596" y="122" font-size="12.5" fill="#333">唤醒时装入: D1 版本行 1 行读, 边缘快照同版本就用;</text>
+  <text x="596" y="144" font-size="12.5" fill="#333">不同版本才整份读 D1 (≤2000 行/账号)</text>
+  <text x="596" y="166" font-size="12.5" fill="#333">写: 先改内存 (409 判定照旧), 语句进有序队列</text>
+  <text x="596" y="188" font-size="12.5" fill="#333">请求返回前 await 落 D1 (一批: 行 + 计数 + 版本)</text>
+  <text x="596" y="210" font-size="12.5" fill="#333">落完写边缘快照 (Cache API, 不计额度)</text>
+  <line x1="520" y1="130" x2="578" y2="130" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- D1 -->
+  <rect x="580" y="300" width="180" height="110" rx="10" fill="#eef0ff" stroke="#5b5bd6"/>
+  <text x="670" y="326" text-anchor="middle" font-size="14" font-weight="bold" fill="#4646b8">D1 temp-email-db</text>
+  <text x="594" y="352" font-size="12.5" fill="#333">aioa_pdata (行)</text>
+  <text x="594" y="374" font-size="12.5" fill="#333">aioa_pdata_seq (计数)</text>
+  <text x="594" y="396" font-size="12.5" fill="#333">aioa_pdata_ver (版本)</text>
+  <line x1="670" y1="240" x2="670" y2="298" stroke="#5b5bd6" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- edge cache -->
+  <rect x="790" y="300" width="170" height="110" rx="10" fill="#f4f4f4" stroke="#888"/>
+  <text x="875" y="326" text-anchor="middle" font-size="14" font-weight="bold" fill="#555">边缘快照</text>
+  <text x="804" y="352" font-size="12.5" fill="#333">键: 实例 + 版本</text>
+  <text x="804" y="374" font-size="12.5" fill="#333">冷唤醒命中: D1 读 1 行</text>
+  <text x="804" y="396" font-size="12.5" fill="#333">未命中: 整份读一次</text>
+  <line x1="875" y1="240" x2="875" y2="298" stroke="#888" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- migration -->
+  <rect x="20" y="300" width="230" height="110" rx="10" fill="#fdf2ff" stroke="#8e44ad"/>
+  <text x="135" y="326" text-anchor="middle" font-size="14" font-weight="bold" fill="#8e44ad">存量一次迁移 (唤醒时)</text>
+  <text x="34" y="352" font-size="12.5" fill="#333">读 Hub 里待办的 pdata 行与计数</text>
+  <text x="34" y="374" font-size="12.5" fill="#333">INSERT OR IGNORE 进 D1 成功后</text>
+  <text x="34" y="396" font-size="12.5" fill="#333">才删 Hub 行; 失败 6 小时后重试</text>
+  <path d="M250 355 C 420 470, 560 470, 640 412" fill="none" stroke="#8e44ad" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- footer -->
+  <rect x="20" y="460" width="940" height="80" rx="10" fill="#fafafa" stroke="#ccc"/>
+  <text x="36" y="486" font-size="13" fill="#333">Hub 行写: 待办 300~600/天 → 0。D1 行写: 约 2 行/次, 600~1,200/天 (免费额度 0.6~1.2%, 红线 10%)</text>
+  <text x="36" y="508" font-size="13" fill="#333">D1 行读: 冷唤醒 1 行 + 快照未命中整份, 估约 4.2 万/天 (免费额度 0.8%, 红线 10%)</text>
+  <text x="36" y="530" font-size="13" fill="#333">没绑 D1 的部署 (本地开发, 自建没建库) 照旧存 Hub, 行为一致</text>
+</svg>
