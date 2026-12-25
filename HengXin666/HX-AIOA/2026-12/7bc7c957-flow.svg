@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="sans-serif" font-size="13">
+<rect width="980" height="520" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">GET chats/{channel}/ctx: 改前 (每次群资料帧都重读) vs 改后 (只在在读名单相关字段变了才重读)</text>
+<g>
+<text x="20" y="60" font-weight="bold" fill="#b00">改前</text>
+<rect x="20" y="70" width="210" height="60" rx="6" fill="#fde" stroke="#b00"/><text x="30" y="92">定时巡群 next / done / plan</text><text x="30" y="112">putAgent → saveAgents</text>
+<rect x="260" y="70" width="210" height="60" rx="6" fill="#fde" stroke="#b00"/><text x="270" y="92">patchChat 改 updated</text><text x="270" y="112">syncChat ownerOnly 推 chat_sync</text>
+<rect x="500" y="70" width="210" height="60" rx="6" fill="#fde" stroke="#b00"/><text x="510" y="92">Web: rooms.delete(channel)</text><text x="510" y="112">安卓: key=meta.updated 变了</text>
+<rect x="740" y="70" width="220" height="60" rx="6" fill="#fde" stroke="#b00"/><text x="750" y="92">每帧 × 每台端 一次 GET ctx</text><text x="750" y="112">约 1,970 次/时, 读 5,808 行</text>
+<line x1="230" y1="100" x2="260" y2="100" stroke="#b00" marker-end="url(#a)"/><line x1="470" y1="100" x2="500" y2="100" stroke="#b00" marker-end="url(#a)"/><line x1="710" y1="100" x2="740" y2="100" stroke="#b00" marker-end="url(#a)"/>
+</g>
+<g>
+<text x="20" y="190" font-weight="bold" fill="#060">改后</text>
+<rect x="20" y="200" width="210" height="60" rx="6" fill="#efe" stroke="#060"/><text x="30" y="222">同样的 chat_sync 帧</text><text x="30" y="242">(服务端不变, 主人照收)</text>
+<rect x="260" y="200" width="210" height="80" rx="6" fill="#efe" stroke="#060"/><text x="270" y="222">ctxRoomKey(meta) =</text><text x="270" y="242">ctx | scopeRead | 巡群名单</text><text x="270" y="262">(protocol 一处定义)</text>
+<rect x="500" y="200" width="210" height="80" rx="6" fill="#efe" stroke="#060"/><text x="510" y="222">key 没变: 不重读</text><text x="510" y="242">key 变了 / 不带资料 /</text><text x="510" y="262">bots:true (改名换头像): 重读</text>
+<rect x="740" y="200" width="220" height="80" rx="6" fill="#efe" stroke="#060"/><text x="750" y="222">稳态只剩 60 秒过期重读</text><text x="750" y="242">(进度卡 #807, 网关连通 #861)</text><text x="750" y="262">每台在前台的端 ≤ 60 次/时</text>
+<line x1="230" y1="230" x2="260" y2="230" stroke="#060" marker-end="url(#b)"/><line x1="470" y1="240" x2="500" y2="240" stroke="#060" marker-end="url(#b)"/><line x1="710" y1="240" x2="740" y2="240" stroke="#060" marker-end="url(#b)"/>
+</g>
+<g>
+<text x="20" y="330" font-weight="bold">顺带: plugin-slot 里 gh_run</text>
+<rect x="20" y="340" width="440" height="70" rx="6" fill="#fde" stroke="#b00"/><text x="30" y="362">改前: summary() 取最新一条 CI 用 runs(repo)[0]</text><text x="30" y="382">每仓库扫全部行再排序 (64 次读 3,612 行, 约 56 行/次)</text><text x="30" y="400">loadBranches 每个分支再扫一遍</text>
+<rect x="500" y="340" width="460" height="70" rx="6" fill="#efe" stroke="#060"/><text x="510" y="362">改后: latestRun(repo) 走 (k, at) 索引 LIMIT 1, 每次 1 行</text><text x="510" y="382">loadBranches 每仓库只读一次 runs</text><text x="510" y="400">预期 64 次读约 64 行</text>
+<line x1="460" y1="375" x2="500" y2="375" stroke="#060" marker-end="url(#b)"/>
+</g>
+<g>
+<text x="20" y="450" font-weight="bold">来源核实</text>
+<text x="20" y="472">SQL 计量按入口另记客户端 (web / android / cli / 接口, 按 User-Agent), 下次检查直接看出是谁在打, 不用另外跑请求。</text>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b00"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#060"/></marker></defs>
+</svg>
