@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="sans-serif" font-size="14">
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="18" font-weight="bold">议题列表 GET /chats/{channel}/topics 读行: 改前 vs 改后</text>
+  <text x="240" y="62" text-anchor="middle" font-size="16" font-weight="bold" fill="#b42318">改前 (唤醒后第一次列)</text>
+  <text x="720" y="62" text-anchor="middle" font-size="16" font-weight="bold" fill="#067647">改后</text>
+  <line x1="480" y1="48" x2="480" y2="500" stroke="#999" stroke-dasharray="6 4"/>
+  <g>
+    <rect x="30" y="80" width="420" height="44" rx="8" fill="#f2f4f7" stroke="#667085"/>
+    <text x="240" y="107" text-anchor="middle">人读: SELECT topic_stat (每议题每发送者一行)</text>
+    <rect x="30" y="140" width="420" height="64" rx="8" fill="#fef3f2" stroke="#b42318"/>
+    <text x="240" y="164" text-anchor="middle">checked(): 每 (议题, 发送者) 2 条 ev 查询</text>
+    <text x="240" y="186" text-anchor="middle">倒着扫到该发送者最后一条, 随消息数增长</text>
+    <rect x="30" y="220" width="420" height="64" rx="8" fill="#fef3f2" stroke="#b42318"/>
+    <text x="240" y="244" text-anchor="middle">外接令牌读 (要算 mine): 绕过汇总表</text>
+    <text x="240" y="266" text-anchor="middle">GROUP BY 扫议题里全部消息, 只有内存缓存</text>
+    <rect x="30" y="300" width="420" height="64" rx="8" fill="#fffaeb" stroke="#b54708"/>
+    <text x="240" y="324" text-anchor="middle">回填: 只在 topic_stat 表不存在时跑一次</text>
+    <text x="240" y="346" text-anchor="middle">(上线后首次列议题那次 4,616 行读即此)</text>
+    <text x="240" y="400" text-anchor="middle" fill="#b42318">缓存 seen / stats 只在内存, 每次唤醒清空</text>
+    <text x="240" y="424" text-anchor="middle" fill="#b42318">=&gt; 每次唤醒的第一次列表重扫 ev</text>
+  </g>
+  <g>
+    <rect x="510" y="80" width="420" height="44" rx="8" fill="#f2f4f7" stroke="#667085"/>
+    <text x="720" y="107" text-anchor="middle">SELECT topic_stat (src 0 发进的, 1 收进的)</text>
+    <rect x="510" y="140" width="420" height="64" rx="8" fill="#ecfdf3" stroke="#067647"/>
+    <text x="720" y="164" text-anchor="middle">每议题沿 ev_topic 取最新一条 (约 1 行)</text>
+    <text x="720" y="186" text-anchor="middle">补 last / name / type; first 改在写入时保持准确</text>
+    <rect x="510" y="220" width="420" height="64" rx="8" fill="#ecfdf3" stroke="#067647"/>
+    <text x="720" y="244" text-anchor="middle">mine: topic_stat src 2 行 (议题, ctx 提及)</text>
+    <text x="720" y="266" text-anchor="middle">首次出现时 INSERT OR IGNORE, 之后 0 写</text>
+    <rect x="510" y="300" width="420" height="64" rx="8" fill="#fffaeb" stroke="#b54708"/>
+    <text x="720" y="324" text-anchor="middle">一次性迁移 (ev_meta 标记): 补 src 2 与修 first</text>
+    <text x="720" y="346" text-anchor="middle">稳态回填读行 = 0</text>
+    <text x="720" y="400" text-anchor="middle" fill="#067647">人读与外接令牌读走同一张汇总表</text>
+    <text x="720" y="424" text-anchor="middle" fill="#067647">单次读行 ≈ 汇总行 + 议题数, 与消息数无关</text>
+  </g>
+  <text x="480" y="480" text-anchor="middle" fill="#475467">口径: 单测造数据记下语句, 整库搬进本地 workerd DO SQLite 重放, 读 cursor.rowsRead</text>
+</svg>
