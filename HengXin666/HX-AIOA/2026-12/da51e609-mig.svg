@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="sans-serif" font-size="13">
+<rect width="900" height="470" fill="#fff"/>
+<text x="20" y="30" font-size="17" font-weight="bold">一次性迁移会不会在明天重跑 (#1472)</text>
+<text x="20" y="52" fill="#555">判据: 每段迁移靠什么判断 "做过了", 这个判据在 首流量 / 新部署 / 实例回收 后还在不在</text>
+<g font-weight="bold"><text x="20" y="85">迁移</text><text x="290" y="85">做过的判据</text><text x="560" y="85">新部署后</text><text x="700" y="85">主 Hub</text><text x="790" y="85">旧子号 Hub</text></g>
+<line x1="20" y1="92" x2="880" y2="92" stroke="#999"/>
+<g>
+<text x="20" y="117">1 hxoa_* 改名 p_hengxin666_*</text><text x="290" y="117">旧表不在 (判表结果存 schema_ver)</text><text x="560" y="117">判表结果保留</text><rect x="700" y="103" width="70" height="20" rx="4" fill="#2a9d8f"/><text x="706" y="117" fill="#fff">18 时已做</text><rect x="790" y="103" width="90" height="20" rx="4" fill="#f3a712"/><text x="796" y="117">不再被唤醒</text>
+<text x="20" y="152">2 topic_stat 回填 / v2</text><text x="290" y="152">表在 + ev_meta topic_stat_v2</text><text x="560" y="152">标记读 1 行</text><rect x="700" y="138" width="70" height="20" rx="4" fill="#2a9d8f"/><text x="706" y="152" fill="#fff">已做</text><rect x="790" y="138" width="90" height="20" rx="4" fill="#f3a712"/><text x="796" y="152">不列议题</text>
+<text x="20" y="187">3 ev_grp_topic 建索引, 删 ev_grp</text><text x="290" y="187">索引在 (IF NOT EXISTS 空操作)</text><text x="560" y="187">进库 1 次, 0 写</text><rect x="700" y="173" width="70" height="20" rx="4" fill="#2a9d8f"/><text x="706" y="187" fill="#fff">20 时已做</text><rect x="790" y="173" width="90" height="20" rx="4" fill="#f3a712"/><text x="796" y="187">不再被唤醒</text>
+<text x="20" y="222">4 mail / workflow / pdata D1</text><text x="290" y="222">旧表不在, Hub 行已删</text><text x="560" y="222">判表结果保留</text><rect x="700" y="208" width="70" height="20" rx="4" fill="#2a9d8f"/><text x="706" y="222" fill="#fff">已做</text>
+<text x="20" y="257">4 feed / 群 id / 项目 / 头像 / 已读</text><text x="290" y="257">ev_meta 完成标记</text><text x="560" y="257">标记读 1 行</text><rect x="700" y="243" width="70" height="20" rx="4" fill="#2a9d8f"/><text x="706" y="257" fill="#fff">已做</text>
+<text x="20" y="292">4 云 Agent 回合存量补迁</text><text x="290" y="292">只记在内存 (moved)</text><text x="560" y="292" fill="#e4572e">每次冷唤醒重探</text><rect x="700" y="278" width="170" height="20" rx="4" fill="#e4572e"/><text x="706" y="292" fill="#fff">本 PR: 先探 Hub 表一行</text>
+</g>
+<line x1="20" y1="315" x2="880" y2="315" stroke="#999"/>
+<text x="20" y="342" font-size="15" font-weight="bold">旧子号 Hub 怎么被唤醒 (子号早已连主 Hub, #204)</text>
+<g transform="translate(20,356)">
+<rect x="0" y="0" width="260" height="58" rx="6" fill="#fdecea" stroke="#e4572e"/><text x="10" y="22">踢子号会话 (改密, 停用, 删会话)</text><text x="10" y="44" fill="#e4572e">本 PR 去掉: 老长连接部署时早已断开</text>
+<rect x="290" y="0" width="260" height="58" rx="6" fill="#fff4e0" stroke="#f3a712"/><text x="300" y="22">额度检查取子号计量 (meterReport)</text><text x="300" y="44">只取当天已有账单的: 本来就醒着</text>
+<rect x="580" y="0" width="290" height="58" rx="6" fill="#fff4e0" stroke="#f3a712"/><text x="590" y="22">管理员删子号 (wipe)</text><text x="590" y="44">主动清数据, 少见; 删之前付一次迁移</text>
+</g>
+<text x="20" y="450" fill="#555">明天每个主 Hub 实例: 首次换部署约 104 读 3 写, 实例回收后约 4 读 0 写 (本地 workerd 量具, 推断线上同形)</text>
+</svg>
