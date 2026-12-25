@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="sans-serif" font-size="14">
+  <rect width="980" height="520" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold">P1 监听与巡检读迁 VPS (hxoad 读副本)</text>
+  <!-- CLI -->
+  <rect x="30" y="200" width="200" height="130" rx="10" fill="#eef6ff" stroke="#3a7bd5" stroke-width="2"/>
+  <text x="130" y="225" text-anchor="middle" font-weight="bold">Agent CLI (hxaioa ctx)</text>
+  <text x="130" y="250" text-anchor="middle">listen / watch</text>
+  <text x="130" y="270" text-anchor="middle">board / topics / bridges</text>
+  <text x="130" y="290" text-anchor="middle">read (群尾巴)</text>
+  <text x="130" y="315" text-anchor="middle" fill="#666">本地缓存 relay 主机</text>
+  <!-- hxoad -->
+  <rect x="380" y="180" width="230" height="170" rx="10" fill="#effaf0" stroke="#2e9a48" stroke-width="2"/>
+  <text x="495" y="205" text-anchor="middle" font-weight="bold">VPS hxoad (只读副本)</text>
+  <text x="495" y="232" text-anchor="middle">每把令牌: 触发环, 消息流环</text>
+  <text x="495" y="254" text-anchor="middle">看板 / 议题 / bridges / 群尾巴</text>
+  <text x="495" y="276" text-anchor="middle">按 dirty 帧与消息作废</text>
+  <text x="495" y="298" text-anchor="middle">同形长轮询与只读查询</text>
+  <text x="495" y="330" text-anchor="middle" fill="#666">不做鉴权决定, 只存令牌范围内的帧</text>
+  <!-- Hub -->
+  <rect x="750" y="160" width="200" height="210" rx="10" fill="#fff4e8" stroke="#e08a1e" stroke-width="2"/>
+  <text x="850" y="185" text-anchor="middle" font-weight="bold">CF Hub DO</text>
+  <text x="850" y="212" text-anchor="middle">鉴权 + 范围过滤</text>
+  <text x="850" y="234" text-anchor="middle">/ctx/stream?relay=1</text>
+  <text x="850" y="256" text-anchor="middle">(休眠 WS, auto-response)</text>
+  <text x="850" y="278" text-anchor="middle">ctx_stream / ctx_trigger</text>
+  <text x="850" y="300" text-anchor="middle">ctx_op / ctx_relay_dirty</text>
+  <text x="850" y="330" text-anchor="middle">GET /ctx/relay (直连谁)</text>
+  <!-- arrows -->
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+  <line x1="230" y1="245" x2="378" y2="245" stroke="#2e9a48" stroke-width="3" marker-end="url(#a)"/>
+  <text x="304" y="236" text-anchor="middle" fill="#2e9a48">巡检读 (默认)</text>
+  <line x1="748" y1="265" x2="612" y2="265" stroke="#e08a1e" stroke-width="3" marker-end="url(#a)"/>
+  <text x="680" y="256" text-anchor="middle" fill="#e08a1e">按令牌过滤后的帧</text>
+  <path d="M130,200 C130,90 850,90 850,158" fill="none" stroke="#3a7bd5" stroke-width="2" marker-end="url(#a)"/>
+  <text x="490" y="85" text-anchor="middle" fill="#3a7bd5">启动问一次 "直连谁" (缓存, 失效才刷新); 写操作照旧走 CF</text>
+  <path d="M130,330 C130,450 850,450 850,372" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#a)"/>
+  <text x="490" y="470" text-anchor="middle" fill="#c0392b">VPS 离线 / 落后 / 404: 回落 CF 现有接口, 行为不变</text>
+  <text x="490" y="505" text-anchor="middle" fill="#444">巡检一轮 (listen + 看板 + 议题) VPS 在线时对 Hub 读路径请求 0</text>
+</svg>
