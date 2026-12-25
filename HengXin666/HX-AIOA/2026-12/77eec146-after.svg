@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" font-family="sans-serif" font-size="13">
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改后: 内容变了才推, 无变化最长 10 分钟保活 (每接入每天 ≤150 次)</text>
+<rect x="20" y="55" width="190" height="90" rx="8" fill="#eef" stroke="#557"/><text x="35" y="80">hxoad pushLoop 每 60s 本地比对</text><text x="35" y="100">指纹 = 去掉 at/reach/last</text><text x="35" y="120">相同且 &lt;10 分钟: 不发</text>
+<rect x="300" y="55" width="200" height="90" rx="8" fill="#efe" stroke="#5a5"/><text x="315" y="80">Hub DO</text><text x="315" y="100">只在变化/保活/令牌事件时醒</text><text x="315" y="120">beatChanged 为假: 不跑进度卡</text>
+<rect x="570" y="55" width="170" height="90" rx="8" fill="#ffe" stroke="#aa5"/><text x="585" y="85">observeAgents</text><text x="585" y="105">只随有变化的心跳跑</text>
+<line x1="210" y1="100" x2="300" y2="100" stroke="#5a5" stroke-width="2" marker-end="url(#a)"/><text x="215" y="92">变化/保活才 POST</text>
+<line x1="500" y1="100" x2="570" y2="100" stroke="#aa5" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="190" width="190" height="70" rx="8" fill="#eef" stroke="#557"/><text x="35" y="215">读副本休眠 WS</text><text x="35" y="235">/ctx/stream?relay=1&amp;hxoa=接入</text>
+<rect x="300" y="190" width="200" height="90" rx="8" fill="#f4f4f4" stroke="#777"/><text x="315" y="212">在线判定</text><text x="315" y="232">1. 带接入标签的 WS 在: 在线</text><text x="315" y="252">2. WS 断开: 当场离线</text><text x="315" y="272">3. 兜底: 保活+3 分钟无心跳离线</text>
+<line x1="210" y1="225" x2="300" y2="225" stroke="#777" stroke-width="2" marker-end="url(#a)"/><text x="215" y="217">ping 自动回, 不唤醒</text>
+<text x="20" y="315">WS 断后 hxoad 立刻补推一次心跳, hxoad 活着就马上回到在线</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+</svg>
