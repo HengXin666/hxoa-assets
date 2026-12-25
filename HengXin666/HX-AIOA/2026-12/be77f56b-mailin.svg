@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="sans-serif" font-size="13">
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="20" y="28" font-size="18" font-weight="bold" fill="#111">rpc mailIn 每小时 Hub 行读 (CF 计量, 12-25 本地时)</text>
+<g>
+<text x="20" y="62" fill="#555">柱长按 log10 比例</text>
+<!-- bars: scale x = 120*log10(v) -->
+<text x="20" y="98" fill="#111">14 时</text><rect x="80" y="84" width="578" height="20" fill="#d9534f"/><text x="666" y="99" fill="#111">65,568 (JOIN ev 全表扫 x8)</text>
+<text x="20" y="130" fill="#111">15 时</text><rect x="80" y="116" width="607" height="20" fill="#d9534f"/><text x="695" y="131" fill="#111">115,303 (JOIN ev x14 = 114,744)</text>
+<text x="20" y="162" fill="#111">16 时</text><rect x="80" y="148" width="487" height="20" fill="#f0ad4e"/><text x="575" y="163" fill="#111">11,439 (PR #1422 后: 一次性搬邮件表 ~10.7k)</text>
+<text x="20" y="194" fill="#111">17 时</text><rect x="80" y="180" width="427" height="20" fill="#f0ad4e"/><text x="515" y="195" fill="#111">3,594 (PR #1443 后: 一次性删 flow 三表 ~3.2k)</text>
+<text x="20" y="226" fill="#111">修后</text><rect x="80" y="212" width="243" height="20" fill="#5cb85c"/><text x="331" y="227" fill="#111">~105 / 8 封 (约 13 行/封, 冷唤醒 chat_meta 53 → 1)</text>
+</g>
+<g transform="translate(20,262)">
+<text x="0" y="0" font-size="15" font-weight="bold" fill="#111">冷唤醒后第一封信 (修前 → 修后)</text>
+<rect x="0" y="16" width="160" height="54" rx="6" fill="#eef" stroke="#447"/><text x="10" y="38">mailIn (冷实例)</text><text x="10" y="58" fill="#555" font-size="11">ensureMailChat → chat()</text>
+<rect x="190" y="16" width="340" height="54" rx="6" fill="#fee" stroke="#a44"/><text x="200" y="38">修前: chat() → load() 整表</text><text x="200" y="58" fill="#a44" font-size="11">SELECT channel, body, rev FROM chat_meta = 53 行</text>
+<rect x="560" y="16" width="370" height="54" rx="6" fill="#efe" stroke="#4a4"/><text x="570" y="38">修后: 副本未装时按群单查 (每群一次)</text><text x="570" y="58" fill="#262" font-size="11">SELECT body FROM chat_meta WHERE channel = ? = 1 行</text>
+<line x1="160" y1="43" x2="190" y2="43" stroke="#333" marker-end="url(#a)"/><line x1="530" y1="43" x2="560" y2="43" stroke="#333" marker-end="url(#a)"/>
+<text x="560" y="90" fill="#555" font-size="11">单查到第 3 个群, 或要 chats()/rev()/写入时照旧整表读一次, 之后走副本</text>
+</g>
+<g transform="translate(20,372)" font-size="11">
+<text x="0" y="0" font-size="15" font-weight="bold" fill="#111">一次性迁移 (每个 Hub 实例只跑一次)</text>
+<rect x="0" y="16" width="290" height="80" rx="6" fill="#fff8e6" stroke="#a80"/><text x="12" y="38">migrateHubMail (#1422)</text><text x="12" y="58" fill="#555">SELECT FROM mail 4,098 + 8 DROP TRIGGER</text><text x="12" y="78" fill="#a44">mail_conf / mail_fwd 各 DROP 2 次 (第 2 次空跑)</text>
+<rect x="320" y="16" width="290" height="80" rx="6" fill="#fff8e6" stroke="#a80"/><text x="332" y="38">migrateHubWorkflow (#1443)</text><text x="332" y="58" fill="#555">只主 Hub (WORKFLOW_DB), 首个用到工作流的入口</text><text x="332" y="78" fill="#555">17 时恰好是 mailIn, 所以记在 mailIn 名下</text>
+<rect x="640" y="16" width="290" height="80" rx="6" fill="#efe" stroke="#4a4"/><text x="652" y="38">之后: 表已删, pragma 走 schema_ver 缓存</text><text x="652" y="58" fill="#262">实测第 2, 3 次唤醒 0 条 DROP / 0 行 mail</text><text x="652" y="78" fill="#262">修后 DROP 14 条 → 12 条</text>
+</g>
+<text x="20" y="520" fill="#555">修前数字: 用户线上计量小时桶; 修后数字: 本地真 workerd (WakeLab) 实测, 线上待下一小时桶复核</text>
+<text x="20" y="542" fill="#a44">另见: files.r2Bytes() 每封 HTML 信 SUM 整张 file 表, 读行随文件数线性涨 (实测 1, 2, 3, 4)</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
