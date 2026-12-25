@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" font-family="sans-serif" font-size="13">
+<rect width="760" height="280" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">冷实例原地改卡不再删尾巴快照: 冷唤醒不再整读最近 300 / 1000 条</text>
+<rect x="20" y="48" width="340" height="210" rx="8" fill="#fdecea" stroke="#d9534f"/>
+<text x="36" y="74" font-weight="bold">现在 (alarm cloud-agent 唤醒)</text>
+<text x="36" y="98">1. 冷实例, 内存没有尾巴</text>
+<text x="36" y="120">2. 回合卡落定 / 中间版 / 表情 原地改</text>
+<text x="36" y="142">3. inPlace(): 没尾巴 → 删边缘快照</text>
+<text x="36" y="164">4. 入库同类合并 latest(300): 快照没了</text>
+<text x="36" y="186">→ 整读 300 行 (总览 1000 行)</text>
+<text x="36" y="214">15:00 后每次冷读都整读, 0 次走快照</text>
+<text x="36" y="238">峰值 00:00 4,600 行/h, 满载 110,400/天</text>
+<rect x="400" y="48" width="340" height="210" rx="8" fill="#e8f5e9" stroke="#4caf50"/>
+<text x="416" y="74" font-weight="bold">改后</text>
+<text x="416" y="98">3'. 没尾巴: 取快照, 只把那一行换成新版</text>
+<text x="436" y="120">不在快照窗口里的行: 快照不动</text>
+<text x="436" y="142">快照之后入库的: 本来就走增量</text>
+<text x="416" y="164">4'. latest(300): MAX(seq) 1 行 + 新行</text>
+<text x="416" y="190">边缘缓存 (Cache API), 不落库, 不加请求</text>
+<text x="416" y="214">目标: 这条语句满载 ≤ 原来 20%</text>
+<text x="416" y="238">清群 / 清墓碑仍删快照 (少见)</text>
+<line x1="362" y1="150" x2="398" y2="150" stroke="#333" stroke-width="2"/>
+</svg>
