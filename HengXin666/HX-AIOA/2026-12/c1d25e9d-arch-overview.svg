@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1960" viewBox="0 0 2600 1960" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, Noto Sans CJK SC, sans-serif">
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker>
+<marker id="sg" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#666666"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d0342c"/></marker>
+<marker id="sr" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d0342c"/></marker>
+<marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24914a"/></marker>
+<marker id="sgr" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#24914a"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a5cc2"/></marker>
+<marker id="sp" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#8a5cc2"/></marker>
+<marker id="agh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#aaaaaa"/></marker>
+<marker id="sgh" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#aaaaaa"/></marker>
+</defs>
+<rect width="2600" height="1960" fill="#ffffff"/>
+<text x="40" y="52" font-size="34" fill="#111" font-weight="bold" text-anchor="start">HX-AIOA 架构现状总览 (main 3f80a920 / #1458, 2026-12-25)</text>
+<text x="40" y="86" font-size="20" fill="#444" font-weight="normal" text-anchor="start">三端分工 · 原生与插件 · 数据归谁存 · 两条云 Agent 链路 · CF 额度红线。实线 = 已落地, 虚线 = 在路上。</text>
+<rect x="30" y="150" width="430" height="1350" rx="16" fill="#fafbfc" stroke="#c8ced6" stroke-width="2"/>
+<text x="245.0" y="186" font-size="26" fill="#333" font-weight="bold" text-anchor="middle">客户端</text>
+<rect x="460" y="150" width="1060" height="1350" rx="16" fill="#fafbfc" stroke="#c8ced6" stroke-width="2"/>
+<text x="990.0" y="186" font-size="26" fill="#333" font-weight="bold" text-anchor="middle">CF (Cloudflare 账号)</text>
+<rect x="1550" y="150" width="620" height="1350" rx="16" fill="#fafbfc" stroke="#c8ced6" stroke-width="2"/>
+<text x="1860.0" y="186" font-size="26" fill="#333" font-weight="bold" text-anchor="middle">VPS</text>
+<rect x="2200" y="150" width="370" height="1350" rx="16" fill="#fafbfc" stroke="#c8ced6" stroke-width="2"/>
+<text x="2385.0" y="186" font-size="26" fill="#333" font-weight="bold" text-anchor="middle">外部</text>
+<rect x="60" y="205" width="370" height="80" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="72" y="235" font-size="21" fill="#111" font-weight="bold" text-anchor="start">Web</text>
+<text x="72" y="263" font-size="18" fill="#333" font-weight="normal" text-anchor="start">随 Worker 静态资源部署</text>
+<rect x="60" y="305" width="370" height="80" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="72" y="335" font-size="21" fill="#111" font-weight="bold" text-anchor="start">安卓 :link 长连进程</text>
+<text x="72" y="363" font-size="18" fill="#333" font-weight="normal" text-anchor="start">1.5 秒没 ack 才走兜底推送</text>
+<rect x="60" y="405" width="370" height="70" rx="10" fill="#eeeeee" stroke="#777777" stroke-width="2"/>
+<text x="72" y="435" font-size="21" fill="#111" font-weight="bold" text-anchor="start">厂商推送 (外部)</text>
+<text x="72" y="463" font-size="16" fill="#333" font-weight="normal" text-anchor="start">MiPush / WxPusher / Web Push</text>
+<rect x="60" y="495" width="370" height="80" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="72" y="525" font-size="21" fill="#111" font-weight="bold" text-anchor="start">CLI hxaioa (Agent 端)</text>
+<text x="72" y="553" font-size="18" fill="#333" font-weight="normal" text-anchor="start">写走 CF, 读走 VPS 副本</text>
+<rect x="60" y="595" width="370" height="80" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="72" y="625" font-size="21" fill="#111" font-weight="bold" text-anchor="start">探针</text>
+<text x="72" y="653" font-size="18" fill="#333" font-weight="normal" text-anchor="start">有人看才推 metric, 30 秒一帧</text>
+<rect x="50" y="720" width="390" height="760" rx="12" fill="#ffffff" stroke="#c8ced6" stroke-width="1.5"/>
+<text x="66" y="756" font-size="23" fill="#111" font-weight="bold" text-anchor="start">怎么读</text>
+<rect x="66" y="772" width="34" height="24" rx="5" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="110" y="790" font-size="16" fill="#333" font-weight="normal" text-anchor="start">原生: 抛开插件也要有, 必须存 CF</text>
+<rect x="66" y="810" width="34" height="24" rx="5" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="110" y="828" font-size="16" fill="#333" font-weight="normal" text-anchor="start">插件带来: 该存插件后端或 VPS</text>
+<rect x="66" y="848" width="34" height="24" rx="5" fill="#eeeeee" stroke="#777777" stroke-width="2"/>
+<text x="110" y="866" font-size="16" fill="#333" font-weight="normal" text-anchor="start">外部 / 中性服务</text>
+<rect x="66" y="886" width="34" height="24" rx="5" fill="none" stroke="#aaa" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="110" y="904" font-size="16" fill="#333" font-weight="normal" text-anchor="start">淡色虚框: 已从这里搬走</text>
+<line x1="66" y1="936" x2="102" y2="936" stroke="#666666" stroke-width="3"/>
+<text x="110" y="942" font-size="16" fill="#333" font-weight="normal" text-anchor="start">实线: 已落地</text>
+<line x1="66" y1="974" x2="102" y2="974" stroke="#666666" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="110" y="980" font-size="16" fill="#333" font-weight="normal" text-anchor="start">虚线: 在路上 / 计划</text>
+<line x1="66" y1="1012" x2="102" y2="1012" stroke="#d0342c" stroke-width="3"/>
+<text x="110" y="1018" font-size="16" fill="#333" font-weight="normal" text-anchor="start">红 ①-⑦: 链路 A 群里 @ 云 Agent</text>
+<line x1="66" y1="1050" x2="102" y2="1050" stroke="#24914a" stroke-width="3"/>
+<text x="110" y="1056" font-size="16" fill="#333" font-weight="normal" text-anchor="start">绿 A-E: 链路 B VPS 本地找云 Agent</text>
+<line x1="66" y1="1088" x2="102" y2="1088" stroke="#8a5cc2" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="110" y="1094" font-size="16" fill="#333" font-weight="normal" text-anchor="start">紫虚线: 群里直连派活 (计划废)</text>
+<rect x="66" y="1116" width="104" height="24" rx="12" fill="#fff6c2" stroke="#c9a200" stroke-width="1.5"/>
+<text x="118.0" y="1133" font-size="14" fill="#7a6200" font-weight="bold" text-anchor="middle">存量迁移待核</text>
+<text x="210" y="1132" font-size="15" fill="#333" font-weight="normal" text-anchor="start">代码已部署, 线上旧表待核</text>
+<text x="66" y="1176" font-size="16" fill="#333" font-weight="normal" text-anchor="start">数据原则 (#1344, 12-25 定版):</text>
+<text x="66" y="1203" font-size="16" fill="#333" font-weight="normal" text-anchor="start">· 原生内容存 CF</text>
+<text x="66" y="1230" font-size="16" fill="#333" font-weight="normal" text-anchor="start">· 插件带来的存插件自己后端</text>
+<text x="66" y="1257" font-size="16" fill="#333" font-weight="normal" text-anchor="start">· 能在 VPS 算好的派生态存 VPS</text>
+<text x="66" y="1284" font-size="16" fill="#333" font-weight="normal" text-anchor="start">· 接口能直连就不绕 CF</text>
+<rect x="490" y="205" width="1000" height="66" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="510" y="247" font-size="20" fill="#111" font-weight="bold" text-anchor="start">Worker 入口: 路由 · 鉴权 · cron (每半小时 + 每天一次) · 静态资源</text>
+<rect x="490" y="290" width="720" height="480" rx="12" fill="#f3f6fa" stroke="#4f6f96" stroke-width="2.5"/>
+<text x="506" y="320" font-size="21" fill="#111" font-weight="bold" text-anchor="start">Hub DO (SQLite, 休眠 WebSocket) — 唯一主库</text>
+<rect x="505" y="335" width="340" height="280" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="517" y="365" font-size="20" fill="#111" font-weight="bold" text-anchor="start">原生</text>
+<text x="517" y="392" font-size="17" fill="#333" font-weight="normal" text-anchor="start">消息 ev (约 6 行写/条)</text>
+<text x="517" y="415" font-size="17" fill="#333" font-weight="normal" text-anchor="start">群资料 · 账号 · 议题</text>
+<text x="517" y="438" font-size="17" fill="#333" font-weight="normal" text-anchor="start">外接令牌 ctx_grant</text>
+<text x="517" y="461" font-size="17" fill="#333" font-weight="normal" text-anchor="start">桥接 ctx_bridge (链路 A)</text>
+<text x="517" y="484" font-size="17" fill="#333" font-weight="normal" text-anchor="start">定时 · 回合卡 · 进度卡</text>
+<text x="517" y="507" font-size="17" fill="#333" font-weight="normal" text-anchor="start">(进度卡中间版不落库 #1433)</text>
+<text x="517" y="530" font-size="17" fill="#333" font-weight="normal" text-anchor="start">兜底推送链改内存 (#1436)</text>
+<rect x="860" y="335" width="335" height="280" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="872" y="365" font-size="20" fill="#111" font-weight="bold" text-anchor="start">插件 · 仍在 Hub</text>
+<text x="872" y="392" font-size="17" fill="#333" font-weight="normal" text-anchor="start">hxoa 13 表 p_hengxin666_hxoa_*</text>
+<text x="872" y="415" font-size="17" fill="#333" font-weight="normal" text-anchor="start">  (#1447 改名, 计量归插件)</text>
+<text x="872" y="438" font-size="17" fill="#333" font-weight="normal" text-anchor="start">GitHub 同步 gh_repo 等</text>
+<text x="872" y="461" font-size="17" fill="#333" font-weight="normal" text-anchor="start">cloud-agent 接入与推送登记</text>
+<text x="872" y="484" font-size="17" fill="#333" font-weight="normal" text-anchor="start">  (代码在内核, 清单在私有源)</text>
+<text x="872" y="507" font-size="17" fill="#333" font-weight="normal" text-anchor="start">metro / bgm (量级个位)</text>
+<text x="506" y="642" font-size="16" fill="#888" font-weight="normal" text-anchor="start">已搬走 (原位置留虚框):</text>
+<rect x="505" y="652" width="165" height="50" rx="8" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="587" y="683" font-size="15" fill="#999" font-weight="normal" text-anchor="middle">mail 索引 #1414</text>
+<rect x="680" y="652" width="165" height="50" rx="8" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="762" y="683" font-size="15" fill="#999" font-weight="normal" text-anchor="middle">todo pdata #1445</text>
+<rect x="855" y="652" width="165" height="50" rx="8" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="937" y="683" font-size="15" fill="#999" font-weight="normal" text-anchor="middle">workflow #1443</text>
+<rect x="1030" y="652" width="165" height="50" rx="8" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1112" y="683" font-size="15" fill="#999" font-weight="normal" text-anchor="middle">gh_trend #1370</text>
+<rect x="505" y="710" width="165" height="50" rx="8" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="587" y="741" font-size="15" fill="#999" font-weight="normal" text-anchor="middle">cloud-agent 回合 #1444</text>
+<rect x="680" y="710" width="165" height="50" rx="8" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="762" y="741" font-size="15" fill="#999" font-weight="normal" text-anchor="middle">feed 信号/标签 #1446</text>
+<rect x="855" y="710" width="165" height="50" rx="8" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="937" y="741" font-size="15" fill="#999" font-weight="normal" text-anchor="middle">hxoa seen #1447</text>
+<rect x="1030" y="710" width="165" height="50" rx="8" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1112" y="741" font-size="15" fill="#999" font-weight="normal" text-anchor="middle">推送审计 #1355</text>
+<rect x="1225" y="290" width="265" height="150" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="1237" y="320" font-size="20" fill="#111" font-weight="bold" text-anchor="start">HxoaWatcher DO</text>
+<text x="1237" y="347" font-size="16" fill="#333" font-weight="normal" text-anchor="start">只轮询离线的 hxoad</text>
+<text x="1237" y="369" font-size="16" fill="#333" font-weight="normal" text-anchor="start">接入 (#1430)</text>
+<text x="1237" y="391" font-size="16" fill="#333" font-weight="normal" text-anchor="start">在线的靠推送事件</text>
+<rect x="490" y="820" width="220" height="150" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="502" y="850" font-size="20" fill="#111" font-weight="bold" text-anchor="start">KV</text>
+<text x="502" y="877" font-size="16" fill="#333" font-weight="normal" text-anchor="start">GitHub 走势分块快照</text>
+<text x="502" y="899" font-size="16" fill="#333" font-weight="normal" text-anchor="start">(DO → KV, 仍在 CF)</text>
+<text x="502" y="921" font-size="16" fill="#333" font-weight="normal" text-anchor="start">+ 边缘缓存</text>
+<rect x="725" y="820" width="460" height="230" rx="10" fill="#fff7ee" stroke="#d9822b" stroke-width="2.5"/>
+<text x="740" y="850" font-size="20" fill="#111" font-weight="bold" text-anchor="start">D1 temp-email-db (插件共用一个库)</text>
+<rect x="740" y="865" width="140" height="120" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="752" y="895" font-size="18" fill="#111" font-weight="bold" text-anchor="start">mail</text>
+<text x="752" y="919" font-size="15" fill="#333" font-weight="normal" text-anchor="start">hengxin666</text>
+<text x="752" y="940" font-size="15" fill="#333" font-weight="normal" text-anchor="start">.mail</text>
+<text x="752" y="961" font-size="15" fill="#333" font-weight="normal" text-anchor="start">代码在内核</text>
+<rect x="890" y="865" width="140" height="120" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="902" y="895" font-size="18" fill="#111" font-weight="bold" text-anchor="start">todo pdata</text>
+<text x="902" y="919" font-size="15" fill="#333" font-weight="normal" text-anchor="start">aioa_pdata</text>
+<text x="902" y="940" font-size="15" fill="#333" font-weight="normal" text-anchor="start">借的邮箱库</text>
+<rect x="1040" y="865" width="135" height="120" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="1052" y="895" font-size="18" fill="#111" font-weight="bold" text-anchor="start">workflow</text>
+<text x="1052" y="919" font-size="15" fill="#333" font-weight="normal" text-anchor="start">线上回落到</text>
+<text x="1052" y="940" font-size="15" fill="#333" font-weight="normal" text-anchor="start">这个库</text>
+<rect x="745" y="1000" width="104" height="24" rx="12" fill="#fff6c2" stroke="#c9a200" stroke-width="1.5"/>
+<text x="797.0" y="1017" font-size="14" fill="#7a6200" font-weight="bold" text-anchor="middle">存量迁移待核</text>
+<rect x="895" y="1000" width="104" height="24" rx="12" fill="#fff6c2" stroke="#c9a200" stroke-width="1.5"/>
+<text x="947.0" y="1017" font-size="14" fill="#7a6200" font-weight="bold" text-anchor="middle">存量迁移待核</text>
+<rect x="1225" y="820" width="265" height="120" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1237" y="850" font-size="18" fill="#111" font-weight="bold" text-anchor="start">D1 hx-aioa-workflow</text>
+<text x="1237" y="874" font-size="15" fill="#333" font-weight="normal" text-anchor="start">工作流独立库 (在路上)</text>
+<text x="1237" y="895" font-size="15" fill="#333" font-weight="normal" text-anchor="start">待部署 token</text>
+<text x="1237" y="916" font-size="15" fill="#333" font-weight="normal" text-anchor="start">加 D1 编辑权限</text>
+<rect x="1225" y="955" width="125" height="95" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="1237" y="985" font-size="18" fill="#111" font-weight="bold" text-anchor="start">R2</text>
+<text x="1237" y="1009" font-size="15" fill="#333" font-weight="normal" text-anchor="start">files</text>
+<text x="1237" y="1030" font-size="15" fill="#333" font-weight="normal" text-anchor="start">附件原文</text>
+<rect x="1360" y="955" width="130" height="95" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="1372" y="985" font-size="18" fill="#111" font-weight="bold" text-anchor="start">网盘</text>
+<text x="1372" y="1009" font-size="15" fill="#333" font-weight="normal" text-anchor="start">hx-cf-drive</text>
+<text x="1372" y="1030" font-size="15" fill="#333" font-weight="normal" text-anchor="start">自己的 Worker</text>
+<rect x="1225" y="1065" width="265" height="55" rx="10" fill="#eeeeee" stroke="#777777" stroke-width="2"/>
+<text x="1357" y="1099" font-size="16" fill="#444" font-weight="normal" text-anchor="middle">同账号其他应用, 计入额度</text>
+<path d="M587,702 L587,780 L810,780 L810,862" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="10 7" marker-end="url(#agh)"/>
+<path d="M762,702 L762,790 L960,790 L960,862" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="10 7" marker-end="url(#agh)"/>
+<path d="M937,702 L937,800 L1107,800 L1107,862" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="10 7" marker-end="url(#agh)"/>
+<path d="M1112,702 L1112,770 L600,770 L600,817" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="10 7" marker-end="url(#agh)"/>
+<path d="M1175,925 L1222,880" fill="none" stroke="#666666" stroke-width="2.5" stroke-dasharray="10 7" marker-end="url(#ag)"/>
+<path d="M1205,735 L1580,735 L1580,560 L1590,560" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="10 7" marker-end="url(#agh)"/>
+<rect x="1328.8" y="711" width="122.4" height="24" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1390" y="728" font-size="15" fill="#888" font-weight="normal" text-anchor="middle">派生态交 VPS</text>
+<rect x="1575" y="205" width="570" height="565" rx="12" fill="#f3f6fa" stroke="#4f6f96" stroke-width="2.5"/>
+<text x="1591" y="236" font-size="21" fill="#111" font-weight="bold" text-anchor="start">hxoad (主人的 VPS 守护进程)</text>
+<rect x="1590" y="250" width="265" height="120" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="1602" y="280" font-size="18" fill="#111" font-weight="bold" text-anchor="start">读副本 relay</text>
+<text x="1602" y="304" font-size="15" fill="#333" font-weight="normal" text-anchor="start">/v1/aioa/* 监听与巡检</text>
+<text x="1602" y="325" font-size="15" fill="#333" font-weight="normal" text-anchor="start">读这里, 不通回落 CF</text>
+<text x="1602" y="346" font-size="15" fill="#333" font-weight="normal" text-anchor="start">(#1415)</text>
+<rect x="1865" y="250" width="265" height="120" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="1877" y="280" font-size="18" fill="#111" font-weight="bold" text-anchor="start">工作区映射</text>
+<text x="1877" y="304" font-size="15" fill="#333" font-weight="normal" text-anchor="start">hxoa 令牌连进来</text>
+<text x="1877" y="325" font-size="15" fill="#333" font-weight="normal" text-anchor="start">读写本地工作区</text>
+<text x="1877" y="346" font-size="15" fill="#333" font-weight="normal" text-anchor="start">(云 Agent 干活用)</text>
+<rect x="1590" y="380" width="265" height="110" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="1602" y="410" font-size="18" fill="#111" font-weight="bold" text-anchor="start">盯梢 watch</text>
+<text x="1602" y="434" font-size="15" fill="#333" font-weight="normal" text-anchor="start">10 秒取一次会话</text>
+<text x="1602" y="455" font-size="15" fill="#333" font-weight="normal" text-anchor="start">有变化才回调 CF</text>
+<text x="1602" y="476" font-size="15" fill="#333" font-weight="normal" text-anchor="start">(#1413)</text>
+<rect x="1865" y="380" width="265" height="110" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="1877" y="410" font-size="18" fill="#111" font-weight="bold" text-anchor="start">GitHub 直连</text>
+<text x="1877" y="434" font-size="15" fill="#333" font-weight="normal" text-anchor="start">/v1/github/*</text>
+<text x="1877" y="455" font-size="15" fill="#333" font-weight="normal" text-anchor="start">Web 页先读这里</text>
+<text x="1877" y="476" font-size="15" fill="#333" font-weight="normal" text-anchor="start">(#1370)</text>
+<rect x="1590" y="500" width="540" height="200" rx="10" fill="#fde8d0" stroke="#d9822b" stroke-width="2"/>
+<text x="1604" y="528" font-size="19" fill="#111" font-weight="bold" text-anchor="start">pstore (插件派生态)</text>
+<text x="1604" y="558" font-size="16" fill="#333" font-weight="normal" text-anchor="start">cloud-agent.runs 回合派生态 (#1444, cron 补迁 #1457)</text>
+<text x="1604" y="585" font-size="16" fill="#333" font-weight="normal" text-anchor="start">feed 已读信号与标签 (#1446)</text>
+<text x="1604" y="612" font-size="16" fill="#333" font-weight="normal" text-anchor="start">hxoa 上次查看 seen (#1447)</text>
+<text x="1604" y="639" font-size="16" fill="#333" font-weight="normal" text-anchor="start">hxoa 推送审计 (#1355, Hub 留冻结只读表)</text>
+<rect x="1960" y="512" width="104" height="24" rx="12" fill="#fff6c2" stroke="#c9a200" stroke-width="1.5"/>
+<text x="2012.0" y="529" font-size="14" fill="#7a6200" font-weight="bold" text-anchor="middle">存量迁移待核</text>
+<text x="1604" y="728" font-size="15" fill="#555" font-weight="normal" text-anchor="start">心跳只在内容变化时推, 最长 10 分钟保活 (#1431)</text>
+<text x="1604" y="752" font-size="15" fill="#222" font-weight="normal" text-anchor="start"></text>
+<rect x="1575" y="800" width="570" height="170" rx="12" fill="#eeeeee" stroke="#555" stroke-width="2.5"/>
+<text x="1591" y="832" font-size="21" fill="#111" font-weight="bold" text-anchor="start">BotArk 网关 (跑在 VPS 上)</text>
+<text x="1591" y="864" font-size="17" fill="#333" font-weight="normal" text-anchor="start">云 Agent 账号 · 对话 · 发送</text>
+<text x="1591" y="891" font-size="17" fill="#333" font-weight="normal" text-anchor="start">每条回复落定都回调 (webhook)</text>
+<text x="1591" y="918" font-size="17" fill="#333" font-weight="normal" text-anchor="start">额度 · 换 IP</text>
+<rect x="1575" y="1000" width="270" height="100" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="1587" y="1030" font-size="18" fill="#111" font-weight="bold" text-anchor="start">本地工作区 · NAS</text>
+<text x="1587" y="1054" font-size="15" fill="#333" font-weight="normal" text-anchor="start">hxoad 映射出去的目录</text>
+<rect x="1875" y="1000" width="270" height="100" rx="10" fill="#e3ebf5" stroke="#4f6f96" stroke-width="2"/>
+<text x="1887" y="1030" font-size="18" fill="#111" font-weight="bold" text-anchor="start">主人在 VPS 本地</text>
+<text x="1887" y="1054" font-size="15" fill="#333" font-weight="normal" text-anchor="start">直接连 BotArk 派活</text>
+<text x="1887" y="1075" font-size="15" fill="#333" font-weight="normal" text-anchor="start">(链路 B 起点)</text>
+<rect x="2225" y="250" width="320" height="110" rx="10" fill="#eeeeee" stroke="#777777" stroke-width="2"/>
+<text x="2237" y="280" font-size="21" fill="#111" font-weight="bold" text-anchor="start">GitHub</text>
+<text x="2237" y="308" font-size="16" fill="#333" font-weight="normal" text-anchor="start">仓库 · PR · Actions</text>
+<rect x="2225" y="800" width="320" height="170" rx="12" fill="#eeeeee" stroke="#555" stroke-width="2.5"/>
+<text x="2241" y="832" font-size="21" fill="#111" font-weight="bold" text-anchor="start">Hark (云 Agent 本体)</text>
+<text x="2241" y="864" font-size="17" fill="#333" font-weight="normal" text-anchor="start">每个 Agent 一条对话</text>
+<text x="2241" y="891" font-size="17" fill="#333" font-weight="normal" text-anchor="start">拿自己的工作区令牌</text>
+<text x="2241" y="918" font-size="17" fill="#333" font-weight="normal" text-anchor="start">经 hxoa 连 hxoad 干活</text>
+<path d="M430,240 L487,240" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)" marker-start="url(#sg)"/>
+<rect x="439.12" y="216" width="37.760000000000005" height="23" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="458" y="232" font-size="14" fill="#666666" font-weight="normal" text-anchor="middle">WS</text>
+<path d="M430,340 L470,340 L470,262 L487,262" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)" marker-start="url(#sg)"/>
+<path d="M490,450 L433,440" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)"/>
+<rect x="449.12" y="446" width="37.760000000000005" height="23" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="468" y="462" font-size="14" fill="#666666" font-weight="normal" text-anchor="middle">兜底</text>
+<path d="M245,405 L245,388" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)"/>
+<path d="M430,525 L476,525 L476,255 L487,255" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)"/>
+<rect x="442.56" y="529" width="24.880000000000003" height="23" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="455" y="545" font-size="14" fill="#666666" font-weight="normal" text-anchor="middle">写</text>
+<path d="M430,630 L482,630 L482,266 L487,266" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)"/>
+<path d="M60,535 L44,535 L44,128 L1563,128 L1563,300 L1587,300" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)"/>
+<rect x="780.1" y="105" width="439.8" height="24" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1000" y="122" font-size="15" fill="#666666" font-weight="normal" text-anchor="middle">CLI 读走 VPS 副本, 不再每次打 CF (#1415)</text>
+<path d="M380,205 L380,112 L2185,112 L2185,435 L2134,435" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)"/>
+<rect x="1538.7" y="89" width="522.6" height="24" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1800" y="106" font-size="15" fill="#666666" font-weight="normal" text-anchor="middle">Web 直连 hxoad: GitHub 页 · 审计页 (不绕 Hub)</text>
+<path d="M1210,470 L1587,470" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)"/>
+<rect x="1262.9" y="445" width="274.2" height="24" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1400" y="462" font-size="15" fill="#666666" font-weight="normal" text-anchor="middle">Hub → hxoad: 读副本 WS</text>
+<path d="M1587,520 L1210,520" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)"/>
+<rect x="1276.7" y="495" width="246.60000000000002" height="24" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1400" y="512" font-size="15" fill="#666666" font-weight="normal" text-anchor="middle">hxoad → Hub: 签名心跳</text>
+<path d="M2130,310 L2222,310" fill="none" stroke="#666666" stroke-width="2.5" marker-end="url(#ag)"/>
+<circle cx="452" cy="196" r="17" fill="#d0342c"/>
+<text x="452" y="203" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">①</text>
+<circle cx="822" cy="357" r="17" fill="#d0342c"/>
+<text x="822" y="364" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">②</text>
+<path d="M1210,600 L1520,600 L1520,840 L1572,840" fill="none" stroke="#d0342c" stroke-width="3" marker-end="url(#ar)"/>
+<circle cx="1520" cy="700" r="17" fill="#d0342c"/>
+<text x="1520" y="707" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">③</text>
+<rect x="1365.0" y="575" width="150.0" height="24" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1440" y="592" font-size="15" fill="#d0342c" font-weight="normal" text-anchor="middle">转发给云 Agent</text>
+<path d="M2145,850 L2222,850" fill="none" stroke="#d0342c" stroke-width="3" marker-end="url(#ar)"/>
+<circle cx="2183" cy="832" r="17" fill="#d0342c"/>
+<text x="2183" y="839" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">④</text>
+<path d="M2222,900 L2145,900" fill="none" stroke="#d0342c" stroke-width="3" marker-end="url(#ar)"/>
+<circle cx="2183" cy="920" r="17" fill="#d0342c"/>
+<text x="2183" y="927" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">⑤</text>
+<path d="M1572,880 L1538,880 L1538,615 L1210,615" fill="none" stroke="#d0342c" stroke-width="3" marker-end="url(#ar)"/>
+<circle cx="1538" cy="760" r="17" fill="#d0342c"/>
+<text x="1538" y="767" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">⑥</text>
+<rect x="1246.0" y="623" width="288.0" height="24" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1390" y="640" font-size="15" fill="#d0342c" font-weight="normal" text-anchor="middle">回调 /cloud-agent/hook</text>
+<path d="M1590,445 L1545,445 L1545,600" fill="none" stroke="#d0342c" stroke-width="2"/>
+<circle cx="452" cy="290" r="17" fill="#d0342c"/>
+<text x="452" y="297" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">⑦</text>
+<path d="M2010,1000 L2010,973" fill="none" stroke="#24914a" stroke-width="3" marker-end="url(#agr)"/>
+<circle cx="1985" cy="988" r="17" fill="#24914a"/>
+<text x="1985" y="995" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+<path d="M2145,935 L2222,935" fill="none" stroke="#24914a" stroke-width="3" marker-end="url(#agr)"/>
+<circle cx="2183" cy="952" r="17" fill="#24914a"/>
+<text x="2183" y="959" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+<path d="M2385,797 L2385,330 L2133,330" fill="none" stroke="#24914a" stroke-width="3" marker-end="url(#agr)"/>
+<circle cx="2385" cy="560" r="17" fill="#24914a"/>
+<text x="2385" y="567" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="2330.7" y="588" width="108.60000000000001" height="24" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="2385" y="605" font-size="15" fill="#24914a" font-weight="normal" text-anchor="middle">hxoa 令牌</text>
+<path d="M2130,355 L2170,355 L2170,1112 L1710,1112 L1710,1103" fill="none" stroke="#24914a" stroke-width="3" marker-end="url(#agr)"/>
+<circle cx="2170" cy="1040" r="17" fill="#24914a"/>
+<text x="2170" y="1047" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">D</text>
+<path d="M2222,962 L2148,962" fill="none" stroke="#24914a" stroke-width="3" marker-end="url(#agr)"/>
+<path d="M2090,970 L2090,997" fill="none" stroke="#24914a" stroke-width="3" marker-end="url(#agr)"/>
+<circle cx="2115" cy="985" r="17" fill="#24914a"/>
+<text x="2115" y="992" font-size="19" fill="#fff" font-weight="bold" text-anchor="middle">E</text>
+<path d="M1195,560 L1505,560 L1505,960 L1572,960" fill="none" stroke="#8a5cc2" stroke-width="2.5" stroke-dasharray="10 7" marker-end="url(#ap)"/>
+<rect x="1257.4" y="536" width="205.20000000000002" height="23" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1360" y="552" font-size="14" fill="#8a5cc2" font-weight="normal" text-anchor="middle">直连派活 (计划废 #893)</text>
+<rect x="1575" y="1120" width="570" height="64" rx="10" fill="#fff" stroke="#555" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="1860" y="1146" font-size="17" fill="#222" font-weight="bold" text-anchor="middle">交汇: BotArk 与 hxoad 两条链路共用</text>
+<text x="1860" y="1172" font-size="17" fill="#222" font-weight="bold" text-anchor="middle">A 以群为真源, B 以对话为真源</text>
+<rect x="490" y="1140" width="1000" height="340" rx="12" fill="#ffffff" stroke="#c8ced6" stroke-width="1.5"/>
+<text x="506" y="1172" font-size="19" fill="#d0342c" font-weight="bold" text-anchor="start">链路 A: 群里 @ 一个云 Agent, 回复回群 (经 CF)</text>
+<text x="506" y="1202" font-size="16" fill="#333" font-weight="normal" text-anchor="start">① 客户端发 @ → Worker → Hub</text>
+<text x="506" y="1228" font-size="16" fill="#333" font-weight="normal" text-anchor="start">② Hub 落 ev, 建桥接 ctx_bridge</text>
+<text x="506" y="1254" font-size="16" fill="#333" font-weight="normal" text-anchor="start">③ cloud-agent 插件经 BotArk 发到 Agent 对话</text>
+<text x="506" y="1280" font-size="16" fill="#333" font-weight="normal" text-anchor="start">④ BotArk 送进 Hark 里该 Agent 的对话</text>
+<text x="506" y="1306" font-size="16" fill="#333" font-weight="normal" text-anchor="start">⑤ 每条回复落定, Hark → BotArk</text>
+<text x="506" y="1332" font-size="16" fill="#333" font-weight="normal" text-anchor="start">⑥ BotArk 回调 Hub (hxoad 盯梢补漏)</text>
+<text x="506" y="1358" font-size="16" fill="#333" font-weight="normal" text-anchor="start">⑦ Hub 落回合卡与回复, WS 推回两端</text>
+<text x="1000" y="1172" font-size="19" fill="#24914a" font-weight="bold" text-anchor="start">链路 B: VPS 本地找云 Agent (全程不经 CF)</text>
+<text x="1000" y="1202" font-size="16" fill="#333" font-weight="normal" text-anchor="start">A 主人在 VPS 本地发给 BotArk</text>
+<text x="1000" y="1228" font-size="16" fill="#333" font-weight="normal" text-anchor="start">B BotArk 送进云 Agent 的对话</text>
+<text x="1000" y="1254" font-size="16" fill="#333" font-weight="normal" text-anchor="start">C Agent 拿工作区令牌经 hxoa 连 hxoad</text>
+<text x="1000" y="1280" font-size="16" fill="#333" font-weight="normal" text-anchor="start">D hxoad 读写本地工作区, 跑命令</text>
+<text x="1000" y="1306" font-size="16" fill="#333" font-weight="normal" text-anchor="start">E 回复回到 BotArk 对话, 不进群</text>
+<text x="1000" y="1332" font-size="16" fill="#333" font-weight="normal" text-anchor="start">这是正路, 不废</text>
+<text x="1000" y="1384" font-size="17" fill="#8a5cc2" font-weight="bold" text-anchor="start">第三种: 群里直连派活 (紫虚线)</text>
+<text x="1000" y="1410" font-size="15" fill="#333" font-weight="normal" text-anchor="start">ctx ask / 插件面板手发, 记 cloud-agent.runs</text>
+<text x="1000" y="1434" font-size="15" fill="#333" font-weight="normal" text-anchor="start">计划废掉, 统一走桥接 (#893, 未落地)</text>
+<rect x="30" y="1530" width="2540" height="400" rx="16" fill="#fffafa" stroke="#e3b4b0" stroke-width="2"/>
+<text x="56" y="1572" font-size="26" fill="#111" font-weight="bold" text-anchor="start">CF 额度 (全账号, 每天) · 红线 = 免费额度的 10% (#1344)</text>
+<text x="56" y="1606" font-size="18" fill="#444" font-weight="normal" text-anchor="start">数字截至 2026-12-25 18:00 (UTC+8) 检查点实测, 不是估算。今天已经贴线, 达标要看明天的干净日。CF 日从 08:00 (UTC+8) 起算。</text>
+<text x="56" y="1670" font-size="22" fill="#111" font-weight="bold" text-anchor="start">行读</text>
+<rect x="260" y="1640" width="1700" height="42" rx="6" fill="#f1f1f1"/>
+<rect x="260" y="1640" width="1522.3" height="42" rx="6" fill="#e0675f"/>
+<text x="1976" y="1669" font-size="19" fill="#222" font-weight="bold" text-anchor="start">492,517 / 500,000 = 红线的 98.5%</text>
+<text x="56" y="1738" font-size="22" fill="#111" font-weight="bold" text-anchor="start">行写</text>
+<rect x="260" y="1708" width="1700" height="42" rx="6" fill="#f1f1f1"/>
+<rect x="260" y="1708" width="1519.8" height="42" rx="6" fill="#e0675f"/>
+<rect x="260" y="1708" width="927.3" height="42" rx="6" fill="#8e6fb3"/>
+<text x="274" y="1736" font-size="17" fill="#fff" font-weight="bold" text-anchor="start">消息本体约 6 行/条, 约占行写红线六成, 搬不走的底</text>
+<text x="1976" y="1737" font-size="19" fill="#222" font-weight="bold" text-anchor="start">9,834 / 10,000 = 红线的 98.3%</text>
+<text x="56" y="1806" font-size="22" fill="#111" font-weight="bold" text-anchor="start">DO 请求</text>
+<rect x="260" y="1776" width="1700" height="42" rx="6" fill="#f1f1f1"/>
+<rect x="260" y="1776" width="1065.7" height="42" rx="6" fill="#f0a54a"/>
+<text x="1339.7454545454543" y="1805" font-size="19" fill="#222" font-weight="bold" text-anchor="start">6,896 / 10,000 = 红线的 69.0%</text>
+<text x="56" y="1874" font-size="22" fill="#111" font-weight="bold" text-anchor="start">DO 时长</text>
+<rect x="260" y="1844" width="1700" height="42" rx="6" fill="#f1f1f1"/>
+<rect x="260" y="1844" width="611.0" height="42" rx="6" fill="#5aa36a"/>
+<text x="885.048951048951" y="1873" font-size="19" fill="#222" font-weight="bold" text-anchor="start">514 / 1,300 GB-s = 红线的 39.5%</text>
+<line x1="1805.4545454545453" y1="1628" x2="1805.4545454545453" y2="1916" stroke="#d0342c" stroke-width="4"/>
+<text x="1805.4545454545453" y="1923" font-size="10" fill="#222" font-weight="normal" text-anchor="start"></text>
+<rect x="1752.5345454545452" y="1613" width="105.84" height="26" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1805.4545454545453" y="1632" font-size="17" fill="#d0342c" font-weight="normal" text-anchor="middle">10% 红线</text>
+<text x="56" y="1918" font-size="17" fill="#444" font-weight="normal" text-anchor="start">D1 (邮件 · 待办 · 工作流所在的 temp-email-db) 是另一个额度池, 同样按 10% 看, 不在上面四条里。</text>
+</svg>
