@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" font-family="sans-serif" font-size="14">
+<rect width="900" height="420" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">改前: Hub 每次冷唤醒都整段读 ev 尾巴</text>
+<rect x="20" y="50" width="170" height="50" rx="8" fill="#eef" stroke="#557"/><text x="35" y="80">rpc mailIn / ws overview</text>
+<rect x="250" y="50" width="200" height="50" rx="8" fill="#fee" stroke="#a55"/><text x="262" y="72">内存 tail 为空 (冷)</text><text x="262" y="90">tail 只活在本实例</text>
+<rect x="510" y="50" width="360" height="50" rx="8" fill="#fdd" stroke="#a33"/><text x="522" y="72">SELECT seq, body FROM ev ORDER BY seq DESC LIMIT n</text><text x="522" y="90">n = 300 (mailIn) / 1000 (overview) 行读</text>
+<line x1="190" y1="75" x2="250" y2="75" stroke="#333" marker-end="url(#a)"/><line x1="450" y1="75" x2="510" y2="75" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="140" fill="#a33">计量 08:30 起 28 分钟: mailIn 8 次 x 300 = 2,400 行, overview 1 次 1,000 行 → 全天约 17 万行读 (估)</text>
+<text x="20" y="200" font-size="18" font-weight="bold">改后: tail 快照放 Cache API (边缘缓存, 不占 DO 行写), 冷唤醒只补增量</text>
+<rect x="20" y="220" width="170" height="50" rx="8" fill="#eef" stroke="#557"/><text x="35" y="250">rpc mailIn / ws overview</text>
+<rect x="250" y="220" width="200" height="50" rx="8" fill="#efe" stroke="#5a5"/><text x="262" y="242">warm(): 取边缘快照</text><text x="262" y="260">{head, cap, rows}</text>
+<rect x="510" y="220" width="360" height="50" rx="8" fill="#dfd" stroke="#3a3"/><text x="522" y="242">MAX(seq) 1 行 + WHERE seq &gt; head 增量 k 行</text><text x="522" y="260">按 id 合并进快照, 写回快照</text>
+<line x1="190" y1="245" x2="250" y2="245" stroke="#333" marker-end="url(#a)"/><line x1="450" y1="245" x2="510" y2="245" stroke="#333" marker-end="url(#a)"/>
+<rect x="250" y="300" width="620" height="44" rx="8" fill="#ffd" stroke="#aa5"/><text x="262" y="327">原地改 (反应, 回合卡) 写回快照; 清群 / 清墓碑 / 版本变 / 快照缺失 → 删快照, 回落整段读一次</text>
+<text x="20" y="390" fill="#3a3">冷读: 300 / 1000 → 1 + k 行 (k = 上次快照后的新消息, 通常个位); 新增 DO 行写 0</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
