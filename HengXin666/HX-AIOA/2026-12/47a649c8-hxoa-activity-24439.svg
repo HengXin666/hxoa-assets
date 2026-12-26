@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+<rect width="900" height="260" fill="#111827"/>
+<text x="30" y="40" fill="#f9fafb" font-size="24" font-family="sans-serif">hxoa 活动数据 → Agent 活动页面（占位图，执行者重画）</text>
+<g font-family="sans-serif" font-size="18" fill="#111827">
+<rect x="30" y="90" width="240" height="90" rx="12" fill="#93c5fd"/><text x="55" y="130">写入方 agents[].plan</text><text x="55" y="158">steps / done / at</text>
+<rect x="340" y="90" width="220" height="90" rx="12" fill="#fca5a5"/><text x="365" y="130">格式校验报错</text><text x="365" y="158">agents[32].plan</text>
+<rect x="630" y="90" width="240" height="90" rx="12" fill="#86efac"/><text x="655" y="130">Agent 活动页面</text><text x="655" y="158">看懂或下掉</text>
+</g>
+<g stroke="#f9fafb" stroke-width="3"><line x1="270" y1="135" x2="335" y2="135"/><line x1="560" y1="135" x2="625" y2="135"/></g>
+<text x="30" y="225" fill="#d1d5db" font-size="16" font-family="sans-serif">全面扫写入/读取同类处，老数据缺字段不打崩页面；Web+安卓一起核。</text>
+</svg>
