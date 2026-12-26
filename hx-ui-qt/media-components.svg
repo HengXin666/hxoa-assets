@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" font-family="sans-serif" font-size="13">
+<rect width="760" height="260" fill="#0d1117"/>
+<text x="20" y="28" fill="#c9d1d9" font-size="16" font-weight="bold">HX-UI-Qt 0.4.0: 媒体组件, 供 HX-Miru 与以后的应用共用</text>
+<g fill="none" stroke-width="2"><rect x="20" y="50" width="340" height="180" rx="10" stroke="#58c4ff"/><rect x="400" y="50" width="340" height="180" rx="10" stroke="#ff88ff"/></g>
+<g fill="#c9d1d9">
+<text x="35" y="76" font-weight="bold" fill="#58c4ff">看图</text>
+<text x="35" y="104">ZoomPanView: 滚轮按光标缩放, 拖动, 双击适配/100%</text>
+<text x="35" y="128">  发出 visibleRect, 应用按它解高清分块</text>
+<text x="35" y="160">ThumbnailGrid: 虚拟化网格, 解码尺寸跟格子走</text>
+<text x="35" y="184">  键盘导航, Ctrl/Shift 多选</text>
+<text x="415" y="76" font-weight="bold" fill="#ff88ff">播放</text>
+<text x="415" y="104">SeekBar: 缓冲区间, 章节, 悬停时间与预览插槽</text>
+<text x="415" y="132">MediaControlBar: 播放, 音量, 倍速, 音轨与字幕菜单</text>
+<text x="415" y="156">  只发请求, 状态由播放器绑定</text>
+<text x="415" y="188">AutoHideOverlay: 不动就淡出并隐藏光标</text>
+<text x="415" y="210">  隐藏时不跑定时器</text>
+</g></svg>
