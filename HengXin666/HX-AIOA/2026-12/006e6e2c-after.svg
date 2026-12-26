@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" font-family="sans-serif" font-size="14">
+<rect width="900" height="350" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#222">改后: 无 listen 令牌也走副本, 只收流与作废帧, 不收触发</text>
+<rect x="20" y="70" width="190" height="100" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+<text x="35" y="98" font-weight="bold">hxaioa CLI (不改)</text>
+<text x="35" y="122">ctx me / messages</text>
+<text x="35" y="144">topics / board / search</text>
+<rect x="330" y="60" width="230" height="130" rx="8" fill="#e9f7ee" stroke="#2f9e5a"/>
+<text x="345" y="88" font-weight="bold">hxoad 读副本</text>
+<text x="345" y="112">拨号 relay=1&amp;ro=1</text>
+<text x="345" y="134">hello listen:false</text>
+<text x="345" y="156">读接口命中缓存</text>
+<text x="345" y="178">listen 回 404 relay_not_found</text>
+<rect x="670" y="60" width="210" height="130" rx="8" fill="#fdecec" stroke="#c93b3b"/>
+<text x="685" y="88" font-weight="bold">Hub 主 DO</text>
+<text x="685" y="112">relay 无 listen: 不打</text>
+<text x="685" y="134">listen 标签, 不推触发</text>
+<text x="685" y="156">只推流 (同 read 的</text>
+<text x="685" y="178">ctx/stream) + dirty</text>
+<line x1="210" y1="110" x2="328" y2="110" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<text x="222" y="102" font-size="12" fill="#555">读: 命中 0 次 DO</text>
+<line x1="560" y1="125" x2="668" y2="125" stroke="#2f9e5a" stroke-width="2" marker-end="url(#a)"/>
+<text x="568" y="117" font-size="12" fill="#2f9e5a">miss 才取</text>
+<line x1="668" y1="150" x2="562" y2="150" stroke="#2f9e5a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="572" y="168" font-size="12" fill="#2f9e5a">流 / dirty 帧</text>
+<text x="20" y="228" fill="#333">/ctx/relay: 没 read 的令牌回空; 没 listen 的只给心跳版本 >= 2.31.16 的 hxoad (旧版不给, 免得先被拒再回落)</text>
+<text x="20" y="253" fill="#333">权限边界: 收到的只有普通 ctx/stream (只要 read) 本来就给的消息与不带内容的作废帧; 触发与 listen 仍要 listen 权限</text>
+<text x="20" y="278" fill="#333">满载: 回落 relay_unauthorized/backoff 1,104 次/天 -> 0; 换成副本 miss (只在新消息或作废后第一次读)</text>
+<text x="20" y="303" fill="#333">旧 hxoad + 新 Hub: 不带 ro=1 仍 403, 行为同改前; 新 hxoad + 旧 Hub: hello 无 listen 字段, 按有 listen 处理</text>
+<text x="20" y="328" fill="#777">部署顺序: hxoad 发版并升级 -> Hub</text>
+</svg>
