@@ -1,0 +1,184 @@
+diff --git a/internal/server/aioa_relay.go b/internal/server/aioa_relay.go
+index 24c3391..2f3df30 100644
+--- a/internal/server/aioa_relay.go
++++ b/internal/server/aioa_relay.go
+@@ -8,6 +8,7 @@ import (
+ 	"errors"
+ 	"net/http"
+ 	"net/url"
++	"os"
+ 	"strconv"
+ 	"strings"
+ 	"sync"
+@@ -35,6 +36,8 @@ const (
+ var (
+ 	relayConnectWait = 4 * time.Second
+ 	relayIdle        = 24 * time.Hour // 巡检间隔常比半小时长: 休眠连接在 Hub 不计时长, 留一天省得每轮重连补扫
++	// dirty 帧带 seq / topic 时只作废装着它的缓存 (HX-AIOA #1680); HXOAD_RELAY_PRECISE=0 回到按群整体作废
++	relayPrecise = os.Getenv("HXOAD_RELAY_PRECISE") != "0"
+ )
+ 
+ var (
+@@ -392,6 +395,8 @@ type relayFrame struct {
+ 	What       string            `json:"what"`
+ 	Room       string            `json:"room"`
+ 	MatchCore  bool              `json:"matchCore"`
++	Seq        int64             `json:"seq"`   // ctx_relay_dirty room: 改的那条 (#1680)
++	Topic      *int64            `json:"topic"` // ctx_relay_dirty room: 它所在的议题; topics: 只改了这个议题
+ }
+ 
+ type relayPacketHead struct {
+@@ -489,8 +494,17 @@ func (u *relayUp) onFrame(data []byte) bool {
+ 		case "pdata":
+ 			u.dropLocked(func(p string, _ *relayCached) bool { return strings.HasPrefix(p, "/ctx/board") })
+ 		case "topics":
++			if relayPrecise && f.Topic != nil {
++				t := *f.Topic
++				u.dropLocked(func(p string, c *relayCached) bool { return (p == "/ctx/topics" && in(c)) || c.topic == t })
++				break
++			}
+ 			u.dropLocked(func(p string, c *relayCached) bool { return (p == "/ctx/topics" || c.topic > 0) && in(c) })
+ 		case "room":
++			if relayPrecise && f.Seq > 0 && f.Room != "" {
++				u.dropLocked(func(p string, c *relayCached) bool { return relayTouchDrops(p, c, f) })
++				break
++			}
+ 			// 改, 表情, 投票, 钉: 群尾巴, 议题页, 搜索命中的正文都可能变
+ 			u.dropLocked(func(p string, c *relayCached) bool {
+ 				return ((p == "/ctx/messages" || c.topic > 0) && in(c)) || c.search != nil
+@@ -508,6 +522,23 @@ func (u *relayUp) onFrame(data []byte) bool {
+ 	return false
+ }
+ 
++// relayTouchDrops (#1680): 一条已有消息的正文改了 (seq, 议题), 会不会改这条缓存。
++// 议题里的: 只有那个议题的页; 群流里的: 那个群的群尾巴, 议题卡所在的议题页 (seq 就是议题 id), 扫描里有这个群的搜索 (议题里的消息搜索不扫)。
++func relayTouchDrops(p string, c *relayCached, f relayFrame) bool {
++	if f.Topic != nil {
++		return c.topic == *f.Topic
++	}
++	switch {
++	case c.search != nil:
++		return c.search.lanes == nil || c.search.lanes[f.Room] != nil
++	case c.topic > 0:
++		return c.topic == f.Seq
++	case p == "/ctx/messages":
++		return c.room == "" || c.room == f.Room
++	}
++	return false
++}
++
+ // relayEventDrops: 一条新消息会不会改这条缓存。群尾巴与议题列表按群; 单个议题只看它自己的消息; 搜索见 relaySearch.keep。
+ func relayEventDrops(p string, c *relayCached, e relayEvent) bool {
+ 	switch {
+diff --git a/internal/server/aioa_relay_precise_test.go b/internal/server/aioa_relay_precise_test.go
+new file mode 100644
+index 0000000..07b4f34
+--- /dev/null
++++ b/internal/server/aioa_relay_precise_test.go
+@@ -0,0 +1,106 @@
++package server
++
++import "testing"
++
++// HX-AIOA #1680: dirty 帧带 seq / topic 时只作废装着它的缓存; HXOAD_RELAY_PRECISE=0 回到按群整体作废。
++func TestRelayPreciseDirty(t *testing.T) {
++	for _, precise := range []bool{true, false} {
++		was := relayPrecise
++		relayPrecise = precise
++		t.Cleanup(func() { relayPrecise = was })
++
++		k := newRelayKit(t)
++		k.hub.topicRoom = "1001"
++		k.hub.searchScan = "end=limit; read=300; oldest=0; scoped=0; until=0"
++		k.hub.searchLanes = "2002:5:150:l"
++		ch := k.goGet("/v1/aioa/ctx/stream?cursor=5&wait=0")
++		ws := k.hub.nextConn(t)
++		recv(t, ch)
++		paths := []string{
++			"/v1/aioa/ctx/messages?room=1001",
++			"/v1/aioa/ctx/messages?room=2002",
++			"/v1/aioa/ctx/topics?room=1001",
++			"/v1/aioa/ctx/topics/12",
++			"/v1/aioa/ctx/topics/13",
++			"/v1/aioa/ctx/search?q=x",
++		}
++		fill := func() {
++			for _, p := range paths {
++				k.get(p)
++			}
++		}
++		state := func() map[string]string {
++			out := map[string]string{}
++			for _, p := range paths {
++				out[p] = k.get(p).Header().Get(relayHeader)
++			}
++			return out
++		}
++		send := func(f map[string]any) {
++			u := k.up()
++			u.mu.Lock()
++			gen := u.gen
++			u.mu.Unlock()
++			ws.send(t, f)
++			waitFor(t, "帧处理完", func() bool { u.mu.Lock(); defer u.mu.Unlock(); return u.gen > gen })
++		}
++		check := func(name string, got map[string]string, miss ...string) {
++			t.Helper()
++			want := map[string]string{}
++			for _, p := range paths {
++				want[p] = "hit"
++			}
++			for _, p := range miss {
++				want[p] = "miss"
++			}
++			for _, p := range paths {
++				if got[p] != want[p] {
++					t.Fatalf("precise=%v %s: %s 应 %s, 实际 %s", precise, name, p, want[p], got[p])
++				}
++			}
++		}
++
++		// 群 1001 群流里一条消息正文改了 (seq 7, 不在议题里)
++		fill()
++		send(map[string]any{"t": "ctx_relay_dirty", "what": "room", "room": "1001", "seq": 7, "ts": 1})
++		if precise {
++			check("群流改消息", state(), "/v1/aioa/ctx/messages?room=1001")
++		} else {
++			check("群流改消息", state(), "/v1/aioa/ctx/messages?room=1001", "/v1/aioa/ctx/topics/12", "/v1/aioa/ctx/topics/13", "/v1/aioa/ctx/search?q=x")
++		}
++
++		// 议题 12 里一条消息改了
++		fill()
++		send(map[string]any{"t": "ctx_relay_dirty", "what": "room", "room": "1001", "seq": 30, "topic": 12, "ts": 2})
++		if precise {
++			check("议题里改消息", state(), "/v1/aioa/ctx/topics/12")
++		} else {
++			check("议题里改消息", state(), "/v1/aioa/ctx/messages?room=1001", "/v1/aioa/ctx/topics/12", "/v1/aioa/ctx/topics/13", "/v1/aioa/ctx/search?q=x")
++		}
++
++		// 议题 13 的卡 (seq 13, 在群流) 改了, 搜索扫描里有群 2002 的改消息
++		fill()
++		send(map[string]any{"t": "ctx_relay_dirty", "what": "room", "room": "1001", "seq": 13, "ts": 3})
++		send(map[string]any{"t": "ctx_relay_dirty", "what": "room", "room": "2002", "seq": 40, "ts": 4})
++		if precise {
++			check("议题卡与扫描里的群", state(), "/v1/aioa/ctx/messages?room=1001", "/v1/aioa/ctx/topics/13", "/v1/aioa/ctx/messages?room=2002", "/v1/aioa/ctx/search?q=x")
++		}
++
++		// 只改了议题 12
++		fill()
++		send(map[string]any{"t": "ctx_relay_dirty", "what": "topics", "room": "1001", "topic": 12, "ts": 5})
++		if precise {
++			check("改议题 12", state(), "/v1/aioa/ctx/topics?room=1001", "/v1/aioa/ctx/topics/12")
++		} else {
++			check("改议题 12", state(), "/v1/aioa/ctx/topics?room=1001", "/v1/aioa/ctx/topics/12", "/v1/aioa/ctx/topics/13")
++		}
++
++		// 不带 seq / topic 的照旧整群
++		fill()
++		send(map[string]any{"t": "ctx_relay_dirty", "what": "room", "room": "1001", "ts": 6})
++		check("不带 seq", state(), "/v1/aioa/ctx/messages?room=1001", "/v1/aioa/ctx/topics/12", "/v1/aioa/ctx/topics/13", "/v1/aioa/ctx/search?q=x")
++		fill()
++		send(map[string]any{"t": "ctx_relay_dirty", "what": "topics", "room": "1001", "ts": 7})
++		check("开议题 (不带 topic)", state(), "/v1/aioa/ctx/topics?room=1001", "/v1/aioa/ctx/topics/12", "/v1/aioa/ctx/topics/13")
++	}
++}
