@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" font-family="sans-serif" font-size="12">
+  <rect width="600" height="420" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">主 Hub DO 夜间一小时 (15:00–22:00 UTC 均值, ctx cf)</text>
+
+  <text x="20" y="58" font-weight="bold" fill="#b42318">改前: 一直醒着</text>
+  <rect x="20" y="66" width="560" height="26" fill="#fde2e1" stroke="#b42318"/>
+  <rect x="20" y="66" width="490" height="26" fill="#f97066"/>
+  <text x="26" y="84" fill="#fff">醒着 3,150 s/h = 394 GB-s/h (红线 54)</text>
+  <text x="20" y="110" fill="#444">入口 2,112 次/h, 平均 1.7 s 一次; 进 Hub 的间隔几乎都 &lt;10 s, 实例回收不了</text>
+  <text x="20" y="126" fill="#444">"空转" 是两次入口之间的续命, 不是挂着的定时器: 挂起项只占约 3%</text>
+  <text x="20" y="142" fill="#444">行写 2,860 行/h (红线 417), 大头是消息写 (ctx/send, 回调 hook) 本身</text>
+
+  <text x="20" y="178" font-weight="bold" fill="#b54708">只砍读和心跳 (每条消息照常实时进 Hub)</text>
+  <rect x="20" y="186" width="560" height="26" fill="#fef0c7" stroke="#b54708"/>
+  <rect x="20" y="186" width="342" height="26" fill="#fdb022"/>
+  <text x="26" y="204" fill="#222">约 360 次写入口/h → 醒约 1,950–2,280 s/h ≈ 240–285 GB-s/h</text>
+  <text x="20" y="230" fill="#444">push 心跳, 人员池, ws ack, 读回落全搬出 Hub 也只到这; 写约 1,500 行/h</text>
+  <text x="20" y="246" fill="#444">结论: 按条实时写 Hub, 就到不了 54 GB-s/h 和 417 行/h</text>
+
+  <text x="20" y="282" font-weight="bold" fill="#027a48">改后 (要主人定): Hub 每 ≥90 s 才醒一次落盘</text>
+  <rect x="20" y="290" width="560" height="26" fill="#d1fadf" stroke="#027a48"/>
+  <rect x="20" y="290" width="62" height="26" fill="#32d583"/>
+  <text x="90" y="308" fill="#222">≤40 次醒/h × ~10 s ≈ 400 s/h ≈ 50 GB-s/h</text>
+  <text x="20" y="334" fill="#444">读, 心跳, 人员池, ack 全不进 Hub (VPS 读副本 / Worker 缓存)</text>
+  <text x="20" y="350" fill="#444">消息先实时推给在线端, 落 CF 合批; 合批落盘谁来攒 (Worker 还是 VPS 内存) 要主人定</text>
+  <text x="20" y="366" fill="#444">合批同时压写: 一批一次 INSERT 多行, 回合卡只落定版, 不逐条改</text>
+  <text x="20" y="398" fill="#888" font-size="11">口径: 账单时长按 0.125 GB; 链式模型 = 入口区间加 10 s 尾巴的并集, 与账单差 &lt;6%</text>
+</svg>
