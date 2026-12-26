@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" font-family="sans-serif" font-size="13">
+<rect width="880" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g stroke="#555" fill="none" marker-end="url(#a)"><path d="M170,70 H240"/><path d="M420,70 H490"/><path d="M670,70 H730"/><path d="M580,100 V170"/><path d="M330,100 V170"/></g>
+<rect x="20" y="40" width="150" height="60" rx="8" fill="#eef4ff" stroke="#4a7"/><text x="95" y="65" text-anchor="middle">消息正文</text><text x="95" y="85" text-anchor="middle">议题#25914</text>
+<rect x="240" y="40" width="180" height="60" rx="8" fill="#eef4ff" stroke="#47a"/><text x="330" y="65" text-anchor="middle">topic-refs 批量查</text><text x="330" y="85" text-anchor="middle">{id,room,title,status,tag}</text>
+<rect x="490" y="40" width="180" height="60" rx="8" fill="#fff6e6" stroke="#c80"/><text x="580" y="60" text-anchor="middle">切点 ui.chat.message.topicref</text><text x="580" y="80" text-anchor="middle">core: 分类块 + 短标题</text>
+<rect x="730" y="40" width="130" height="60" rx="8" fill="#eefaf0" stroke="#4a7"/><text x="795" y="65" text-anchor="middle">点击</text><text x="795" y="85" text-anchor="middle">进议题页</text>
+<rect x="470" y="170" width="220" height="80" rx="8" fill="#fff6e6" stroke="#c80"/><text x="580" y="192" text-anchor="middle">切点 ui.chat.message.topicref.card</text><text x="580" y="212" text-anchor="middle">悬停 (Web) / 长按 (安卓): 0 请求</text><text x="580" y="232" text-anchor="middle">内容段按设置 off / local, 点一下才取</text>
+<rect x="220" y="170" width="220" height="80" rx="8" fill="#f4f4f4" stroke="#888"/><text x="330" y="192" text-anchor="middle">切点 topic.tag.infer</text><text x="330" y="212" text-anchor="middle">议题卡 tag 优先 (可自定义)</text><text x="330" y="232" text-anchor="middle">否则按 feat/fix/perf 前缀推断</text>
+<text x="20" y="285" fill="#666">#1838 议题引用 v2: 设置 外观 → 议题引用 (版式 tag/dot/pill/compact/link + 悬浮卡内容 off/local), Web 与安卓同名同值</text>
+</svg>
