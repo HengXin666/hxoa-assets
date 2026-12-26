@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" font-family="sans-serif" font-size="13">
+<rect width="860" height="330" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#444"/></marker></defs>
+<text x="20" y="26" font-size="15" font-weight="bold">调度方转授: 归属按调度方清单的来源判, 不再当场重读颁发人机器</text>
+<rect x="20" y="50" width="190" height="56" rx="8" fill="#eef4ff" stroke="#5b8def"/><text x="34" y="74">调度方 (provision)</text><text x="34" y="94">POST /ctx/workspaces/grant</text>
+<rect x="250" y="50" width="250" height="56" rx="8" fill="#eef4ff" stroke="#5b8def"/><text x="264" y="74">调度方清单的来源 (sourcesOf)</text><text x="264" y="94">每项: 逻辑键, profile, 机器主人, 选中那台</text>
+<rect x="540" y="50" width="300" height="56" rx="8" fill="#eaf7ee" stroke="#3aa76d"/><text x="554" y="74">主人 == 颁发人 → 写直授 (u=颁发人)</text><text x="554" y="94">快照取清单选中那台, 不再重读</text>
+<line x1="210" y1="78" x2="250" y2="78" stroke="#444" marker-end="url(#a)"/><line x1="500" y1="78" x2="540" y2="78" stroke="#444" marker-end="url(#a)"/>
+<rect x="540" y="130" width="300" height="56" rx="8" fill="#fdecec" stroke="#d9534f"/><text x="554" y="154">主人是别人 → 403 (写明主人, 不放宽)</text><text x="554" y="174">清单里没有 → 400; 目标非同颁发人 → 404</text>
+<line x1="500" y1="90" x2="540" y2="150" stroke="#444" marker-end="url(#a)"/>
+<rect x="250" y="210" width="250" height="56" rx="8" fill="#fff6e5" stroke="#e0a030"/><text x="264" y="234">旧: logicalOf 当场重读颁发人机器</text><text x="264" y="254">读不到 /state 或键对不上 → 误报 403</text>
+<rect x="540" y="210" width="300" height="56" rx="8" fill="#eaf7ee" stroke="#3aa76d"/><text x="554" y="234">被授的令牌 hxaioa workspaces</text><text x="554" y="254">当场带 hxoa --login (directOf 照旧)</text>
+<line x1="690" y1="106" x2="690" y2="210" stroke="#444" marker-end="url(#a)"/>
+<text x="20" y="300">CLI: #1732 没升版本, cli-v0.9.56 (12:47) 不含 workspaces grant → 发 0.9.57</text>
+</svg>
