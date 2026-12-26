@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" font-family="sans-serif" font-size="13">
+<rect width="820" height="330" fill="#0d1117"/>
+<text x="20" y="28" fill="#c9d1d9" font-size="16" font-weight="bold">上传前在本地生成缩略图 / 预览图</text>
+<g fill="none" stroke-width="2">
+<rect x="20" y="50" width="240" height="250" rx="10" stroke="#58c4ff"/>
+<rect x="295" y="50" width="240" height="250" rx="10" stroke="#ff88ff"/>
+<rect x="570" y="50" width="230" height="250" rx="10" stroke="#bc8cff"/>
+</g>
+<g fill="#c9d1d9">
+<text x="35" y="76" font-weight="bold" fill="#58c4ff">客户端 (网页 / hxd.mjs)</text>
+<text x="35" y="104">视频: video 元素 seek 到 10%</text>
+<text x="35" y="126">  canvas 截帧 → WebP 320px</text>
+<text x="35" y="154">图片 &gt; 阈值 (设置, 默认 8 MB):</text>
+<text x="35" y="176">  createImageBitmap 缩放</text>
+<text x="35" y="198">  → 缩略图 320px + 预览图 2560px</text>
+<text x="35" y="230">hxd.mjs: ffmpeg / vips 可选</text>
+<text x="35" y="252">没有就跳过, 不挡上传</text>
+<text x="310" y="76" font-weight="bold" fill="#ff88ff">Worker</text>
+<text x="310" y="104">原文件照旧分片上传</text>
+<text x="310" y="126">commit 时带上派生件:</text>
+<text x="310" y="148">  thumb / preview 各一个小 blob</text>
+<text x="310" y="170">  (单片, &lt; 19 MiB, 走秒传)</text>
+<text x="310" y="198">node 加两列 thumb_blob,</text>
+<text x="310" y="220">  preview_blob (可空)</text>
+<text x="310" y="248">GET /f/:id?v=thumb|preview</text>
+<text x="585" y="76" font-weight="bold" fill="#bc8cff">查看</text>
+<text x="585" y="104">列表与网格只拉 thumb</text>
+<text x="585" y="126">打开图片先显示 preview,</text>
+<text x="585" y="148">  点「原图」才拉几十 MB</text>
+<text x="585" y="176">视频卡片显示截帧</text>
+<text x="585" y="210">D1: commit 多写约 2 行</text>
+<text x="585" y="232">TG: 多 1~2 条消息</text>
+<text x="585" y="254">读取: 热缓存同原文件</text>
+</g>
+<g stroke="#8b949e" stroke-width="2" marker-end="url(#a)">
+<line x1="262" y1="175" x2="291" y2="175"/><line x1="537" y1="175" x2="566" y2="175"/>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/></marker></defs>
+</svg>
