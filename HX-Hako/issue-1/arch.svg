@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" font-family="sans-serif" font-size="14">
+<rect width="860" height="420" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<g stroke="#444" fill="#f3f0ff">
+<rect x="20" y="40" width="190" height="150" rx="8"/>
+<rect x="290" y="40" width="200" height="70" rx="8"/>
+<rect x="290" y="140" width="200" height="70" rx="8"/>
+<rect x="580" y="40" width="250" height="170" rx="8" fill="#eef8ff"/>
+<rect x="20" y="270" width="250" height="120" rx="8" fill="#fff4e8"/>
+<rect x="320" y="270" width="230" height="120" rx="8" fill="#fff4e8"/>
+<rect x="600" y="270" width="230" height="120" rx="8" fill="#eefbea"/>
+</g>
+<g fill="#222">
+<text x="35" y="65" font-weight="bold">体验层 (备份)</text>
+<text x="35" y="90">VS Code 设置/片段/插件表</text>
+<text x="35" y="112">Agent 全局提示词</text>
+<text x="35" y="134">KDE 主题/字体/快捷键</text>
+<text x="35" y="156">fcitx5, zsh, konsole</text>
+<text x="35" y="178">wanted.txt, apps.txt</text>
+<text x="305" y="70" font-weight="bold">hako capture</text>
+<text x="305" y="93">清单 hako.toml + 拒收表 + 密钥扫描</text>
+<text x="305" y="170" font-weight="bold">hako health (定时器)</text>
+<text x="305" y="193">3 次健康启动 + 24h → good</text>
+<text x="595" y="65" font-weight="bold">私有数据仓库 (git)</text>
+<text x="595" y="90">每次 capture = 一个提交</text>
+<text x="595" y="114">标签 good/* 可恢复</text>
+<text x="595" y="138">标签 suspect/* 异常关机后</text>
+<text x="595" y="162">suspect 期间暂停抓取</text>
+<text x="595" y="186">恢复默认取最近 good</text>
+<text x="35" y="295" font-weight="bold">系统层 (不备份)</text>
+<text x="35" y="320">驱动, 内核, fstab, GRUB, /etc</text>
+<text x="35" y="344">每次按发行版默认值重建</text>
+<text x="35" y="368">→ 坏状态不会被带回来</text>
+<text x="335" y="295" font-weight="bold">bootstrap/install.sh (ISO)</text>
+<text x="335" y="320">格式化 / , 保留 /home</text>
+<text x="335" y="344">pacstrap + chroot + GRUB</text>
+<text x="335" y="368">装一次性首启单元</text>
+<text x="615" y="295" font-weight="bold">首次登录: hako restore</text>
+<text x="615" y="320">软件 → 体验层, 分段幂等</text>
+<text x="615" y="344">换下的文件进 ~/.hako-displaced</text>
+<text x="615" y="368">--only 模块 --at 提交 单独回退</text>
+</g>
+<g stroke="#444" stroke-width="1.6" marker-end="url(#a)" fill="none">
+<line x1="210" y1="80" x2="288" y2="78"/>
+<line x1="490" y1="78" x2="578" y2="90"/>
+<line x1="490" y1="175" x2="578" y2="150"/>
+<line x1="270" y1="330" x2="318" y2="330"/>
+<line x1="550" y1="330" x2="598" y2="330"/>
+<path d="M705,210 L705,268"/>
+</g>
+</svg>
