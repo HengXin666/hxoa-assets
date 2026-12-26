@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" font-family="sans-serif" font-size="14">
+<rect width="900" height="360" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">改前: 主 Hub 一小时怎么被计费 (14:00 UTC 已结算, 431.5 GB-s = 3452 s)</text>
+<rect x="20" y="60" width="98" height="40" fill="#4a90d9"/><text x="24" y="85" fill="#fff">入口干活 403 s</text>
+<rect x="118" y="60" width="712" height="40" fill="#e0533d"/><text x="300" y="85" fill="#fff">入口之间的空档 (续命) 2944 s = 85% ← 盲区</text>
+<rect x="830" y="60" width="25" height="40" fill="#999"/><text x="790" y="120" fill="#555">回收前尾巴 104 s</text>
+<text x="20" y="160" font-weight="bold">每次空档里, DO 为什么不能休眠 (CF: 空闲且可休眠的不计费)?</text>
+<rect x="20" y="180" width="200" height="60" rx="8" fill="#fde2dd" stroke="#e0533d"/><text x="30" y="205">入口回包后</text><text x="30" y="225">void 出站 fetch / RPC 没完</text>
+<rect x="240" y="180" width="200" height="60" rx="8" fill="#fde2dd" stroke="#e0533d"/><text x="250" y="205">内存 setTimeout</text><text x="250" y="225">(兜底推送 1.5s, 帧合并, 排队)</text>
+<rect x="460" y="180" width="200" height="60" rx="8" fill="#fde2dd" stroke="#e0533d"/><text x="470" y="205">入口里长等 (fill 19s,</text><text x="470" y="225">waitAsk 17s, 网关额度)</text>
+<rect x="680" y="180" width="200" height="60" rx="8" fill="#eee" stroke="#999"/><text x="690" y="205">真的空闲但仍被计费?</text><text x="690" y="225">(计量分不出, 待量)</text>
+<text x="20" y="290">现有计量只记入口自身耗时 + 把空档记给前一个入口 (启发式), 看不到空档里挂着的定时器和出站 I/O,</text>
+<text x="20" y="312">所以 18% 之外的八成没有主人; 按请求数砍入口 (#1722 #1728 #1759 #1772) 请求降了, 时长没降。</text>
+</svg>
