@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="834" height="218" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="18" font-weight="bold">改后: 先写字节, 一条 INSERT 建好传完的行 (实测 4~5 行)</text>
+<text x="20" y="78" font-weight="bold">邮件正文 / Agent 附件</text>
+<rect x="200" y="56" width="134" height="34" rx="6" fill="#eee" stroke="#555"/>
+<text x="210" y="78">写字节 R2/Drive</text>
+<text x="339" y="78">→</text>
+<rect x="358" y="56" width="250" height="34" rx="6" fill="#c9f0d0" stroke="#555"/>
+<text x="368" y="78">INSERT done=1 refs=1 (4~5 行)</text>
+<text x="613" y="78">→</text>
+<rect x="632" y="56" width="178" height="34" rx="6" fill="#eee" stroke="#555"/>
+<text x="642" y="78">消息入库: 认领, 不再写</text>
+<text x="20" y="124" font-weight="bold">网盘发到群</text>
+<rect x="200" y="102" width="76" height="34" rx="6" fill="#eee" stroke="#555"/>
+<text x="210" y="124">网盘复制</text>
+<text x="281" y="124">→</text>
+<rect x="300" y="102" width="178" height="34" rx="6" fill="#c9f0d0" stroke="#555"/>
+<text x="310" y="124">INSERT done=1 (4 行)</text>
+<text x="20" y="170" font-weight="bold">没入库 (失败/丢弃)</text>
+<rect x="200" y="148" width="182" height="34" rx="6" fill="#c9f0d0" stroke="#555"/>
+<text x="210" y="170">作用域结束 refs-1 退回</text>
+<text x="387" y="170">→</text>
+<rect x="406" y="148" width="146" height="34" rx="6" fill="#eee" stroke="#555"/>
+<text x="416" y="170">每天 sweep 照旧清</text>
+</svg>
