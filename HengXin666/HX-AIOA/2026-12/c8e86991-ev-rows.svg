@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">一条议题里的回合卡消息插进 ev 写几行 (CF 行写计费)</text>
+<text x="20" y="70">改前</text>
+<g transform="translate(70,52)">
+<rect x="0" width="100" height="28" fill="#4C78A8"/><text x="8" y="19" fill="#fff">表行</text>
+<rect x="102" width="100" height="28" fill="#72B7B2"/><text x="110" y="19" fill="#fff">id 唯一索引</text>
+<rect x="204" width="100" height="28" fill="#E45756"/><text x="212" y="19" fill="#fff">sqlite_sequence</text>
+<rect x="306" width="100" height="28" fill="#72B7B2"/><text x="314" y="19" fill="#fff">ev_grp_topic</text>
+<rect x="408" width="100" height="28" fill="#72B7B2"/><text x="416" y="19" fill="#fff">ev_topic</text>
+<rect x="510" width="100" height="28" fill="#72B7B2"/><text x="518" y="19" fill="#fff">ev_dedupe</text>
+<text x="620" y="19">= 6 行</text>
+</g>
+<text x="20" y="130">改后</text>
+<g transform="translate(70,112)">
+<rect x="0" width="100" height="28" fill="#4C78A8"/><text x="8" y="19" fill="#fff">表行</text>
+<rect x="102" width="100" height="28" fill="#72B7B2"/><text x="110" y="19" fill="#fff">id 唯一索引</text>
+<rect x="204" width="100" height="28" fill="#eee" stroke="#E45756" stroke-dasharray="4"/><text x="212" y="19" fill="#E45756">不再写</text>
+<rect x="306" width="100" height="28" fill="#72B7B2"/><text x="314" y="19" fill="#fff">ev_grp_topic</text>
+<rect x="408" width="100" height="28" fill="#72B7B2"/><text x="416" y="19" fill="#fff">ev_topic</text>
+<rect x="510" width="100" height="28" fill="#72B7B2"/><text x="518" y="19" fill="#fff">ev_dedupe</text>
+<text x="620" y="19">= 5 行</text>
+</g>
+<text x="20" y="185">号怎么给: seq = MAX(内存高水位, MAX(seq)) + 1; 删掉当前最大号那行时把高水位记进 ev_meta (少见), 号永不复用, 游标不回退</text>
+<text x="20" y="210">12-26 全天: ev 插入 3,089 次写 17,174 行 (全部行写的 37%); 去掉序列行约 -3,089 行/天</text>
+<text x="20" y="235">夜间 15–22 UTC: ev 插入约 140–300 次/h, 约 -140~-300 行/h (夜间总写的约 6%)</text>
+<text x="20" y="260">代价: 去 AUTOINCREMENT 要重建 ev 一次 (行数 × 约 5 行写, 一次性), 需主人点头</text>
+</svg>
