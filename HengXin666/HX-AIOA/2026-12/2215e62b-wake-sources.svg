@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="546" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">主 Hub 每小时被叫醒的入口 (2026-12-26 00:00-12:10 UTC, 计量)</text>
+<text x="20" y="55">合计约 1,564 次/小时 = 平均每 2.3 秒一次; CF 空闲约 10 秒才回收, 所以 DO 整小时常驻 ≈ 3600 s × 0.125 GB ≈ 450 GB-s/h</text>
+<text x="20" y="78">红线 54 GB-s/h ≈ 每小时只能醒 432 秒: 要压到红线, 必须让进 DO 的调用稀到大段空隙 (约每小时 30 次以内的醒来), 单刀省一类入口看不出时长变化</text>
+<text x="20" y="127">其余接口</text>
+<rect x="360" y="114" width="369" height="18" fill="#4f7cff"/>
+<text x="734" y="127">388/h</text>
+<text x="20" y="153">WS 帧与断开 (安卓/Web 长连, ack 等)</text>
+<rect x="360" y="140" width="212" height="18" fill="#4f7cff"/>
+<text x="577" y="153">223/h</text>
+<text x="20" y="179">人员池 ctx/agents (GET + Worker 交回)</text>
+<rect x="360" y="166" width="159" height="18" fill="#4f7cff"/>
+<text x="524" y="179">167/h</text>
+<text x="20" y="205">网关回调 cloud-agent/hook</text>
+<rect x="360" y="192" width="143" height="18" fill="#4f7cff"/>
+<text x="508" y="205">151/h</text>
+<text x="20" y="231">hxoad 推送 hxoa/:id/push</text>
+<rect x="360" y="218" width="122" height="18" fill="#4f7cff"/>
+<text x="487" y="231">128/h</text>
+<text x="20" y="257">ctx/me (1147 次无 UA)</text>
+<rect x="360" y="244" width="115" height="18" fill="#4f7cff"/>
+<text x="480" y="257">121/h</text>
+<text x="20" y="283">读副本回落 (miss / relay_down)</text>
+<rect x="360" y="270" width="112" height="18" fill="#4f7cff"/>
+<text x="477" y="283">118/h</text>
+<text x="20" y="309">监听 ctx/stream</text>
+<rect x="360" y="296" width="91" height="18" fill="#4f7cff"/>
+<text x="456" y="309">96/h</text>
+<text x="20" y="335">列工作区 ctx/workspaces + fill</text>
+<rect x="360" y="322" width="89" height="18" fill="#4f7cff"/>
+<text x="454" y="335">94/h</text>
+<text x="20" y="361">定频轮询 chats/*/messages</text>
+<rect x="360" y="348" width="45" height="18" fill="#4f7cff"/>
+<text x="410" y="361">47/h</text>
+<text x="20" y="387">闹钟 / cron</text>
+<rect x="360" y="374" width="31" height="18" fill="#4f7cff"/>
+<text x="396" y="387">33/h</text>
+<line x1="20" y1="426" x2="1260" y2="426" stroke="#ccc"/>
+<text x="20" y="451">账单: 00:00-11:00 每小时 331-452 GB-s, 计量活跃只占 18.5%, 其余是两次调用之间没被回收的空转。</text>
+<text x="20" y="474">方向: 读接口 (ctx/me, 人员池, 工作区, 副本回落) 不进 DO; 回调与推送在 Worker 攒批; 长连帧只在有事时上行; 定频轮询在源头停。</text>
+<text x="20" y="497">验收口径: hxaioa ctx cf 的 DO 时长对账, 满载小时账单 GB-s 与冷唤醒次数, 每刀前后对比。</text>
+</svg>
