@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#566573"/></marker></defs>
+<rect width="1180" height="700" fill="#ffffff"/>
+<text x="30" y="44" font-size="24" font-weight="700" fill="#1b2631">改前: cloud-agent hook 一回合的写路径</text>
+<text x="30" y="74" font-size="15" fill="#566573">每个桥接回合: run.started 动态开张一次 INSERT, 首段正文再 DELETE + INSERT 换新 seq; 再加回合状态与落定</text>
+<text x="30" y="112" font-size="14" font-weight="700" fill="#566573">网关 / hxoad 回调</text>
+<text x="330" y="112" font-size="14" font-weight="700" fill="#566573">Hub 处理 (POST /cloud-agent/hook)</text>
+<text x="860" y="112" font-size="14" font-weight="700" fill="#566573">落 CF 的行 (含索引, 线上单价)</text>
+<rect x="30" y="130" width="250" height="80" rx="10" fill="#eaf2f8" stroke="#2e86c1" stroke-width="1.6"/><text x="155.0" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2631">run.started</text>
+<path d="M280,170 L325,170" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="330" y="130" width="480" height="80" rx="10" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.6"/><text x="570.0" y="165" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">opStarted → bridgeDoing → 回合卡 live 一步</text><text x="570.0" y="184" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">没有卡: 动态开张, pipeline.commit → put</text>
+<path d="M810,170 L855,170" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="860" y="130" width="290" height="80" rx="10" fill="#fdedec" stroke="#c0392b" stroke-width="1.6"/><text x="1005.0" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2631">INSERT ev 开张卡</text><text x="1005.0" y="184" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">≈5.9 行 (行+4 个索引+序列)</text>
+<rect x="30" y="240" width="250" height="80" rx="10" fill="#eaf2f8" stroke="#2e86c1" stroke-width="1.6"/><text x="155.0" y="285" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2631">message.completed (首条)</text>
+<path d="M280,280 L325,280" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="330" y="240" width="480" height="80" rx="10" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.6"/><text x="570.0" y="275" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">bridged: ctx_bridge forwarded→watching</text><text x="570.0" y="294" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">首段正文: hold 不接, put 删开张卡重插 (换新 seq)</text>
+<path d="M810,280 L855,280" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="860" y="240" width="290" height="80" rx="10" fill="#fdedec" stroke="#c0392b" stroke-width="1.6"/><text x="1005.0" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2631">DELETE ev + INSERT ev ≈ 6.5 行</text><text x="1005.0" y="294" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">+ ctx_bridge ≈ 2.2 行</text>
+<rect x="30" y="350" width="250" height="80" rx="10" fill="#eaf2f8" stroke="#2e86c1" stroke-width="1.6"/><text x="155.0" y="395" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2631">后续回复 (hxoad / 逐条)</text>
+<path d="M280,390 L325,390" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="330" y="350" width="480" height="80" rx="10" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.6"/><text x="570.0" y="385" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">nudgeBridge / stepBridge: 中间版只发实时帧 (#1350)</text><text x="570.0" y="404" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">rearm 盯梢闹钟</text>
+<path d="M810,390 L855,390" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="860" y="350" width="290" height="80" rx="10" fill="#f4f6f6" stroke="#7f8c8d" stroke-width="1.6"/><text x="1005.0" y="385" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2631">ev 0 行</text><text x="1005.0" y="404" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">alarm.set ≈ 0.8 行/回合</text>
+<rect x="30" y="460" width="250" height="80" rx="10" fill="#eaf2f8" stroke="#2e86c1" stroke-width="1.6"/><text x="155.0" y="505" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2631">final / 盯梢停</text>
+<path d="M280,500 L325,500" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="330" y="460" width="480" height="80" rx="10" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.6"/><text x="570.0" y="495" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">bridgeEnd: 回合卡 settle 原地写 + rev (#1463)</text><text x="570.0" y="514" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">ctx_bridge watching→replied</text>
+<path d="M810,500 L855,500" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="860" y="460" width="290" height="80" rx="10" fill="#f4f6f6" stroke="#7f8c8d" stroke-width="1.6"/><text x="1005.0" y="495" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2631">UPDATE ev+rev ≈ 2 + 序列 1</text><text x="1005.0" y="514" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">+ ctx_bridge ≈ 2 行</text>
+<rect x="30" y="570" width="1120" height="70" rx="10" fill="#fef9e7" stroke="#b7950b" stroke-width="1.6"/>
+<text x="50" y="600" font-size="15" font-weight="700" fill="#1b2631">一回合 (开张卡回合) hook 写 ≈ 22 行; 线上 2026-12-25 全天 hook 写 5,713 行, 峰值小时 875 行 (×24 = 21,000/天)</text>
+<text x="50" y="624" font-size="15" font-weight="400" fill="#1b2631">开张卡插一次 + 首段删旧插新 = 每回合两次 ev 插入 (开张卡只活几秒到几分钟)</text>
+</svg>

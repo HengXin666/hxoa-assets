@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#566573"/></marker></defs>
+<rect width="1180" height="700" fill="#ffffff"/>
+<text x="30" y="44" font-size="24" font-weight="700" fill="#1b2631">改后: 开张卡只在内存, 首段一次落库</text>
+<text x="30" y="74" font-size="15" fill="#566573">开张卡 = 派生的进行中状态, 首段正文前只留 DO 内存 (同 #1350 中间版), 不加轮询, 不动回合状态</text>
+<text x="30" y="112" font-size="14" font-weight="700" fill="#566573">网关 / hxoad 回调</text>
+<text x="330" y="112" font-size="14" font-weight="700" fill="#566573">Hub 处理 (POST /cloud-agent/hook)</text>
+<text x="860" y="112" font-size="14" font-weight="700" fill="#566573">落 CF 的行 (含索引, 线上单价)</text>
+<rect x="30" y="130" width="250" height="80" rx="10" fill="#eaf2f8" stroke="#2e86c1" stroke-width="1.6"/><text x="155.0" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2631">run.started</text>
+<path d="M280,170 L325,170" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="330" y="130" width="480" height="80" rx="10" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.6"/><text x="570.0" y="165" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">opStarted → bridgeDoing → 回合卡 live 一步</text><text x="570.0" y="184" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">没有卡: pendOpen 预留 seq, 卡只在内存, 照常推帧/钩子</text>
+<path d="M810,170 L855,170" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="860" y="130" width="290" height="80" rx="10" fill="#e9f7ef" stroke="#1e8449" stroke-width="1.6"/><text x="1005.0" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2631">UPDATE sqlite_sequence 1 行</text><text x="1005.0" y="184" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">ev 0 行 (读路径按 seq 并进内存卡)</text>
+<rect x="30" y="240" width="250" height="80" rx="10" fill="#eaf2f8" stroke="#2e86c1" stroke-width="1.6"/><text x="155.0" y="285" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2631">message.completed (首条)</text>
+<path d="M280,280 L325,280" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="330" y="240" width="480" height="80" rx="10" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.6"/><text x="570.0" y="275" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">bridged: ctx_bridge forwarded→watching (不变)</text><text x="570.0" y="294" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">首段正文: put 换新 seq 落库 (#1350 主人定, 不变)</text>
+<path d="M810,280 L855,280" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="860" y="240" width="290" height="80" rx="10" fill="#e9f7ef" stroke="#1e8449" stroke-width="1.6"/><text x="1005.0" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2631">INSERT ev ≈ 5.9 行 (不再 DELETE)</text><text x="1005.0" y="294" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">+ ctx_bridge ≈ 2.2 行</text>
+<rect x="30" y="350" width="250" height="80" rx="10" fill="#eaf2f8" stroke="#2e86c1" stroke-width="1.6"/><text x="155.0" y="395" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2631">后续回复 (hxoad / 逐条)</text>
+<path d="M280,390 L325,390" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="330" y="350" width="480" height="80" rx="10" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.6"/><text x="570.0" y="385" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">不变: 中间版只发实时帧</text><text x="570.0" y="404" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">rearm 盯梢闹钟</text>
+<path d="M810,390 L855,390" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="860" y="350" width="290" height="80" rx="10" fill="#f4f6f6" stroke="#7f8c8d" stroke-width="1.6"/><text x="1005.0" y="385" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2631">ev 0 行</text><text x="1005.0" y="404" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">alarm.set ≈ 0.8 行/回合</text>
+<rect x="30" y="460" width="250" height="80" rx="10" fill="#eaf2f8" stroke="#2e86c1" stroke-width="1.6"/><text x="155.0" y="505" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2631">final / 盯梢停</text>
+<path d="M280,500 L325,500" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="330" y="460" width="480" height="80" rx="10" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.6"/><text x="570.0" y="495" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">不变: settle 原地写 + rev</text><text x="570.0" y="514" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">没正文就落定的 (超时): 按预留 seq 插一行 + rev</text>
+<path d="M810,500 L855,500" stroke="#566573" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<rect x="860" y="460" width="290" height="80" rx="10" fill="#f4f6f6" stroke="#7f8c8d" stroke-width="1.6"/><text x="1005.0" y="495" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2631">UPDATE ev+rev ≈ 2 + 序列 1</text><text x="1005.0" y="514" text-anchor="middle" font-size="14" font-weight="400" fill="#1b2631">+ ctx_bridge ≈ 2 行</text>
+<rect x="30" y="570" width="1120" height="70" rx="10" fill="#fef9e7" stroke="#b7950b" stroke-width="1.6"/>
+<text x="50" y="600" font-size="15" font-weight="700" fill="#1b2631">一回合 hook 写 ≈ 16 行 (省开张 INSERT 与首段 DELETE, 多 1 行预留序号)</text>
+<text x="50" y="624" font-size="15" font-weight="400" fill="#1b2631">回合状态 (ctx_bridge), 首段换新 seq 并推送, 落定原地写, 实时帧与读路径看到的卡都不变</text>
+</svg>
