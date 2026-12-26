@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<rect x="20" y="30" width="150" height="50" rx="8" fill="#e8f0fe" stroke="#4a76c9"/><text x="95" y="52" text-anchor="middle">CLI 读 群尾巴</text><text x="95" y="70" text-anchor="middle" font-size="11">/v1/aioa/ctx/messages</text>
+<rect x="230" y="30" width="200" height="50" rx="8" fill="#fef7e0" stroke="#c99a2e"/><text x="330" y="52" text-anchor="middle">hxoad 读副本 (按令牌)</text><text x="330" y="70" text-anchor="middle" font-size="11">cache[键] 命中就答</text>
+<rect x="500" y="30" width="230" height="50" rx="8" fill="#fde8e8" stroke="#c94a4a"/><text x="615" y="52" text-anchor="middle">回落 Hub (主 DO)</text><text x="615" y="70" text-anchor="middle" font-size="11">X-Aioa-Relay-Fallback: miss_原因</text>
+<line x1="170" y1="55" x2="228" y2="55" stroke="#444" marker-end="url(#a)"/>
+<line x1="430" y1="55" x2="498" y2="55" stroke="#444" marker-end="url(#a)"/><text x="464" y="47" text-anchor="middle" font-size="11">miss</text>
+<rect x="230" y="130" width="200" height="120" rx="8" fill="#eef7ee" stroke="#4a9a4a"/>
+<text x="330" y="150" text-anchor="middle" font-weight="bold">本 PR</text>
+<text x="240" y="172" font-size="12">1 原因表满了只挤一条 (不整表清)</text>
+<text x="240" y="192" font-size="12">2 capLocked 清过期也记 expired</text>
+<text x="240" y="212" font-size="12">3 每次回落记一行日志: 键形,</text>
+<text x="252" y="230" font-size="12">副本年龄, 别的令牌有没有同键</text>
+<line x1="330" y1="80" x2="330" y2="128" stroke="#444" stroke-dasharray="4" marker-end="url(#a)"/>
+<rect x="500" y="130" width="230" height="120" rx="8" fill="#f3f3f3" stroke="#888"/>
+<text x="615" y="150" text-anchor="middle" font-weight="bold">hxoad 日志 (journald)</text>
+<text x="510" y="174" font-size="11">aioa relay up tok=.. prev=auth|idle|none</text>
+<text x="510" y="194" font-size="11">aioa relay miss tok=.. sub=.. q=..</text>
+<text x="522" y="212" font-size="11">why=new up=34m same_key_other_ups=3</text>
+<text x="510" y="232" font-size="11">aioa relay drop tok=.. why=auth|idle</text>
+<line x1="430" y1="190" x2="498" y2="190" stroke="#444" marker-end="url(#a)"/>
+<text x="20" y="285" font-size="11" fill="#666">只记令牌哈希前 8 位与参数形状 (搜索词只记长度), 不记令牌与正文</text>
+</svg>
