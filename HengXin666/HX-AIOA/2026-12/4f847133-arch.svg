@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="960" viewBox="0 0 1240 960" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<text x="30" y="40" font-size="22" font-weight="bold" fill="#111" text-anchor="start">云 Agent 网关共享给室友: 归属, 链路, 收回 (#1737)</text>
+<text x="30" y="64" font-size="13" font-weight="normal" fill="#555" text-anchor="start">共享单位是 "网关里的一个云账号"; 令牌永远只在服务端; 室友的实时全靠网关回调 + 已有长连推送, 不新增任何轮询。</text>
+<rect x="20" y="84" width="280" height="520" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="36" y="110" font-size="15" font-weight="bold" fill="#111" text-anchor="start">所有者 (主人 Heng_Xin)</text>
+<rect x="320" y="84" width="600" height="520" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+<text x="336" y="110" font-size="15" font-weight="bold" fill="#15803d" text-anchor="start">AIOA Hub (Cloudflare Worker + DO)</text>
+<rect x="940" y="84" width="280" height="520" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="956" y="110" font-size="15" font-weight="bold" fill="#1d4ed8" text-anchor="start">云 Agent 网关 (BotArk, VPS)</text>
+<rect x="20" y="620" width="1200" height="140" rx="10" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/>
+<text x="36" y="646" font-size="15" font-weight="bold" fill="#c2410c" text-anchor="start">室友 (子号 member)</text>
+<rect x="40" y="130" width="240" height="70" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="160" y="158" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">云 Agent → 账号 "Hark-2"</text>
+<text x="160" y="180" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">⋯ → 共享给…</text>
+<rect x="40" y="230" width="240" height="90" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="160" y="256" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">内核共享面板</text>
+<text x="160" y="278" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">资源类型: 云账号</text>
+<text x="160" y="298" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">选人 · 角色 "可用" · 每日上限</text>
+<rect x="40" y="350" width="240" height="70" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="160" y="378" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">我的 → 共享 → 我共享出去的</text>
+<text x="160" y="400" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">改上限 / 撤销 (立即生效)</text>
+<rect x="40" y="450" width="240" height="120" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="56" y="474" font-size="13" font-weight="bold" fill="#111" text-anchor="start">所有者看到的室友痕迹</text>
+<text x="56" y="498" font-size="12" font-weight="normal" fill="#444" text-anchor="start">室友的会话带 "室友 A" 标</text>
+<text x="56" y="518" font-size="12" font-weight="normal" fill="#444" text-anchor="start">今日已用 12/50 条</text>
+<text x="56" y="538" font-size="12" font-weight="normal" fill="#444" text-anchor="start">网关令牌, 改分组, 删接入,</text>
+<text x="56" y="558" font-size="12" font-weight="normal" fill="#444" text-anchor="start">后台提醒开关: 只有自己</text>
+<rect x="340" y="130" width="270" height="90" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="475" y="156" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">shares 表 (内核, 已有 #204)</text>
+<text x="475" y="178" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">plugin=cloud-agent type=account</text>
+<text x="475" y="198" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">rid=&lt;接入id&gt;:&lt;云账号id&gt; role=write</text>
+<rect x="630" y="130" width="270" height="90" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="765" y="156" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">access(uid, account, rid, owner)</text>
+<text x="765" y="178" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">只查内存, 0 行读</text>
+<text x="765" y="198" font-size="12" font-weight="normal" fill="#15803d" text-anchor="middle">切点 cloud-agent.share.access</text>
+<rect x="340" y="250" width="560" height="110" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="356" y="274" font-size="13" font-weight="bold" fill="#111" text-anchor="start">cloud-agent 插件 (按所有者的接入行代办, 令牌不出服务端)</text>
+<text x="356" y="298" font-size="12" font-weight="normal" fill="#333" text-anchor="start">· 室友请求 ?owner=&lt;所有者&gt;: 先过 access, 再用所有者那行的令牌转发</text>
+<text x="356" y="318" font-size="12" font-weight="normal" fill="#333" text-anchor="start">· 只放行: 列账号会话 (只列他建的), 新建会话, 发消息, 停止, 读回复, 看额度</text>
+<text x="356" y="338" font-size="12" font-weight="normal" fill="#333" text-anchor="start">· 每条发送记 sent.u = 室友 + 用量计数 1 行写; 超上限 429 (切点 cloud-agent.share.quota)</text>
+<rect x="630" y="380" width="270" height="100" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="765" y="404" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">网关回调 /hook/{接入id}</text>
+<text x="765" y="426" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">已有: 每条回复落定 + final 各一次</text>
+<text x="765" y="446" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">按 sent.u 路由给发起人</text>
+<text x="765" y="466" font-size="12" font-weight="normal" fill="#15803d" text-anchor="middle">切点 cloud-agent.reply.route</text>
+<rect x="340" y="380" width="270" height="100" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="475" y="404" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">室友自己的通知群</text>
+<text x="475" y="426" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">self:&lt;室友&gt;:plugin-…cloud-agent</text>
+<text x="475" y="446" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">+ 已有长连帧推到他的页面</text>
+<text x="475" y="466" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">(休眠 WebSocket, 无定时器)</text>
+<rect x="340" y="500" width="560" height="84" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+<text x="356" y="524" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="start">收回: DELETE /api/v1/shares/item/... (所有者撤销 / 室友退出 / 删号 / 停用清除)</text>
+<text x="356" y="546" font-size="12" font-weight="normal" fill="#7f1d1d" text-anchor="start">→ 内存授权即删, 下一次请求就 404; 他未落定的发送标 "已收回"</text>
+<text x="356" y="566" font-size="12" font-weight="normal" fill="#7f1d1d" text-anchor="start">→ 会话留在云账号归所有者 (标 "原室友 A"), 可一键删; 室友收到一条通知</text>
+<rect x="960" y="130" width="240" height="90" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="1080" y="156" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">云账号 Hark-1 (主人自用)</text>
+<text x="1080" y="180" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">不共享, 室友看不到</text>
+<rect x="960" y="240" width="240" height="120" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+<text x="1080" y="266" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle">云账号 Hark-2 (共享)</text>
+<text x="1080" y="290" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">主人的会话 · 室友 A 的会话</text>
+<text x="1080" y="310" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">额度池两人共用</text>
+<text x="1080" y="334" font-size="12" font-weight="normal" fill="#b91c1c" text-anchor="middle">云端记忆同账号共用 (要告知)</text>
+<rect x="960" y="380" width="240" height="100" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="1080" y="406" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">webhook message.completed</text>
+<text x="1080" y="428" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">已注册 (主人开后台提醒)</text>
+<text x="1080" y="448" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">共享时自动打开</text>
+<rect x="960" y="500" width="240" height="84" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1080" y="526" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">直连 SSE 只给主人</text>
+<text x="1080" y="548" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">室友不拿令牌, 所以没有逐字;</text>
+<text x="1080" y="566" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">按条落定推送 (BotArk ≥1.8.6)</text>
+<rect x="40" y="670" width="260" height="70" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="170" y="696" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">我的 → 共享 → 收到的邀请</text>
+<text x="170" y="718" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">接受 (没启用云 Agent 先提示启用)</text>
+<rect x="330" y="670" width="280" height="70" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="470" y="696" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">云 Agent 页: "共享给我的" 分组</text>
+<text x="470" y="718" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">Hark-2 · 来自 Heng_Xin</text>
+<rect x="640" y="670" width="280" height="70" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="780" y="696" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">会话页: 只见自己的会话</text>
+<text x="780" y="718" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">额度行: 账号剩 72% · 我今天 3/50</text>
+<rect x="950" y="670" width="250" height="70" rx="8" fill="#fff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="1075" y="696" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">收到回复 = 通知群一条 + 页面刷新</text>
+<text x="1075" y="718" font-size="12" font-weight="normal" fill="#555" text-anchor="middle">不开页面也在手机上响 (长连)</text>
+<line x1="160" y1="200" x2="160" y2="228" stroke="#555" stroke-width="1.6" marker-end="url(#ak)"/>
+<line x1="280" y1="275" x2="338" y2="175" stroke="#15803d" stroke-width="1.6" marker-end="url(#ag)"/>
+<line x1="610" y1="175" x2="628" y2="175" stroke="#555" stroke-width="1.6" marker-end="url(#ak)"/>
+<line x1="765" y1="220" x2="700" y2="248" stroke="#555" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ak)"/>
+<line x1="900" y1="300" x2="958" y2="300" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ab)"/>
+<text x="906" y="278" font-size="11" font-weight="normal" fill="#2563eb" text-anchor="start">②</text>
+<line x1="960" y1="430" x2="902" y2="430" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ab)"/>
+<text x="906" y="422" font-size="11" font-weight="normal" fill="#2563eb" text-anchor="start">③</text>
+<line x1="630" y1="430" x2="612" y2="430" stroke="#15803d" stroke-width="1.6" marker-end="url(#ag)"/>
+<line x1="280" y1="385" x2="338" y2="540" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="475" y1="664" x2="475" y2="586" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ak)"/>
+<text x="484" y="612" font-size="11" font-weight="normal" fill="#c2410c" text-anchor="start">① 室友发消息 (带 ?owner=)</text>
+<line x1="860" y1="606" x2="860" y2="666" stroke="#15803d" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="700" y="640" font-size="11" font-weight="normal" fill="#15803d" text-anchor="start">④ 推给室友 (长连, 已有)</text>
+<rect x="20" y="780" width="1200" height="160" rx="10" fill="#fafafa" stroke="#e5e5e5" stroke-width="1"/>
+<text x="36" y="806" font-size="14" font-weight="bold" fill="#111" text-anchor="start">CF 满载口径 (每单位乘数; 满载 = 内核上限 每资源 20 人 × 默认每人每日 50 条 = 1000 条/天)</text>
+<text x="36" y="832" font-size="12" font-weight="bold" fill="#111" text-anchor="start">路径</text>
+<text x="300" y="832" font-size="12" font-weight="bold" fill="#111" text-anchor="start">Worker 请求</text>
+<text x="440" y="832" font-size="12" font-weight="bold" fill="#111" text-anchor="start">DO 请求</text>
+<text x="560" y="832" font-size="12" font-weight="bold" fill="#111" text-anchor="start">行写</text>
+<text x="780" y="832" font-size="12" font-weight="bold" fill="#111" text-anchor="start">行读</text>
+<text x="880" y="832" font-size="12" font-weight="bold" fill="#111" text-anchor="start">新增定时 / 轮询</text>
+<text x="36" y="854" font-size="12" font-weight="normal" fill="#333" text-anchor="start">室友发 1 条</text>
+<text x="300" y="854" font-size="12" font-weight="normal" fill="#333" text-anchor="start">+1</text>
+<text x="440" y="854" font-size="12" font-weight="normal" fill="#333" text-anchor="start">+1</text>
+<text x="560" y="854" font-size="12" font-weight="normal" fill="#333" text-anchor="start">+2 (sent, 用量计数)</text>
+<text x="780" y="854" font-size="12" font-weight="normal" fill="#333" text-anchor="start">~3</text>
+<text x="880" y="854" font-size="12" font-weight="normal" fill="#333" text-anchor="start">无</text>
+<text x="36" y="876" font-size="12" font-weight="normal" fill="#333" text-anchor="start">网关回调 1 次 (平均每条 3 次)</text>
+<text x="300" y="876" font-size="12" font-weight="normal" fill="#333" text-anchor="start">已有, 不增</text>
+<text x="440" y="876" font-size="12" font-weight="normal" fill="#333" text-anchor="start">已有</text>
+<text x="560" y="876" font-size="12" font-weight="normal" fill="#333" text-anchor="start">已有 (改发给室友, 不加倍)</text>
+<text x="780" y="876" font-size="12" font-weight="normal" fill="#333" text-anchor="start">已有</text>
+<text x="880" y="876" font-size="12" font-weight="normal" fill="#333" text-anchor="start">无</text>
+<text x="36" y="898" font-size="12" font-weight="normal" fill="#333" text-anchor="start">室友开会话页</text>
+<text x="300" y="898" font-size="12" font-weight="normal" fill="#333" text-anchor="start">+2 (列会话, 额度)</text>
+<text x="440" y="898" font-size="12" font-weight="normal" fill="#333" text-anchor="start">+2</text>
+<text x="560" y="898" font-size="12" font-weight="normal" fill="#333" text-anchor="start">0</text>
+<text x="780" y="898" font-size="12" font-weight="normal" fill="#333" text-anchor="start">~5</text>
+<text x="880" y="898" font-size="12" font-weight="normal" fill="#333" text-anchor="start">无 (额度只在打开和回合落定后取)</text>
+<text x="36" y="920" font-size="12" font-weight="bold" fill="#333" text-anchor="start">满载 1000 条/天合计</text>
+<text x="300" y="920" font-size="12" font-weight="bold" fill="#333" text-anchor="start">≈ +5k</text>
+<text x="440" y="920" font-size="12" font-weight="bold" fill="#333" text-anchor="start">≈ +5k</text>
+<text x="560" y="920" font-size="12" font-weight="bold" fill="#333" text-anchor="start">≈ +2k</text>
+<text x="780" y="920" font-size="12" font-weight="bold" fill="#333" text-anchor="start">≈ +8k</text>
+<text x="880" y="920" font-size="12" font-weight="bold" fill="#333" text-anchor="start">0; 约占免费额度 5% / 5% / 2% / &lt;1%</text>
+</svg>
