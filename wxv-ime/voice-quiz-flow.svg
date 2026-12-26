@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="860" height="250" fill="#fff"/>
+<g fill="#eef4ff" stroke="#4a6fb5" stroke-width="1.5">
+<rect x="20" y="40" width="150" height="60" rx="8"/><rect x="230" y="40" width="170" height="60" rx="8"/><rect x="460" y="40" width="170" height="60" rx="8"/><rect x="680" y="40" width="160" height="60" rx="8"/>
+<rect x="230" y="160" width="170" height="60" rx="8"/><rect x="460" y="160" width="170" height="60" rx="8"/></g>
+<g text-anchor="middle" fill="#222">
+<text x="95" y="66">浏览器麦克风</text><text x="95" y="86" font-size="12">16k PCM / 250ms</text>
+<text x="315" y="66">server.py</text><text x="315" y="86" font-size="12">POST /api/audio</text>
+<text x="545" y="66">voice4547 会话</text><text x="545" y="86" font-size="12">云端流式识别</text>
+<text x="760" y="66">识别全文</text><text x="760" y="86" font-size="12">回给页面</text>
+<text x="315" y="186">口令 下一题 / 清空</text><text x="315" y="206" font-size="12">/api/reset 重开一轮</text>
+<text x="545" y="186">二元组模糊匹配</text><text x="545" y="206" font-size="12">题库(localStorage) → 答案字母</text></g>
+<g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M170,70 H228"/><path d="M400,70 H458"/><path d="M630,70 H678"/><path d="M760,100 V190 H632"/><path d="M460,200 H402"/><path d="M315,160 V102"/></g>
+</svg>
