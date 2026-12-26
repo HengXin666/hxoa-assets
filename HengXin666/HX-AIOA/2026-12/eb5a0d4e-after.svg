@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改后: 冷唤醒只读 1 行 / 增量</text>
+<text x="20" y="60" font-size="14" font-weight="bold">A 人员池: 每人一行汇总 ctx_fail_sum</text>
+<rect x="20" y="75" width="200" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="120.0" y="105.0" text-anchor="middle" font-size="13">Hub 冷唤醒</text>
+<rect x="270" y="75" width="220" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="380.0" y="96.0" text-anchor="middle" font-size="13">failRows(uid)</text>
+<text x="380.0" y="114.0" text-anchor="middle" font-size="13">内存缓存是空的</text>
+<rect x="540" y="75" width="360" height="50" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="720.0" y="96.0" text-anchor="middle" font-size="13">SELECT rows FROM ctx_fail_sum WHERE uid=?</text>
+<text x="720.0" y="114.0" text-anchor="middle" font-size="13">1 行 (整份解析好的记录)</text>
+<line x1="220" y1="100" x2="270" y2="100" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="490" y1="100" x2="540" y2="100" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="270" y="150" width="220" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="380.0" y="171.0" text-anchor="middle" font-size="13">noteFail 写一条失败</text>
+<text x="380.0" y="189.0" text-anchor="middle" font-size="13">(很少, 每天个位数)</text>
+<rect x="540" y="150" width="360" height="50" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="720.0" y="171.0" text-anchor="middle" font-size="13">ctx_fail 照旧 UPSERT + 汇总行改写 1 行</text>
+<text x="720.0" y="189.0" text-anchor="middle" font-size="13">汇总缺失时从 ctx_fail 重建一次</text>
+<line x1="490" y1="175" x2="540" y2="175" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="20" y="235" font-size="14" font-weight="bold">B 总览: 回合卡落定改补快照, 不删</text>
+<rect x="20" y="250" width="200" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="120.0" y="271.0" text-anchor="middle" font-size="13">回合卡落定</text>
+<text x="120.0" y="289.0" text-anchor="middle" font-size="13">settlePending</text>
+<rect x="270" y="250" width="220" height="50" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="380.0" y="271.0" text-anchor="middle" font-size="13">尾巴在内存: 写回快照</text>
+<text x="380.0" y="289.0" text-anchor="middle" font-size="13">冷实例: 把这行按 seq 插进快照</text>
+<rect x="20" y="330" width="200" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="120.0" y="351.0" text-anchor="middle" font-size="13">Hub 冷唤醒后</text>
+<text x="120.0" y="369.0" text-anchor="middle" font-size="13">总览 latest(1000)</text>
+<rect x="270" y="330" width="220" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="380.0" y="360.0" text-anchor="middle" font-size="13">warm(): 快照在</text>
+<rect x="540" y="330" width="360" height="50" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="720.0" y="351.0" text-anchor="middle" font-size="13">MAX(seq) 1 行 + 快照之后新来的几行</text>
+<text x="720.0" y="369.0" text-anchor="middle" font-size="13">不再整段扫</text>
+<line x1="220" y1="275" x2="270" y2="275" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="220" y1="355" x2="270" y2="355" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="490" y1="355" x2="540" y2="355" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="540" y="400" font-size="12" fill="#15803d">集成页, 空间页也改走 latest, 同吃快照</text>
+</svg>
