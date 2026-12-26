@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" font-family="Noto Sans SC, sans-serif" font-size="14">
+<rect width="900" height="360" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="16" font-weight="bold">修前: 换行在 Web 渲染这一步丢</text>
+<g>
+<rect x="20" y="50" width="150" height="50" rx="8" fill="#e8f5e9" stroke="#43a047"/><text x="95" y="72" text-anchor="middle">输入框 发送</text><text x="95" y="90" text-anchor="middle" font-size="12">"a\nb\nc" 原样</text>
+<rect x="210" y="50" width="150" height="50" rx="8" fill="#e8f5e9" stroke="#43a047"/><text x="285" y="72" text-anchor="middle">服务端 存储</text><text x="285" y="90" text-anchor="middle" font-size="12">"a\nb\nc" 原样</text>
+<rect x="400" y="50" width="200" height="50" rx="8" fill="#ffebee" stroke="#e53935"/><text x="500" y="72" text-anchor="middle">Web Markdown (remark)</text><text x="500" y="90" text-anchor="middle" font-size="12">单个 \n = 软换行 → 空格</text>
+<rect x="640" y="50" width="230" height="50" rx="8" fill="#ffebee" stroke="#e53935"/><text x="755" y="72" text-anchor="middle">气泡显示 "a b c"</text><text x="755" y="90" text-anchor="middle" font-size="12">挤成一坨; 空行才分段</text>
+<line x1="170" y1="75" x2="208" y2="75" stroke="#555" marker-end="url(#a)"/><line x1="360" y1="75" x2="398" y2="75" stroke="#555" marker-end="url(#a)"/><line x1="600" y1="75" x2="638" y2="75" stroke="#555" marker-end="url(#a)"/>
+</g>
+<text x="20" y="150" font-size="12" fill="#555">同病入口: 群聊 MessageText (消息正文, 卡片分段, 折叠全文, 回合记录), 云 Agent 回复 AgentParts。安卓自写解析段内保留 \n, 不受影响。</text>
+<text x="20" y="200" font-size="16" font-weight="bold">修后: 渲染时段内单个换行变 &lt;br&gt;, 其余 Markdown 不变</text>
+<g>
+<rect x="20" y="220" width="150" height="50" rx="8" fill="#e8f5e9" stroke="#43a047"/><text x="95" y="250" text-anchor="middle">发送 (不变)</text>
+<rect x="210" y="220" width="150" height="50" rx="8" fill="#e8f5e9" stroke="#43a047"/><text x="285" y="250" text-anchor="middle">存储 (不变)</text>
+<rect x="400" y="220" width="200" height="50" rx="8" fill="#e3f2fd" stroke="#1e88e5"/><text x="500" y="242" text-anchor="middle">Markdown + remarkSoftBreaks</text><text x="500" y="260" text-anchor="middle" font-size="12">代码块 / 行内代码不动</text>
+<rect x="640" y="220" width="230" height="50" rx="8" fill="#e8f5e9" stroke="#43a047"/><text x="755" y="242" text-anchor="middle">气泡按原样分行</text><text x="755" y="260" text-anchor="middle" font-size="12">a / b / c, 与安卓一致</text>
+<line x1="170" y1="245" x2="208" y2="245" stroke="#555" marker-end="url(#a)"/><line x1="360" y1="245" x2="398" y2="245" stroke="#555" marker-end="url(#a)"/><line x1="600" y1="245" x2="638" y2="245" stroke="#555" marker-end="url(#a)"/>
+</g>
+<text x="20" y="320" font-size="12" fill="#555">Agent GUI 会话早已挂同一插件 (agentgui/softbreaks.ts, 对齐 t3code remark-breaks); 这次把群聊与云 Agent 接上同一份。</text>
+</svg>
