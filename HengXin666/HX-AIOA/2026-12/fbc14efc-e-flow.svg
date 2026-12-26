@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="386" viewBox="0 0 1400 386" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="700.0" y="28" text-anchor="middle" font-size="17" font-weight="bold">#1635 dispatch-bridge: 等网关建对话与收接入语挪到 Worker, Hub 只做短读写</text>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect x="20" y="44" width="680" height="326" rx="8" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text x="32" y="66" font-weight="bold" fill="#c0392b">改前</text>
+<rect x="30" y="90" width="187.9" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="123.95" y="110" text-anchor="middle">CLI hxaioa ctx dispatch</text>
+<rect x="562.1" y="90" width="127.89999999999999" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="626.05" y="110" text-anchor="middle">Worker → 主 Hub</text>
+<line x1="219.9" y1="105" x2="558.1" y2="105" stroke="#444" marker-end="url(#a)"/>
+<text x="360.0" y="138" text-anchor="middle" font-size="12" fill="#333">一次 POST /ctx/dispatch-bridge</text>
+<rect x="30" y="154" width="223.0" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="141.5" y="174" text-anchor="middle">主 Hub: 校验, 移组改名, 颁令牌</text>
+<rect x="561.2" y="154" width="128.8" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="625.6" y="174" text-anchor="middle">网关 POST 建对话</text>
+<line x1="255.0" y1="169" x2="557.2" y2="169" stroke="#444" marker-end="url(#a)"/>
+<text x="360.0" y="202" text-anchor="middle" font-size="12" fill="#333">DO 陪等, 新开对话超时 60 s</text>
+<rect x="30" y="218" width="62.2" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="61.1" y="238" text-anchor="middle">主 Hub</text>
+<rect x="487.3" y="218" width="202.7" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="588.65" y="238" text-anchor="middle">网关 POST 发接入语 + 盯动态</text>
+<line x1="94.2" y1="233" x2="483.3" y2="233" stroke="#444" marker-end="url(#a)"/>
+<text x="360.0" y="266" text-anchor="middle" font-size="12" fill="#333">DO 陪等, 均 11 到 26 s/次</text>
+<rect x="30" y="282" width="115.8" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="87.9" y="302" text-anchor="middle">主 Hub: 记送达</text>
+<rect x="648.1" y="282" width="41.9" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="669.05" y="302" text-anchor="middle">CLI</text>
+<line x1="147.8" y1="297" x2="644.1" y2="297" stroke="#444" marker-end="url(#a)"/>
+<text x="360.0" y="330" text-anchor="middle" font-size="12" fill="#333">整段在 DO 里, 每次醒着十几到几十秒</text>
+<rect x="720" y="44" width="680" height="326" rx="8" fill="none" stroke="#27ae60" stroke-width="2"/>
+<text x="732" y="66" font-weight="bold" fill="#27ae60">改后</text>
+<rect x="730" y="90" width="187.9" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="823.95" y="110" text-anchor="middle">CLI hxaioa ctx dispatch</text>
+<rect x="1206.9" y="90" width="183.10000000000002" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="1298.45" y="110" text-anchor="middle">Worker → 主 Hub 第 1 拍</text>
+<line x1="919.9" y1="105" x2="1202.9" y2="105" stroke="#444" marker-end="url(#a)"/>
+<text x="1060.0" y="138" text-anchor="middle" font-size="12" fill="#333">带 X-Aioa-Gw-Plan</text>
+<rect x="730" y="154" width="223.0" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="841.5" y="174" text-anchor="middle">主 Hub: 校验, 移组改名, 颁令牌</text>
+<rect x="1326.2" y="154" width="63.8" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="1358.1" y="174" text-anchor="middle">Worker</text>
+<line x1="955.0" y1="169" x2="1322.2" y2="169" stroke="#444" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="1060.0" y="202" text-anchor="middle" font-size="12" fill="#333">回投递活 (地址, 账号, 接入语), DO 不等网关</text>
+<rect x="730" y="218" width="63.8" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="761.9" y="238" text-anchor="middle">Worker</text>
+<rect x="1170.2" y="218" width="219.79999999999998" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="1280.1" y="238" text-anchor="middle">网关: 建对话, 发接入语, 盯动态</text>
+<line x1="795.8" y1="233" x2="1166.2" y2="233" stroke="#444" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="1060.0" y="266" text-anchor="middle" font-size="12" fill="#333">在 Worker 里等, 不计 DO 时长</text>
+<rect x="730" y="282" width="183.10000000000002" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="821.55" y="302" text-anchor="middle">Worker → 主 Hub 第 2 拍</text>
+<rect x="1205.1" y="282" width="184.89999999999998" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="1297.55" y="302" text-anchor="middle">重放原文记送达 / 收回改回</text>
+<line x1="915.1" y1="297" x2="1201.1" y2="297" stroke="#444" marker-end="url(#a)"/>
+<text x="1060.0" y="330" text-anchor="middle" font-size="12" fill="#333">短读写, 回执原样给 CLI</text>
+</svg>
