@@ -1,0 +1,826 @@
+diff --git a/client/web/src/ui/Conversation.tsx b/client/web/src/ui/Conversation.tsx
+index c647021..007acd1 100644
+--- a/client/web/src/ui/Conversation.tsx
++++ b/client/web/src/ui/Conversation.tsx
+@@ -1,3 +1,6 @@
++import { useChatInfoLook } from "./chat/ui25810/look";
++import { HeaderPeople, HeaderRepo } from "./chat/ui25810/HeaderInfo";
++import { AgentStatusBar, failsOf } from "./chat/ui25810/AgentStatusBar";
+ import { CTX_SOURCE_TYPE, FLOW_SOURCE_TYPE, chatRepo, parseMsgCard, type MsgCard } from "@hx-aioa/protocol";
+ import { Button } from "@hx/ui/ui/button";
+ import { ArrowLeft, ListChecks, PanelRight } from "lucide-react";
+@@ -190,6 +193,9 @@ export function Conversation({ channel, focus, narrow, pane, onPane }: { channel
+   const threadCards = useThreadCards(channel);
+   const agentRail = withTalk(railRows(channel, typing, bots, threadCards));
+   const listeningNames = pres.listening.map((l) => l.name);
++  // #25810 效果图版式; 出错的 Agent (失败 / 超时) 单独成一组, 给页头状态与底部出错条
++  const infoLook = useChatInfoLook();
++  const fails = failsOf(typing, bots);
+   const subline = [meta?.members ? `${meta.members} 人` : "", pres.listening.length ? `${pres.listening.map((l) => l.name).join(", ")} 在听` : "", readersLine(bots?.filter((b) => b.joined)), openCount ? `${openCount} 个议题进行中` : ""].filter(Boolean).join(" · ");
+   // 操作权限按群身份 (#416, 对照安卓 GroupHandler.actions); 主账号在服务端也算所有群的管理员
+   const owner = me?.role === "owner";
+@@ -358,11 +364,17 @@ export function Conversation({ channel, focus, narrow, pane, onPane }: { channel
+             )}
+           </div>
+           {/* 群的 Git 仓库 (#845, 切点 ui.chat.header.repo): 本群填的 > 映射的 hxoa 工作区继承的, 排在副标题前 */}
+-          <div className="flex min-w-0 items-center gap-2">
+-            <RepoChip repo={chatRepo(meta)} point={REPO_POINT.header} />
+-            <p className="min-w-0 truncate text-xs text-muted-foreground" title={subline}>{subline}</p>
+-          </div>
++          {infoLook === "now" ? (
++            <div className="flex min-w-0 items-center gap-2">
++              <RepoChip repo={chatRepo(meta)} point={REPO_POINT.header} />
++              <p className="min-w-0 truncate text-xs text-muted-foreground" title={subline}>{subline}</p>
++            </div>
++          ) : (
++            <HeaderPeople channel={channel} members={meta?.members} bots={(bots ?? []).filter((b) => b.joined)} working={agentRail.length} failed={fails.length} />
++          )}
+         </div>
++        {/* #25810: 仓库挪到右侧动作区, 与 议题 / 待办 / 右栏 同一排 */}
++        {infoLook !== "now" && <HeaderRepo repo={chatRepo(meta)} />}
+         {/* 议题 N (#832): 打开右栏并切到 议题 页签 */}
+         {canConnect && (
+           <Button size="sm" variant={topicsShown ? "secondary" : "ghost"} aria-pressed={topicsShown} onClick={() => (setRailTab("topics"), !pane && onPane())} data-topic-header="">
+@@ -426,8 +438,14 @@ export function Conversation({ channel, focus, narrow, pane, onPane }: { channel
+           ))}
+       </ChatScroll>
+       </ChatImages.Provider>
+-      <ChatAgentRail items={agentRail} />
+-      <ChatStatusLine>{typingLine(typing, Date.now(), true)}</ChatStatusLine>
++      {infoLook === "now" ? (
++        <>
++          <ChatAgentRail items={agentRail} />
++          <ChatStatusLine>{typingLine(typing, Date.now(), true)}</ChatStatusLine>
++        </>
++      ) : (
++        <AgentStatusBar channel={channel} items={agentRail} fails={fails} people={typingLine(typing.filter((t) => !t.id.startsWith("ctx:")), Date.now(), true)} />
++      )}
+       {!selected && <ChatApprovals tasks={waiting} pending={snap.pending} notice={snap.notice} onOption={answer} />}
+       {!selected && tray && (
+         <TopicTray mode={tray.mode} on={Boolean(tray.pick)} onToggle={toggleOpen} draft={tray.draft} onDraft={(d) => setTray((t) => t && { ...t, draft: d })} total={total} chosen={chosen.length} repo={chatRepo(meta)?.url} busy={busy} onCancel={() => setTray((t) => (t?.mode === "pull" ? null : t && { ...t, pick: null }))} onSubmit={() => void submit()} />
+diff --git a/client/web/src/ui/MessageItem.tsx b/client/web/src/ui/MessageItem.tsx
+index 6cf24cb..cceb943 100644
+--- a/client/web/src/ui/MessageItem.tsx
++++ b/client/web/src/ui/MessageItem.tsx
+@@ -1,3 +1,4 @@
++import { useChatInfoLook } from "./chat/ui25810/look";
+ import { flowConfirmOf, navHref, parseMsgCard, parseProgressCard, type RoomRole } from "@hx-aioa/protocol";
+ import { Badge } from "@hx/ui/ui/badge";
+ import { Button } from "@hx/ui/ui/button";
+@@ -103,6 +104,8 @@ export const MessageItem = memo(function MessageItem({ m, mine, role, owner, act
+   const turn = !!card?.face;
+   // 议题卡与结论卡 (#832): 画成卡, 不画气泡; 头部写 "开了议题" / "结了议题"; 已结的卡 (#1086 群流只留它) 写 "开的议题已结", 名字仍是开议题的人
+   const tk = topicKind(m);
++  // #25810: 卡上已有状态 (已结 / 进行中), 名字后不再写 "开的议题已结" 这类话, 只留名字与时间; now 版式照旧
++  const infoLook = useChatInfoLook();
+   const topic = tk ? topicOf(m) : undefined;
+   const opener = tk === "card" ? topicOpenerMsg(m, topic) : null;
+   const shown = opener?.source.name ?? name;
+@@ -166,7 +169,7 @@ export const MessageItem = memo(function MessageItem({ m, mine, role, owner, act
+               {tag}
+             </Badge>
+           )}
+-          {tk && <span>{tk === "end" ? "结了议题" : topic?.status === "open" ? "开了议题" : "开的议题已结"}</span>}
++          {tk && infoLook === "now" && <span>{tk === "end" ? "结了议题" : topic?.status === "open" ? "开了议题" : "开的议题已结"}</span>}
+           <span title={flat ? fullTime(m.ts) : undefined}>{absolute ? fullTime(m.ts) : shortTime(m.ts)}</span>
+         </>
+       }
+diff --git a/client/web/src/ui/chat/topic/TopicCard.tsx b/client/web/src/ui/chat/topic/TopicCard.tsx
+index 5bfee98..d2d58eb 100644
+--- a/client/web/src/ui/chat/topic/TopicCard.tsx
++++ b/client/web/src/ui/chat/topic/TopicCard.tsx
+@@ -7,6 +7,8 @@ import { textOf, type Message } from "../../../core/chats";
+ import { TOPIC_TONE, topicCount, topicFace, topicStatusText } from "../../../core/topic-model";
+ import { KitAgentCard, KitRow, KitRowGroup } from "../../kit";
+ import { shortTime } from "../../ChatList";
++import { useChatInfoLook } from "../ui25810/look";
++import { TopicResult } from "../ui25810/TopicResult";
+ import { topicHref, TOPIC_POINT, topicPeople, topicPeopleCount, topicWhen, WhoStack } from "./parts";
+ 
+ /**
+@@ -19,6 +21,14 @@ export function TopicCard({ topic: t, kind, folded }: { m: Message; topic: Topic
+   // 议题卡这条本身是系统 "议题" 发的, 不算参与者 (#864)
+   const people = topicPeople(t, folded);
+   const status = kind === "end" ? (t.status === "open" ? "done" : t.status) : t.status;
++  // #25810 效果图: 版式不是 now (线上现状) 时换 KitTopicResult; 收进来的消息折叠照旧只在进行中卡
++  const look = useChatInfoLook();
++  if (look !== "now")
++    return (
++      <div className="w-[26rem] max-w-full" data-point={TOPIC_POINT.card} data-topic={t.id} data-topic-kind={kind} data-look={look}>
++        <TopicResult topic={t} status={status} people={people} kind={kind} look={look} go={face.go} />
++      </div>
++    );
+   return (
+     <div className="w-[26rem] max-w-full" data-point={TOPIC_POINT.card} data-topic={t.id} data-topic-kind={kind}>
+       <KitAgentCard
+diff --git a/client/web/src/ui/chat/ui25810/AgentStatusBar.tsx b/client/web/src/ui/chat/ui25810/AgentStatusBar.tsx
+new file mode 100644
+index 0000000..28e571a
+--- /dev/null
++++ b/client/web/src/ui/chat/ui25810/AgentStatusBar.tsx
+@@ -0,0 +1,137 @@
++import { ctxWorkOf, CTX_WORK_LABEL, turnAgo, type CtxChatBot, type PresenceEntry } from "@hx-aioa/protocol";
++import { Button } from "@hx/ui/ui/button";
++import { Popover, PopoverContent, PopoverTrigger } from "@hx/ui/ui/popover";
++import { ChevronDown, MessageSquare, RefreshCw, TriangleAlert, UserRoundCog, X } from "lucide-react";
++import { useState, useSyncExternalStore } from "react";
++import { KitOrbit } from "../../kit";
++import { kitToast } from "../../kit/feedback";
++import { AgentRailList, type ChatAgentRailItem } from "../../chat-view/ChatScroll";
++import { CHAT_COLUMN } from "../../chat-view/model";
++import { AgentFace } from "../AgentFace";
++
++// #25810 提案 HX-UI KitAgentStatusBar (安卓同名): 输入框上方一排, 取代 "工作中胶囊 + 一行截断的出错串"
++// 左: 工作中胶囊 (与线上 ChatAgentRail 同尺寸 h-10 圆角满, 头像套转动光环, 点开逐个看在做什么)
++// 右: 出错胶囊 (危险色, "2 个出错 · 小比, 小寻"), 点开出错面板: 每个 Agent 一张, 先写一句重点 (怎么了), 再写原因 (整句换行不截断), 最后是能点的下一步
++// 下一步: 换一位 (输入框 @ 候选只列本群在线可接活的) / 请接入它的人看网关 (起草 @接入人) / 和它对话 (开临时窗口) / 知道了 (本机收起这一条, 再出错再出现)
++let openNow = false;
++const subs = new Set<() => void>();
++export const errorsPanel = {
++  open: () => ((openNow = true), subs.forEach((f) => f())),
++  toggle: () => ((openNow = !openNow), subs.forEach((f) => f())),
++};
++const useErrorsOpen = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => openNow);
++
++type Fail = { id: string; name: string; state: "failed" | "timeout"; head: string; cause: string; next: string; at?: number; issuer?: string };
++// "@ 后 5 分钟没开工 (网关收下了, 上游一直没开始), 换一位或请接入它的人看下网关" → 重点 / 原因 / 建议
++export function splitReason(reason: string): { head: string; cause: string; next: string } {
++  const m = /^(.*?)\s*[（(]([^）)]*)[）)]\s*[,，]?\s*(.*)$/.exec(reason);
++  if (m) return { head: m[1]!.trim(), cause: m[2]!.trim(), next: m[3]!.trim() };
++  const [head, ...rest] = reason.split(/[,，]\s*/);
++  return { head: head ?? reason, cause: "", next: rest.join("，") };
++}
++
++export function failsOf(typing: readonly PresenceEntry[], bots: readonly CtxChatBot[] | undefined, now = Date.now()): Fail[] {
++  return typing.flatMap((t) => {
++    if (!t.id.startsWith("ctx:")) return [];
++    const w = ctxWorkOf(t, now);
++    if (w.state !== "failed" && w.state !== "timeout") return [];
++    const r = splitReason(w.reason ?? "");
++    const issuer = bots?.find((b) => b.id === t.id)?.issuer.name;
++    return [{ id: t.id, name: t.name, state: w.state, ...r, ...(t.work?.at ? { at: t.work.at } : {}), ...(issuer ? { issuer } : {}) }];
++  });
++}
++
++export function AgentStatusBar({ channel, items, fails, people }: { channel: string; items: ChatAgentRailItem[]; fails: Fail[]; people: string }) {
++  const open = useErrorsOpen();
++  const [hidden, setHidden] = useState<Set<string>>(new Set());
++  const [pop, setPop] = useState(false);
++  const shown = fails.filter((f) => !hidden.has(f.id));
++  if (!items.length && !shown.length && !people) return null;
++  const act = (text: string) => kitToast.success(text);
++  return (
++    <div className={`flex flex-col gap-1.5 px-3 pb-1.5 ${CHAT_COLUMN}`} data-point="ui.chat.agent.status" aria-live="polite">
++      {open && shown.length > 0 && (
++        <div className="flex flex-col gap-2 rounded-xl border border-sem-border bg-sem-card p-2 shadow-sm" data-agent-fails="">
++          <div className="flex items-center gap-2 px-1 text-xs text-muted-foreground">
++            <TriangleAlert className="size-3.5 text-sem-danger" />
++            <span className="font-medium text-foreground">{shown.length} 个 Agent 出错</span>
++            <Button variant="ghost" size="icon-xs" className="ml-auto" aria-label="收起" onClick={errorsPanel.toggle}>
++              <X />
++            </Button>
++          </div>
++          {shown.map((f) => (
++            <div key={f.id} className="flex min-w-0 gap-2.5 rounded-lg px-2 py-2 hover:bg-sem-muted/40" data-agent-fail={f.id}>
++              <span className="mt-0.5 shrink-0">
++                <AgentFace channel={channel} sourceId={f.id} name={f.name} size="sm" />
++              </span>
++              <div className="flex min-w-0 flex-1 flex-col gap-1">
++                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-sm">
++                  <span className="font-medium text-foreground">{f.name}</span>
++                  <span className="text-xs font-medium text-sem-danger">{CTX_WORK_LABEL[f.state]}</span>
++                  {f.at && <span className="text-xs text-muted-foreground">{turnAgo(f.at, Date.now()) || "刚刚"}</span>}
++                </div>
++                <p className="text-sm font-medium break-words text-foreground">{f.head}</p>
++                {f.cause && <p className="text-xs break-words text-muted-foreground">{f.cause}</p>}
++                <div className="flex flex-wrap gap-1.5 pt-1">
++                  <Button size="xs" variant="outline" onClick={() => act(`输入框已起草: @ 换一位接手 ${f.name} 的活`)}>
++                    <RefreshCw />
++                    换一位
++                  </Button>
++                  <Button size="xs" variant="outline" onClick={() => act(`输入框已起草: @${f.issuer ?? "接入人"} 看下 ${f.name} 的网关`)}>
++                    <UserRoundCog />
++                    请{f.issuer ?? "接入人"}看网关
++                  </Button>
++                  <Button size="xs" variant="ghost" onClick={() => act(`打开和 ${f.name} 的窗口`)}>
++                    <MessageSquare />
++                    和它对话
++                  </Button>
++                  <Button size="xs" variant="ghost" className="text-muted-foreground" onClick={() => setHidden((s) => new Set(s).add(f.id))}>
++                    知道了
++                  </Button>
++                </div>
++              </div>
++            </div>
++          ))}
++        </div>
++      )}
++      <div className="flex min-w-0 flex-wrap items-center gap-2">
++        {items.length > 0 && (
++          <Popover open={pop} onOpenChange={setPop}>
++            <PopoverTrigger asChild>
++              <Button variant="outline" size="sm" className="h-10 max-w-full gap-2.5 rounded-full pr-4 pl-2" data-agent-rail-pill="">
++                <span className="flex shrink-0 items-center gap-3">
++                  {items.slice(0, 3).map((x) => (
++                    <KitOrbit key={x.id} running={x.running ?? true}>
++                      {x.face}
++                    </KitOrbit>
++                  ))}
++                </span>
++                {items.length > 3 && <span className="text-xs text-muted-foreground tabular-nums">+{items.length - 3}</span>}
++                <span className="min-w-0 truncate text-xs">{items.length === 1 ? `${items[0]!.name} 工作中` : `${items.length} 个工作中`}</span>
++              </Button>
++            </PopoverTrigger>
++            <PopoverContent align="start" side="top" className="w-96 p-1">
++              <AgentRailList items={items} onPicked={() => setPop(false)} />
++            </PopoverContent>
++          </Popover>
++        )}
++        {shown.length > 0 && (
++          <Button
++            variant="outline"
++            size="sm"
++            aria-expanded={open}
++            onClick={errorsPanel.toggle}
++            className="h-10 max-w-full gap-2 rounded-full border-sem-danger/40 bg-sem-danger/10 pr-3 pl-3 text-sem-danger hover:bg-sem-danger/15 hover:text-sem-danger"
++            data-agent-fail-pill=""
++          >
++            <TriangleAlert className="size-4" />
++            <span className="text-xs font-medium tabular-nums">{shown.length} 个出错</span>
++            <span className="min-w-0 truncate text-xs text-foreground/80">{shown.map((f) => f.name).join(", ")}</span>
++            <ChevronDown className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
++          </Button>
++        )}
++        {people && <span className="text-xs text-muted-foreground">{people}</span>}
++      </div>
++    </div>
++  );
++}
+diff --git a/client/web/src/ui/chat/ui25810/HeaderInfo.tsx b/client/web/src/ui/chat/ui25810/HeaderInfo.tsx
+new file mode 100644
+index 0000000..dd871b1
+--- /dev/null
++++ b/client/web/src/ui/chat/ui25810/HeaderInfo.tsx
+@@ -0,0 +1,103 @@
++import { repoLabel, type CtxChatBot, type RepoRef } from "@hx-aioa/protocol";
++import { Button } from "@hx/ui/ui/button";
++import { Popover, PopoverContent, PopoverTrigger } from "@hx/ui/ui/popover";
++import { ChevronDown } from "lucide-react";
++import { useState } from "react";
++import { EXTERNAL } from "../../kit/data";
++import { PersonAvatar } from "../../people/PersonAvatar";
++import { AgentFace } from "../AgentFace";
++import { botLabel } from "../agent-kinds";
++import { useMembers } from "../info/members";
++import { GitRepoIcon } from "../RepoChip";
++import { errorsPanel } from "./AgentStatusBar";
++
++// #25810 提案 HX-UI KitChatHeaderInfo (安卓同名) 的两半:
++// 1) 次行 HeaderPeople: 头像叠 + "4 人 · 6 Agent" 一个按钮, 点开名单弹层 (人 / Agent 分组, 名字, 种类, 谁接入, 只在哪个议题, 整行换行不截断);
++//    后面跟此刻状态一句 "8 工作中 · 2 出错", 出错用危险色可点, 点了展开底部出错面板。不再把在读机器人拼成一长串。
++// 2) 右侧动作区 HeaderRepo: 仓库是 "去别处" 的动作, 跟 议题 / 待办 / 右栏 同一排、同一尺寸 (Button sm ghost), 只写仓库名, 悬停写全名与来源
++export function HeaderPeople({ channel, members, bots, working, failed }: { channel: string; members?: number; bots: readonly CtxChatBot[]; working: number; failed: number }) {
++  const [open, setOpen] = useState(false);
++  const list = useMembers(channel, 50);
++  const people = list.items;
++  const faces = [...people.slice(0, 3).map((p) => ({ id: `user:${p.id}`, node: <PersonAvatar uid={p.id} name={p.display ?? p.name} size="xs" /> })), ...bots.slice(0, 2).map((b) => ({ id: b.id, node: <AgentFace channel={channel} sourceId={b.id} name={b.name} size="xs" /> }))];
++  return (
++    <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground" data-point="ui.chat.header.info">
++      <Popover open={open} onOpenChange={setOpen}>
++        <PopoverTrigger asChild>
++          <Button variant="ghost" size="xs" className="-ml-2 h-6 gap-1.5 px-2 text-xs font-normal text-muted-foreground" aria-label={`成员与 Agent: ${members ?? people.length} 人, ${bots.length} 个 Agent`} data-header-people="">
++            <span className="flex items-center -space-x-1.5">
++              {faces.map((f) => (
++                <span key={f.id} className="rounded-full ring-2 ring-sem-background">
++                  {f.node}
++                </span>
++              ))}
++            </span>
++            <span className="tabular-nums">
++              {members ?? people.length} 人{bots.length ? ` · ${bots.length} Agent` : ""}
++            </span>
++            <ChevronDown className="size-3" />
++          </Button>
++        </PopoverTrigger>
++        <PopoverContent align="start" className="max-h-[70vh] w-96 overflow-y-auto p-1" data-header-people-pop="">
++          <Section title={`成员 ${members ?? people.length}`}>
++            {people.map((p) => (
++              <Row key={p.id} face={<PersonAvatar uid={p.id} name={p.display ?? p.name} size="sm" />} title={p.display ?? p.name} sub={p.role === "owner" ? "群主" : p.role === "admin" ? "管理员" : "成员"} />
++            ))}
++          </Section>
++          {bots.length > 0 && (
++            <Section title={`Agent ${bots.length}`}>
++              {bots.map((b) => (
++                <Row key={b.id} face={<AgentFace channel={channel} sourceId={b.id} name={b.name} size="sm" />} title={b.name} sub={[botLabel(b), `${b.issuer.name} 接入`, b.topic !== undefined ? `只在议题 #${b.topic}` : ""].filter(Boolean).join(" · ")} />
++              ))}
++            </Section>
++          )}
++        </PopoverContent>
++      </Popover>
++      {(working > 0 || failed > 0) && (
++        <span className="flex shrink-0 items-center gap-1.5 tabular-nums">
++          {working > 0 && <span className="max-sm:hidden">{working} 工作中</span>}
++          {working > 0 && failed > 0 && <span aria-hidden className="max-sm:hidden">·</span>}
++          {failed > 0 && (
++            <button type="button" className="font-medium text-sem-danger hover:underline" onClick={() => errorsPanel.open()} data-header-failed="">
++              {failed} 出错
++            </button>
++          )}
++        </span>
++      )}
++    </div>
++  );
++}
++
++function Section({ title, children }: { title: string; children: React.ReactNode }) {
++  return (
++    <section className="py-1">
++      <h4 className="px-2 pt-1 pb-1.5 text-xs font-medium text-muted-foreground">{title}</h4>
++      <div className="flex flex-col">{children}</div>
++    </section>
++  );
++}
++function Row({ face, title, sub }: { face: React.ReactNode; title: string; sub: string }) {
++  return (
++    <div className="flex min-w-0 items-start gap-2.5 rounded-md px-2 py-1.5 hover:bg-accent">
++      <span className="mt-0.5 shrink-0">{face}</span>
++      <span className="flex min-w-0 flex-col">
++        <span className="text-sm break-words text-foreground">{title}</span>
++        <span className="text-xs break-words text-muted-foreground">{sub}</span>
++      </span>
++    </div>
++  );
++}
++
++export function HeaderRepo({ repo }: { repo: RepoRef | null }) {
++  if (!repo) return null;
++  const full = repoLabel(repo.url);
++  return (
++    <Button asChild size="sm" variant="ghost" data-point="ui.chat.header.repo" data-header-repo="">
++      <a href={repo.url} {...EXTERNAL} title={`Git 仓库 ${repo.url}`} aria-label={`Git 仓库 ${full}`}>
++        <GitRepoIcon />
++        {/* 窄屏只留图标, 群名不被挤 */}
++        <span className="max-sm:hidden">{full.split("/").pop()}</span>
++      </a>
++    </Button>
++  );
++}
+diff --git a/client/web/src/ui/chat/ui25810/InfoLookPreview.tsx b/client/web/src/ui/chat/ui25810/InfoLookPreview.tsx
+new file mode 100644
+index 0000000..0de0d2c
+--- /dev/null
++++ b/client/web/src/ui/chat/ui25810/InfoLookPreview.tsx
+@@ -0,0 +1,37 @@
++import { CircleCheck, GitMerge } from "lucide-react";
++import { Badge } from "@hx/ui/ui/badge";
++import type { ChatInfoLook } from "./look";
++
++// 外观 → 群聊信息 的预览 (#25810, 同 TopicRefPreview 的做法): 一张示例已结议题卡按选中版式画, 只看不跳转; 真卡在群流里由 KitTopicResult 画
++const HEAD = "额度未知 664/697→152/697，pool/--pick 可选 1→397 人";
++const REST = "PR #1817 门禁全绿合入部署，小享 #25425 实证；大头是整份/quota 恢复，#1817 治退避 + 队首堵塞";
++export function InfoLookPreview({ look }: { look: Exclude<ChatInfoLook, "now"> }) {
++  const chip = (
++    <span className="inline-flex items-baseline gap-1 rounded-full border border-sem-border bg-sem-card px-1.5 text-[0.92em]">
++      <GitMerge className="size-[1.05em] self-center text-sem-success" />
++      <span className="font-medium">PR #1817</span>
++    </span>
++  );
++  return (
++    <div className="flex flex-col gap-2 rounded-md border border-sem-border p-3 text-sm" data-testid="infolook-preview" data-look={look}>
++      <div className="flex items-center gap-2">
++        <span className="truncate font-semibold">无人工作自动提醒+额度未知根治</span>
++        <Badge variant="outline" dot="success" className="shrink-0">
++          已结
++        </Badge>
++      </div>
++      <p className="font-medium">{HEAD}</p>
++      <div className="flex items-center gap-1 text-sm">
++        <span className="mr-1 text-xs text-muted-foreground">关联</span>
++        {chip}
++        <span className="inline-flex items-baseline gap-1 rounded-full border border-sem-border bg-sem-card px-1.5 text-[0.92em]">
++          <CircleCheck className="size-[1.05em] self-center text-sem-success" />
++          <span className="font-medium">#25425</span>
++        </span>
++      </div>
++      {look === "full" && <p className="text-muted-foreground">{REST}</p>}
++      {look === "card" && <span className="text-xs text-muted-foreground">› 结论全文 (折叠)</span>}
++      {look === "compact" && <span className="text-xs text-muted-foreground">细节进议题看</span>}
++    </div>
++  );
++}
+diff --git a/client/web/src/ui/chat/ui25810/RefChip.tsx b/client/web/src/ui/chat/ui25810/RefChip.tsx
+new file mode 100644
+index 0000000..21ea7bf
+--- /dev/null
++++ b/client/web/src/ui/chat/ui25810/RefChip.tsx
+@@ -0,0 +1,26 @@
++import { CircleCheck, CircleDot, GitMerge, GitPullRequest, GitPullRequestClosed, GitPullRequestDraft } from "lucide-react";
++import { EXTERNAL } from "../../kit/data";
++import { KIT_TEXT } from "../../kit/tone";
++import type { LinkRef } from "./refs";
++
++// #25810 提案 HX-UI KitLinkRef (安卓同名): issue / PR 胶囊, 与 KitTopicRef 胶囊同一套尺寸 (圆角满, 1px 边, 0.92em, 左右 6px);
++// 图标与颜色跟 GitHub 状态: PR 已合 = 合并图标 + 成功色, 进行中 = PR 图标 + 信息色, 草稿 / 已关 = 弱色; issue 开着 = 圆点, 关了 = 勾
++// 点开新标签页到 GitHub; 悬停写 "PR #1817 · 已合入 · 标题"
++const STATE_TEXT = { open: "进行中", merged: "已合入", closed: "已关闭", draft: "草稿" } as const;
++const PILL =
++  "aioa-topicref mx-0.5 inline-flex max-w-full items-baseline gap-1 rounded-full border border-sem-border bg-sem-card px-1.5 align-baseline text-[0.92em] leading-snug no-underline hover:bg-sem-muted";
++
++export function KitLinkRef({ value: r, point }: { value: LinkRef; point?: string }) {
++  const s = r.state;
++  const Icon = r.kind === "pr" ? (s === "merged" ? GitMerge : s === "closed" ? GitPullRequestClosed : s === "draft" ? GitPullRequestDraft : GitPullRequest) : s === "closed" ? CircleCheck : CircleDot;
++  const tone = s === "merged" || (r.kind === "issue" && s === "closed") ? KIT_TEXT.success : s === "open" ? KIT_TEXT.primary : KIT_TEXT.muted;
++  const label = `${r.kind === "pr" ? "PR" : "issue"} #${r.n}${s ? ` · ${STATE_TEXT[s]}` : ""}${r.title ? ` · ${r.title}` : ""}`;
++  return (
++    <a href={r.url} {...EXTERNAL} className={PILL} title={label} aria-label={label} data-point={point ?? "ui.chat.ref.link"} data-ref-kind={r.kind}>
++      <Icon className={`size-[1.05em] shrink-0 self-center ${tone}`} />
++      <span className="font-medium text-sem-text">
++        {r.kind === "pr" ? "PR" : "issue"} #{r.n}
++      </span>
++    </a>
++  );
++}
+diff --git a/client/web/src/ui/chat/ui25810/TopicResult.tsx b/client/web/src/ui/chat/ui25810/TopicResult.tsx
+new file mode 100644
+index 0000000..2baaee3
+--- /dev/null
++++ b/client/web/src/ui/chat/ui25810/TopicResult.tsx
+@@ -0,0 +1,91 @@
++import type { Topic, TopicLink } from "@hx-aioa/protocol";
++import { Button } from "@hx/ui/ui/button";
++import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@hx/ui/ui/collapsible";
++import { ChevronRight } from "lucide-react";
++import { useState } from "react";
++import { NavLink } from "../../../app/nav-link";
++import { KitAgentCard, KitChevron, KitTopicRef } from "../../kit";
++import { TOPIC_TONE, topicCount, topicStatusText } from "../../../core/topic-model";
++import { topicHref, topicPeopleCount, topicWhen, WhoStack } from "../topic/parts";
++import type { Who } from "../../../core/topic-model";
++import { KitLinkRef } from "./RefChip";
++import { headlineOf, linkRefs, topicNos, type RefState } from "./refs";
++import type { ChatInfoLook } from "./look";
++
++// #25810 提案 HX-UI KitTopicResult (安卓同名), 群流里的议题卡在三种版式下的画法; 外壳仍是 KitAgentCard (同一张卡, 尺寸不变: 26rem, py-3.5 pr-4 pl-5, gap-2.5)
++// 已结: 重点一句 (14px 500 前景色, 整句换行不截断) → 关联 (issue / PR / 议题 胶囊, 可点) → 细节 (卡片版折叠 "结论全文", 完整版铺开, 紧凑版不画, 进议题看) → 参与者 · 条数 · 看过程
++// 进行中: 目标 / 现在照旧, 多一行关联
++type Card = Topic["card"] & { headline?: string };
++type Links = (TopicLink & { state?: RefState })[];
++
++export function TopicResult({ topic: t, status, people, kind, look, go }: { topic: Topic; status: Topic["status"]; people: Who[]; kind: "card" | "end"; look: Exclude<ChatInfoLook, "now">; go: string }) {
++  const [open, setOpen] = useState(false);
++  const card = t.card as Card;
++  const done = kind === "end" || t.status !== "open";
++  const text = done ? (card.conclusion ?? card.goal) : [card.goal, card.now ?? ""].join(" ");
++  const refs = linkRefs(t.links as Links, text);
++  const nos = topicNos(text).filter((n) => n !== t.id);
++  const h = headlineOf(done ? (card.conclusion ?? card.goal) : card.goal, done ? card.headline : undefined);
++  const refRow = (refs.length > 0 || nos.length > 0) && (
++    <div className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1.5 text-sm" data-topic-refs="">
++      <span className="mr-1 text-xs text-muted-foreground">关联</span>
++      {refs.map((r) => (
++        <KitLinkRef key={`${r.kind}${r.n}`} value={r} />
++      ))}
++      {nos.map((n) => (
++        <KitTopicRef key={n} value={{ id: n, room: t.room, title: `议题 #${n}`, status: "done" }} look="compact" href={topicHref(t.room, n)} />
++      ))}
++    </div>
++  );
++  const foot = (
++    <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
++      <WhoStack room={t.room} people={people} />
++      <span className="min-w-0 truncate">
++        {topicCount(topicPeopleCount(t, people), t.count)} · {topicWhen(t.last)}
++      </span>
++      <Button size="xs" variant="ghost" className="ml-auto shrink-0 text-info" asChild data-topic-go="">
++        <NavLink href={topicHref(t.room, t.id)}>
++          {go}
++          <ChevronRight />
++        </NavLink>
++      </Button>
++    </div>
++  );
++  const body = done ? (
++    <>
++      <p className="text-sm leading-relaxed font-medium text-foreground" data-topic-headline="">
++        {h.headline}
++      </p>
++      {refRow}
++      {look === "full" && <p className="text-sm leading-relaxed text-muted-foreground" data-topic-detail="">{h.rest}</p>}
++      {look === "card" && h.rest !== h.headline && (
++        <Collapsible open={open} onOpenChange={setOpen}>
++          <CollapsibleTrigger asChild>
++            <Button variant="ghost" size="xs" className="-ml-2 text-sem-text-muted" data-topic-more="">
++              <KitChevron open={open} />
++              {open ? "收起" : "结论全文"}
++            </Button>
++          </CollapsibleTrigger>
++          <CollapsibleContent>
++            <p className="pt-1 text-sm leading-relaxed text-muted-foreground" data-topic-detail="">{h.rest}</p>
++          </CollapsibleContent>
++        </Collapsible>
++      )}
++      {foot}
++    </>
++  ) : (
++    <>
++      <p className="text-sm text-muted-foreground">
++        目标: <span className="text-foreground">{card.goal}</span>
++      </p>
++      {card.now && look !== "compact" && (
++        <p className="text-sm text-muted-foreground">
++          现在: <span className="text-foreground">{card.now}</span>
++        </p>
++      )}
++      {refRow}
++      {foot}
++    </>
++  );
++  return <KitAgentCard title={t.title} state={{ label: topicStatusText(status), tone: TOPIC_TONE[status], live: status === "open" }} body={body} />;
++}
+diff --git a/client/web/src/ui/chat/ui25810/look.ts b/client/web/src/ui/chat/ui25810/look.ts
+new file mode 100644
+index 0000000..cb88bbb
+--- /dev/null
++++ b/client/web/src/ui/chat/ui25810/look.ts
+@@ -0,0 +1,25 @@
++import { useSyncExternalStore } from "react";
++
++// #25810 效果图: 群聊信息版式 (外观 → 群聊信息), 三种 + 线上现状 now (只给截图对照, 不进设置)
++// card 卡片 (推荐): 结论重点一句 + 关联 issue/PR 胶囊 + 细节折叠; compact 紧凑: 标题行带胶囊, 重点一句, 细节折叠; full 完整: 结论全文铺开 + 胶囊
++export const CHAT_INFO_LOOKS = ["card", "compact", "full"] as const;
++export type ChatInfoLook = (typeof CHAT_INFO_LOOKS)[number] | "now";
++export const CHAT_INFO_LOOK_DEFAULT: ChatInfoLook = "card";
++export const CHAT_INFO_LOOK_TEXT: Record<(typeof CHAT_INFO_LOOKS)[number], string> = { card: "卡片 (推荐)", compact: "紧凑", full: "完整" };
++const KEY = "hx.chatInfoLook";
++const subs = new Set<() => void>();
++const fromUrl = (): ChatInfoLook | null => {
++  const v = new URLSearchParams(location.search).get("look");
++  return v === "now" || (CHAT_INFO_LOOKS as readonly string[]).includes(v ?? "") ? (v as ChatInfoLook) : null;
++};
++let cur: ChatInfoLook = fromUrl() ?? ((localStorage.getItem(KEY) as ChatInfoLook | null) ?? CHAT_INFO_LOOK_DEFAULT);
++export const chatInfoLook = {
++  get: () => cur,
++  set(v: ChatInfoLook) {
++    cur = v;
++    localStorage.setItem(KEY, v);
++    subs.forEach((f) => f());
++  },
++};
++const sub = (f: () => void) => (subs.add(f), () => subs.delete(f));
++export const useChatInfoLook = (): ChatInfoLook => useSyncExternalStore(sub, chatInfoLook.get, chatInfoLook.get);
+diff --git a/client/web/src/ui/chat/ui25810/refs.ts b/client/web/src/ui/chat/ui25810/refs.ts
+new file mode 100644
+index 0000000..f9be9cb
+--- /dev/null
++++ b/client/web/src/ui/chat/ui25810/refs.ts
+@@ -0,0 +1,46 @@
++import type { TopicLink } from "@hx-aioa/protocol";
++
++// #25810: 结论里的重点一句与关联 (issue / PR / 议题)。卡上优先用结构化字段 (topic.links, 提案 card.headline);
++// 老数据没有时从结论文字兜底解析: 去掉 "已完成:" 这类前缀, 取第一个分句 (去掉括号里的旁注), 其余是细节
++export type RefState = "open" | "merged" | "closed" | "draft";
++export type LinkRef = { kind: "pr" | "issue"; n: number; url: string; title?: string; state?: RefState };
++export type TopicNo = { id: number };
++const REPO = "https://github.com/HengXin666/HX-AIOA";
++
++export function linkRefs(links: readonly (TopicLink & { state?: RefState })[] | undefined, text: string): LinkRef[] {
++  const out = new Map<string, LinkRef>();
++  for (const l of links ?? []) {
++    const m = /\/(pull|issues)\/(\d+)/.exec(l.url);
++    if (!m || (l.kind !== "pr" && l.kind !== "issue")) continue;
++    out.set(`${l.kind}${m[2]}`, { kind: l.kind, n: Number(m[2]), url: l.url, ...(l.title ? { title: l.title } : {}), ...(l.state ? { state: l.state } : {}) });
++  }
++  for (const m of text.matchAll(/\b(PR|issue)\s*#\s*(\d{1,5})(?:\s*\/\s*#(\d{1,5}))*/gi)) {
++    const kind = m[1]!.toLowerCase() === "pr" ? "pr" : "issue";
++    for (const n of m[0].match(/\d{1,5}/g) ?? []) {
++      const k = `${kind}${n}`;
++      if (!out.has(k) && !out.has(`${kind === "pr" ? "issue" : "pr"}${n}`)) out.set(k, { kind, n: Number(n), url: `${REPO}/${kind === "pr" ? "pull" : "issues"}/${n}` });
++    }
++  }
++  return [...out.values()];
++}
++
++/** 结论里的议题号: 5 位以上的裸 #号 (群消息 seq 同号段), 去重保序。 */
++export const topicNos = (text: string): number[] => [...new Set([...text.matchAll(/(?<![\w/])#(\d{5,})/g)].map((m) => Number(m[1])))];
++
++const PREFIX = /^\s*(已完成|已结|完成|结论)\s*[:：]\s*/;
++export function headlineOf(conclusion: string, given?: string): { verdict: string | null; headline: string; rest: string } {
++  const verdict = PREFIX.exec(conclusion)?.[1] ?? null;
++  const body = conclusion.replace(PREFIX, "");
++  if (given) return { verdict, headline: given, rest: body };
++  const first = (body.split(/[;；。\n]/)[0] ?? body).replace(/[（(][^）)]*([）)]|$)/g, "").trim();
++  let head = first;
++  if (head.length > 46) {
++    const parts = head.split(/[，,]/);
++    head = "";
++    for (const p of parts) {
++      head = head ? `${head}，${p}` : p;
++      if (head.length >= 18) break;
++    }
++  }
++  return { verdict, headline: head.trim(), rest: body };
++}
+diff --git a/client/web/src/ui/chat/ui25810/ui25810.harness.tsx b/client/web/src/ui/chat/ui25810/ui25810.harness.tsx
+new file mode 100644
+index 0000000..ef17b95
+--- /dev/null
++++ b/client/web/src/ui/chat/ui25810/ui25810.harness.tsx
+@@ -0,0 +1,145 @@
++import { CTX_BRIDGE_TIMEOUT_MS, PATH_AVATAR, PATH_CHATS, PATH_SETTINGS, topicCardKey, type ChatMeta, type Topic } from "@hx-aioa/protocol";
++import { useEffect, useState } from "react";
++import { setPane } from "../../../app/hooks";
++import { chats } from "../../../core/chats";
++import { link } from "../../../core/link";
++import { presence } from "../../../core/presence";
++import { projects } from "../../../core/projects";
++import { MOCK_ME, MOCK_USERS } from "../../../core/projects-mock";
++import { mockApi, mockAvatar, mockSignIn } from "../../dev/harness";
++import { adminRoute } from "../../project/admin-mock";
++import { Shell } from "../../Shell";
++import { chatInfoLook, CHAT_INFO_LOOKS, CHAT_INFO_LOOK_TEXT, useChatInfoLook, type ChatInfoLook } from "./look";
++import { KitSegment } from "../../kit";
++import { InfoLookPreview } from "./InfoLookPreview";
++
++// ?mock=ui25810 (#25810 效果图): 整个外壳 (真 Shell + 真 Conversation + HX-UI) 打开复刻总群 #25802 截图的群: UI/UX产研大群, 4 人, 6 个在读 Agent (一个只在议题),
++// 4 张 NeKo-PM 开的已结议题卡 (结论原文取自截图可见部分), 1 张进行中议题卡, 8 个 Agent 工作中, 2 个出错 (原因原文取自截图)。
++// &look=now 线上现状 (对照基线) | card 卡片 (推荐, 默认) | compact 紧凑 | full 完整; &fails=0 无出错 (正常态); &open=errors 出错面板展开; &settings 右下角打开 外观 → 群聊信息 设置与预览
++const params = new URLSearchParams(location.search);
++const CH = "1001";
++const MIN = 60_000;
++const NOW = Date.now();
++const AVATAR_BASE = PATH_AVATAR.replace("{id}", "");
++const REPO = { url: "https://github.com/HengXin666/HX-AIOA", from: "hxoa", ws: "HX-AIOA", level: "project" } as const;
++const NEKO = { id: "ctx:ctx_neko", name: "NeKo-PM" };
++const HX = { id: MOCK_ME, name: "Heng_Xin" };
++const bot = (id: string, name: string, kind: string, topic?: number) => ({ id: `ctx:${id}`, name, label: name, kind, face: {}, issuer: HX, canMention: true, joined: true, mode: "bridge", ...(topic ? { topic } : {}) });
++const BOTS = [
++  bot("ctx_xx", "服务端开发-小享", "cloud-user", 23241),
++  bot("ctx_u11", "统一agent开发-11", "cloud-user"),
++  bot("ctx_xun", "服务端开发-小寻", "cloud-user"),
++  bot("ctx_xb", "量化开发-小比", "cloud-user"),
++  bot("ctx_gun", "前端开发-小滚", "cloud-user"),
++  { ...bot("ctx_neko", "NeKo-PM", "local"), mode: "readwrite" },
++];
++const MEMBERS = [
++  { id: MOCK_ME, name: "hengxin", display: "Heng_Xin", role: "owner" },
++  { id: "u_xm", name: "xiaoxi", display: "小汐", role: "member" },
++  { id: "u_xh", name: "xiaosuo", display: "小索", role: "member" },
++  { id: "u_lw", name: "xiaoling", display: "小澪", role: "admin" },
++];
++const pr = (n: number, state: "merged" | "open" | "closed" = "merged") => ({ kind: "pr" as const, url: `${REPO.url}/pull/${n}`, state });
++const issue = (n: number, state: "open" | "closed" = "closed") => ({ kind: "issue" as const, url: `${REPO.url}/issues/${n}`, state });
++const who = (id: string, name: string, agent = false) => ({ id, name, ...(agent ? { agent: true } : { uid: id.replace("user:", "") }) });
++const P = [who(NEKO.id, NEKO.name, true), who(`user:${MOCK_ME}`, "Heng_Xin"), who("ctx:ctx_xx", "服务端开发-小享", true), who("ctx:ctx_gun", "前端开发-小滚", true), who("ctx:ctx_xun", "服务端开发-小寻", true), who("user:u_xm", "小汐")];
++let seq = 25400;
++type T = Omit<Topic, "id" | "room" | "by" | "at" | "collected"> & { headline?: string; people: ReturnType<typeof who>[]; peopleMore?: number };
++const TOPICS: (T & { ago: number })[] = [
++  {
++    ago: 78, title: "无人工作自动提醒+额度未知根治+议题自动结单", status: "done", count: 58, people: P.slice(0, 4), peopleMore: 6, last: NOW - 78 * MIN,
++    card: { headline: "额度未知 664→152，pool/--pick 可选人数 1→397", goal: "无人工作时自动提醒, 根治额度未知, 议题自动结单", conclusion: "已完成: 额度未知 664/697→152/697，pool/--pick 可选 1→397 人（PR #1817 门禁全绿合入部署，小享 #25425 实证；大头是整份/quota恢复，#1817治退避+队首堵塞把1", refs: [] },
++    links: [pr(1817)],
++  },
++  {
++    ago: 66, title: "网关插件列表滚动修复", status: "done", count: 10, people: [P[0]!, P[3]!, P[1]!, P[5]!], peopleMore: 1, last: NOW - 50 * MIN,
++    card: { headline: "插件列表滚动已修好，线上包已带修复", goal: "网关插件列表滚不动", conclusion: "已完成: 前端开发-小滚核实 PR #1754 已合入 main、部署绿、线上包已带修复，调度统计/派活没接成/回执监听都在弹窗自己区域里滚，安卓扫过没同病，前后对照图已补", refs: [] },
++    links: [pr(1754)],
++  },
++  {
++    ago: 53, title: "聊天消息换行丢失·长消息挤成一坨", status: "done", count: 5, people: [P[0]!, P[1]!, P[4]!], last: NOW - 38 * MIN,
++    card: { headline: "单换行丢失已修：Web Markdown 吞段内换行，五处同病一起修", goal: "聊天消息单换行丢失", conclusion: "已完成: issue#1822/PR#1823合入部署,根因Web Markdown渲染吞段内单换行,五处同病一起修安卓正常;线上单换行实发验证MuseFlash#25534回原话#25426,前后对", refs: [] },
++    links: [issue(1822), pr(1823)],
++  },
++  {
++    ago: 20, title: "连不上工作区·取消重开根治·存量旧接入强制/改走 hxaioa", status: "done", count: 12, people: [P[0]!, P[5]!], last: NOW - 5 * MIN,
++    card: { headline: "取消重开已根治：议题内与群级都能取消重开，1 分钟内报到", goal: "连不上工作区", conclusion: "已完成: PR#1824/#1829合入部署,议题开着/群级都能取消重开;小汐/小索真取消重开带工作区1分钟内报到(拒装hxaioa是策略拒接非连不上,推分支实证此前小澪#1819/小", refs: [] },
++    links: [pr(1824), pr(1829)],
++  },
++  {
++    ago: 4, title: "高优UI·群头/议题卡/状态条去废话", status: "open", count: 9, people: [P[0]!, P[1]!], last: NOW - 1 * MIN,
++    card: { goal: "截图五处逐处治, 出贴近线上的可交互效果图给 Heng_Xin 决策", now: "效果图与对照表已出, 等 Heng_Xin 点头再实现", refs: [] },
++    links: [issue(1846, "open")],
++  },
++];
++const MESSAGES = TOPICS.map((t) => {
++  const id = ++seq;
++  const topic = { ...t, id, room: CH, by: NEKO.id, at: NOW - (t.ago + 30) * MIN, collected: [] } as unknown as Topic;
++  return { id: `e${id}`, seq: id, ts: NOW - t.ago * MIN, kind: "event", channel: CH, priority: "happening", source: NEKO, dedupeKey: topicCardKey(id), data: { title: `议题: ${t.title}`, severity: "info", topic } };
++});
++const TOPIC_LIST = MESSAGES.map((m) => m.data.topic);
++
++mockApi({ ...MOCK_USERS[0]!, display: "Heng_Xin" }, (path, init, url) => {
++  if (path.startsWith(AVATAR_BASE)) return mockAvatar(decodeURIComponent(path.slice(AVATAR_BASE.length)));
++  if (path === PATH_SETTINGS) return { settings: {} };
++  if (path === `/api/v1/chats/${CH}/ctx` || path.endsWith(`/chats/${CH}/ctx`)) return { bots: BOTS, polls: [], featured: [], templates: [] };
++  if (path.includes(`/chats/${CH}/messages`)) return { messages: MESSAGES, head: seq };
++  if (path.includes(`/chats/${CH}/members`)) return { members: MEMBERS.map((u) => ({ ...u, joined: NOW - 86_400_000 })) };
++  if (path.endsWith(`/chats/${CH}/topics`)) return { topics: TOPIC_LIST, hidden: 0 };
++  const tm = new RegExp(`/chats/${CH}/topics/(\\d+)$`).exec(path);
++  if (tm) return { topic: TOPIC_LIST.find((t) => t.id === Number(tm[1])), messages: [], edits: [] };
++  const r = adminRoute(path, init, url);
++  if (path === PATH_CHATS && r) return { chats: (r as { chats: ChatMeta[] }).chats.map((c) => (c.channel === CH ? { ...c, title: "UI/UX产研大群", members: 4, role: "owner", repoInherit: REPO } : c)) };
++  if (r === undefined && (init?.method === "PUT" || init?.method === "PATCH")) return {};
++  return r;
++});
++
++const FAIL_REASON = "@ 后 5 分钟没开工 (网关收下了, 上游一直没开始), 换一位或请接入它的人看下网关";
++async function boot(): Promise<void> {
++  setPane(false);
++  await mockSignIn();
++  chats.attach();
++  projects.attach();
++  await projects.reload();
++  projects.enter("j:product");
++  await chats.loadChats().catch(() => undefined);
++  location.hash = `#/chat/${CH}`;
++  presence.attach();
++  const due = Date.now() + CTX_BRIDGE_TIMEOUT_MS;
++  const w = (id: string, name: string, live: string) => ({ id, name, until: due, work: { state: "working" as const, due, live, at: Date.now() - 60_000 } });
++  const f = (id: string, name: string, ago: number) => ({ id, name, until: Date.now() + 600_000, work: { state: "failed" as const, reason: FAIL_REASON, at: Date.now() - ago * MIN } });
++  link.frames.emit({
++    t: "presence", channel: CH, listening: [],
++    typing: [
++      w("ctx:ctx_xx", "服务端开发-小享", "正在执行 pnpm test"), w("ctx:ctx_u11", "统一agent开发-11", "正在写回复"), w("ctx:ctx_gun", "前端开发-小滚", "正在截图对照"), w("ctx:ctx_neko", "NeKo-PM", "正在巡检议题"),
++      w("ctx:ctx_a5", "调度统计-小渚", "正在跑统计"), w("ctx:ctx_a6", "安卓开发-小宁", "正在跑 CI"), w("ctx:ctx_a7", "测试-小测", "正在回归"), w("ctx:ctx_a8", "文档-小文", "正在写变更说明"),
++      ...(params.get("fails") === "0" ? [] : [f("ctx:ctx_xb", "量化开发-小比", 3), f("ctx:ctx_xun", "服务端开发-小寻", 2)]),
++    ],
++  });
++}
++
++function Settings() {
++  const look = useChatInfoLook();
++  const v = look === "now" ? "card" : look;
++  return (
++    <div className="fixed right-4 bottom-24 z-50 flex w-[26rem] flex-col gap-3 rounded-xl border border-sem-border bg-sem-background p-4 shadow-lg" data-ui25810-settings="">
++      <div className="text-sm font-semibold">外观 · 群聊信息</div>
++      <KitSegment label="群聊信息" value={v} onChange={(x) => chatInfoLook.set(x as ChatInfoLook)} options={CHAT_INFO_LOOKS.map((k) => ({ value: k, label: CHAT_INFO_LOOK_TEXT[k] }))} />
++      <InfoLookPreview look={v} />
++    </div>
++  );
++}
++
++export default function Ui25810Harness() {
++  const [ready, setReady] = useState(false);
++  useEffect(() => void boot().then(() => setReady(true)), []);
++  useEffect(() => {
++    if (ready && params.get("open") === "errors") setTimeout(() => document.querySelector<HTMLButtonElement>("[data-agent-fail-pill]")?.click(), 1200);
++  }, [ready]);
++  return ready ? (
++    <div className="h-screen w-full bg-background">
++      <Shell />
++      {params.has("settings") && <Settings />}
++    </div>
++  ) : null;
++}
+diff --git a/client/web/src/ui/kit/agent.tsx b/client/web/src/ui/kit/agent.tsx
+index 73f6377..150bc0a 100644
+--- a/client/web/src/ui/kit/agent.tsx
++++ b/client/web/src/ui/kit/agent.tsx
+@@ -1,3 +1,4 @@
++import { chatInfoLook } from "../chat/ui25810/look";
+ import { Badge } from "@hx/ui/ui/badge";
+ import { Button } from "@hx/ui/ui/button";
+ import { Card } from "@hx/ui/ui/card";
+@@ -136,7 +137,8 @@ export function KitAgentCard({
+         </header>
+       ) : (
+         <header className="flex min-w-0 items-center gap-2">
+-          <h3 className="min-w-0 truncate text-sm font-semibold" title={`${prefix ?? ""}${title}`}>
++          {/* #25810 提案: 卡标题两行内换行再截断 (原 truncate 一行) */}
++          <h3 className={chatInfoLook.get() === "now" ? "min-w-0 truncate text-sm font-semibold" : "line-clamp-2 min-w-0 text-sm font-semibold break-words"} title={`${prefix ?? ""}${title}`}>
+             {prefix && <span className="font-normal text-sem-text-muted">{prefix}</span>}
+             {title}
+           </h3>
+diff --git a/client/web/src/ui/me/Look.tsx b/client/web/src/ui/me/Look.tsx
+index adf4ace..aa26e7a 100644
+--- a/client/web/src/ui/me/Look.tsx
++++ b/client/web/src/ui/me/Look.tsx
+@@ -7,6 +7,8 @@ import { APPEARANCE } from "../../core/theme.gen";
+ import { Group } from "./parts";
+ import { KitSegment } from "../kit";
+ import { TopicRefPreview } from "./TopicRefPreview";
++import { chatInfoLook, CHAT_INFO_LOOKS, CHAT_INFO_LOOK_TEXT, useChatInfoLook, type ChatInfoLook } from "../chat/ui25810/look";
++import { InfoLookPreview } from "../chat/ui25810/InfoLookPreview";
+ 
+ const MODES: { value: ThemeMode; label: string }[] = [
+   { value: "light", label: "浅色" },
+@@ -34,6 +36,8 @@ const Swatch = ({ color }: { color?: string }) => <span aria-hidden className="s
+ export default function Look() {
+   const { mode, setMode, skin, setSkin } = useTheme();
+   const user = useAppearance();
++  const info = useChatInfoLook();
++  const infoV = info === "now" ? "card" : info;
+   return (
+     <>
+       <Group title="明暗">
+@@ -57,6 +61,11 @@ export default function Look() {
+         />
+         <TopicRefPreview look={topicRefLookOf(user)} />
+       </Group>
++      {/* #25810: 群头 / 议题卡 / Agent 状态条的版式, 默认卡片 */}
++      <Group title="群聊信息">
++        <Choice value={infoV} set={(v) => chatInfoLook.set(v as ChatInfoLook)} items={CHAT_INFO_LOOKS.map((k) => ({ value: k, label: CHAT_INFO_LOOK_TEXT[k] }))} />
++        <InfoLookPreview look={infoV} />
++      </Group>
+       <Group title="强调色">
+         <Choice
+           value={user.accent ?? DEFAULT}
