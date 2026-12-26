@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" font-family="sans-serif" font-size="14">
+<rect width="900" height="420" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">release / 吊销读 hxoa_links: 改前 vs 改后</text>
+<text x="20" y="62" font-weight="bold" fill="#b00">改前</text>
+<rect x="20" y="72" width="170" height="44" rx="6" fill="#fde" stroke="#b00"/><text x="30" y="99">POST grants/:id/release</text>
+<rect x="215" y="72" width="170" height="44" rx="6" fill="#fde" stroke="#b00"/><text x="225" y="92">linksByGrant</text><text x="225" y="109" font-size="12">link_all 被删 → 整表 188 行</text>
+<rect x="410" y="72" width="200" height="44" rx="6" fill="#fde" stroke="#b00"/><text x="420" y="92">unlink / link / dropLink</text><text x="420" y="109" font-size="12">删 link_all + conn_tok</text>
+<rect x="635" y="72" width="245" height="44" rx="6" fill="#fde" stroke="#b00"/><text x="645" y="92">下一次 release / 心跳</text><text x="645" y="109" font-size="12">再整读 (每条接入 ~120 行)</text>
+<path d="M190 94h25M385 94h25M610 94h25" stroke="#b00" stroke-width="2"/>
+<path d="M757 116v30H302v-30" fill="none" stroke="#b00" stroke-dasharray="5 4"/><text x="420" y="160" fill="#b00" font-size="12">每次写作废整份 → 每次都全表扫</text>
+<text x="20" y="210" font-weight="bold" fill="#070">改后</text>
+<rect x="20" y="220" width="170" height="44" rx="6" fill="#efe" stroke="#070"/><text x="30" y="247">POST grants/:id/release</text>
+<rect x="215" y="220" width="170" height="44" rx="6" fill="#efe" stroke="#070"/><text x="225" y="240">linksByGrant</text><text x="225" y="257" font-size="12">内存 / link_all 1 行</text>
+<rect x="410" y="220" width="200" height="44" rx="6" fill="#efe" stroke="#070"/><text x="420" y="240">写: 按主键重读改到的授权</text><text x="420" y="257" font-size="12">(conn,tok) 索引重算改到的令牌</text>
+<rect x="635" y="220" width="245" height="44" rx="6" fill="#efe" stroke="#070"/><text x="645" y="240">就地写回 link_all / conn_tok</text><text x="645" y="257" font-size="12">下一次 release / 心跳不重算</text>
+<path d="M190 242h25M385 242h25M610 242h25" stroke="#070" stroke-width="2"/>
+<rect x="20" y="300" width="860" height="100" rx="6" fill="#f6f6f6" stroke="#999"/>
+<text x="35" y="326" font-weight="bold">每次读 hxoa_links 行数 (188 行关联, 35 次 release, 含每条接入心跳)</text>
+<rect x="35" y="338" width="600" height="18" fill="#d55"/><text x="645" y="352">改前 9,091 行 (单次最多 310) · 线上实测 6,597</text>
+<rect x="35" y="366" width="5" height="18" fill="#3a3"/><text x="48" y="380">改后 70 行 (单次最多 2) = 原来 0.8%, 线上口径同比 ≈ 1%, 远低于两成</text>
+</svg>
