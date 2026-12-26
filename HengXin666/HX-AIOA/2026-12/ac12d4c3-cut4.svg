@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改前: Worker 清单没命中 (实例内缓存, 几乎总没命中) = 2 次进主 DO</text>
+<rect x="20" y="45" width="90" height="34" fill="#eef"/><text x="35" y="67">Worker</text>
+<rect x="180" y="45" width="150" height="34" fill="#fdd"/><text x="190" y="67">① GET+plan → 主 DO</text>
+<rect x="360" y="45" width="150" height="34" fill="#eef"/><text x="370" y="67">Worker 等网关</text>
+<rect x="540" y="45" width="190" height="34" fill="#fdd"/><text x="550" y="67">② POST fill → 主 DO 重放</text>
+<line x1="110" y1="62" x2="180" y2="62" stroke="#000"/><line x1="330" y1="62" x2="360" y2="62" stroke="#000"/><line x1="510" y1="62" x2="540" y2="62" stroke="#000"/>
+<text x="20" y="105">13:00 UTC account-quotas: GET 132 + POST 131 = 263 次/时</text>
+<text x="20" y="160" font-size="16" font-weight="bold">改后: 没命中照原路一拍 (DO 里等网关, 预警/同组切换照判), 回包头带下次前缀</text>
+<rect x="20" y="177" width="90" height="34" fill="#eef"/><text x="35" y="199">Worker</text>
+<rect x="180" y="177" width="330" height="34" fill="#dfd"/><text x="190" y="199">① GET+next → 主 DO 答完, 头里交前缀 (Worker 剥掉)</text>
+<line x1="110" y1="194" x2="180" y2="194" stroke="#000"/>
+<text x="20" y="240">命中: Worker 等网关 → ① POST fill → 主 DO 重放 (不变)</text>
+<text x="20" y="265">每次轮询进主 DO: 2 → 1。同样对齐 GET /ctx/workspaces; ctx/agents (他人在做)、dispatch/bridge (写投递) 不动</text>
+</svg>
