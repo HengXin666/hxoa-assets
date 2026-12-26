@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#111">#1861 Agent 派的活一回合 ev 写 (CF 行, 含索引): 改前 15.8 → 改后 12.8</text>
+<text x="20" y="52" font-size="12" fill="#555">定稿到回执一段: 定稿只记内存, 回执并进卡整条覆盖时那次 UPDATE 不进库; 人起的回合段末照写 (8.9 不变)</text>
+<text x="20" y="115" font-size="14" fill="#111">改前</text>
+<rect x="150" y="90" width="201" height="38" fill="#6b8afd" stroke="#fff"/>
+<text x="250" y="114" font-size="12" fill="#fff" text-anchor="middle">5.9</text>
+<rect x="351" y="90" width="102" height="38" fill="#f59e0b" stroke="#fff"/>
+<text x="402" y="114" font-size="12" fill="#fff" text-anchor="middle">3.0</text>
+<rect x="453" y="90" width="34" height="38" fill="#94a3b8" stroke="#fff"/>
+<text x="470" y="114" font-size="12" fill="#fff" text-anchor="middle">1.0</text>
+<rect x="487" y="90" width="201" height="38" fill="#22c55e" stroke="#fff"/>
+<text x="587" y="114" font-size="12" fill="#fff" text-anchor="middle">5.9</text>
+<text x="695" y="114" font-size="13" fill="#111">15.8</text>
+<text x="20" y="185" font-size="14" fill="#111">改后</text>
+<rect x="150" y="160" width="201" height="38" fill="#6b8afd" stroke="#fff"/>
+<text x="250" y="184" font-size="12" fill="#fff" text-anchor="middle">5.9</text>
+<rect x="351" y="160" width="34" height="38" fill="#94a3b8" stroke="#fff"/>
+<text x="368" y="184" font-size="12" fill="#fff" text-anchor="middle">1.0</text>
+<rect x="385" y="160" width="201" height="38" fill="#22c55e" stroke="#fff"/>
+<text x="485" y="184" font-size="12" fill="#fff" text-anchor="middle">5.9</text>
+<text x="593" y="184" font-size="13" fill="#111">12.8</text>
+<rect x="20" y="250" width="14" height="14" fill="#6b8afd"/><text x="40" y="262" font-size="12" fill="#333">首段插行 (留)</text>
+<rect x="205" y="250" width="14" height="14" fill="#f59e0b"/><text x="225" y="262" font-size="12" fill="#333">落定原地 UPDATE</text>
+<rect x="390" y="250" width="14" height="14" fill="#94a3b8"/><text x="410" y="262" font-size="12" fill="#333">回执删旧 (留)</text>
+<rect x="575" y="250" width="14" height="14" fill="#22c55e"/><text x="595" y="262" font-size="12" fill="#333">回执插新 (留)</text>
+<text x="20" y="300" font-size="12" fill="#333">20:00 UTC 小时口径: 回调写 988 → 约 835-870 行 (−12%~−15%), 读 2,946 → 约 2,320 行 (议题按 id 读记内存, −628)</text>
+<text x="20" y="322" font-size="12" fill="#333">下限: 首段插 + 回执删插 (主人定 #22166 #1784) 本小时就约 650 行, 两成 (≤198) 要改可见行为之一</text>
+</svg>
