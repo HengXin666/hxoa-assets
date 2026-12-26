@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">hxaioa ctx await: 每次挂起前不再为拿自己的 id 叫醒主 Hub</text>
+<text x="20" y="70" font-weight="bold">改前</text>
+<rect x="80" y="50" width="160" height="36" rx="6" fill="#eef" stroke="#557"/><text x="95" y="73">ctx await 启动</text>
+<rect x="290" y="50" width="250" height="36" rx="6" fill="#fdd" stroke="#a55"/><text x="300" y="73">GET /ctx/me → 主 Hub (唤醒一次)</text>
+<rect x="590" y="50" width="330" height="36" rx="6" fill="#eef" stroke="#557"/><text x="600" y="73">开流等回复 (副本优先, 不通回落 CF)</text>
+<line x1="240" y1="68" x2="290" y2="68" stroke="#333" marker-end="url(#a)"/><line x1="540" y1="68" x2="590" y2="68" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="160" font-weight="bold">改后</text>
+<rect x="80" y="140" width="160" height="36" rx="6" fill="#eef" stroke="#557"/><text x="95" y="163">ctx await 启动</text>
+<rect x="290" y="140" width="250" height="36" rx="6" fill="#dfd" stroke="#5a5"/><text x="300" y="163">读登录时存下的令牌 id (本地)</text>
+<rect x="590" y="140" width="330" height="36" rx="6" fill="#eef" stroke="#557"/><text x="600" y="163">开流等回复 (同改前)</text>
+<line x1="240" y1="158" x2="290" y2="158" stroke="#333" marker-end="url(#a)"/><line x1="540" y1="158" x2="590" y2="158" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="220">没存 id 的旧配置, 或用环境变量 AIOA_CTX_TOKEN 换了令牌时, 照旧问一次 ctx/me。</text>
+<text x="20" y="245">GET /ctx/me · cli 改前 328 次/天 (00:00-12:10 UTC, 计量), 调度 Agent 每派一次活挂起一次。</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
