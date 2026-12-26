@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="sans-serif" font-size="13">
+<style>.b{fill:#f6f8fa;stroke:#57606a;rx:8}.r{fill:#fff1f0;stroke:#cf222e}.g{fill:#effaf1;stroke:#1a7f37}.t{fill:#24292f}.h{font-weight:bold}</style>
+<text x="20" y="24" class="t h">改前</text><text x="400" y="24" class="t h">改后 (#1789)</text>
+<rect x="20" y="40" width="340" height="56" class="b r"/><text x="32" y="62" class="t">桥接 待报到 (说明送到, 没报到)</text><text x="32" y="82" class="t">人员池 / dispatch 统计: 记为 "在干活"</text>
+<rect x="400" y="40" width="340" height="56" class="b g"/><text x="412" y="62" class="t">待报到: 仍算忙 (不派第二件)</text><text x="412" y="82" class="t">单独计 "待报到 (没开工)", 不进 "在干活"</text>
+<rect x="20" y="120" width="340" height="56" class="b r"/><text x="32" y="142" class="t">接入选号 (Web / 安卓): 额度取不到 / 无数据</text><text x="32" y="162" class="t">不提醒, 看着和可用一样</text>
+<rect x="400" y="120" width="340" height="56" class="b g"/><text x="412" y="142" class="t">选中即提醒: 额度读不出, 不算可用</text><text x="412" y="162" class="t">同 dispatch auto (#1495) 口径; 读中不提醒</text>
+<rect x="20" y="200" width="340" height="56" class="b"/><text x="32" y="222" class="t">协议 agent-pool: POOL_WORKING = 在跑+待报到</text><text x="32" y="242" class="t">服务端 pool / 看板对账 用它判忙</text>
+<rect x="400" y="200" width="340" height="56" class="b g"/><text x="412" y="222" class="t">POOL_BUSY = 在跑+待报到 (判忙, 行为不变)</text><text x="412" y="242" class="t">POOL_WORKING = 只在跑 (显示与统计)</text>
+</svg>
