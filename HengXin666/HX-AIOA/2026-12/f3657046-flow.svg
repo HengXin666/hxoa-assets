@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L8,4L0,8z" fill="#5D67EE"/></marker></defs>
+<rect width="980" height="470" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#0E0F12">插件栏入口从哪来 (#1738)</text>
+<g fill="#F4F5FF" stroke="#5D67EE">
+<rect x="20" y="60" width="250" height="150" rx="10"/>
+<rect x="20" y="240" width="250" height="110" rx="10"/>
+</g>
+<text x="34" y="84" font-weight="bold">待办插件 hengxin666.todo</text>
+<text x="34" y="108">space: 点子待办 (含 待办看板 面板)</text>
+<text x="34" y="130">mount app.page: 待办看板 (#1309)</text>
+<text x="34" y="152" fill="#666">给 总览 #/overview/todo,</text>
+<text x="34" y="172" fill="#666">群里待办页, 待办详情 跳转</text>
+<text x="34" y="264" font-weight="bold">GitHub 接入 hengxin666.github</text>
+<text x="34" y="288">mount app.page: 选择仓库 (#1361)</text>
+<text x="34" y="310" fill="#666">给 资源 → GitHub 页里的</text>
+<text x="34" y="330" fill="#666">"选择仓库" 链接跳转</text>
+<rect x="340" y="140" width="250" height="110" rx="10" fill="#FFF7E6" stroke="#D08A00"/>
+<text x="354" y="166" font-weight="bold">之前: 插件栏列出全部 app.page</text>
+<text x="354" y="190">Web 侧栏 插件 子项</text>
+<text x="354" y="212">安卓 我的 → 插件 → 插件页面</text>
+<text x="354" y="234" fill="#B3261E">→ 待办看板重复, 选择仓库看不懂</text>
+<rect x="660" y="60" width="300" height="170" rx="10" fill="#EAF7EE" stroke="#2E7D32"/>
+<text x="674" y="86" font-weight="bold">之后: 清单 entry: false = 只作子页</text>
+<text x="674" y="110">协议 pageEntries() 去掉它们</text>
+<text x="674" y="132">Web 侧栏 / 安卓插件页面不列入口</text>
+<text x="674" y="154">插件栏: 点子待办 地铁通勤 番剧记录</text>
+<text x="674" y="176">Agent 活动 hxoa 组件库 (样子不变)</text>
+<text x="674" y="198" fill="#666">切点 ui.shell.nav, 数据来自扩展点 mounts</text>
+<rect x="660" y="270" width="300" height="100" rx="10" fill="#F4F5FF" stroke="#5D67EE"/>
+<text x="674" y="296" font-weight="bold">跳转照常 (挂载清单里还在)</text>
+<text x="674" y="320">总览 / 群待办 / 待办详情 → 待办看板</text>
+<text x="674" y="342">GitHub 页 → 选择仓库</text>
+<path d="M270 140 L338 180" stroke="#5D67EE" fill="none" marker-end="url(#a)"/>
+<path d="M270 290 L338 220" stroke="#5D67EE" fill="none" marker-end="url(#a)"/>
+<path d="M590 180 L658 150" stroke="#5D67EE" fill="none" marker-end="url(#a)"/>
+<path d="M590 220 L658 310" stroke="#5D67EE" fill="none" marker-end="url(#a)"/>
+<text x="20" y="400" fill="#666">拿不准, 没动: 组件库 (kit, 开发者看的组件页), Agent 活动 与 hxoa (同一插件两页), 点子待办空间里的 待办看板 / 待办 / 共享给我的 面板。</text>
+<text x="20" y="424" fill="#666">验证: server/test/plugin-page-entry.test.ts, 安卓 PluginSlotTest.subPagesStayOutOfEntries, Web ?mock=plugin-bar 前后截图。</text>
+</svg>
