@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" font-family="sans-serif" font-size="14">
+<rect width="1000" height="470" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="bold">改前: 部署窗口里一次失败, 按账号缓存, 扫成整份报错</text>
+<g stroke="#333" fill="none" stroke-width="1.5">
+<rect x="20" y="45" width="170" height="50" rx="6"/>
+<rect x="230" y="45" width="210" height="50" rx="6" stroke="#c0392b"/>
+<rect x="480" y="45" width="230" height="50" rx="6" stroke="#c0392b"/>
+<rect x="750" y="45" width="230" height="50" rx="6" stroke="#c0392b"/>
+<path d="M190 70 H226" marker-end="url(#a)"/><path d="M440 70 H476" marker-end="url(#a)"/><path d="M710 70 H746" marker-end="url(#a)"/>
+<path d="M595 95 V130 H335 V99" marker-end="url(#a)"/>
+</g>
+<text x="30" y="66">sweep: 过期账号</text><text x="30" y="84">每 8 个一批</text>
+<text x="240" y="66">批量请求整体失败</text><text x="240" y="84" font-size="12">503 / 断网 / 超时 (服务在部署)</text>
+<text x="490" y="66">这批 8 个都 saveEntry(null)</text><text x="490" y="84" font-size="12">记 at=现在, 写进共用 sessionStorage</text>
+<text x="760" y="66">侧栏/接入窗口/右栏都读到</text><text x="760" y="84" font-size="12">"取不到", 不在看的 30 分钟不重取</text>
+<text x="345" y="125" font-size="12">继续下一批, 一路扫完全部账号, 全标错</text>
+<text x="20" y="200" font-size="17" font-weight="bold">改后: 整批失败不进缓存, 停扫, 下次到点自己重取</text>
+<g stroke="#333" fill="none" stroke-width="1.5">
+<rect x="20" y="220" width="170" height="50" rx="6"/>
+<rect x="230" y="220" width="210" height="50" rx="6"/>
+<rect x="480" y="220" width="230" height="50" rx="6" stroke="#27ae60"/>
+<rect x="750" y="220" width="230" height="50" rx="6" stroke="#27ae60"/>
+<rect x="230" y="320" width="210" height="50" rx="6"/>
+<rect x="480" y="320" width="230" height="50" rx="6" stroke="#27ae60"/>
+<path d="M190 245 H226" marker-end="url(#a)"/><path d="M440 245 H476" marker-end="url(#a)"/><path d="M710 245 H746" marker-end="url(#a)"/>
+<path d="M335 270 V316" marker-end="url(#a)"/><path d="M440 345 H476" marker-end="url(#a)"/>
+</g>
+<text x="30" y="241">sweep: 过期账号</text><text x="30" y="259">每 8 个一批</text>
+<text x="240" y="241">批量请求整体失败</text><text x="240" y="259" font-size="12">(请求本身没成, 不是账号的错)</text>
+<text x="490" y="241">不写共用缓存, 不改 at</text><text x="490" y="259" font-size="12">界面沿用上次读数, 没读过才显示取不到</text>
+<text x="760" y="241">停止这轮 sweep</text><text x="760" y="259" font-size="12">剩下的批不再打, 至多 1 个失败请求</text>
+<text x="240" y="341">网关回了这个账号的错</text><text x="240" y="359" font-size="12">(cloud_agent / 4xx / 单项 failed)</text>
+<text x="490" y="341">照旧按账号缓存 (行为不变)</text><text x="490" y="359" font-size="12">不在看的 30 分钟内不重取</text>
+<text x="20" y="420" font-size="13">恢复: 原有的 10 分钟定时 / 回到前台 / 失效通知 到点时, 这些账号 at 仍是旧的, 照常算过期重取, 服务好了就拿到读数。不新增定时器。</text>
+<text x="20" y="444" font-size="13">请求量: 正常读数路径不变; 故障窗口里每个界面每轮最多 1 个批量请求 (改前是全部批)。</text>
+
+</svg>
