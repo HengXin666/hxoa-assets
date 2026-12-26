@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" font-family="sans-serif" font-size="13">
+<rect width="980" height="430" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">#1808 第二阶段: 选人顺带补读为何停在 664, 以及修法</text>
+<g fill="#fdecec" stroke="#d33"><rect x="20" y="50" width="450" height="170" rx="8"/></g>
+<text x="35" y="72" font-weight="bold" fill="#a11">改前 (51f28160)</text>
+<text x="35" y="96">1. Hub 回人员池, 在 X-Aioa-Gw-Next 里排 24 个账号</text>
+<text x="35" y="118">2. 下一次 Worker 代取这 24 个单账号额度, 交回 Hub</text>
+<text x="35" y="140">3. 人员池里 recycle 把额度用完的移组 = 一次 POST</text>
+<text x="35" y="162">4. gwReplay 见写请求就清空代取作用域 hits</text>
+<text x="35" y="184">5. fillQuota 读到 hits 已空, 没读, 再排同一批</text>
+<text x="35" y="206">→ 每次同一批, 超时/连不上也不记退避, 永远卡队首</text>
+<g fill="#e9f7ee" stroke="#2a8"><rect x="500" y="50" width="460" height="170" rx="8"/></g>
+<text x="515" y="72" font-weight="bold" fill="#176">改后</text>
+<text x="515" y="96">a. 进作用域时留单账号结果快照, 写请求不清它</text>
+<text x="515" y="118">b. 每条在只含它的作用域里重放, 解析同自己取</text>
+<text x="515" y="140">c. 失败都记原因: 超时/连不上/429/5xx 退避 10 分</text>
+<text x="515" y="162">   网关明说的错 2 小时; 排进清单的 5 分钟租约</text>
+<text x="515" y="184">d. Worker 补读 4 并发, 超时从发出算, 3 秒没轮到不发</text>
+<text x="515" y="206">e. ctx pool --json 回 quotaFill: 每类结果计数与原因</text>
+<g stroke="#555" fill="none"><rect x="20" y="250" width="940" height="160" rx="8" fill="#f6f7f9"/></g>
+<text x="35" y="274" font-weight="bold">每次带额度的人员池调用 (不新增轮询)</text>
+<g font-size="12"><rect x="35" y="290" width="150" height="44" rx="6" fill="#fff" stroke="#888"/><text x="45" y="316">CLI ctx pool / --pick</text>
+<rect x="220" y="290" width="190" height="44" rx="6" fill="#fff" stroke="#888"/><text x="230" y="308">Worker: 工作区 + 上次排的</text><text x="230" y="324">≤24 个单账号额度 (4 并发)</text>
+<rect x="445" y="290" width="200" height="44" rx="6" fill="#fff" stroke="#888"/><text x="455" y="308">Hub: 快照逐条读进读数簿</text><text x="455" y="324">记 ok/hard/soft/skipped/lost</text>
+<rect x="680" y="290" width="260" height="44" rx="6" fill="#fff" stroke="#888"/><text x="690" y="308">排下一批: 不在退避, 不在租约的</text><text x="690" y="324">前 24 个 (已接入在前), 头里交 Worker</text>
+<text x="190" y="317">→</text><text x="415" y="317">→</text><text x="650" y="317">→</text>
+<text x="35" y="370">读数簿: 内存 + Hub SQLite 每网关一行, 有新读数最多 1 分钟写一次 (原 10 分钟, 部署回收会丢没落库的读数)</text>
+<text x="35" y="392">BotArk 网关侧 (遗留): 单账号读 Hark /billing/summary 时代理来回切, 建议按账号固定出口</text></g>
+</svg>
