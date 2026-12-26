@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" font-family="sans-serif" font-size="14">
+<rect width="900" height="260" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#222">没有读副本的只读接口: CLI 每次都进 Hub 主 DO</text>
+<rect x="20" y="60" width="200" height="120" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+<text x="35" y="88" font-weight="bold">hxaioa CLI</text>
+<text x="35" y="112">ctx agents / workspaces</text>
+<text x="35" y="134">turn/n / thread/n / cf</text>
+<text x="35" y="156">bundle / grants / rooms</text>
+<rect x="600" y="60" width="270" height="120" rx="8" fill="#fdecec" stroke="#c93b3b"/>
+<text x="615" y="88" font-weight="bold">Hub 主 DO</text>
+<text x="615" y="112">每次 1 次 DO 请求</text>
+<text x="615" y="134">读副本 READS 里没有这些路径</text>
+<line x1="220" y1="120" x2="598" y2="120" stroke="#c93b3b" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="215" fill="#333">2026-12-26 UTC 已结算峰值小时: workspaces 132/h, agents 101/h, turn/n 39/h, cf 28/h, thread/n 23/h</text>
+<text x="20" y="240" fill="#777">方向: 能缓存的进读副本 (Hub 推 dirty), 不能缓存的说明原因</text>
+</svg>
