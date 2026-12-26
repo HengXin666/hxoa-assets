@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" font-family="sans-serif" font-size="14">
+<rect width="980" height="420" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="bold">改前: 部署时 Hub 被重置</text>
+<g stroke="#333" fill="none" stroke-width="1.5">
+<rect x="20" y="45" width="130" height="44" rx="6"/><rect x="190" y="45" width="190" height="44" rx="6"/><rect x="420" y="45" width="210" height="44" rx="6" stroke="#c0392b"/><rect x="670" y="45" width="150" height="44" rx="6" stroke="#c0392b"/><rect x="20" y="120" width="790" height="44" rx="6" stroke="#c0392b"/>
+<path d="M150 67 H186" marker-end="url(#a)"/><path d="M380 67 H416" marker-end="url(#a)"/><path d="M630 67 H666" marker-end="url(#a)"/><path d="M740 89 V116" marker-end="url(#a)"/>
+</g>
+<text x="32" y="72">客户端请求</text><text x="200" y="66">Worker: 一个 Hub 存根</text><text x="200" y="82">stub.fetch() 直接调</text>
+<text x="430" y="66">旧存根抛错 retryable=true</text><text x="430" y="82" font-size="12">"reset because code updated"</text>
+<text x="680" y="66">不捕获</text><text x="680" y="82">Worker 500 (1101)</text>
+<text x="32" y="140">Web 额度队列 2 路并发, 每个失败秒回并按账号缓存; 约 20 秒扫完 697 个账号</text><text x="32" y="156">CLI ctx agents --quota 同样整份失败, 全部账号标成出错</text>
+<text x="20" y="218" font-size="17" font-weight="bold">改后: Worker 侧 hubStub() 包一层</text>
+<g stroke="#333" fill="none" stroke-width="1.5">
+<rect x="20" y="235" width="130" height="44" rx="6"/><rect x="190" y="235" width="190" height="44" rx="6"/><rect x="420" y="235" width="210" height="44" rx="6"/><rect x="670" y="235" width="140" height="44" rx="6" stroke="#27ae60"/>
+<rect x="420" y="320" width="210" height="60" rx="6"/><rect x="670" y="320" width="290" height="60" rx="6" stroke="#e67e22"/>
+<path d="M150 257 H186" marker-end="url(#a)"/><path d="M380 257 H416" marker-end="url(#a)"/><path d="M630 257 H666" marker-end="url(#a)"/><path d="M525 279 V316" marker-end="url(#a)"/><path d="M630 350 H666" marker-end="url(#a)"/><path d="M630 335 Q700 300 700 283" marker-end="url(#a)"/>
+</g>
+<text x="32" y="262">客户端请求</text><text x="200" y="256">hubStub(env).fetch</text><text x="200" y="272">(同一个 Hub, 按名字取)</text>
+<text x="430" y="256">retryable 且非 overloaded?</text><text x="430" y="272">否: 原样抛 / 原样回包</text>
+<text x="690" y="262">200 照常回</text>
+<text x="430" y="342">是, 且可重放 (GET/HEAD</text><text x="430" y="358">或 Worker 内部交回):</text><text x="430" y="374" font-size="12">丢旧存根, 抖动 50-250ms 重试 1 次</text>
+<text x="680" y="342">外部 POST 或重试仍失败:</text><text x="680" y="358">503 + Retry-After: 2, 不当 500</text><text x="680" y="374">外部写请求不重放, 防重复写</text>
+</svg>
