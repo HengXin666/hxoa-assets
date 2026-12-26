@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" font-family="sans-serif" font-size="14">
+<rect width="900" height="250" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#222">读副本首读: 上游 WS 4 秒内没 hello 就 503 relay_down, CLI 回落并 10 分钟不试</text>
+<rect x="20" y="60" width="180" height="90" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+<text x="35" y="88" font-weight="bold">CLI 首次读</text>
+<text x="35" y="112">新令牌 / hxoad 刚起</text>
+<rect x="330" y="60" width="220" height="90" rx="8" fill="#fff5e6" stroke="#d98b1a"/>
+<text x="345" y="88" font-weight="bold">hxoad relayEnsure</text>
+<text x="345" y="112">等 hello 最多 4 秒</text>
+<rect x="680" y="60" width="200" height="90" rx="8" fill="#fdecec" stroke="#c93b3b"/>
+<text x="695" y="88" font-weight="bold">Hub 主 DO</text>
+<text x="695" y="112">冷唤醒 + 补发积压</text>
+<line x1="200" y1="105" x2="328" y2="105" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="105" x2="678" y2="105" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="190" fill="#333">2026-12-26 UTC 已结算小时: 回落 relay_down 128 次, 峰值 44/h, 满载 1,056 次/天 (红线 0.11 倍)</text>
+<text x="20" y="215" fill="#777">同列: 没有 read 的令牌连不了 relay, ctx/me 副本答不了 (#1730 起 /ctx/relay 对它回空, 不再白跑)</text>
+</svg>
