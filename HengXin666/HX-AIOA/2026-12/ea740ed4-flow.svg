@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="980" height="430" fill="#fff"/>
+<text x="20" y="28" font-size="18" font-weight="bold">派活回复分类 declineOf: 改前 / 改后</text>
+<g transform="translate(20,50)">
+<text x="0" y="0" font-weight="bold" fill="#b00">改前</text>
+<rect x="0" y="12" width="200" height="44" rx="6" fill="#eef"/><text x="12" y="39">短回复 (≤400 字)</text>
+<rect x="250" y="12" width="230" height="44" rx="6" fill="#fee"/><text x="262" y="32">提到 "工作区" 且带</text><text x="262" y="50">需要/不在/无法/不能…</text>
+<rect x="530" y="12" width="400" height="44" rx="6" fill="#f88"/><text x="542" y="39">工作区没开 · 已拒接 · 不再派 (永久)</text>
+<line x1="200" y1="34" x2="250" y2="34" stroke="#333" marker-end="url(#a)"/><line x1="480" y1="34" x2="530" y2="34" stroke="#333" marker-end="url(#a)"/>
+<text x="0" y="86" fill="#555">"做完了…PR 门禁全绿" / "已停, 待命" / "开工了, 先连工作区" / "Hark 不支持从外部看板接任务" 全进这一格</text>
+</g>
+<g transform="translate(20,170)">
+<text x="0" y="0" font-weight="bold" fill="#070">改后</text>
+<rect x="0" y="12" width="200" height="44" rx="6" fill="#eef"/><text x="12" y="39">短回复 (≤400 字)</text>
+<rect x="250" y="12" width="230" height="44" rx="6" fill="#ffe"/><text x="262" y="32">宿主策略不接外部派活?</text><text x="262" y="50">不支持从/不经群议题…</text>
+<rect x="530" y="12" width="400" height="44" rx="6" fill="#fc8"/><text x="542" y="39">策略拒接 (类别对了)</text>
+<rect x="250" y="82" width="230" height="44" rx="6" fill="#ffe"/><text x="262" y="102">交付/停手回执/回问/进度?</text><text x="262" y="120">做完了/已停/拍板/开工了/正在</text>
+<rect x="530" y="82" width="400" height="44" rx="6" fill="#8d8"/><text x="542" y="109">不是拒接 · 留在可派池</text>
+<rect x="250" y="152" width="230" height="44" rx="6" fill="#ffe"/><text x="262" y="172">工作区 + 没开/连不上/</text><text x="262" y="190">没直授/勾上/需要…</text>
+<rect x="530" y="152" width="400" height="44" rx="6" fill="#f88"/><text x="542" y="179">工作区没开 · 不再派 (真连不上)</text>
+<line x1="200" y1="34" x2="250" y2="34" stroke="#333" marker-end="url(#a)"/>
+<line x1="480" y1="34" x2="530" y2="34" stroke="#333" marker-end="url(#a)"/><line x1="365" y1="56" x2="365" y2="82" stroke="#333" marker-end="url(#a)"/><text x="372" y="74" fill="#555">否</text>
+<line x1="480" y1="104" x2="530" y2="104" stroke="#333" marker-end="url(#a)"/><line x1="365" y1="126" x2="365" y2="152" stroke="#333" marker-end="url(#a)"/><text x="372" y="144" fill="#555">否</text>
+<line x1="480" y1="174" x2="530" y2="174" stroke="#333" marker-end="url(#a)"/>
+<text x="0" y="232" fill="#555">部署时存量复核跑一次 (记号 fail_recheck_25915): 已记的拒接按新规则重判, 不是拒接的删掉, 记错类的并到策略拒接</text>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>

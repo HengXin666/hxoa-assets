@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="980" height="440" fill="#fff"/>
+<text x="20" y="28" font-size="18" font-weight="bold">对账 (线上快照 2026-12-27 03:59 UTC+8): 31 个议题挂了 57 个桥接, 只有 6 个在跑</text>
+<g transform="translate(20,50)">
+<text x="0" y="16">在跑 (网关忙=显示进行中)</text><rect x="260" y="2" width="60" height="20" fill="#4a4"/><text x="326" y="17">6 议题</text>
+<text x="0" y="48">回合落定没推进 (全员空闲, 没人续 @)</text><rect x="260" y="34" width="170" height="20" fill="#889"/><text x="436" y="49">17 议题 / 40 个空闲桥接</text>
+<text x="0" y="80">派了没开工 (@后5分钟上游没开始)</text><rect x="260" y="66" width="70" height="20" fill="#e80"/><text x="336" y="81">7 桥接 (累计超时没回应 169 次)</text>
+<text x="0" y="112">显示≠实况 (待确认但网关忙 4h/8h)</text><rect x="260" y="98" width="20" height="20" fill="#c3c"/><text x="286" y="113">2 桥接 + 2 个网关忙却没挂桥接</text>
+<text x="0" y="144">假异常 (标"工作区没开"其实是交付/进度)</text><rect x="260" y="130" width="10" height="20" fill="#d33"/><text x="276" y="145">1 桥接 (小验 "做完了")</text>
+</g>
+<g transform="translate(20,240)">
+<text x="0" y="0" font-weight="bold">人员池 "已拒接 · 不再派" 29 人的原话重判</text>
+<text x="0" y="30">改前</text><rect x="60" y="16" width="580" height="22" fill="#f88"/><text x="66" y="32">工作区没开 29 (策略拒接 0)</text>
+<text x="0" y="70">改后</text>
+<rect x="60" y="56" width="240" height="22" fill="#f88"/><text x="66" y="72">真没开工作区 12</text>
+<rect x="300" y="56" width="120" height="22" fill="#fc8"/><text x="306" y="72">策略拒接 6</text>
+<rect x="420" y="56" width="220" height="22" fill="#8d8"/><text x="426" y="72">不是拒接 11 → 回到可派</text>
+<text x="0" y="110" fill="#555">不是拒接 11 = 交付 2 (做完了 / PR 全绿合入) + 停手回执 2 + 回问拍板 1 + 正在做 6; 被永久挡在选人闸门外</text>
+<text x="0" y="134" fill="#555">策略拒接 6 = 宿主不接外部派活 (Hark), 原来记成工作区没开, 开了工作区也不会接, 类别改对</text>
+</g>
+</svg>
