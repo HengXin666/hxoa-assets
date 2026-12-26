@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" font-family="sans-serif" font-size="14">
+<rect width="980" height="430" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">#1774 新接入 w: 范围 (整个工作区) 令牌的工作区: 改前 / 改后</text>
+<g fill="none" stroke="#999"><rect x="20" y="50" width="450" height="360" rx="8"/><rect x="510" y="50" width="450" height="360" rx="8"/></g>
+<text x="35" y="75" font-weight="bold" fill="#c0392b">改前</text>
+<text x="525" y="75" font-weight="bold" fill="#27ae60">改后</text>
+<g font-size="13">
+<rect x="40" y="90" width="410" height="40" rx="6" fill="#eef"/><text x="50" y="115">接入: 范围 HX项目部 (w:), 勾了同时接入工作区</text>
+<rect x="40" y="150" width="410" height="40" rx="6" fill="#fdd"/><text x="50" y="175">grantPlace(w:) = null → 当没映射, 工作区整段跳过</text>
+<rect x="40" y="210" width="410" height="40" rx="6" fill="#eef"/><text x="50" y="235">接入说明按群映射照列 3 个工作区 (看着有)</text>
+<rect x="40" y="270" width="410" height="40" rx="6" fill="#fdd"/><text x="50" y="295">hxaioa workspaces: 没有可用的工作区</text>
+<rect x="40" y="330" width="410" height="40" rx="6" fill="#fdd"/><text x="50" y="355">主人去设置里逐个补勾, 已接入的一个个手动救</text>
+<rect x="530" y="90" width="410" height="40" rx="6" fill="#eef"/><text x="540" y="115">接入: 范围 HX项目部 (w:), 勾了同时接入工作区</text>
+<rect x="530" y="150" width="410" height="40" rx="6" fill="#dfd"/><text x="540" y="175">scopeMappings: 取它看得到各群的映射 (颁发人名下)</text>
+<rect x="530" y="210" width="410" height="40" rx="6" fill="#dfd"/><text x="540" y="235">当场签发连接令牌 + 记颁发人直授 (派活接入)</text>
+<rect x="530" y="270" width="410" height="40" rx="6" fill="#dfd"/><text x="540" y="295">hxaioa workspaces: 每项带 login, 能推分支提 PR</text>
+<rect x="530" y="330" width="410" height="40" rx="6" fill="#dfd"/><text x="540" y="355">已接入没挂上的: 查清单时按同一规则自己补上</text>
+</g>
+<g stroke="#555" marker-end="url(#a)"><line x1="245" y1="130" x2="245" y2="150"/><line x1="245" y1="190" x2="245" y2="210"/><line x1="245" y1="250" x2="245" y2="270"/><line x1="245" y1="310" x2="245" y2="330"/><line x1="735" y1="130" x2="735" y2="150"/><line x1="735" y1="190" x2="735" y2="210"/><line x1="735" y1="250" x2="735" y2="270"/><line x1="735" y1="310" x2="735" y2="330"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#555"/></marker></defs>
+</svg>
