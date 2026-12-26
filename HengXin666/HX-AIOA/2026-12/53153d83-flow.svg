@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" font-family="sans-serif" font-size="14">
+<rect width="900" height="420" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">改前: 云 Agent 跟进定时是硬定时, 每轮写 2 次定时表 KV</text>
+<g fill="#fde2e2" stroke="#c33">
+<rect x="20" y="50" width="190" height="50" rx="6"/><rect x="240" y="50" width="200" height="50" rx="6"/><rect x="470" y="50" width="200" height="50" rx="6"/><rect x="700" y="50" width="180" height="50" rx="6"/></g>
+<text x="30" y="80">回调/发送 arm: KV 写 1</text><text x="250" y="80">闹钟到点 drain: 删旧 KV 写 1</text><text x="480" y="80">fire 排下一次: KV 写 1</text><text x="710" y="80">setAlarm 1 (照旧)</text>
+<text x="20" y="130">定时表 kv.put timers 全天 368 行 (alarm 195 + alarm cloud-agent 129 + hook 44), 几乎都是跟进定时</text>
+<text x="20" y="200" font-size="18" font-weight="bold">改后: 跟进定时与桥接一样是软定时 (#1367), 定时表只剩别的硬定时</text>
+<g fill="#e2f5e2" stroke="#393">
+<rect x="20" y="220" width="190" height="50" rx="6"/><rect x="240" y="220" width="200" height="50" rx="6"/><rect x="470" y="220" width="200" height="50" rx="6"/><rect x="700" y="220" width="180" height="50" rx="6"/></g>
+<text x="30" y="250">arm: 只改内存, KV 写 0</text><text x="250" y="250">drain: 内存到期/冷实例探一次</text><text x="480" y="250">fire 排下一次: 内存, KV 0</text><text x="710" y="250">setAlarm 1 (照旧)</text>
+<text x="20" y="300">实例回收: CF 闹钟本体还在 → 到点冷实例 drain 探软定时 → fire() 按发送表推导要跟的 (同桥接)</text>
+<text x="20" y="330">其余硬定时: drain 删到期与 run 里重排合成一次 KV 写 (原 2 次)</text>
+<text x="20" y="370">目标: kv.put timers 满载 368/天 → ≤74/天 (两成); 跟进节奏, 闹钟时刻不变, 不加轮询</text>
+</svg>
