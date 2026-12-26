@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="290" font-family="sans-serif" font-size="14"><rect width="100%" height="100%" fill="#fff"/><text x="20" y="30" font-size="18" font-weight="bold">改后: 慢额度并进下一次调用, 在看的额度每 20 分钟</text>
+<rect x="20" y="55" width="140" height="40" fill="#eee" stroke="#333"/><text x="30" y="80">CLI ctx/agents</text>
+<rect x="180" y="55" width="680" height="40" fill="#cfc" stroke="#333"/><text x="190" y="80">Worker 代取 → POST fill (带上次存着的慢额度) 进主 Hub (唯一一次)</text>
+<rect x="20" y="115" width="140" height="40" fill="#eee" stroke="#333"/><text x="30" y="140">Worker 后台</text>
+<rect x="180" y="115" width="680" height="40" fill="#eee" stroke="#333"/><text x="190" y="140">慢额度取完先存在 Worker, 不再单独进主 Hub</text>
+<rect x="20" y="175" width="140" height="40" fill="#eee" stroke="#333"/><text x="30" y="200">Web / 安卓</text>
+<rect x="180" y="175" width="680" height="40" fill="#cfc" stroke="#333"/><text x="190" y="200">在看的账号额度每 20 分钟重取 (协议常量两端同表)</text>
+<text x="20" y="270" font-size="13">人员池额度晚一次调用更新, 额度最多旧 20 分钟 (已同意); Hub 没等到慢额度不再自取, 下次清单照常让 Worker 取</text></svg>
