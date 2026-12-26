@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14">
+<rect width="980" height="520" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="32" font-size="18" font-weight="bold" fill="#b91c1c">修前: 角色 (接入 Agent) 发消息, 手机系统推送永远是人形默认头像</text>
+<g stroke="#555" fill="none" stroke-width="1.5">
+<rect x="20" y="50" width="200" height="70" rx="8" fill="#f3f4f6"/>
+<rect x="260" y="50" width="210" height="70" rx="8" fill="#f3f4f6"/>
+<rect x="510" y="50" width="210" height="70" rx="8" fill="#f3f4f6"/>
+<rect x="760" y="50" width="200" height="70" rx="8" fill="#fee2e2"/>
+<path d="M220,85 L258,85" marker-end="url(#a)"/><path d="M470,85 L508,85" marker-end="url(#a)"/><path d="M720,85 L758,85" marker-end="url(#a)"/>
+</g>
+<text x="30" y="78">服务端 ctxSource</text><text x="30" y="100">source = {id, name, type}</text>
+<text x="270" y="78">ws 推 ev 到安卓 :link</text><text x="270" y="100">载荷里没有角色头像</text>
+<text x="520" y="78">NotifyFaces.sender(sid)</text><text x="520" y="100">只查主人设图 / user: 补图</text>
+<text x="770" y="78">ctx:/agent: 查不到</text><text x="770" y="100">画人形 (默认头像)</text>
+<text x="20" y="150" fill="#555">真人 user:&lt;uid&gt; 走 FaceFill 问 GET users/faces 补图, 所以真人正常;</text><text x="20" y="172" fill="#555">角色的 face (设的图 / 生成的二次元种子) 只在 App 打开群时随在读列表拿到, :link 拿不到</text>
+<text x="20" y="215" font-size="18" font-weight="bold" fill="#15803d">修后: 服务端随推送带上角色头像 (切点 agent.face), 安卓推送照它画, 与 App 内同一张</text>
+<g stroke="#555" fill="none" stroke-width="1.5">
+<rect x="20" y="235" width="200" height="90" rx="8" fill="#f3f4f6"/>
+<rect x="260" y="235" width="210" height="90" rx="8" fill="#f3f4f6"/>
+<rect x="510" y="235" width="210" height="90" rx="8" fill="#f3f4f6"/>
+<rect x="760" y="235" width="200" height="90" rx="8" fill="#dcfce7"/>
+<path d="M220,280 L258,280" marker-end="url(#a)"/><path d="M470,280 L508,280" marker-end="url(#a)"/><path d="M720,280 L758,280" marker-end="url(#a)"/>
+</g>
+<text x="30" y="262">ctxSource 经 agent.face</text><text x="30" y="284">定时巡群取发送者设图</text><text x="30" y="306">source.face 随消息</text>
+<text x="270" y="262">ev.source.face 随 ws</text><text x="270" y="284">:link 记进头像索引</text><text x="270" y="306">(角色头像 / 种子两类)</text>
+<text x="520" y="262">sender(sid, agent)</text><text x="520" y="284">设图 &gt; 成员图 &gt; 角色图</text><text x="520" y="306">缺图后台下, 静默重发</text>
+<text x="770" y="262">有图画图</text><text x="770" y="284">没图画同一张二次元</text><text x="770" y="306">(种子或来源 id, 同 App)</text>
+<text x="20" y="370" font-size="16" font-weight="bold">覆盖的推送入口</text>
+<text x="20" y="396">· 群聊会话通知 (每条消息的发送者头像)    · 议题消息 (同一条 message() 路径)</text>
+<text x="20" y="420">· 与角色单聊: 会话快捷方式头像 (Android 11+ 对话区大头像) 没群头像时用角色头像</text>
+<text x="20" y="444">· 聚合摘要 / 告警 / 报告 / GitHub / 小米与 Web Push: 对真人也不画发送者头像, 两者一致</text>
+</svg>
