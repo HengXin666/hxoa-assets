@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" font-family="sans-serif" font-size="13">
+<rect width="760" height="220" fill="#0d1117"/>
+<text x="20" y="28" fill="#c9d1d9" font-size="16" font-weight="bold">给 HX-Island (灵动岛) 供数据</text>
+<g fill="none" stroke-width="2"><rect x="20" y="50" width="330" height="140" rx="10" stroke="#58c4ff"/><rect x="410" y="50" width="330" height="140" rx="10" stroke="#ff88ff"/></g>
+<g fill="#c9d1d9">
+<text x="35" y="76" font-weight="bold" fill="#58c4ff">wxv-ime</text>
+<text x="35" y="102">LevelTap 电平照旧发 wxv-level.sock (fcitx5)</text>
+<text x="35" y="124">再发一份到 wxv-level.island.sock</text>
+<text x="35" y="146">岛没开: 每秒最多查一次, 零额外延迟</text>
+<text x="425" y="76" font-weight="bold" fill="#ff88ff">HX-webx 提醒</text>
+<text x="425" y="102">deliver = webx: 照旧系统通知 + 声音</text>
+<text x="425" y="124">deliver = island: webx 不响, 岛自绘并响铃</text>
+<text x="425" y="146">岛响完 POST /api/reminders/:id/fired 回写</text>
+</g></svg>
