@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="380" viewBox="0 0 940 380" font-family="sans-serif">
+<rect width="940" height="380" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#111">刷新后的群流 (同一组操作: 开议题, 两条消息, 08:15 改标题, 再一条消息)</text>
+<text x="20" y="58" font-size="16" font-weight="bold" fill="#111">改前 (main)</text>
+<text x="20" y="78" font-size="12" fill="#475467">卡改一次就换新 seq, 跳到改的那一刻的位置</text>
+<rect x="20" y="96" width="430" height="34" rx="10" fill="#f2f4f7" stroke="#d0d5dd"/>
+<text x="32" y="118" font-size="14" fill="#111">08:00 首页白屏了</text>
+<text x="438" y="118" font-size="11" text-anchor="end" fill="#667085">seq 1</text>
+<rect x="20" y="138" width="430" height="34" rx="10" fill="#f2f4f7" stroke="#d0d5dd"/>
+<text x="32" y="160" font-size="14" fill="#111">08:05 看了下是缓存</text>
+<text x="438" y="160" font-size="11" text-anchor="end" fill="#667085">seq 3</text>
+<rect x="20" y="180" width="430" height="34" rx="10" fill="#f2f4f7" stroke="#d0d5dd"/>
+<text x="32" y="202" font-size="14" fill="#111">08:10 我来修</text>
+<text x="438" y="202" font-size="11" text-anchor="end" fill="#667085">seq 4</text>
+<rect x="20" y="222" width="430" height="54" rx="10" fill="#fffaeb" stroke="#dc6803"/>
+<text x="32" y="244" font-size="14" fill="#111">[议题卡] 首页白屏: SW 缓存旧 index.html</text>
+<text x="438" y="244" font-size="11" text-anchor="end" fill="#667085">seq 5</text>
+<text x="32" y="264" font-size="11" fill="#b54708">改过标题 (08:15)</text>
+<rect x="20" y="284" width="430" height="34" rx="10" fill="#f2f4f7" stroke="#d0d5dd"/>
+<text x="32" y="306" font-size="14" fill="#111">08:20 午饭吃啥</text>
+<text x="438" y="306" font-size="11" text-anchor="end" fill="#667085">seq 6</text>
+<text x="490" y="58" font-size="16" font-weight="bold" fill="#111">改后</text>
+<text x="490" y="78" font-size="12" fill="#475467">卡留在开议题的位置, 内容是改后的标题</text>
+<rect x="490" y="96" width="430" height="34" rx="10" fill="#f2f4f7" stroke="#d0d5dd"/>
+<text x="502" y="118" font-size="14" fill="#111">08:00 首页白屏了</text>
+<text x="908" y="118" font-size="11" text-anchor="end" fill="#667085">seq 1</text>
+<rect x="490" y="138" width="430" height="54" rx="10" fill="#fffaeb" stroke="#dc6803"/>
+<text x="502" y="160" font-size="14" fill="#111">[议题卡] 首页白屏: SW 缓存旧 index.html</text>
+<text x="908" y="160" font-size="11" text-anchor="end" fill="#667085">seq 2</text>
+<text x="502" y="180" font-size="11" fill="#b54708">改过标题 (08:15)</text>
+<rect x="490" y="200" width="430" height="34" rx="10" fill="#f2f4f7" stroke="#d0d5dd"/>
+<text x="502" y="222" font-size="14" fill="#111">08:05 看了下是缓存</text>
+<text x="908" y="222" font-size="11" text-anchor="end" fill="#667085">seq 3</text>
+<rect x="490" y="242" width="430" height="34" rx="10" fill="#f2f4f7" stroke="#d0d5dd"/>
+<text x="502" y="264" font-size="14" fill="#111">08:10 我来修</text>
+<text x="908" y="264" font-size="11" text-anchor="end" fill="#667085">seq 4</text>
+<rect x="490" y="284" width="430" height="34" rx="10" fill="#f2f4f7" stroke="#d0d5dd"/>
+<text x="502" y="306" font-size="14" fill="#111">08:20 午饭吃啥</text>
+<text x="908" y="306" font-size="11" text-anchor="end" fill="#667085">seq 5</text>
+<text x="20" y="368" font-size="11" fill="#667085">按服务端群流一页 (新实例只有库, 等同刷新) + Web 端 streamPos 排序与 topicStream 渲染规则生成, 与单测同口径</text>
+</svg>
