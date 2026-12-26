@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" font-family="sans-serif" font-size="14">
+<rect width="760" height="410" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#222">改前: GET cloud-agent/gateways/{id}/runs</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="40" y="60" width="680" height="56" rx="8" fill="#eef2f7" stroke="#667"/>
+<text x="56" y="83" fill="#111" font-weight="bold">客户端打开云 Agent 面板 / 发送后刷新</text>
+<text x="56" y="104" fill="#333" font-size="12">CloudAgentSpace, ConnectLive 调 caRuns(网关)</text>
+<line x1="380" y1="116" x2="380" y2="138" stroke="#555" marker-end="url(#a)"/>
+<rect x="40" y="140" width="680" height="56" rx="8" fill="#eef2f7" stroke="#667"/>
+<text x="56" y="163" fill="#111" font-weight="bold">svc.runs: 发送表按 (gateway, at) 读最近 50 条</text>
+<text x="56" y="184" fill="#333" font-size="12">已走索引, 读 ≈ 返回</text>
+<line x1="380" y1="196" x2="380" y2="218" stroke="#555" marker-end="url(#a)"/>
+<rect x="40" y="220" width="680" height="56" rx="8" fill="#ffd6d6" stroke="#667"/>
+<text x="56" y="243" fill="#111" font-weight="bold">bridgesOn: ctx_bridge INDEXED BY ctx_bridge_mid2 (gateway, mid)</text>
+<text x="56" y="264" fill="#333" font-size="12">索引不含 at: 读出该网关一周全部转发 ≈2,124 行, 临时 B 树排序后取 50</text>
+<line x1="380" y1="276" x2="380" y2="298" stroke="#555" marker-end="url(#a)"/>
+<rect x="40" y="300" width="680" height="56" rx="8" fill="#eef2f7" stroke="#667"/>
+<text x="56" y="323" fill="#111" font-weight="bold">rowOf 逐条补令牌, 会话, 消息正文; 合并去重取前 50</text>
+<text x="56" y="344" fill="#333" font-size="12">返回给客户端</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" font-family="sans-serif" font-size="14">
+<rect width="760" height="410" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#222">改后: 同一接口, 可见结果不变</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="40" y="60" width="680" height="56" rx="8" fill="#eef2f7" stroke="#667"/>
+<text x="56" y="83" fill="#111" font-weight="bold">客户端打开云 Agent 面板 / 发送后刷新</text>
+<text x="56" y="104" fill="#333" font-size="12">调用时机与次数不变, 不加轮询</text>
+<line x1="380" y1="116" x2="380" y2="138" stroke="#555" marker-end="url(#a)"/>
+<rect x="40" y="140" width="680" height="56" rx="8" fill="#eef2f7" stroke="#667"/>
+<text x="56" y="163" fill="#111" font-weight="bold">svc.runs: 发送表按 (gateway, at) 读最近 50 条</text>
+<text x="56" y="184" fill="#333" font-size="12">不变</text>
+<line x1="380" y1="196" x2="380" y2="218" stroke="#555" marker-end="url(#a)"/>
+<rect x="40" y="220" width="680" height="56" rx="8" fill="#d6f5d6" stroke="#667"/>
+<text x="56" y="243" fill="#111" font-weight="bold">bridgesOn: ctx_bridge INDEXED BY ctx_bridge_gat (gateway, at) WHERE mid != ''</text>
+<text x="56" y="264" fill="#333" font-size="12">按时间倒序读到 50 条就停: 每次 ≤50 行, 无临时排序</text>
+<line x1="380" y1="276" x2="380" y2="298" stroke="#555" marker-end="url(#a)"/>
+<rect x="40" y="300" width="680" height="56" rx="8" fill="#eef2f7" stroke="#667"/>
+<text x="56" y="323" fill="#111" font-weight="bold">rowOf 逐条补令牌, 会话, 消息正文; 合并去重取前 50</text>
+<text x="56" y="344" fill="#333" font-size="12">返回给客户端, 内容与顺序同改前</text>
+</svg>
