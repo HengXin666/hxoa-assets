@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="14">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改后: Agent 看板</text>
+<rect x="20" y="45" width="200" height="40" rx="6" fill="#dff5e1" stroke="#393"/><text x="32" y="70">侧栏「Agent 看板」</text>
+<rect x="20" y="100" width="200" height="40" rx="6" fill="#dff5e1" stroke="#393"/><text x="32" y="125">铃铛 → 数据「Agent 看板」</text>
+<rect x="20" y="155" width="200" height="40" rx="6" fill="#dff5e1" stroke="#393"/><text x="32" y="180">安卓 数据道「Agent 看板」</text>
+<text x="20" y="225">图标统一换成 Agent 用的那枚</text>
+<rect x="260" y="45" width="230" height="230" rx="6" fill="#f5f5f5" stroke="#999"/>
+<text x="272" y="68">整页: 子块不收缩, 整页滚</text>
+<rect x="275" y="80" width="200" height="80" fill="#dde8ff" stroke="#36c"/><text x="285" y="100">群里的 Agent 列表</text>
+<rect x="275" y="170" width="200" height="90" fill="#ffe8b0" stroke="#c80"/><text x="285" y="195">时间轴 (排在下面)</text>
+<rect x="520" y="45" width="220" height="230" rx="6" fill="#f5f5f5" stroke="#999"/>
+<text x="532" y="68">总览令牌回应带 令牌 → 接入</text>
+<text x="532" y="88">(Hub 已有的关联表, 不多请求)</text>
+<text x="532" y="118">agent-23 → 前端开发-衡昀</text>
+<text x="532" y="142">neko-pm + ext:NeKo-PM</text>
+<text x="545" y="164">→ 同一接入, 并成一行</text>
+<text x="532" y="200" fill="#393">真名, 一人一行</text>
+</svg>

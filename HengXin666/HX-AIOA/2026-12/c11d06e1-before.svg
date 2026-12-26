@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="14">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改前: Bot 看板</text>
+<rect x="20" y="45" width="200" height="40" rx="6" fill="#fde2e2" stroke="#c33"/><text x="32" y="70">侧栏「🤖 Bot 看板」</text>
+<rect x="20" y="100" width="200" height="40" rx="6" fill="#fde2e2" stroke="#c33"/><text x="32" y="125">铃铛 → 数据「Bot 看板」</text>
+<rect x="20" y="155" width="200" height="40" rx="6" fill="#fde2e2" stroke="#c33"/><text x="32" y="180">安卓 数据道「Bot 看板」</text>
+<rect x="260" y="45" width="230" height="230" rx="6" fill="#f5f5f5" stroke="#999"/>
+<text x="272" y="68">整页 (flex 列, 子块会被压扁)</text>
+<rect x="275" y="80" width="200" height="110" fill="#dde8ff" stroke="#36c"/><text x="285" y="100">群里的 Agent 列表</text>
+<rect x="275" y="150" width="200" height="110" fill="#ffe8b0" stroke="#c80" opacity="0.8"/><text x="285" y="240">时间轴 (盖在列表上)</text>
+<text x="300" y="175" fill="#c00" font-weight="bold">重叠, 字叠字</text>
+<rect x="520" y="45" width="220" height="230" rx="6" fill="#f5f5f5" stroke="#999"/>
+<text x="532" y="68">hxoad 行名 = 连接令牌身份名</text>
+<text x="532" y="98">agent-23 / agent-36</text>
+<text x="532" y="122">direct-henglian2</text>
+<text x="532" y="146">neko-pm (令牌)</text>
+<text x="532" y="170">NeKo-PM (Hub 转来)</text>
+<text x="532" y="200" fill="#c00">假名, 同一人两行</text>
+</svg>
