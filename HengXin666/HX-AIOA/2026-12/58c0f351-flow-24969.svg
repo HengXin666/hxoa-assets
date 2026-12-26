@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" font-family="sans-serif" font-size="14">
+<rect width="980" height="420" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">GET cloud-agent/gateways/{id}/runs 的桥接转发读 (#24969)</text>
+<text x="20" y="62" font-size="16" fill="#b00020" font-weight="bold">改前: 每次约 2,124 行读 → 返回 50 行</text>
+<g fill="none" stroke="#333">
+<rect x="20" y="80" width="190" height="56" rx="6"/><rect x="250" y="80" width="230" height="56" rx="6"/><rect x="520" y="80" width="200" height="56" rx="6"/><rect x="760" y="80" width="200" height="56" rx="6"/>
+</g>
+<text x="30" y="104">withBridged</text><text x="30" y="124" font-size="12">发送表 (gateway, at) 50 行</text>
+<text x="260" y="104">bridgesOn: ctx_bridge_mid2</text><text x="260" y="124" font-size="12" fill="#b00020">(gateway, mid) 不按 at 排</text>
+<text x="530" y="104" fill="#b00020">读完网关一周的转发</text><text x="530" y="124" font-size="12">~2,124 行 + 回表查 at</text>
+<text x="770" y="104">临时 B 树按 at 排序</text><text x="770" y="124" font-size="12">取前 50 行</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="210" y1="108" x2="248" y2="108"/><line x1="480" y1="108" x2="518" y2="108"/><line x1="720" y1="108" x2="758" y2="108"/></g>
+<text x="20" y="232" font-size="16" fill="#0a7d32" font-weight="bold">改后: 每次 ≤ 50 行读 → 返回 50 行 (2.4%)</text>
+<g fill="none" stroke="#333">
+<rect x="20" y="250" width="190" height="56" rx="6"/><rect x="250" y="250" width="230" height="56" rx="6"/><rect x="520" y="250" width="200" height="56" rx="6"/><rect x="760" y="250" width="200" height="56" rx="6"/>
+</g>
+<text x="30" y="274">withBridged</text><text x="30" y="294" font-size="12">发送表不变</text>
+<text x="260" y="274">bridgesOn: ctx_bridge_gat</text><text x="260" y="294" font-size="12" fill="#0a7d32">(gateway, at) WHERE mid != ''</text>
+<text x="530" y="274" fill="#0a7d32">从最新倒着读</text><text x="530" y="294" font-size="12">读到 50 条或窗口边界就停</text>
+<text x="770" y="274">无排序</text><text x="770" y="294" font-size="12">结果逐行同改前</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="210" y1="278" x2="248" y2="278"/><line x1="480" y1="278" x2="518" y2="278"/><line x1="720" y1="278" x2="758" y2="278"/></g>
+<text x="20" y="350" font-size="13">代价: 记 mid 多写 1 个索引行, 清理多删 1 个; 空 mid 占坑不进索引; 回调按 mid 找仍走 mid2</text>
+<text x="20" y="374" font-size="13">不变: 返回字段, 上限 50, 24 小时窗口, 颁发人校验, 请求次数; 不加轮询, 群消息不走 VPS</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+</svg>
