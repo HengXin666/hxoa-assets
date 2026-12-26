@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+<rect width="900" height="470" fill="#fff"/>
+<text x="20" y="32" font-size="18" font-weight="bold">#1853 线上对账: 没开工 / 没报到存量自动换人 (2026-12-27, UTC+8)</text>
+<text x="20" y="58" fill="#555">06:00 选中仅本地账号 → #1874 修候选; 06:28 撞同名 → #1883 修接手名; 06:30 漏一轮 → #1894 地址记库; 07:00 全部换成并开工</text>
+<g font-size="13">
+<rect x="20" y="75" width="860" height="26" fill="#f1f3f5"/>
+<text x="28" y="93" font-weight="bold">原桥接 (议题)</text><text x="250" y="93" font-weight="bold">原状态</text><text x="470" y="93" font-weight="bold">接手 (自动)</text><text x="700" y="93" font-weight="bold">07:02 实况</text>
+<text x="28" y="123">服务端开发-小寻 (#23965)</text><text x="250" y="123" fill="#c92a2a">@ 后 5 分钟没开工</text><text x="470" y="123">服务端开发-接手rdml</text><text x="700" y="123" fill="#2b8a3e">上游已开始</text>
+<text x="28" y="151">服务端开发-小压 (#21337)</text><text x="250" y="151" fill="#c92a2a">@ 后 5 分钟没开工</text><text x="470" y="151">服务端开发-接手ixok</text><text x="700" y="151" fill="#2b8a3e">上游已开始</text>
+<text x="28" y="179">前端开发-小界 (#24761)</text><text x="250" y="179" fill="#e67700">送达 434 分钟没报到</text><text x="470" y="179">前端开发-接手ju0z</text><text x="700" y="179" fill="#2b8a3e">进行中</text>
+<text x="28" y="207">服务端开发-小授 (#23111)</text><text x="250" y="207" fill="#e67700">送达 661 分钟没报到</text><text x="470" y="207">服务端开发-接手ep1h</text><text x="700" y="207" fill="#2b8a3e">上游已开始</text>
+<text x="28" y="235">安卓开发-小冷 (#26008)</text><text x="250" y="235" fill="#c92a2a">@ 后 5 分钟没开工</text><text x="470" y="235">专业安卓开发-接手wdrv</text><text x="700" y="235" fill="#1971c2">已送达待报到</text>
+</g>
+<text x="20" y="280" font-size="15" font-weight="bold">桥接计数 (ctx bridges, 直连 CF)</text>
+<g font-size="13">
+<text x="28" y="306">21:40 部署 #1865 后: 空闲 45 · 进行中 7 · 异常 8 · 没报到超时 2 · 待确认 0</text>
+<text x="28" y="330">06:28 (#1874 后): 异常 11 · 超时 2 · 3 次换人全撞同名</text>
+<text x="28" y="354">07:02: 空闲 47 · 进行中 8 · 异常 8 · 没报到超时 0 · 待确认 2 (1 条是接手的刚送达)</text>
+<text x="28" y="378">拒接不再派 19 条; 改判两条 (小岚, 云agent交互2) 显示 "拒绝接活, 宿主不接外部派活"</text>
+</g>
+<text x="20" y="420" fill="#555" font-size="12">候选规则 = 派活 pickTier: 排除忙, 额度不够, 仅本地使用, 拒接过, 在别的桥接里; 一轮最多试 3 个, 每 25 分钟重试, 每件活最多换 2 次</text>
+<text x="20" y="442" fill="#555" font-size="12">Web 账号列表 / 派活没接成 与安卓 CloudAgentBoard 读同一份服务端 fails 与 refused, 不在端上推导待确认或工作区没开</text>
+</svg>
