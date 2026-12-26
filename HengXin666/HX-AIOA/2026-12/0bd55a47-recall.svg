@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="sans-serif" font-size="14"><rect width="760" height="300" fill="#fff"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="bold">#1849 取到撤回行: 副本补页与 Hub 差一条</text>
+<text x="30" y="70">Hub 取 limit=3 行: [一, 二(撤回), 三] → 窗口 [一, 三]</text>
+<text x="30" y="110">来了 四: 副本 [一, 三, 四] (没超 limit, 不去)</text>
+<text x="30" y="150">Hub 再取: [二(撤回), 三, 四] → [三, 四]</text>
+<rect x="30" y="175" width="700" height="40" rx="6" fill="#ffecec" stroke="#d33"/><text x="45" y="200">改前: 副本多回 "一", 与 Hub 不同</text>
+<rect x="30" y="230" width="700" height="40" rx="6" fill="#eefbe9" stroke="#393"/><text x="45" y="255">改后: 取到撤回行不给页模型, 副本照旧整份存, 回应与 Hub 相同</text>
+</svg>
