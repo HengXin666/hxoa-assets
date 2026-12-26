@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" font-family="sans-serif" font-size="14">
+<rect width="1000" height="330" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#222">改前: turn / thread / bundle 每次都进主 Hub DO</text>
+<rect x="20" y="70" width="220" height="110" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+<text x="35" y="98" font-weight="bold">hxaioa CLI 0.9.56</text>
+<text x="35" y="122">ctx sub 取回合结果</text>
+<text x="35" y="144">ctx thread / ctx bundle</text>
+<text x="35" y="166" fill="#777">READS 不含这三个</text>
+<rect x="330" y="70" width="220" height="110" rx="8" fill="#f3f3f3" stroke="#999"/>
+<text x="345" y="98" font-weight="bold">hxoad 读副本</text>
+<text x="345" y="122">只答 listen stream board</text>
+<text x="345" y="144">topics bridges messages</text>
+<text x="345" y="166">search me</text>
+<rect x="650" y="70" width="230" height="110" rx="8" fill="#fdecec" stroke="#c93b3b"/>
+<text x="665" y="98" font-weight="bold">Hub 主 DO</text>
+<text x="665" y="122">每次读都唤醒</text>
+<text x="665" y="144">turn 39/h thread 23/h</text>
+<text x="665" y="166">bundle 6/h (峰值)</text>
+<path d="M240,195 C400,260 560,260 760,182" fill="none" stroke="#c93b3b" stroke-width="2" marker-end="url(#a)"/>
+<text x="380" y="262" font-size="12" fill="#c93b3b">每次读 1 次 DO 请求</text>
+<text x="20" y="295" fill="#333">满载 (已结算峰值小时 x 24): turn 936 + thread 552 + bundle 144 = 1,632 次/天; #1744 清单合计约 8,300 次/天 (红线 10,000)</text>
+<text x="20" y="318" fill="#777">workspaces 3,168, agents 2,424, cf 672 等也每次进 Hub (本件逐个定去留)</text>
+</svg>

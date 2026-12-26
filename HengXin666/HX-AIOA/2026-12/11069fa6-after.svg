@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="370" viewBox="0 0 1000 370" font-family="sans-serif" font-size="14">
+<rect width="1000" height="370" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#222">改后: turn / thread / bundle 先读副本, miss 或作废后才进 Hub</text>
+<rect x="20" y="70" width="210" height="110" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+<text x="35" y="98" font-weight="bold">hxaioa CLI 0.9.57</text>
+<text x="35" y="122">READS 加 turn thread</text>
+<text x="35" y="144">bundle; 旧副本 404</text>
+<text x="35" y="166">relay_not_found 当次回落</text>
+<rect x="320" y="60" width="250" height="140" rx="8" fill="#e9f7ee" stroke="#2f9e5a"/>
+<text x="335" y="88" font-weight="bold">hxoad 读副本 (新版)</text>
+<text x="335" y="112">按令牌存 Hub 回应</text>
+<text x="335" y="134">回应头 X-Ctx-Room 定群</text>
+<text x="335" y="156">没群头 (有任务群) 不存</text>
+<text x="335" y="178">最长 10 分钟</text>
+<rect x="660" y="60" width="220" height="140" rx="8" fill="#fdecec" stroke="#c93b3b"/>
+<text x="675" y="88" font-weight="bold">Hub 主 DO</text>
+<text x="675" y="112">无任务群时回 X-Ctx-Room</text>
+<text x="675" y="134">回复写入推 dirty turn</text>
+<text x="675" y="156">(seq = 回复的那条)</text>
+<text x="675" y="178">出站帧, 不读行</text>
+<line x1="230" y1="115" x2="318" y2="115" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<text x="238" y="107" font-size="12" fill="#555">命中 0 次 DO</text>
+<line x1="570" y1="120" x2="658" y2="120" stroke="#2f9e5a" stroke-width="2" marker-end="url(#a)"/>
+<text x="580" y="112" font-size="12" fill="#2f9e5a">miss 才取</text>
+<line x1="658" y1="150" x2="572" y2="150" stroke="#2f9e5a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="580" y="168" font-size="12" fill="#2f9e5a">流 / dirty</text>
+<text x="20" y="235" fill="#333">作废: turn 按 dirty turn, 群的 room 与 ctx_op; thread 按群里新消息, row, room, 根的 turn; bundle 按任何群的 room</text>
+<text x="20" y="258" fill="#333">三者都随 tasks / scope / me / 重连作废; 权限: 副本只存这把令牌在 Hub 读到的回应, 按令牌分缓存</text>
+<text x="20" y="281" fill="#333">留 Hub: workspaces / agents (各机与网关的实时状态, 签发收回令牌, 没有变化来源), cf (实时计量)</text>
+<text x="20" y="304" fill="#333">file (二进制, 读文件切点), rooms / grants / kb / handoff (各 ≤ 144 次/天, 缺作废来源)</text>
+<text x="20" y="327" fill="#333">新旧混跑: 旧 hxoad 回 relay_not_found 当次回落; 旧 Hub 不给群头, 新 hxoad 不存</text>
+<text x="20" y="350" fill="#777">部署顺序: Hub -> hxoad 升级 -> CLI 0.9.57</text>
+</svg>
