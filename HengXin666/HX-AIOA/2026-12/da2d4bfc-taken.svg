@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" font-family="sans-serif" font-size="14">
+<rect width="980" height="440" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#111">给 Agent 建 hxoa 连接令牌 (调度接人带工作区, 列工作区补登录)</text>
+<text x="20" y="62" font-size="16" font-weight="bold" fill="#b42318">改前 (含 #1600): 身份名多是 agent, 已排到 agent-34, 每次必撞名 → DO 里读整份 /state</text>
+<rect x="20" y="78" width="200" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="120" y="108" text-anchor="middle">POST tokens "agent"</text>
+<rect x="270" y="78" width="330" height="50" rx="8" fill="#fef3f2" stroke="#b42318"/><text x="435" y="100" text-anchor="middle">撞名 → GET /state (整份, 每把令牌算工作树)</text><text x="435" y="118" text-anchor="middle" font-size="12">VPS 忙时 6 到 20 秒, 超时还建不成</text>
+<rect x="650" y="78" width="310" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="805" y="108" text-anchor="middle">POST tokens "agent-35"</text>
+<line x1="220" y1="103" x2="268" y2="103" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="600" y1="103" x2="648" y2="103" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="152" font-size="12" fill="#b42318">计量: dispatch-bridge 22:00 UTC 32 次 360,409 ms (满载 1,081 GB-s/天, 8.3%); 部署 #1601 后 00:00 两次均 22 s; workspaces/fill 均 4.3 到 7.2 s</text>
+<text x="20" y="195" font-size="16" font-weight="bold" fill="#067647">改后: Hub 内存记各台各工作区已有身份名, 来源全是 VPS 已算好的</text>
+<rect x="20" y="212" width="290" height="62" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="165" y="234" text-anchor="middle">列工作区读到的状态 (Worker 代取)</text><text x="165" y="252" text-anchor="middle">hxoad 推来的 created / deleted</text><text x="165" y="268" text-anchor="middle" font-size="12">自己建成的那把</text>
+<rect x="360" y="212" width="260" height="62" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="490" y="238" text-anchor="middle">按原规则挑空名 (agent-35)</text><text x="490" y="258" text-anchor="middle" font-size="12">一次 POST 建成, 不读 /state</text>
+<rect x="670" y="212" width="290" height="62" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="815" y="234" text-anchor="middle">名单旧了: 撞一次加上再试</text><text x="815" y="252" text-anchor="middle" font-size="12">连撞两次或没名单 (冷实例) 才读一次</text>
+<line x1="310" y1="243" x2="358" y2="243" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="620" y1="243" x2="668" y2="243" stroke="#344054" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="20" y="300" width="940" height="115" rx="8" fill="#eff8ff" stroke="#175cd3"/>
+<text x="490" y="326" text-anchor="middle">不变: 挑名规则 (最小的空号), 临时连接标记, 撞名上限 5 次, 建出的令牌与登录</text>
+<text x="490" y="350" text-anchor="middle">名单只在内存, 不写库, 不加轮询; 实例回收后第一次照旧读 /state, 读到的顺手记成名单</text>
+<text x="490" y="378" text-anchor="middle" font-size="12">满载估算: 调度接人每次约 11 到 22 s → 约 1 到 2 s (只剩网关与建令牌往返), 约 1,081 → 约 150 GB-s/天以内; 部署后整点计量核对</text>
+</svg>
