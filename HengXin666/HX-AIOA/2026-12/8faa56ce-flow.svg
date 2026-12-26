@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" font-family="sans-serif" font-size="14">
+<rect width="860" height="360" fill="#fff"/>
+<text x="20" y="28" font-size="18" font-weight="bold">GET /api/v1/ctx/me 每次读行: 改前 vs 改后 (#22727)</text>
+<text x="20" y="62" font-weight="bold">改前 (约 20 行 / 次)</text>
+<rect x="20" y="74" width="180" height="44" fill="#fde2e2" stroke="#c33"/><text x="30" y="101">请求 ctx/me</text>
+<rect x="230" y="74" width="190" height="44" fill="#fde2e2" stroke="#c33"/><text x="238" y="94">grant_ws ×3 遍</text><text x="238" y="111">5 行 × 3 = 15 行</text>
+<rect x="440" y="74" width="180" height="44" fill="#fde2e2" stroke="#c33"/><text x="448" y="94">mapping skey IN</text><text x="448" y="111">3 行</text>
+<rect x="640" y="74" width="200" height="44" fill="#fde2e2" stroke="#c33"/><text x="648" y="94">MAX(seq) + MAX(rev)</text><text x="648" y="111">2 行</text>
+<text x="20" y="180" font-weight="bold">改后 (同一实例第二次起 0 行 / 次)</text>
+<rect x="20" y="192" width="180" height="44" fill="#e2f4e2" stroke="#393"/><text x="30" y="219">请求 ctx/me</text>
+<rect x="230" y="192" width="190" height="44" fill="#e2f4e2" stroke="#393"/><text x="238" y="212">grant_ws 稳定结果</text><text x="238" y="229">勾选/收回才作废</text>
+<rect x="440" y="192" width="180" height="44" fill="#e2f4e2" stroke="#393"/><text x="448" y="212">mapping 稳定结果</text><text x="448" y="229">改映射才作废</text>
+<rect x="640" y="192" width="200" height="44" fill="#e2f4e2" stroke="#393"/><text x="648" y="212">游标头记内存</text><text x="648" y="229">写入时推, 删行重读</text>
+<text x="20" y="290">满载口径: 峰值 1,138 次/小时 × 24 = 27,312 次/天</text>
+<text x="20" y="314">改前 ≈ 546,768 行/天 = 全账号日额度 10.9% (超红线 10%)</text>
+<text x="20" y="338">目标: 红线两成 = 2% = 100,000 行/天以内</text>
+</svg>
