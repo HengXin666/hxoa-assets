@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" font-family="sans-serif" font-size="14"><rect width="100%" height="100%" fill="#fff"/><text x="20" y="30" font-size="18" font-weight="bold">改后: Worker 记着清单就一次</text>
+<rect x="20" y="55" width="120" height="40" fill="#eee" stroke="#333"/><text x="30" y="80">Worker</text>
+<rect x="160" y="55" width="680" height="40" fill="#cfc" stroke="#333"/><text x="170" y="80">记着 (令牌摘要, 网关) 的出网前缀 / Hub 回包头给的下一次清单</text>
+<rect x="20" y="115" width="120" height="40" fill="#eee" stroke="#333"/><text x="30" y="140">Worker</text>
+<rect x="160" y="115" width="680" height="40" fill="#eee" stroke="#333"/><text x="170" y="140">自己等网关 / 各台 /state, 60 秒内取过的额度跳过</text>
+<rect x="20" y="175" width="120" height="40" fill="#eee" stroke="#333"/><text x="30" y="200">Worker</text>
+<rect x="160" y="175" width="680" height="40" fill="#cfc" stroke="#333"/><text x="170" y="200">POST 带 fill 头 → 主 Hub 重放出结果 (唯一一次唤醒)</text>
+<text x="20" y="270" font-size="13">没记着 (Worker 实例新起, 过期, 令牌被拒) 照两拍; Worker 没代取到的 Hub 照原路现取, 结果不变</text></svg>
