@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#555"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">改后: 读防护只读这把令牌, 项目按写入版本留内存</text>
+<rect x="20" y="50" width="210" height="75" rx="8" fill="#eef" stroke="#555"/>
+<text x="30" y="70">ctx 读 guardedReader</text>
+<text x="30" y="87">(同改前)</text>
+<rect x="290" y="50" width="250" height="60" rx="8" fill="#efe" stroke="#555"/>
+<text x="300" y="70">activeRooms(gid)</text>
+<text x="300" y="87">bo.opensOf(gid)</text>
+<rect x="600" y="40" width="280" height="80" rx="8" fill="#efe" stroke="#555"/>
+<text x="610" y="60">整表装着: 内存里筛 (同改前)</text>
+<text x="610" y="77">没装: 主键 (gid, seq) 读这把令牌</text>
+<text x="610" y="94">近一段开着的 + 叠层, 按令牌留内存</text>
+<text x="610" y="111">put 跟上写入</text>
+<rect x="290" y="150" width="250" height="60" rx="8" fill="#efe" stroke="#555"/>
+<text x="300" y="170">ctxRooms: projects(工作区)</text>
+<text x="300" y="187">按 placeGen 留内存, 写了作废</text>
+<rect x="290" y="235" width="250" height="50" rx="8" fill="#efe" stroke="#555"/>
+<text x="300" y="255">权限结果逐条同改前 (单测)</text>
+<line x1="230" y1="80" x2="290" y2="80" stroke="#555" marker-end="url(#a)"/>
+<line x1="540" y1="80" x2="600" y2="80" stroke="#555" marker-end="url(#a)"/>
+<line x1="410" y1="110" x2="410" y2="150" stroke="#555" marker-end="url(#a)"/>
+<line x1="410" y1="210" x2="410" y2="235" stroke="#555" marker-end="url(#a)"/>
+</svg>

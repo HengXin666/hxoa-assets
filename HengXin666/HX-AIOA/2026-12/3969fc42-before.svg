@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#555"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">改前: 每个 ctx 读的读防护在冷实例上整表装转发行</text>
+<rect x="20" y="50" width="210" height="75" rx="8" fill="#eef" stroke="#555"/>
+<text x="30" y="70">ctx 读 (messages, topics,</text>
+<text x="30" y="87">topics/:n, thread, stream,</text>
+<text x="30" y="104">search) guardedReader</text>
+<rect x="290" y="50" width="250" height="60" rx="8" fill="#fee" stroke="#555"/>
+<text x="300" y="70">activeRooms(gid): 任务群</text>
+<text x="300" y="87">bo.opens() 没装就整表装</text>
+<rect x="600" y="40" width="280" height="80" rx="8" fill="#fdd" stroke="#555"/>
+<text x="610" y="60">OPEN_RECENT_SQL 全部群全部令牌</text>
+<text x="610" y="77">开着的转发行 (约 200 行/次)</text>
+<text x="610" y="94">+ 近 41 分钟落定的 (settled)</text>
+<rect x="290" y="150" width="250" height="60" rx="8" fill="#fdd" stroke="#555"/>
+<text x="300" y="170">ctxRooms: 工作区范围</text>
+<text x="300" y="187">SELECT * FROM project (每次)</text>
+<rect x="290" y="235" width="250" height="50" rx="8" fill="#efe" stroke="#555"/>
+<text x="300" y="255">权限结果: 能读哪些群</text>
+<line x1="230" y1="80" x2="290" y2="80" stroke="#555" marker-end="url(#a)"/>
+<line x1="540" y1="80" x2="600" y2="80" stroke="#555" marker-end="url(#a)"/>
+<text x="574.0" y="76.0" fill="#a33">冷</text>
+<line x1="410" y1="110" x2="410" y2="150" stroke="#555" marker-end="url(#a)"/>
+<line x1="410" y1="210" x2="410" y2="235" stroke="#555" marker-end="url(#a)"/>
+</svg>
