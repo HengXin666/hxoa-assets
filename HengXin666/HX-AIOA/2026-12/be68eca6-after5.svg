@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改后: 段外新行一次读全并进段, 读库按原因分计量</text>
+<defs><marker id="a" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#333"/></marker></defs>
+<rect x="20" y="60" width="230" height="90" rx="8" fill="#e2f4e2" stroke="#333"/>
+<text x="30" y="82">ctx search 第一页</text>
+<text x="30" y="100">before = MAX</text>
+<rect x="300" y="40" width="300" height="110" rx="8" fill="#d4f0d4" stroke="#333"/>
+<text x="310" y="62">读 [hi, MAX) 至多 2400 行</text>
+<text x="310" y="80">不满 2400: 全并进段, hi 到最新</text>
+<text x="310" y="98">满 2400: 段太旧, 这截换成新段</text>
+<rect x="650" y="60" width="230" height="90" rx="8" fill="#d4f0d4" stroke="#333"/>
+<text x="660" y="82">之后各页从段里答</text>
+<text x="660" y="100">下次只读再新来的几行</text>
+<rect x="300" y="190" width="300" height="90" rx="8" fill="#fff3cd" stroke="#333"/>
+<text x="310" y="212">语句尾 /* scan why */</text>
+<text x="310" y="230">new / old / cold / evict</text>
+<text x="310" y="248">forget / drop / past</text>
+<rect x="650" y="190" width="230" height="90" rx="8" fill="#e2f4e2" stroke="#333"/>
+<text x="660" y="212">ctx listen</text>
+<text x="660" y="230">先接边缘尾巴</text>
+<text x="660" y="248">游标近时不按群读库</text>
+<line x1="250" y1="105" x2="300" y2="95" stroke="#333" marker-end="url(#a)"/>
+<line x1="600" y1="95" x2="650" y2="105" stroke="#333" marker-end="url(#a)"/>
+<line x1="450" y1="150" x2="450" y2="190" stroke="#333" marker-end="url(#a)"/>
+<text x="454.0" y="164.0" fill="#555">计量</text>
+</svg>

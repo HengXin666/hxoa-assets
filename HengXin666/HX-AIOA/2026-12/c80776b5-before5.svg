@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改前: 搜索扫段, 段外新行多于一页时段顶停住</text>
+<defs><marker id="a" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#333"/></marker></defs>
+<rect x="20" y="60" width="230" height="90" rx="8" fill="#fde2e2" stroke="#333"/>
+<text x="30" y="82">ctx search 第一页</text>
+<text x="30" y="100">before = MAX, 要 10 行</text>
+<rect x="300" y="50" width="300" height="110" rx="8" fill="#fde2e2" stroke="#333"/>
+<text x="310" y="72">段 [lo, hi) 之后来了 N 条新消息</text>
+<text x="310" y="90">读 [hi, MAX) 最新 10 行</text>
+<text x="310" y="108">页满 → 直接返回, 不并进段</text>
+<rect x="650" y="60" width="230" height="90" rx="8" fill="#f8d0d0" stroke="#333"/>
+<text x="660" y="82">下一页 20, 40 ...</text>
+<text x="660" y="100">一页页读, 只有最后不满的</text>
+<text x="660" y="118">那页并进段</text>
+<rect x="300" y="200" width="300" height="80" rx="8" fill="#f8d0d0" stroke="#333"/>
+<text x="310" y="222">段顶停在旧位置</text>
+<text x="310" y="240">下次搜索又把这截新行重读</text>
+<rect x="20" y="200" width="230" height="80" rx="8" fill="#fde2e2" stroke="#333"/>
+<text x="30" y="222">计量只有一行语句</text>
+<text x="30" y="240">分不出新行 / 冷首扫</text>
+<line x1="250" y1="105" x2="300" y2="105" stroke="#333" marker-end="url(#a)"/>
+<line x1="600" y1="105" x2="650" y2="105" stroke="#333" marker-end="url(#a)"/>
+<line x1="765" y1="150" x2="600" y2="240" stroke="#333" marker-end="url(#a)"/>
+<line x1="300" y1="240" x2="250" y2="240" stroke="#333" marker-end="url(#a)"/>
+</svg>
