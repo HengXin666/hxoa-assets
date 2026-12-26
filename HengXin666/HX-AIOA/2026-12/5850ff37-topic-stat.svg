@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="sans-serif" font-size="13">
+<rect width="980" height="430" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="17" font-weight="bold">议题汇总 topic_stat: 发进议题的每条消息怎么记数</text>
+<text x="20" y="62" font-size="15" font-weight="bold" fill="#b23">改前: 每条新消息一句 upsert (n = n + 1), 1 行写; 覆盖首条再改 first</text>
+<rect x="20" y="75" width="220" height="55" rx="6" fill="#f3f3f3" stroke="#888"/><text x="30" y="98">消息进议题 (EventStore.put)</text><text x="30" y="118">statMove</text>
+<rect x="300" y="75" width="300" height="55" rx="6" fill="#fde8e8" stroke="#b23"/><text x="310" y="98" font-weight="bold">INSERT … ON CONFLICT n = n + 1</text><text x="310" y="118">每条 1 行写 (模拟实测 1.32 行/条)</text>
+<rect x="660" y="75" width="300" height="55" rx="6" fill="#f3f3f3" stroke="#888"/><text x="670" y="98">列表读汇总行 + 每议题最新一条</text><text x="670" y="118">(#1450, #1524 缓存)</text>
+<line x1="240" y1="102" x2="298" y2="102" stroke="#555" marker-end="url(#a)"/><line x1="600" y1="102" x2="658" y2="102" stroke="#555" marker-end="url(#a)"/>
+<text x="20" y="170" font-size="15" font-weight="bold" fill="#173">改后: 水位之后的消息是 "待并", 不写库; 攒满 16 条按发送者合成一句写</text>
+<rect x="20" y="185" width="220" height="75" rx="6" fill="#e6f4ea" stroke="#173"/><text x="30" y="208">新消息 → 待并 (内存)</text><text x="30" y="228">0 行写</text><text x="30" y="248">删 / 覆盖: 水位内才减</text>
+<rect x="300" y="185" width="300" height="75" rx="6" fill="#e6f4ea" stroke="#173"/><text x="310" y="208">攒满 16 条: 每个发送者一句</text><text x="310" y="228">n = n + k, 水位推到最后一条</text><text x="310" y="248">写 发送者数 + 1 行 (模拟 0.14 行/条)</text>
+<rect x="660" y="185" width="300" height="75" rx="6" fill="#e6f4ea" stroke="#173"/><text x="670" y="208">列表: 汇总行 + 待并现算</text><text x="670" y="228">冷实例沿 ev_topic 读水位之后</text><text x="670" y="248">的活消息 (不到 16 行)</text>
+<line x1="240" y1="222" x2="298" y2="222" stroke="#555" marker-end="url(#a)"/><line x1="600" y1="222" x2="658" y2="222" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="285" width="940" height="125" rx="6" fill="#f7f7ff" stroke="#447"/>
+<text x="35" y="310" font-weight="bold">不变量</text>
+<text x="35" y="332">汇总行 (src 0) 恰好算 seq ≤ 水位 W 的活消息; 待并 = 议题里 seq &gt; W 的活消息。列表显示 = 两者合并, 与整段扫逐项一致 (条数, 首条, 最新, 名字)。</text>
+<text x="35" y="354">水位存在 topic_stat 的 src 9 一行; 没有这行的议题 (老数据) 全部已算, 第一次攒时记 W = 新消息 seq - 1。</text>
+<text x="35" y="376">被 @ 的外接令牌 (src 2, mine) 照旧当场记; 不新增表, 不新增轮询, 列表接口与卡片不变。</text>
+<text x="35" y="398">换实例时待并从 ev 现算 (读不到 16 行), 不丢数。</text>
+</svg>
