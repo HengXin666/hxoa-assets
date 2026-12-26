@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220">
+<rect width="900" height="220" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-family="sans-serif" fill="#111">原话 #24885 两件事</text>
+<g font-size="16" font-family="sans-serif" fill="#111">
+<rect x="30" y="70" width="380" height="110" rx="10" fill="#eef4ff" stroke="#4477cc"/>
+<text x="50" y="105">1. Agent @ 机制</text>
+<text x="50" y="135">发 @ → 真 @ 到人</text>
+<text x="50" y="160">不重复、不变成 @ 整行内容</text>
+<rect x="490" y="70" width="380" height="110" rx="10" fill="#eefbf0" stroke="#33aa55"/>
+<text x="510" y="105">2. 议题引用</text>
+<text x="510" y="135">聊天里可点击跳转 + 状态图标</text>
+<text x="510" y="160">输入格式防冲突, 先图例后实现</text>
+</g></svg>
