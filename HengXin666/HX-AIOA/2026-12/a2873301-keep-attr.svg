@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" font-family="sans-serif" font-size="14">
+<rect width="900" height="420" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">主 Hub 时长归因: 改前 / 改后</text>
+<text x="20" y="62" font-weight="bold" fill="#b33">改前</text>
+<rect x="20" y="75" width="170" height="50" rx="6" fill="#eef" stroke="#557"/><text x="30" y="105">入口跑完 (按到达先后)</text>
+<rect x="230" y="75" width="230" height="50" rx="6" fill="#eef" stroke="#557"/><text x="240" y="98">本小时已有 48 个入口?</text><text x="240" y="116">先到的占位, 不管轻重</text>
+<rect x="500" y="75" width="170" height="50" rx="6" fill="#fdd" stroke="#b33"/><text x="510" y="105">后到的重入口进 "其他"</text>
+<rect x="710" y="75" width="170" height="50" rx="6" fill="#fdd" stroke="#b33"/><text x="718" y="98">报表最大一项是 "其他"</text><text x="718" y="116">活跃 940 GB-s/天无主</text>
+<line x1="190" y1="100" x2="230" y2="100" stroke="#333" marker-end="url(#a)"/><line x1="460" y1="100" x2="500" y2="100" stroke="#333" marker-end="url(#a)"/><line x1="670" y1="100" x2="710" y2="100" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="182" font-weight="bold" fill="#272">改后</text>
+<rect x="20" y="195" width="170" height="50" rx="6" fill="#eef" stroke="#557"/><text x="30" y="225">入口跑完 (按到达先后)</text>
+<rect x="230" y="195" width="230" height="50" rx="6" fill="#efe" stroke="#272"/><text x="240" y="218">先按入口名并进小时桶</text><text x="240" y="236">活跃与续命都一样</text>
+<rect x="500" y="195" width="170" height="50" rx="6" fill="#efe" stroke="#272"/><text x="510" y="218">超过 48 个: 最轻的</text><text x="510" y="236">整份并进 "其他"</text>
+<rect x="710" y="195" width="170" height="50" rx="6" fill="#efe" stroke="#272"/><text x="718" y="218">重入口都有名字</text><text x="718" y="236">"其他" 只剩零星轻入口</text>
+<line x1="190" y1="220" x2="230" y2="220" stroke="#333" marker-end="url(#a)"/><line x1="460" y1="220" x2="500" y2="220" stroke="#333" marker-end="url(#a)"/><line x1="670" y1="220" x2="710" y2="220" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="300" font-weight="bold">为什么账单降不下来 (已结算 17:00 UTC)</text>
+<text x="20" y="325">账单 341 GB-s = 常驻 2,730 s: 入口活跃 340 s + 入口之间不到 10 s 的空档 (续命) 2,095 s + 回收前尾巴约 300 s</text>
+<text x="20" y="350">DO 可休眠, 空闲 10 s 就休眠; 进 DO 约 1,372 次/时, 平均 2.6 s 一次, 所以整小时醒着</text>
+<text x="20" y="375">红线 54 GB-s/h = 每小时只能醒 432 s: 要把后台入口次数再压一个数量级, 并让剩下的扎堆</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
