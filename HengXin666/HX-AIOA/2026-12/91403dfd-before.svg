@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="sans-serif" font-size="14">
+<rect width="860" height="300" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#222">改前: 每次 GET /ctx/me 都进一次 Hub 主 DO</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="20" y="70" width="190" height="110" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+<text x="35" y="98" font-weight="bold">hxaioa CLI</text>
+<text x="35" y="122">ctx login / ctx me</text>
+<text x="35" y="144">ctx await (每次先问 me)</text>
+<text x="35" y="166">update (读 me.cli)</text>
+<rect x="320" y="90" width="170" height="70" rx="8" fill="#fff5e6" stroke="#d98b1a"/>
+<text x="335" y="120" font-weight="bold">CF Worker</text>
+<text x="335" y="144">只转发</text>
+<rect x="600" y="70" width="240" height="110" rx="8" fill="#fdecec" stroke="#c93b3b"/>
+<text x="615" y="98" font-weight="bold">Hub 主 DO</text>
+<text x="615" y="122">read.ts me(): 令牌, 工作区</text>
+<text x="615" y="144">映射, 游标头</text>
+<text x="615" y="166" fill="#c93b3b">每次 = 1 次 DO 请求</text>
+<line x1="210" y1="125" x2="318" y2="125" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="490" y1="125" x2="598" y2="125" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="225" fill="#333">峰值小时 00:00 UTC: 1,148 次/h (1,138 次不带 CLI UA, 10 次 cli); CLI 自身峰值 109 次/h</text>
+<text x="20" y="250" fill="#333">满载 (峰值小时 x 24) 27,552 次/天 = DO 请求红线 10,000 次/天的 2.76 倍</text>
+<text x="20" y="275" fill="#777">#1634 已压掉行读, 剩下的是请求数本身</text>
+</svg>

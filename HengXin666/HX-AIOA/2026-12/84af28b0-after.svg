@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" font-family="sans-serif" font-size="14">
+<rect width="860" height="380" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#222">改后: 先读 VPS 副本, miss 才回落 Hub; 写 me 的数据时 Hub 推 dirty me</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="20" y="60" width="200" height="120" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+<text x="35" y="88" font-weight="bold">hxaioa CLI</text>
+<text x="35" y="112">ctx await: 用 login 存的 id</text>
+<text x="35" y="134" fill="#2f8a3a">(0 次 ctx/me)</text>
+<text x="35" y="156">ctx me / update: 先问副本</text>
+<rect x="320" y="60" width="230" height="120" rx="8" fill="#eaf7ec" stroke="#2f8a3a"/>
+<text x="335" y="88" font-weight="bold">hxoad ctx-relay 副本 (VPS)</text>
+<text x="335" y="112">命中: 存的回应, head 补成</text>
+<text x="335" y="134">max(存的, 流游标, 触发游标)</text>
+<text x="335" y="156">最长存 10 分钟</text>
+<rect x="620" y="60" width="220" height="120" rx="8" fill="#fdecec" stroke="#c93b3b"/>
+<text x="635" y="88" font-weight="bold">Hub 主 DO</text>
+<text x="635" y="112">只在 miss 时答一次</text>
+<text x="635" y="134">令牌行/直授/映射/连接令牌</text>
+<text x="635" y="156">被写 → 推 ctx_relay_dirty me</text>
+<line x1="220" y1="120" x2="318" y2="120" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="105" x2="618" y2="105" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<text x="560" y="98" font-size="12">miss</text>
+<line x1="618" y1="150" x2="552" y2="150" stroke="#2f8a3a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="556" y="170" font-size="12" fill="#2f8a3a">relay WS 已有, 不新增连接</text>
+<rect x="20" y="210" width="530" height="60" rx="8" fill="#f6f6f6" stroke="#999"/>
+<text x="35" y="236">旧 hxoad (没有 /ctx/me): 带副本头的 404 relay_not_found</text>
+<text x="35" y="258">→ CLI 只这一次回落 CF, 不拉黑这台, 别的接口照读副本</text>
+<text x="20" y="305" fill="#333">作废: dirty me / scope / 重连 hello (部署即重连) / 10 分钟; 回应字节除 head 外原样</text>
+<text x="20" y="330" fill="#333">不新增轮询: 副本只在 CLI 读且缓存作废时去 Hub 取一次</text>
+<text x="20" y="355" fill="#777">满载改前改后数字见正文 "满载口径"</text>
+</svg>
