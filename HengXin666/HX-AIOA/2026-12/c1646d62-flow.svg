@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="305" font-family="Noto Sans CJK SC,sans-serif" font-size="13">
+<rect width="980" height="305" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#555"/></marker></defs>
+<g fill="#f5f7fb" stroke="#8aa0c8">
+<rect x="20" y="110" width="150" height="70" rx="10"/><rect x="210" y="30" width="230" height="70" rx="10"/><rect x="210" y="120" width="230" height="70" rx="10"/><rect x="210" y="210" width="230" height="70" rx="10"/>
+<rect x="490" y="110" width="200" height="70" rx="10"/><rect x="740" y="60" width="220" height="70" rx="10"/><rect x="740" y="160" width="220" height="70" rx="10"/></g>
+<g text-anchor="middle"><text x="95" y="140" font-weight="700">消息正文里的 URL</text><text x="95" y="160" fill="#666">存的仍是原 URL 文字</text>
+<text x="325" y="58" font-weight="700">① URL 解析 (纯函数)</text><text x="325" y="78" fill="#666">域名 / 路径规则 / 文件名 / #锚点</text>
+<text x="325" y="148" font-weight="700">② 本机已有数据</text><text x="325" y="168" fill="#666">议题列表 · 拉过的 PR/issue · 链接文字</text>
+<text x="325" y="238" font-weight="700">③ 安卓内置浏览器本机记录</text><text x="325" y="258" fill="#666">站名 + 图标 (按 eTLD+1)</text>
+<text x="590" y="140" font-weight="700">LinkFace (协议共用)</text><text x="590" y="160" fill="#666">icon · site · key · title? · src</text>
+<text x="850" y="90" font-weight="700">KitLinkRef 三版式</text><text x="850" y="110" fill="#666">胶囊 / 紧凑 / 原链接</text>
+<text x="850" y="190" font-weight="700">悬停卡 · 长按卡</text><text x="850" y="210" fill="#666">原 URL + 各字段来源 · 0 请求</text></g>
+<g stroke="#555" fill="none" marker-end="url(#a)"><path d="M170 140L208 70"/><path d="M170 145L208 155"/><path d="M170 150L208 240"/><path d="M440 65L488 135"/><path d="M440 155L488 145"/><path d="M440 245L488 160"/><path d="M690 135L738 100"/><path d="M690 155L738 190"/></g>
+<text x="470" y="290" fill="#c92a2a" font-size="12">✗ 不抓网页 · 不调 favicon/unfurl · 不新增轮询 · 不改存储格式</text>
+</svg>
