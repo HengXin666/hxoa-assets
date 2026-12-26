@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="sans-serif" font-size="14">
+<rect width="980" height="560" fill="#ffffff"/>
+<text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">DO 全局单例总线: 运行时收口 + CI 守门 (#1672 收尾)</text>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<g stroke="#333" stroke-width="1.5" fill="none">
+<rect x="20" y="60" width="200" height="200" rx="8" fill="#f3f6fb"/>
+<rect x="300" y="60" width="300" height="200" rx="8" fill="#e8f4ea"/>
+<rect x="680" y="60" width="280" height="90" rx="8" fill="#fff4e0"/>
+<rect x="680" y="170" width="280" height="90" rx="8" fill="#f6eefc"/>
+<line x1="220" y1="160" x2="298" y2="160" marker-end="url(#a)"/>
+<line x1="600" y1="105" x2="678" y2="105" marker-end="url(#a)"/>
+<line x1="600" y1="215" x2="678" y2="215" marker-end="url(#a)"/>
+<path d="M820,170 L820,150" marker-end="url(#a)" stroke-dasharray="5,4"/>
+</g>
+<text x="120" y="85" text-anchor="middle" font-weight="bold">调用方</text>
+<text x="35" y="112" font-size="12">Worker 入口 fetch/email/cron</text>
+<text x="35" y="136" font-size="12">ctx/listen, ctx/stream</text>
+<text x="35" y="160" font-size="12">files, accounts, cf-cover</text>
+<text x="35" y="184" font-size="12">hxoa/plugin, hxoa/watcher</text>
+<text x="35" y="216" font-size="12" fill="#a33">禁止: idFromName / get /</text>
+<text x="35" y="238" font-size="12" fill="#a33">getByName / acceptWebSocket</text>
+<text x="450" y="85" text-anchor="middle" font-weight="bold">server/src/bus/hub-bus.ts (唯一总线)</text>
+<text x="315" y="112">mainHub / mainStub  → Hub "main"</text>
+<text x="315" y="136">userHub (u:&lt;id&gt;, 只踢会话/删号)</text>
+<text x="315" y="160">watcher → HxoaWatcher "hxoa-watch"</text>
+<text x="315" y="184">isMainHub + acceptWs (只休眠 API)</text>
+<text x="315" y="208">非 main 实例接 WS → 403</text>
+<text x="315" y="240" fill="#555">worker-hub.ts: 换存根重试, 寻址仍调总线</text>
+<text x="820" y="85" text-anchor="middle" font-weight="bold">Hub "main" (主线 DO)</text>
+<text x="695" y="112" font-size="12">全部 WS 与业务状态</text>
+<text x="695" y="134" font-size="12">单闹钟经 Timers 复用</text>
+<text x="820" y="195" text-anchor="middle" font-weight="bold">HxoaWatcher (白名单定时器)</text>
+<text x="695" y="220" font-size="12">无 WS / 无 fetch / 无 sql</text>
+<text x="695" y="242" font-size="12">闹钟: 有事 30s, 空闲 5min, 清单空停</text>
+<rect x="20" y="300" width="940" height="240" rx="8" fill="#fdecec" stroke="#a33" stroke-width="1.5"/>
+<text x="490" y="326" text-anchor="middle" font-weight="bold" fill="#a33">CI 必需检查 do-bus (tools/check-do-bus.mjs, PR 跑 base 分支脚本)</text>
+<text x="40" y="356">已有: 总线外 idFromName/idFromString/newUniqueId/getByName/acceptWebSocket; 白名单外 extends DurableObject;</text>
+<text x="40" y="380">      server/wrangler.toml 绑定/迁移新类/script_name; 非 listen-worker 的 .accept(); HxoaWatcher 约束</text>
+<text x="40" y="414" font-weight="bold">本次补漏:</text>
+<text x="60" y="440">1. 总线外对 DO 命名空间直接取存根: env.HUB.get(...) / env.HXOA_WATCH.get(...) / .jurisdiction(...)</text>
+<text x="60" y="464">2. 改名导入 DurableObject (import { DurableObject as X }) 或继承白名单 DO 类 (class X extends Hub)</text>
+<text x="60" y="488">3. 仓库里任何 wrangler*.toml / wrangler*.json(c) 的 durable_objects 绑定与迁移 (不只 server/wrangler.toml)</text>
+<text x="60" y="512">4. 演示 PR 故意违规 → do-bus 红 (被拦证据) → 关闭; 文档写清 HxoaWatcher 白名单与闹钟口径</text>
+</svg>
