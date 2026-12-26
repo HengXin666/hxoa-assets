@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" font-family="sans-serif" font-size="13">
+<rect width="860" height="420" fill="#0d1117"/>
+<text x="20" y="28" fill="#c9d1d9" font-size="16" font-weight="bold">HX-Island: 一个灵动岛, 接上所有自写 APP</text>
+<g fill="none" stroke-width="2">
+<rect x="20" y="50" width="250" height="340" rx="10" stroke="#58c4ff"/>
+<rect x="305" y="50" width="250" height="340" rx="10" stroke="#ff88ff"/>
+<rect x="590" y="50" width="250" height="340" rx="10" stroke="#bc8cff"/>
+</g>
+<g fill="#c9d1d9">
+<text x="35" y="76" font-weight="bold" fill="#58c4ff">数据源 (各自独立更新)</text>
+<text x="35" y="104">HXLoLi Studio: MPRIS</text>
+<text x="35" y="128">hx-pxy: REST + SSE :19090</text>
+<text x="35" y="152">wxv-ime: wxv-level.sock</text>
+<text x="35" y="176">HX-webx: /api/snapshot, 提醒</text>
+<text x="35" y="200">HX-Hako: hako --json</text>
+<text x="35" y="224">HX-Top: hx-top --json</text>
+<text x="35" y="248">ArchGuard: 待加 Provider</text>
+<text x="35" y="290" fill="#8b949e">以后的 APP: 实现</text>
+<text x="35" y="312" fill="#8b949e">org.hx.Island1.Provider</text>
+<text x="35" y="334" fill="#8b949e">(D-Bus, 岛不用重编)</text>
+<text x="320" y="76" font-weight="bold" fill="#ff88ff">hx-island (原生, 系统 Qt)</text>
+<text x="320" y="104">适配器: 事件驱动, 空闲不轮询</text>
+<text x="320" y="128">ProviderHub: 统一成卡片模型</text>
+<text x="320" y="152">卡片模板: 媒体 / 开关+数值 /</text>
+<text x="320" y="174">  审批 / 进度 / 提醒</text>
+<text x="320" y="198">提醒调度: 到点单次定时器</text>
+<text x="320" y="222">LayerShellQt 每屏一个岛</text>
+<text x="320" y="246">动画走 Animator (渲染线程)</text>
+<text x="320" y="290" fill="#8b949e">目标: 空闲 0% CPU</text>
+<text x="320" y="312" fill="#8b949e">常驻内存 &lt; 80 MB</text>
+<text x="320" y="334" fill="#8b949e">HX-UI-Qt 组件与主题</text>
+<text x="605" y="76" font-weight="bold" fill="#bc8cff">你的两块屏</text>
+<text x="605" y="104">27U HDMI-A-3 (主屏, 1.7x)</text>
+<text x="605" y="128">笔记本 eDP-1 (1.5x)</text>
+<text x="605" y="160">每屏顶部中间一个岛</text>
+<text x="605" y="184">悬停展开, 点卡片做动作</text>
+<text x="605" y="208">提醒: 自绘卡片, 每屏都出</text>
+<text x="605" y="232">点「打开」启动完整 APP</text>
+<text x="605" y="290" fill="#8b949e">完整 APP 仍是各自的</text>
+<text x="605" y="312" fill="#8b949e">AppImage, HxUpdater 自更新</text>
+</g>
+<g stroke="#8b949e" stroke-width="2" marker-end="url(#a)">
+<line x1="272" y1="200" x2="301" y2="200"/><line x1="557" y1="200" x2="586" y2="200"/>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/></marker></defs>
+</svg>
