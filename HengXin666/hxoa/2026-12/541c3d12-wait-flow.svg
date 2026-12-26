@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#444"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c0392b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1e8449"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="30" text-anchor="middle" font-size="20" font-weight="bold">命令行 "等回复 / 等事件" 移到 VPS 等: 改前 vs 改后</text>
+
+  <!-- before -->
+  <text x="300" y="62" text-anchor="middle" font-size="17" font-weight="bold" fill="#c0392b">改前: 每次等一回, 主 DO 连一次 + 断一次</text>
+  <rect x="30" y="80" width="275" height="250" rx="10" fill="#fdf2f2" stroke="#c0392b"/>
+  <text x="167" y="104" text-anchor="middle" font-weight="bold">hxaioa (CLI)</text>
+  <text x="45" y="132">ctx sub &lt;Agent&gt;  (等回合落定)</text>
+  <text x="45" y="156">ctx dispatch --confirm (等报到)</text>
+  <text x="45" y="180">ctx ask / reply --wait (等回复)</text>
+  <text x="45" y="204">ctx watch (常驻, 断线重连)</text>
+  <text x="45" y="228">ctx await / listen (副本答不了时)</text>
+  <text x="45" y="262" fill="#c0392b">都走 viaWs: 开一条</text>
+  <text x="45" y="282" fill="#c0392b">/ctx/stream WS, 等到就 close()</text>
+  <text x="45" y="310" font-size="12" fill="#666">ctx-watch.mjs viaWs, streamWait</text>
+
+  <rect x="400" y="80" width="205" height="250" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+  <text x="502" y="104" text-anchor="middle" font-weight="bold">主 Hub DO</text>
+  <text x="410" y="134">GET ctx/stream (WS 握手)</text>
+  <text x="410" y="156">  约 64–96 次/时</text>
+  <text x="410" y="186">ws close 1005</text>
+  <text x="410" y="208">  约 64–96 次/时</text>
+  <text x="410" y="238">+ 对账 GET dispatch/:id,</text>
+  <text x="410" y="258">  ctx/turn, ctx/messages</text>
+  <text x="410" y="290" fill="#c0392b">每次进 DO 都续命 ~10 s</text>
+  <text x="410" y="312" font-size="12" fill="#666">17:00 账单 341 GB-s/h</text>
+
+  <line x1="305" y1="170" x2="398" y2="170" stroke="#c0392b" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="351" y="160" text-anchor="middle" fill="#c0392b" font-size="12">连 (WS)</text>
+  <line x1="398" y1="215" x2="305" y2="215" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="351" y="235" text-anchor="middle" fill="#c0392b" font-size="12">断 (close)</text>
+
+  <rect x="30" y="350" width="575" height="60" rx="8" fill="#fafafa" stroke="#999"/>
+  <text x="45" y="374" font-size="13">VPS hxoad 读副本已有一条常驻休眠 relay WS (每令牌一条, 闲置 24 h 才断),</text>
+  <text x="45" y="396" font-size="13">收得到 ctx_op / ctx_ask 帧, 但只用来作废缓存; 副本长轮询只答消息流与 @ 触发</text>
+
+  <!-- after -->
+  <text x="900" y="62" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e8449">改后: 在 VPS 等, 主 DO 只收已有的那条常驻连接</text>
+  <rect x="625" y="80" width="235" height="250" rx="10" fill="#eef8f1" stroke="#1e8449"/>
+  <text x="742" y="104" text-anchor="middle" font-weight="bold">hxaioa (CLI)</text>
+  <text x="637" y="132">sub, confirm, ask, await</text>
+  <text x="637" y="156">先长轮询副本:</text>
+  <text x="637" y="180" font-size="12">/v1/aioa/ctx/ops?wait</text>
+  <text x="637" y="200" font-size="12">/v1/aioa/ctx/stream?wait</text>
+  <text x="637" y="220" font-size="12">/v1/aioa/ctx/dispatch/:id?wait</text>
+  <text x="637" y="252">副本答不了才回落</text>
+  <text x="637" y="272">CF WS (带回落原因)</text>
+  <text x="637" y="310" font-size="12" fill="#666">watch 常驻 WS 不变</text>
+
+  <rect x="885" y="80" width="155" height="250" rx="10" fill="#e8f6ee" stroke="#1e8449" stroke-width="2"/>
+  <text x="962" y="104" text-anchor="middle" font-weight="bold">VPS hxoad</text>
+  <text x="895" y="134">relay 内存环:</text>
+  <text x="895" y="158">消息流 (已有)</text>
+  <text x="895" y="180">@ 触发 (已有)</text>
+  <text x="895" y="202" fill="#1e8449">操作状态+快照 (新)</text>
+  <text x="895" y="224" fill="#1e8449">ask 到达 (新)</text>
+  <text x="895" y="256">挂起等, 帧到即回</text>
+  <text x="895" y="278">只存帧不存消息库</text>
+  <text x="895" y="310" font-size="12" fill="#666">不做鉴权判断</text>
+
+  <rect x="1060" y="80" width="120" height="250" rx="10" fill="#f4f6f7" stroke="#555"/>
+  <text x="1120" y="104" text-anchor="middle" font-weight="bold">主 Hub DO</text>
+  <text x="1070" y="134">一条休眠</text>
+  <text x="1070" y="156">relay WS</text>
+  <text x="1070" y="178">(不计时长)</text>
+  <text x="1070" y="214">消息仍在</text>
+  <text x="1070" y="236">DO / ev-store</text>
+  <text x="1070" y="272">写, 鉴权,</text>
+  <text x="1070" y="294">范围过滤不变</text>
+
+  <line x1="860" y1="190" x2="883" y2="190" stroke="#1e8449" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="872" y="180" text-anchor="middle" fill="#1e8449" font-size="11">长轮询</text>
+  <line x1="1058" y1="200" x2="1042" y2="200" stroke="#1e8449" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="1050" y="190" text-anchor="middle" fill="#1e8449" font-size="11">推帧</text>
+
+  <rect x="630" y="350" width="550" height="60" rx="8" fill="#fafafa" stroke="#999"/>
+  <text x="645" y="374" font-size="13">CF 回落路径也不在 DO 里挂: /ctx/stream?wait 与 /ctx/dispatch/:id?wait</text>
+  <text x="645" y="396" font-size="13">改由 Worker 代等 (同 listen-worker.ts), DO 只开一条可休眠 WS 等第一帧</text>
+
+  <!-- table -->
+  <text x="600" y="446" text-anchor="middle" font-size="16" font-weight="bold">等回复 / 等事件入口 (今天 2026-12-26 满载小时, 主 Hub 计量)</text>
+  <g font-size="13">
+    <rect x="30" y="460" width="1150" height="28" fill="#eceff1"/>
+    <text x="40" y="479" font-weight="bold">入口</text>
+    <text x="360" y="479" font-weight="bold">现在怎么进主 DO</text>
+    <text x="760" y="479" font-weight="bold">改后</text>
+    <text x="40" y="510">ctx sub (一次性)</text><text x="360" y="510">viaWs 连 /ctx/stream kind=op_state, 落定 close</text><text x="760" y="510">副本 ops 长轮询 (快照 + 实时)</text>
+    <text x="40" y="536">ctx dispatch --confirm</text><text x="360" y="536">streamWait 带 onOp 跳过副本, 直开 WS</text><text x="760" y="536">副本 stream + ops 长轮询</text>
+    <text x="40" y="562">ctx ask / reply --wait, MCP</text><text x="360" y="562">WS kind=ask + 两次 GET dispatch/:id</text><text x="760" y="562">副本等 ctx_ask, 到了取一次</text>
+    <text x="40" y="588">ctx await / listen 回落</text><text x="360" y="588">副本答不了 (relay_cut 等) 开 CF WS / Worker 代等</text><text x="760" y="588">保持, 只收回落原因</text>
+    <text x="40" y="614">CF 长轮询回退 (stream / dispatch wait)</text><text x="360" y="614">请求挂在 DO 里 await (违反第 6 节)</text><text x="760" y="614">Worker 代等</text>
+    <text x="40" y="640">ctx watch / 群密钥 watch / next</text><text x="360" y="640">一条常驻休眠 WS, 只在重连时进</text><text x="760" y="640">不改 (次数低)</text>
+    <text x="40" y="666" fill="#888">hxoad 推送 / ctx/agents / 安卓 ack</text><text x="360" y="666" fill="#888">#1814 他人在做 / agents 线 / 另开</text><text x="760" y="666" fill="#888">不碰</text>
+  </g>
+  <text x="600" y="708" text-anchor="middle" font-size="14" fill="#333">目标: GET ctx/stream · cli 与 ws close 1005 各从约 80 次/时降到 ≤10 次/时; 语义不变, 不新增轮询, 群消息不进 VPS 存储</text>
+  <text x="600" y="734" text-anchor="middle" font-size="12" fill="#666">背景: 议题 #23241, 17:00 UTC 账单 341 GB-s, 活跃 340 s, 入口间空档 2,095 s, 红线 54 GB-s/h</text>
+</svg>
