@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320" font-family="sans-serif" font-size="14"><rect width="820" height="320" fill="#fff"/>
+<text x="410" y="26" text-anchor="middle" font-size="16" font-weight="bold">#1794 改卡 / 改消息不再让引用它的页作废 (snap)</text>
+<rect x="20" y="50" width="230" height="60" rx="8" fill="#fff6e8" stroke="#d89a3a"/><text x="135" y="76" text-anchor="middle">改议题卡 ~20 次/小时</text><text x="135" y="96" text-anchor="middle" font-size="12">Hub 推 room + seq(卡)</text>
+<rect x="300" y="50" width="230" height="60" rx="8" fill="#f3fff0" stroke="#3a9a3a"/><text x="415" y="76" text-anchor="middle">hxoad 每页 touches(seq)</text><text x="415" y="96" text-anchor="middle" font-size="12">窗口里有它? 引用它? 有转发?</text>
+<line x1="250" y1="80" x2="298" y2="80" stroke="#444"/>
+<rect x="20" y="140" width="380" height="150" rx="8" fill="#ffecec" stroke="#d33"/><text x="210" y="165" text-anchor="middle" font-weight="bold">改前</text>
+<text x="35" y="195" font-size="13">窗口里有一条回复引用了这张卡 → 整页作废</text>
+<text x="35" y="220" font-size="13">窗口里有任何合并转发 → 每次改卡都作废</text>
+<text x="35" y="245" font-size="13">议题页: 议题里任一条改了都作废</text>
+<text x="35" y="270" font-size="13">20 时群尾巴 dirty_room 1 → 18 次</text>
+<rect x="420" y="140" width="380" height="150" rx="8" fill="#eefbe9" stroke="#393"/><text x="610" y="165" text-anchor="middle" font-weight="bold">改后</text>
+<text x="435" y="195" font-size="13">令牌没过滤规则: 引用 / 转发摘要是快照</text>
+<text x="435" y="220" font-size="13">Hub 页模型带 snap, 副本只看窗口成员</text>
+<text x="435" y="245" font-size="13">议题页有页模型时同样只看窗口</text>
+<text x="435" y="270" font-size="13">有过滤规则 / 旧 Hub: 照旧保守作废</text>
+</svg>
