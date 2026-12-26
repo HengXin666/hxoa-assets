@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" font-family="sans-serif" font-size="14">
+<rect width="920" height="430" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">写时作废整份 / 无索引整读: 改前 vs 改后</text>
+<text x="20" y="64" font-weight="bold" fill="#b00">改前 · 直授工作区 grant_ws</text>
+<rect x="20" y="74" width="200" height="44" rx="6" fill="#fde" stroke="#b00"/><text x="30" y="101">任一把令牌 勾选/收回</text>
+<rect x="245" y="74" width="250" height="44" rx="6" fill="#fde" stroke="#b00"/><text x="255" y="94">按表作废稳定结果</text><text x="255" y="111" font-size="12">全部令牌的缓存一起丢</text>
+<rect x="520" y="74" width="380" height="44" rx="6" fill="#fde" stroke="#b00"/><text x="530" y="94">ctx/me / 派活 / 列工作区 每把令牌各重读</text><text x="530" y="111" font-size="12">线上 ×4,242 次, 21,170 行/天</text>
+<path d="M220 96h25M495 96h25" stroke="#b00" stroke-width="2"/>
+<text x="20" y="160" font-weight="bold" fill="#070">改后</text>
+<rect x="20" y="170" width="200" height="44" rx="6" fill="#efe" stroke="#070"/><text x="30" y="197">某把令牌 勾选/收回</text>
+<rect x="245" y="170" width="250" height="44" rx="6" fill="#efe" stroke="#070"/><text x="255" y="190">按令牌记稳定结果</text><text x="255" y="207" font-size="12">只作废写到的那一把</text>
+<rect x="520" y="170" width="380" height="44" rx="6" fill="#efe" stroke="#070"/><text x="530" y="190">别的令牌照用缓存 (0 行)</text><text x="530" y="207" font-size="12">建删改表仍整表作废, 语义不变</text>
+<path d="M220 192h25M495 192h25" stroke="#070" stroke-width="2"/>
+<text x="20" y="250" font-weight="bold">lastSeen: MAX(seen) WHERE user = ?  ·  加 (user, seen) 索引, 每次 ~27 行 → 1 行</text>
+<rect x="20" y="268" width="880" height="146" rx="6" fill="#f6f6f6" stroke="#999"/>
+<text x="35" y="292" font-weight="bold">读行 (单测复现与线上口径)</text>
+<rect x="35" y="304" width="600" height="18" fill="#d55"/><text x="645" y="318">grant_ws 改前 835 行 (10 轮单测)</text>
+<rect x="35" y="330" width="15" height="18" fill="#3a3"/><text x="58" y="344">grant_ws 改后 20 行 (2.4%)</text>
+<rect x="35" y="360" width="600" height="18" fill="#d55"/><text x="645" y="374">lastSeen 改前 27 行/次 (×671/天 = 18,117)</text>
+<rect x="35" y="386" width="22" height="18" fill="#3a3"/><text x="65" y="400">改后 1 行/次 (≈671/天, 3.7%); 每次刷新令牌 +1 行索引写 (≈80/天)</text>
+</svg>
