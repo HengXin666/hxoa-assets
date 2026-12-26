@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">主 Hub 每小时入口次数 (2026-12-26 UTC): 试验探针 vs 其余</text>
+<g transform="translate(60,50)">
+<line x1="0" y1="200" x2="660" y2="200" stroke="#999"/>
+<text x="0" y="218">19:00</text><rect x="0" y="0" width="60" height="198" fill="#4C78A8"/><text x="4" y="-4">3,302</text>
+<text x="110" y="218">20:00</text><rect x="110" y="49" width="60" height="151" fill="#4C78A8"/><text x="114" y="45">2,515</text>
+<text x="220" y="218">21:00</text><rect x="220" y="101" width="60" height="99" fill="#4C78A8"/><text x="224" y="97">1,653</text>
+<text x="330" y="218">22:00</text><rect x="330" y="86" width="60" height="76" fill="#4C78A8"/><rect x="330" y="162" width="60" height="38" fill="#E45756"/><text x="334" y="82">2,527</text>
+<text x="440" y="218">23:00*</text><rect x="440" y="85" width="60" height="81" fill="#4C78A8"/><rect x="440" y="166" width="60" height="34" fill="#E45756"/><text x="444" y="81">1,924</text>
+<rect x="540" y="10" width="14" height="14" fill="#4C78A8"/><text x="560" y="22">产品入口</text>
+<rect x="540" y="34" width="14" height="14" fill="#E45756"/><text x="560" y="46">probe-1794 / cmp-1870</text>
+</g>
+<text x="20" y="282">22:00 探针 626 次 (25%), 23:00 到 23:50 探针 566 次 (29%); * 23:00 未满一小时。停掉探针 (改前 → 改后): 约 -600 次/h</text>
+</svg>
