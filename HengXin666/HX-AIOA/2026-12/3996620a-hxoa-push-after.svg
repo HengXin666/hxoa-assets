@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="500" viewBox="0 0 790 500" font-family="sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="790" height="500" fill="#ffffff"/>
+<text x="395.0" y="26" text-anchor="middle" font-size="16" font-weight="bold">改后 (方案 A+B): Worker 收推送, 只把会改变可见内容的交给主 Hub</text>
+<line x1="400" y1="94" x2="400" y2="124" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="406.0" y="105.0" fill="#333" font-size="12">POST push</text>
+<line x1="300" y1="182" x2="150" y2="226" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="231.0" y="200.0" fill="#333" font-size="12">没记着</text>
+<line x1="470" y1="182" x2="520" y2="226" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="501.0" y="200.0" fill="#333" font-size="12">记着</text>
+<line x1="450" y1="318" x2="412" y2="350" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="437.0" y="330.0" fill="#333" font-size="12">没变</text>
+<line x1="620" y1="318" x2="657" y2="350" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="644.5" y="330.0" fill="#333" font-size="12">变了 / 不新鲜</text>
+<rect x="250" y="44" width="300" height="50" rx="8" fill="#fff6d6" stroke="#555"/>
+<text x="400.0" y="64" text-anchor="middle">hxoad (VPS)</text>
+<text x="400.0" y="81" text-anchor="middle">心跳 · 令牌事件</text>
+<rect x="230" y="124" width="340" height="58" rx="8" fill="#e8f1ff" stroke="#555"/>
+<text x="400.0" y="144" text-anchor="middle">Worker push-worker.ts</text>
+<text x="400.0" y="161" text-anchor="middle">实例内记着这台 (密钥, 上次交 Hub 的指纹)?</text>
+<rect x="20" y="226" width="250" height="92" rx="8" fill="#ffe3e0" stroke="#555"/>
+<text x="145.0" y="246" text-anchor="middle">没记着 / 验签不过 / 格式不对</text>
+<text x="145.0" y="263" text-anchor="middle">→ 照原路进主 Hub</text>
+<text x="145.0" y="280" text-anchor="middle">Hub 回包内部头交密钥, Worker 记下</text>
+<text x="145.0" y="297" text-anchor="middle">并剥掉 (外部同名头入口剥掉)</text>
+<rect x="300" y="226" width="470" height="92" rx="8" fill="#e8f1ff" stroke="#555"/>
+<text x="535.0" y="246" text-anchor="middle">记着: Worker 自己验签 (pushSign) 解析 挡重放</text>
+<text x="535.0" y="263" text-anchor="middle">Hub 上次收到这台 &lt;= 180 秒 (保活 hxoad 才吞)</text>
+<text x="535.0" y="280" text-anchor="middle">心跳 at 与本实例上一条差 &lt; 90 秒 (没漏看别的实例收的)</text>
+<rect x="300" y="350" width="225" height="128" rx="8" fill="#e3f6e3" stroke="#555"/>
+<text x="412.5" y="370" text-anchor="middle">Worker 直接回 200 (不进 DO)</text>
+<text x="412.5" y="387" text-anchor="middle">A: 心跳可见指纹没变</text>
+<text x="412.5" y="404" text-anchor="middle">B: connected/offline/bye</text>
+<text x="412.5" y="421" text-anchor="middle">   只动在线点, 并进下一次心跳</text>
+<text x="412.5" y="438" text-anchor="middle">   (&lt;= 约 60 秒内带上)</text>
+<rect x="545" y="350" width="225" height="128" rx="8" fill="#ffe3e0" stroke="#555"/>
+<text x="657.5" y="370" text-anchor="middle">进主 Hub (立刻)</text>
+<text x="657.5" y="387" text-anchor="middle">心跳指纹变了: 换步 / 状态 /</text>
+<text x="657.5" y="404" text-anchor="middle">  ckpt / 步骤名 / 在线 / 名单</text>
+<text x="657.5" y="421" text-anchor="middle">created / deleted (名单)</text>
+<text x="657.5" y="438" text-anchor="middle">Hub 每 180 秒至少收一条, 在线不误判</text>
+<rect x="20" y="350" width="250" height="128" rx="8" fill="#f3f3f3" stroke="#555"/>
+<text x="145.0" y="370" text-anchor="middle">主 Hub 不变的部分:</text>
+<text x="145.0" y="387" text-anchor="middle">验签通过的推送都刷新 beatAt</text>
+<text x="145.0" y="404" text-anchor="middle">进度卡 / 工作区帧 / 关键节点提醒</text>
+<text x="145.0" y="421" text-anchor="middle">节流攒卡 (dirty) 或断线待恢复</text>
+<text x="145.0" y="438" text-anchor="middle">时不交内部头 → 下条照进 Hub</text>
+</svg>

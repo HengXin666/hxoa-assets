@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="470" viewBox="0 0 740 470" font-family="sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="740" height="470" fill="#ffffff"/>
+<text x="370.0" y="26" text-anchor="middle" font-size="16" font-weight="bold">改前: hxoad 每条推送都进主 Hub (每小时约 240-330 次)</text>
+<line x1="170" y1="108" x2="170" y2="150" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="176.0" y="125.0" fill="#333" font-size="12">POST /api/v1/hxoa/{id}/push</text>
+<line x1="170" y1="208" x2="170" y2="250" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="176.0" y="225.0" fill="#333" font-size="12">hub.fetch</text>
+<line x1="320" y1="300" x2="420" y2="300" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="50" width="260" height="58" rx="8" fill="#fff6d6" stroke="#555"/>
+<text x="170.0" y="70" text-anchor="middle">hxoad (VPS)</text>
+<text x="170.0" y="87" text-anchor="middle">心跳 &lt;=1 次/分钟 · 令牌事件立刻推</text>
+<rect x="40" y="150" width="260" height="58" rx="8" fill="#e8f1ff" stroke="#555"/>
+<text x="170.0" y="170" text-anchor="middle">Worker (index.ts → toHub)</text>
+<text x="170.0" y="187" text-anchor="middle">不认这条路由, 原样转</text>
+<rect x="20" y="250" width="300" height="190" rx="8" fill="#ffe3e0" stroke="#555"/>
+<text x="170.0" y="270" text-anchor="middle">主 Hub DO (被叫醒, 开始计时长)</text>
+<text x="170.0" y="287" text-anchor="middle">handleHxoaPush: 验签 解析 挡重放</text>
+<text x="170.0" y="304" text-anchor="middle">PushLive 更新 (令牌事件改在线点)</text>
+<text x="170.0" y="321" text-anchor="middle">beatChanged 指纹 → 广播工作区帧</text>
+<text x="170.0" y="338" text-anchor="middle">observeAgents 进度卡</text>
+<text x="170.0" y="355" text-anchor="middle">hub.arm 同步盯梢 · watch.pushed</text>
+<text x="170.0" y="372" text-anchor="middle">回 200</text>
+<rect x="420" y="250" width="280" height="110" rx="8" fill="#f3f3f3" stroke="#555"/>
+<text x="560.0" y="270" text-anchor="middle">每条推送 = 一次进主 DO</text>
+<text x="560.0" y="287" text-anchor="middle">空档计费: 进来一次至少醒约 10 秒</text>
+<text x="560.0" y="304" text-anchor="middle">内容没变的心跳也一样进</text>
+</svg>
