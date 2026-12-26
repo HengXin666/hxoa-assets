@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" font-family="sans-serif" font-size="11"><rect width="980" height="420" fill="#fff"/>
+<text x="70" y="28" font-size="15" font-weight="bold">改前: 读副本回落 CF 读行 / 小时 (2026-12-25 20:00 起, UTC)</text>
+<line x1="70" x2="780" y1="330.0" y2="330.0" stroke="#eee"/><text x="64" y="334.0" text-anchor="end">0</text>
+<line x1="70" x2="780" y1="266.3636363636364" y2="266.3636363636364" stroke="#eee"/><text x="64" y="270.3636363636364" text-anchor="end">5,000</text>
+<line x1="70" x2="780" y1="202.72727272727275" y2="202.72727272727275" stroke="#eee"/><text x="64" y="206.72727272727275" text-anchor="end">10,000</text>
+<line x1="70" x2="780" y1="139.0909090909091" y2="139.0909090909091" stroke="#eee"/><text x="64" y="143.0909090909091" text-anchor="end">15,000</text>
+<line x1="70" x2="780" y1="75.45454545454547" y2="75.45454545454547" stroke="#eee"/><text x="64" y="79.45454545454547" text-anchor="end">20,000</text>
+<rect x="72.0" y="309.4" width="50.6" height="20.6" fill="#c0392b"/>
+<rect x="72.0" y="309.4" width="50.6" height="0.0" fill="#85c1e9"/>
+<rect x="72.0" y="301.7" width="50.6" height="7.7" fill="#7f8c8d"/>
+<rect x="72.0" y="281.1" width="50.6" height="20.6" fill="#bdc3c7"/>
+<text x="97.3" y="344" text-anchor="middle">25日20</text><text x="97.3" y="278.1" text-anchor="middle" font-size="9">3,841</text>
+<rect x="126.6" y="309.3" width="50.6" height="20.7" fill="#c0392b"/>
+<rect x="126.6" y="301.7" width="50.6" height="7.6" fill="#7f8c8d"/>
+<text x="151.9" y="344" text-anchor="middle">25日21</text><text x="151.9" y="298.7" text-anchor="middle" font-size="9">2,225</text>
+<rect x="181.2" y="230.3" width="50.6" height="99.7" fill="#c0392b"/>
+<rect x="181.2" y="209.5" width="50.6" height="20.8" fill="#e67e22"/>
+<rect x="181.2" y="182.9" width="50.6" height="26.6" fill="#2e86c1"/>
+<rect x="181.2" y="179.5" width="50.6" height="3.4" fill="#85c1e9"/>
+<rect x="181.2" y="167.5" width="50.6" height="12.0" fill="#7f8c8d"/>
+<text x="206.5" y="344" text-anchor="middle">25日22</text><text x="206.5" y="164.5" text-anchor="middle" font-size="9">12,768</text>
+<rect x="235.8" y="209.7" width="50.6" height="120.3" fill="#c0392b"/>
+<rect x="235.8" y="144.3" width="50.6" height="65.4" fill="#2e86c1"/>
+<rect x="235.8" y="130.0" width="50.6" height="14.3" fill="#8e44ad"/>
+<rect x="235.8" y="118.3" width="50.6" height="11.7" fill="#16a085"/>
+<rect x="235.8" y="112.7" width="50.6" height="5.6" fill="#76d7c4"/>
+<rect x="235.8" y="100.3" width="50.6" height="12.4" fill="#7f8c8d"/>
+<text x="261.2" y="344" text-anchor="middle">25日23</text><text x="261.2" y="97.3" text-anchor="middle" font-size="9">18,049</text>
+<rect x="290.5" y="300.9" width="50.6" height="29.1" fill="#c0392b"/>
+<rect x="290.5" y="277.9" width="50.6" height="23.0" fill="#2e86c1"/>
+<rect x="290.5" y="263.0" width="50.6" height="14.9" fill="#8e44ad"/>
+<rect x="290.5" y="245.9" width="50.6" height="17.1" fill="#16a085"/>
+<text x="315.8" y="344" text-anchor="middle">26日00</text><text x="315.8" y="242.9" text-anchor="middle" font-size="9">6,611</text>
+<rect x="345.1" y="275.0" width="50.6" height="55.0" fill="#c0392b"/>
+<rect x="345.1" y="261.6" width="50.6" height="13.4" fill="#2e86c1"/>
+<rect x="345.1" y="255.3" width="50.6" height="6.3" fill="#8e44ad"/>
+<rect x="345.1" y="249.2" width="50.6" height="6.1" fill="#16a085"/>
+<text x="370.4" y="344" text-anchor="middle">26日01</text><text x="370.4" y="246.2" text-anchor="middle" font-size="9">6,348</text>
+<rect x="399.7" y="263.1" width="50.6" height="66.9" fill="#c0392b"/>
+<rect x="399.7" y="234.6" width="50.6" height="28.5" fill="#2e86c1"/>
+<rect x="399.7" y="227.0" width="50.6" height="7.6" fill="#8e44ad"/>
+<rect x="399.7" y="216.4" width="50.6" height="10.6" fill="#16a085"/>
+<text x="425.0" y="344" text-anchor="middle">26日02</text><text x="425.0" y="213.4" text-anchor="middle" font-size="9">8,924</text>
+<rect x="454.3" y="284.9" width="50.6" height="45.1" fill="#c0392b"/>
+<rect x="454.3" y="260.5" width="50.6" height="24.3" fill="#2e86c1"/>
+<rect x="454.3" y="249.8" width="50.6" height="10.8" fill="#85c1e9"/>
+<rect x="454.3" y="240.9" width="50.6" height="8.9" fill="#8e44ad"/>
+<rect x="454.3" y="212.7" width="50.6" height="28.2" fill="#16a085"/>
+<rect x="454.3" y="198.9" width="50.6" height="13.7" fill="#7f8c8d"/>
+<text x="479.6" y="344" text-anchor="middle">26日03</text><text x="479.6" y="195.9" text-anchor="middle" font-size="9">10,298</text>
+<rect x="508.9" y="252.2" width="50.6" height="77.8" fill="#c0392b"/>
+<rect x="508.9" y="246.1" width="50.6" height="6.1" fill="#2e86c1"/>
+<rect x="508.9" y="237.7" width="50.6" height="8.5" fill="#85c1e9"/>
+<rect x="508.9" y="222.3" width="50.6" height="15.3" fill="#8e44ad"/>
+<rect x="508.9" y="211.8" width="50.6" height="10.6" fill="#16a085"/>
+<rect x="508.9" y="210.8" width="50.6" height="1.0" fill="#76d7c4"/>
+<text x="534.2" y="344" text-anchor="middle">26日04</text><text x="534.2" y="207.8" text-anchor="middle" font-size="9">9,369</text>
+<rect x="563.5" y="264.8" width="50.6" height="65.2" fill="#c0392b"/>
+<rect x="563.5" y="242.6" width="50.6" height="22.3" fill="#e67e22"/>
+<rect x="563.5" y="218.4" width="50.6" height="24.1" fill="#2e86c1"/>
+<rect x="563.5" y="194.4" width="50.6" height="24.0" fill="#16a085"/>
+<rect x="563.5" y="181.2" width="50.6" height="13.3" fill="#76d7c4"/>
+<rect x="563.5" y="161.7" width="50.6" height="19.5" fill="#7f8c8d"/>
+<text x="588.8" y="344" text-anchor="middle">26日05</text><text x="588.8" y="158.7" text-anchor="middle" font-size="9">13,224</text>
+<rect x="618.2" y="271.7" width="50.6" height="58.3" fill="#c0392b"/>
+<rect x="618.2" y="238.5" width="50.6" height="33.1" fill="#e67e22"/>
+<rect x="618.2" y="215.0" width="50.6" height="23.5" fill="#2e86c1"/>
+<rect x="618.2" y="199.8" width="50.6" height="15.2" fill="#8e44ad"/>
+<rect x="618.2" y="166.4" width="50.6" height="33.4" fill="#16a085"/>
+<rect x="618.2" y="137.0" width="50.6" height="29.4" fill="#7f8c8d"/>
+<text x="643.5" y="344" text-anchor="middle">26日06</text><text x="643.5" y="134.0" text-anchor="middle" font-size="9">15,163</text>
+<rect x="672.8" y="230.1" width="50.6" height="99.9" fill="#c0392b"/>
+<rect x="672.8" y="209.3" width="50.6" height="20.9" fill="#e67e22"/>
+<rect x="672.8" y="173.6" width="50.6" height="35.7" fill="#2e86c1"/>
+<rect x="672.8" y="158.0" width="50.6" height="15.6" fill="#8e44ad"/>
+<rect x="672.8" y="137.1" width="50.6" height="20.8" fill="#16a085"/>
+<rect x="672.8" y="119.0" width="50.6" height="18.2" fill="#7f8c8d"/>
+<text x="698.1" y="344" text-anchor="middle">26日07</text><text x="698.1" y="116.0" text-anchor="middle" font-size="9">16,582</text>
+<rect x="727.4" y="275.1" width="50.6" height="54.9" fill="#c0392b"/>
+<rect x="727.4" y="263.0" width="50.6" height="12.1" fill="#2e86c1"/>
+<rect x="727.4" y="255.9" width="50.6" height="7.1" fill="#85c1e9"/>
+<rect x="727.4" y="251.3" width="50.6" height="4.6" fill="#8e44ad"/>
+<rect x="727.4" y="242.7" width="50.6" height="8.6" fill="#16a085"/>
+<rect x="727.4" y="237.4" width="50.6" height="5.2" fill="#7f8c8d"/>
+<text x="752.7" y="344" text-anchor="middle">26日08</text><text x="752.7" y="234.4" text-anchor="middle" font-size="9">7,274</text>
+<line x1="70" x2="780" y1="64.84848484848487" y2="64.84848484848487" stroke="#c0392b" stroke-dasharray="6,3"/>
+<line x1="70" x2="780" y1="276.969696969697" y2="276.969696969697" stroke="#27ae60" stroke-width="2" stroke-dasharray="6,3"/><text x="782" y="280.969696969697" fill="#27ae60">目标 4,167/h (红线 20%)</text>
+<text x="70" y="370" font-size="12">峰值小时 18,049 行 → 满载 433,176 行/天 = 读行红线 500,000 的 86.6%</text>
+<rect x="795" y="50" width="12" height="12" fill="#c0392b"/><text x="812" y="60">search miss_new</text>
+<rect x="795" y="68" width="12" height="12" fill="#e67e22"/><text x="812" y="78">search miss_dirty</text>
+<rect x="795" y="86" width="12" height="12" fill="#2e86c1"/><text x="812" y="96">topics/:n miss_dirty</text>
+<rect x="795" y="104" width="12" height="12" fill="#85c1e9"/><text x="812" y="114">topics/:n miss_new</text>
+<rect x="795" y="122" width="12" height="12" fill="#8e44ad"/><text x="812" y="132">topics miss_dirty</text>
+<rect x="795" y="140" width="12" height="12" fill="#16a085"/><text x="812" y="150">messages miss_dirty</text>
+<rect x="795" y="158" width="12" height="12" fill="#76d7c4"/><text x="812" y="168">messages miss_new</text>
+<rect x="795" y="176" width="12" height="12" fill="#7f8c8d"/><text x="812" y="186">bridges miss_dirty</text>
+<rect x="795" y="194" width="12" height="12" fill="#bdc3c7"/><text x="812" y="204">其他</text>
+</svg>
