@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" font-family="sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <rect width="980" height="420" fill="#fff"/>
+  <text x="230" y="30" text-anchor="middle" font-size="17" font-weight="bold">改前</text>
+  <text x="720" y="30" text-anchor="middle" font-size="17" font-weight="bold">改后 (store.ev.*)</text>
+  <line x1="470" y1="15" x2="470" y2="405" stroke="#bbb" stroke-dasharray="6 4"/>
+
+  <rect x="80" y="55" width="300" height="60" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+  <text x="230" y="80" text-anchor="middle">业务代码 (~200 处)</text>
+  <text x="230" y="100" text-anchor="middle" font-size="12">pipeline / hub / ctx / topic / chat ...</text>
+  <line x1="230" y1="115" x2="230" y2="250" stroke="#444" marker-end="url(#a)"/>
+  <text x="240" y="185" font-size="12">core.store.put / since / bySeq ... 直调</text>
+  <rect x="80" y="255" width="300" height="70" rx="8" fill="#fff4e5" stroke="#d08a1e"/>
+  <text x="230" y="282" text-anchor="middle">EventStore (DO SQLite)</text>
+  <text x="230" y="303" text-anchor="middle" font-size="12">ev 表, ev_rev, floor, tail</text>
+  <text x="230" y="360" text-anchor="middle" font-size="12" fill="#a33">换后端只能改调用方或写 if (vps)</text>
+
+  <rect x="570" y="55" width="300" height="60" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+  <text x="720" y="80" text-anchor="middle">业务代码 (调用不变)</text>
+  <text x="720" y="100" text-anchor="middle" font-size="12">core.store 同名同签名</text>
+  <line x1="720" y1="115" x2="720" y2="140" stroke="#444" marker-end="url(#a)"/>
+  <rect x="570" y="145" width="300" height="50" rx="8" fill="#f0f0f0" stroke="#666"/>
+  <text x="720" y="166" text-anchor="middle">EvStore 门面 (server/src/store-ev.ts)</text>
+  <text x="720" y="184" text-anchor="middle" font-size="12">每个方法 = 一个具名切点</text>
+  <line x1="720" y1="195" x2="720" y2="215" stroke="#444" marker-end="url(#a)"/>
+  <rect x="540" y="220" width="360" height="60" rx="8" fill="#eaf7ea" stroke="#3a9a3a"/>
+  <text x="720" y="243" text-anchor="middle">aop.runSync / aop.run (store.ev.*)</text>
+  <text x="720" y="263" text-anchor="middle" font-size="12">插件切面: observe / around / replace (下一步 VPS 后端)</text>
+  <line x1="720" y1="280" x2="720" y2="310" stroke="#444" marker-end="url(#a)"/>
+  <text x="730" y="300" font-size="12">next() 到最里层</text>
+  <rect x="570" y="315" width="300" height="60" rx="8" fill="#fff4e5" stroke="#d08a1e"/>
+  <text x="720" y="340" text-anchor="middle">core: EventStore (DO SQLite, 不改)</text>
+  <text x="720" y="360" text-anchor="middle" font-size="12">帧格式, ev_rev, floor/head/lost 不变</text>
+</svg>
