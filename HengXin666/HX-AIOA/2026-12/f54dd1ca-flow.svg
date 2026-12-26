@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="140" font-family="sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<g fill="#f4f6fa" stroke="#555">
+<rect x="10" y="40" width="160" height="56" rx="8"/><rect x="200" y="40" width="170" height="56" rx="8"/><rect x="400" y="40" width="160" height="56" rx="8"/><rect x="590" y="40" width="160" height="56" rx="8" fill="#fdecea"/></g>
+<g text-anchor="middle" fill="#222">
+<text x="90" y="64">打开 更新了什么 弹窗</text><text x="90" y="84">(KitOverlay)</text>
+<text x="285" y="64">弹窗把焦点交给</text><text x="285" y="84">第一个可聚焦元素</text>
+<text x="480" y="64">首个亮点的 图 按钮</text><text x="480" y="84">(HoverCardTrigger)</text>
+<text x="670" y="64">HoverCard 聚焦即开</text><text x="670" y="84">图预览没悬停就弹出</text></g>
+<g stroke="#555" marker-end="url(#a)"><line x1="170" y1="68" x2="198" y2="68"/><line x1="370" y1="68" x2="398" y2="68"/><line x1="560" y1="68" x2="588" y2="68"/></g>
+<text x="10" y="24" font-weight="bold">焦点自动弹图预览 (推测链路, 待复现确认)</text>
+</svg>
