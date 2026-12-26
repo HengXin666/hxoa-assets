@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" font-family="sans-serif" font-size="14">
+<rect width="720" height="380" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">Hub DO 时长, 满载探针 (25 长连, 5%/10min 掉线, 3 个 listen --poll Agent)</text>
+<line x1="120" y1="60" x2="120" y2="320" stroke="#333"/>
+<line x1="120" y1="320" x2="700" y2="320" stroke="#333"/>
+<rect x="120" y="90" width="560" height="60" fill="#e5484d"/>
+<text x="20" y="125">改前</text><text x="560" y="125" fill="#fff" font-weight="bold">450 GB-s/h</text>
+<rect x="120" y="200" width="5.7" height="60" fill="#30a46c"/>
+<text x="20" y="235">改后</text><text x="135" y="235" font-weight="bold">4.56 GB-s/h</text>
+<line x1="187" y1="70" x2="187" y2="320" stroke="#f5a623" stroke-dasharray="6,4" stroke-width="2"/>
+<text x="192" y="300" fill="#b07000">红线 54 GB-s/h (1,300/天)</text>
+<text x="20" y="355">改前: 长轮询挂在 DO 里 448 GB-s/h, Hub 100% 醒着; 改后: Worker 代等, DO 只剩短请求, 占空比 1%</text>
+</svg>

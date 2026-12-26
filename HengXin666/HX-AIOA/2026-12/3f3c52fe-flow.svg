@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="25" font-size="16" font-weight="bold">GET /ctx/listen?wait=N: 改前 vs 改后</text>
+<text x="20" y="60" font-weight="bold">改前</text>
+<rect x="80" y="45" width="120" height="30" fill="#eee" stroke="#333"/><text x="95" y="65">CLI --poll</text>
+<rect x="260" y="45" width="120" height="30" fill="#eee" stroke="#333"/><text x="285" y="65">Worker 转发</text>
+<rect x="440" y="45" width="300" height="30" fill="#fdd" stroke="#e5484d"/><text x="450" y="65">Hub DO: setTimeout 挂起 25-55 秒 (计时长)</text>
+<line x1="200" y1="60" x2="260" y2="60" stroke="#333"/><line x1="380" y1="60" x2="440" y2="60" stroke="#333"/>
+<text x="20" y="140" font-weight="bold">改后</text>
+<rect x="80" y="125" width="120" height="30" fill="#eee" stroke="#333"/><text x="95" y="145">CLI --poll (不变)</text>
+<rect x="260" y="110" width="170" height="60" fill="#dfd" stroke="#30a46c"/><text x="270" y="130">Worker 代等 (只计 CPU)</text><text x="270" y="150">listen-worker.ts</text>
+<line x1="200" y1="140" x2="260" y2="140" stroke="#333"/>
+<rect x="500" y="100" width="240" height="26" fill="#eef" stroke="#333"/><text x="508" y="118">1. wait=0 问一次 (几毫秒)</text>
+<rect x="500" y="132" width="240" height="26" fill="#eef" stroke="#333"/><text x="508" y="150">2. 可休眠 WS 等第一帧 (DO 休眠)</text>
+<rect x="500" y="164" width="240" height="26" fill="#eef" stroke="#333"/><text x="508" y="182">3. wait=0 出回应, 记送达一次</text>
+<line x1="430" y1="140" x2="500" y2="113" stroke="#333"/><line x1="430" y1="140" x2="500" y2="145" stroke="#333"/><line x1="430" y1="140" x2="500" y2="177" stroke="#333"/>
+<text x="20" y="230">回应 (触发包 / 204 / json idle / 游标 gap 头 / 吊销) 与原来一致; 接口, CLI, 提示词不变</text>
+<text x="20" y="255">另: 云 Agent 盯梢与跟进闹钟多回合对齐到同一个 60 秒刻度, 一次唤醒并行取</text>
+</svg>
