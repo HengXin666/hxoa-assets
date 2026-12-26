@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">右栏网关连通: 定频重读改成连通变了才推 (#1719 第三刀)</text>
+<text x="20" y="64" font-weight="bold">改前</text>
+<rect x="20" y="74" width="1060" height="64" rx="6" fill="#fdd" stroke="#a55"/>
+<text x="32" y="98">Web 右栏开着且有桥接 Agent: 每 60 秒 GET /chats/{channel}/ctx (整份在读列表) → 唤醒主 DO, 结论过半新鲜期还在 DO 里探网关 /health</text>
+<text x="32" y="122">计量: 每小时 57-82 次 (2026-12-26 08:00-12:00 UTC), 只为刷 reach</text>
+<text x="20" y="170" font-weight="bold">改后</text>
+<rect x="20" y="180" width="510" height="100" rx="6" fill="#dfd" stroke="#5a5"/>
+<text x="32" y="204">DO 本来就在出网 (转发, 盯梢, 额度) 时记连通</text>
+<text x="32" y="226">通断或原因变了, 或结论新了半个新鲜期 (2.5 分钟)</text>
+<text x="32" y="248">→ 经切点 agent.gateway.online 取 reach, 推 ctx_reach 帧</text>
+<text x="32" y="270">给本群成员 (同 presence), 不多唤醒 DO</text>
+<rect x="570" y="180" width="510" height="100" rx="6" fill="#dfd" stroke="#5a5"/>
+<text x="582" y="204">Web 收帧只换那个 Agent 的 reach</text>
+<text x="582" y="226">只在最早一个结论过半新鲜期 (一直没推来新的)</text>
+<text x="582" y="248">时重读一次让服务端补探; 回到前台照旧读一次</text>
+<text x="582" y="270">显示的状态与原因不变, 不通的结论到得更快</text>
+<line x1="530" y1="230" x2="570" y2="230" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="320">网关忙时右栏不再进 DO; 闲时每 2.5 分钟最多一次 (原每分钟一次)。安卓本来不轮询, 不变。群消息链路不动。</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
