@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="288" font-family="sans-serif" font-size="14">
+<rect width="760" height="288" fill="#fff"/>
+<text x="20" y="32" font-size="18" font-weight="bold">改前: lost 按整个 15 分钟桶记</text>
+<text x="20" y="58" fill="#555">2026-12-26 05:00–06:00 UTC (13 时 UTC+8), 主 Hub + HxoaWatcher 行读, 账单 48,163</text>
+<text x="20" y="102">账单</text><rect x="230" y="86" width="500" height="24" fill="#888"/><text x="735" y="103">48,163</text>
+<text x="20" y="148">计量进入口</text><rect x="230" y="132" width="362" height="24" fill="#3a7"/><text x="597" y="149">34,880</text>
+<text x="20" y="194">lost (无归属)</text><rect x="230" y="178" width="386" height="24" fill="#d33"/><text x="621" y="195">37,219</text>
+<text x="20" y="238" fill="#333">lost 37,219 > 账单 − 计量 13,283: 其中 23,936 行同时算进了入口, 重复计</text></svg>
