@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" font-family="sans-serif" font-size="14">
+  <rect width="820" height="300" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="bold">file 表: 每个收信附件的行写 (线上计量, #1893)</text>
+  <text x="20" y="70">12-26 改前</text>
+  <rect x="200" y="54" width="490" height="24" fill="#e57373"/><text x="700" y="72">7.0 行 (570 封)</text>
+  <text x="20" y="115">#1885 之后</text>
+  <rect x="200" y="99" width="280" height="24" fill="#ffb74d"/><text x="490" y="117">4 行 (n 4 / w 16)</text>
+  <text x="20" y="160">#1896 之后</text>
+  <rect x="200" y="144" width="70" height="24" fill="#81c784"/><text x="280" y="162">1 行 (14%)</text>
+  <text x="20" y="205" fill="#333">一次性迁移 (init): 搬 5,288 行 + 改名 130 + 建索引 5 = 5,427 行写</text>
+  <text x="20" y="230" fill="#333">客户端上传 (#1903, workerd 实测): R2 5 → 4, Drive 4 → 3, 分片 5 → 3 行</text>
+  <text x="20" y="270" fill="#666">#1896 后 1 行由当日累计推算: 新语句 30 次 87 行 = 15 × 4 (部署前) + 11 × 1 (部署后); 整点结算待 12-27</text>
+</svg>
