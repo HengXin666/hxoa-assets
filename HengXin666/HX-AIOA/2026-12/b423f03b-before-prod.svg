@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="416" font-family="sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold">改前 POST /ctx/agents 每小时 DO 活跃时长 (线上计量 2026-12-26 UTC; 全天 610 次 811 秒, 均 1.33 秒)</text>
+<text x="20" y="69">23:00</text><rect x="80" y="55" width="72" height="18" fill="#d9534f"/><text x="158" y="69">29 秒 / 113 次 (均 0.26 秒)</text>
+<text x="20" y="103">00:00</text><rect x="80" y="89" width="101" height="18" fill="#d9534f"/><text x="187" y="103">41 秒 / 112 次 (均 0.36 秒)</text>
+<text x="20" y="137">01:00</text><rect x="80" y="123" width="106" height="18" fill="#d9534f"/><text x="192" y="137">43 秒 / 79 次 (均 0.54 秒)</text>
+<text x="20" y="171">02:00</text><rect x="80" y="157" width="140" height="18" fill="#d9534f"/><text x="226" y="171">56 秒 / 70 次 (均 0.80 秒)</text>
+<text x="20" y="205">03:00</text><rect x="80" y="191" width="52" height="18" fill="#d9534f"/><text x="138" y="205">21 秒 / 64 次 (均 0.33 秒)</text>
+<text x="20" y="239">04:00</text><rect x="80" y="225" width="418" height="18" fill="#d9534f"/><text x="504" y="239">168 秒 / 99 次 (均 1.70 秒)</text>
+<text x="20" y="273">05:00</text><rect x="80" y="259" width="180" height="18" fill="#d9534f"/><text x="266" y="273">73 秒 / 35 次 (均 2.08 秒)</text>
+<text x="20" y="307">06:00</text><rect x="80" y="293" width="224" height="18" fill="#d9534f"/><text x="310" y="307">90 秒 / 71 次 (均 1.27 秒)</text>
+<text x="20" y="341">07:00</text><rect x="80" y="327" width="700" height="18" fill="#d9534f"/><text x="786" y="341">281 秒 / 80 次 (均 3.52 秒)</text>
+<text x="20" y="377">红线 (DO 时长免费额度 10% = 1,300 GB-s ≈ 10,400 秒/天 @0.125 GB) 两成 = 2,080 秒/天 ≈ 每小时 87 秒; 峰值 281 秒/h ×24 = 6,752 秒/天</text>
+<text x="20" y="399">慢的小时都在网关 GET /quota 慢 (今天 60 秒超时) 时: Worker 后台取超时被掐或报错后, Hub 改在 DO 里自取额度 (每次等 8 秒, 请求在飞 60 秒)</text></svg>

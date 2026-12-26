@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="300" font-family="sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">人员池取额度: 网关 /quota 慢时 DO 在哪儿等墙钟</text>
+<rect x="20" y="45" width="620" height="150" fill="#fdecea" stroke="#d9534f"/><text x="32" y="66" font-weight="bold">改前</text>
+<text x="32" y="88">1. Worker 后台取 /quota 超时 60 秒, 但 waitUntil 回包后只撑 30 秒 → 被掐, 送不回</text>
+<text x="32" y="110">   Hub 等满 60 秒记 lost → 之后 10 分钟清单不带 /quota, Hub 在 DO 里自取 (每次等 8 秒, 飞 60 秒)</text>
+<text x="32" y="132">2. Worker 送回超时错 → Hub 不重放, 在 DO 里再取一遍 (又等 60 秒超时)</text>
+<text x="32" y="154">3. Worker 记着的清单按 "在取中" 的时限没带 /quota, 那份超时后 → Hub 在 DO 里自取</text>
+<text x="32" y="176">不是逐个探活, 也不是串行: 工作区与额度已并行在 Worker 取, 慢在额度兜底回到 DO</text>
+<rect x="660" y="45" width="640" height="150" fill="#eaf6ea" stroke="#5cb85c"/><text x="672" y="66" font-weight="bold">改后</text>
+<text x="672" y="88">1. Worker 取 /quota 的超时改 30 秒 (在 waitUntil 余量内), 必有结果送回</text>
+<text x="672" y="110">2. 送回的是超时: Hub 照它重放成同样的报错 (文字不变), 不在 DO 里再取;</text>
+<text x="672" y="132">   连不上 (非超时) 仍按 #1569 在 Hub 兜底</text>
+<text x="672" y="154">3. 记着的清单漏了已过期的额度: Hub 回补取清单, Worker 补取再交一次, DO 不取</text>
+<text x="672" y="176">列表等待 8 秒, 额度缓存 30 秒, 报错与回包形状都不变; 不加轮询</text>
+<text x="20" y="225">目标: POST /ctx/agents 峰值小时 ≤ 87 秒 (满载 ≤ 红线两成); 不慢时的底 (03:00 UTC 21 秒/64 次, 均 0.33 秒) 本来就在线内</text>
+<text x="20" y="250">"额度取数慢到选不了人" 是网关 /quota 自己慢 (外部), 本改动只保证 DO 不陪着等; 网关侧慢另提 (hxoad / 网关)</text></svg>
