@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="386" viewBox="0 0 1400 386" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="700.0" y="28" text-anchor="middle" font-size="17" font-weight="bold">#1635 NeKo-PM (调度方) 每小时约 435 次进 Hub: 循环在哪</text>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect x="20" y="44" width="680" height="326" rx="8" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text x="32" y="66" font-weight="bold" fill="#c0392b">现在 (12-26 00 到 08 时实测)</text>
+<rect x="30" y="90" width="170.3" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="115.15" y="110" text-anchor="middle">主人在群里追问 做完了吗</text>
+<rect x="618.9" y="90" width="71.1" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="654.45" y="110" text-anchor="middle">NeKo-PM</text>
+<line x1="202.3" y1="105" x2="614.9" y2="105" stroke="#444" marker-end="url(#a)"/>
+<text x="360.0" y="138" text-anchor="middle" font-size="12" fill="#333">每次整段重贴任务给下一位或同一位</text>
+<rect x="30" y="154" width="228.5" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="144.25" y="174" text-anchor="middle">NeKo-PM ctx send (约 31 次/h)</text>
+<rect x="553.9" y="154" width="136.1" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="621.95" y="174" text-anchor="middle">主 Hub → 桥接转发</text>
+<line x1="260.5" y1="169" x2="549.9" y2="169" stroke="#444" marker-end="url(#a)"/>
+<text x="360.0" y="202" text-anchor="middle" font-size="12" fill="#333">每条约 11.6 行写, 再经网关转给对方</text>
+<rect x="30" y="218" width="265.0" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="162.5" y="238" text-anchor="middle">NeKo-PM ctx topic &lt;n&gt; (约 48 次/h)</text>
+<rect x="523.1" y="218" width="166.9" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="606.55" y="238" text-anchor="middle">hxoad 副本 → 回落 Hub</text>
+<line x1="297.0" y1="233" x2="519.1" y2="233" stroke="#444" marker-end="url(#a)"/>
+<text x="360.0" y="266" text-anchor="middle" font-size="12" fill="#333">miss_dirty: 议题一动副本整份作废</text>
+<rect x="30" y="282" width="235.79999999999998" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="147.89999999999998" y="302" text-anchor="middle">NeKo-PM ctx search (约 6 次/h)</text>
+<rect x="523.1" y="282" width="166.9" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="606.55" y="302" text-anchor="middle">hxoad 副本 → 回落 Hub</text>
+<line x1="267.79999999999995" y1="297" x2="519.1" y2="297" stroke="#444" marker-end="url(#a)"/>
+<text x="360.0" y="330" text-anchor="middle" font-size="12" fill="#333">miss_new: 每次约 850 行读</text>
+<rect x="720" y="44" width="680" height="326" rx="8" fill="none" stroke="#27ae60" stroke-width="2"/>
+<text x="732" y="66" font-weight="bold" fill="#27ae60">改后</text>
+<rect x="730" y="90" width="85" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="772.5" y="110" text-anchor="middle">派完等回复</text>
+<rect x="1183.4" y="90" width="206.6" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="1286.7" y="110" text-anchor="middle">ctx await / ctx sub &lt;名字&gt;</text>
+<line x1="817" y1="105" x2="1179.4" y2="105" stroke="#444" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="1060.0" y="138" text-anchor="middle" font-size="12" fill="#333">挂一条 WS, 不按秒查</text>
+<rect x="730" y="154" width="270.0" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="865.0" y="174" text-anchor="middle">不再反复 ctx topic / search 看回没回</text>
+<rect x="1256.4" y="154" width="133.6" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="1323.2" y="174" text-anchor="middle">核心 skill 13.43</text>
+<line x1="1002.0" y1="169" x2="1252.4" y2="169" stroke="#444" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="1060.0" y="202" text-anchor="middle" font-size="12" fill="#333">规则写进随 CLI 下发的 skill</text>
+<rect x="730" y="218" width="59" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="759.5" y="238" text-anchor="middle">催进度</text>
+<rect x="1283.1" y="218" width="106.89999999999999" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="1336.55" y="238" text-anchor="middle">一句短 @ 跟进</text>
+<line x1="791" y1="233" x2="1279.1" y2="233" stroke="#444" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="1060.0" y="266" text-anchor="middle" font-size="12" fill="#333">不整段重贴任务</text>
+<rect x="730" y="282" width="98" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="779.0" y="302" text-anchor="middle">副本回落本身</text>
+<rect x="1215.8" y="282" width="174.20000000000002" height="30" rx="5" fill="#f4f6f8" stroke="#888"/><text x="1302.9" y="302" text-anchor="middle">#1680 + hxoad 按条作废</text>
+<line x1="830" y1="297" x2="1211.8" y2="297" stroke="#444" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="1060.0" y="330" text-anchor="middle" font-size="12" fill="#333">另案压读行</text>
+</svg>
