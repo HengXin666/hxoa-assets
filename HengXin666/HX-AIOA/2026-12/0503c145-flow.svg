@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" font-family="sans-serif" font-size="14">
+<rect width="1000" height="580" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">已接入的人拿第二个工作区: 补授路径 → 直授表 → 清单给 login</text>
+<g>
+<rect x="20" y="55" width="400" height="440" rx="8" fill="#f3f6fb" stroke="#8aa"/>
+<text x="35" y="80" font-weight="bold">写直授 (hxoa_grant_ws) 并开 workspace 标记</text>
+<text x="35" y="108">① 接入时选同时接入工作区 (agent.grant.issue)  ✓</text>
+<text x="35" y="134">② 调度桥接 新接/复用/待报到 (#1484)  ✓</text>
+<text x="35" y="160">③ 云 Agent 对话页工作区浮窗 (Web)  ✓</text>
+<text x="35" y="186">④ 群资料按令牌补授 Web #1703 / 安卓 #1726  ✓</text>
+<text x="35" y="212">⑤ 调度方转授 workspaces grant (#1726 #1767)  ✓</text>
+<text x="35" y="238">⑥ 开通 workspaces new (provision #1212)  ✓</text>
+<text x="35" y="264">⑦ w: 范围自愈 healScope (#1774)  ✓</text>
+<text x="35" y="290" fill="#777">⑧ 映射后加绑定: 只列 (#1316 按设计)</text>
+<text x="35" y="316" fill="#777">⑨ 本地 Agent / 定时巡群: 不接工作区</text>
+<rect x="30" y="335" width="380" height="140" rx="6" fill="#fdecec" stroke="#d55"/>
+<text x="40" y="360" fill="#b00" font-weight="bold">缺口: 换令牌时直授丢了</text>
+<text x="40" y="386" fill="#b00">⑩ 自动换人 (#1853): 新令牌只带映射绑定</text>
+<text x="40" y="410" fill="#b00">⑪ 取消重开 (#1821): 先吊销, 直授被删</text>
+<text x="40" y="434" fill="#b00">→ 补授过的 hxoa-relay 落不到新令牌上</text>
+<text x="40" y="458" fill="#060">修: 切点 agent.grant.handover 搬过去</text>
+</g>
+<line x1="420" y1="250" x2="470" y2="250" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect x="470" y="190" width="220" height="120" rx="8" fill="#eef8ee" stroke="#6a6"/>
+<text x="485" y="220" font-weight="bold">hxoa_grant_ws</text>
+<text x="485" y="246">(令牌, 远端键, 机器主人)</text>
+<text x="485" y="272">+ 授权上 workspace 标记</text>
+<text x="485" y="298" fill="#555">记在颁发人名下才给登录</text>
+<line x1="690" y1="250" x2="740" y2="250" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="740" y="170" width="245" height="160" rx="8" fill="#fff7e6" stroke="#c90"/>
+<text x="752" y="200" font-weight="bold">hxaioa workspaces</text>
+<text x="752" y="226">agent.workspaces → listFor</text>
+<text x="752" y="252">granted ∧ 直授 → loginAt</text>
+<text x="752" y="278">没连接令牌就当场签发</text>
+<text x="752" y="304" fill="#060">→ HXOA_PROFILE=.. hxoa --login</text>
+<text x="20" y="528" fill="#555">⑩⑪: 旧令牌吊销用 cause=handover 保留直授行, 新令牌颁发后切点把同一颁发人记下的直授搬给它并开标记,</text><text x="20" y="552" fill="#555">下次查清单当场签发 login; 新令牌没接成就清掉旧行。</text>
+</svg>
