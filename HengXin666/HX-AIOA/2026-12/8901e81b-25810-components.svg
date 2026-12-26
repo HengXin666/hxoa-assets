@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="14">
+<rect width="1100" height="520" fill="#1D2127"/>
+<text x="30" y="40" fill="#EDEEF2" font-size="20" font-weight="600">#25810 群聊信息三组件 (HX-UI 提案) · 数据 → 组件 → 点击去向</text>
+<g fill="none" stroke="#363940" stroke-width="1.5">
+<rect x="30" y="70" width="300" height="400" rx="10"/><rect x="400" y="70" width="300" height="400" rx="10"/><rect x="770" y="70" width="300" height="400" rx="10"/>
+</g>
+<text x="50" y="100" fill="#ACB1BA">数据 (已有, 不改协议)</text>
+<text x="420" y="100" fill="#ACB1BA">组件 (Web + 安卓同名)</text>
+<text x="790" y="100" fill="#ACB1BA">点击去向</text>
+<g fill="#EDEEF2">
+<text x="50" y="140">ChatMeta.repo / repoInherit</text>
+<text x="50" y="165">RoomMember[] + CtxChatBot[]</text>
+<text x="50" y="190">presence.typing (work.state)</text>
+<text x="50" y="245">Topic.card.conclusion</text>
+<text x="50" y="270">Topic.links [{kind: pr|issue, url}]</text>
+<text x="50" y="295" fill="#E8B04B">+ 提案: card.headline (≤30 字)</text>
+<text x="50" y="320" fill="#E8B04B">+ 提案: links[].state (服务端补)</text>
+<text x="50" y="375">presence.typing: working[]</text>
+<text x="50" y="400">presence.typing: failed / timeout</text>
+<text x="50" y="425">  + work.reason, CtxChatBot.issuer</text>
+</g>
+<g>
+<rect x="420" y="120" width="260" height="90" rx="8" fill="#25292F" stroke="#4A8CFF"/>
+<text x="435" y="145" fill="#EDEEF2" font-weight="600">KitChatHeaderInfo</text>
+<text x="435" y="168" fill="#ACB1BA" font-size="12">people: 头像叠 + "4 人 · 6 Agent" ▾</text>
+<text x="435" y="186" fill="#ACB1BA" font-size="12">status: "8 工作中 · 2 出错" (出错可点)</text>
+<text x="435" y="204" fill="#ACB1BA" font-size="12">repo → 右侧动作区 (同 议题 按钮)</text>
+<rect x="420" y="228" width="260" height="110" rx="8" fill="#25292F" stroke="#3FB950"/>
+<text x="435" y="253" fill="#EDEEF2" font-weight="600">KitTopicResult + KitLinkRef</text>
+<text x="435" y="276" fill="#ACB1BA" font-size="12">重点一句 (14px 500, 不截断)</text>
+<text x="435" y="294" fill="#ACB1BA" font-size="12">关联: PR/issue/议题 胶囊 (状态色)</text>
+<text x="435" y="312" fill="#ACB1BA" font-size="12">look: card 折叠全文 | compact | full</text>
+<text x="435" y="330" fill="#ACB1BA" font-size="12">meta 只留 名字 + 时间</text>
+<rect x="420" y="356" width="260" height="96" rx="8" fill="#25292F" stroke="#F85149"/>
+<text x="435" y="381" fill="#EDEEF2" font-weight="600">KitAgentStatusBar</text>
+<text x="435" y="404" fill="#ACB1BA" font-size="12">工作中胶囊 + 出错胶囊 (2 个出错 · 名字)</text>
+<text x="435" y="422" fill="#ACB1BA" font-size="12">出错面板: 重点 / 原因 / 下一步按钮</text>
+<text x="435" y="440" fill="#ACB1BA" font-size="12">不再有一行截断的原因串</text>
+</g>
+<g fill="#EDEEF2" font-size="13">
+<text x="790" y="140">名单弹层 (人 / Agent 分组, 整行换行)</text>
+<text x="790" y="162">"2 出错" → 展开底部出错面板</text>
+<text x="790" y="184">仓库 → GitHub 新标签页</text>
+<text x="790" y="262">PR/issue 胶囊 → GitHub (owner=HengXin666)</text>
+<text x="790" y="284">议题胶囊 → 议题页</text>
+<text x="790" y="306">结论全文 ⌄ → 原地展开</text>
+<text x="790" y="328">看过程 → 议题内页</text>
+<text x="790" y="390">工作中 → 逐个看在做什么 (原弹层)</text>
+<text x="790" y="412">换一位 / 请接入人看网关 → 起草 @</text>
+<text x="790" y="434">和它对话 → 临时窗口 · 知道了 → 收起</text>
+</g>
+<g stroke="#ACB1BA" stroke-width="1.5" marker-end="url(#a)">
+<line x1="330" y1="165" x2="418" y2="165"/><line x1="330" y1="283" x2="418" y2="283"/><line x1="330" y1="400" x2="418" y2="400"/>
+<line x1="680" y1="165" x2="768" y2="165"/><line x1="680" y1="283" x2="768" y2="283"/><line x1="680" y1="404" x2="768" y2="404"/>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ACB1BA"/></marker></defs>
+<text x="30" y="500" fill="#ACB1BA" font-size="12">外观 → 群聊信息: 卡片 (推荐, 默认) / 紧凑 / 完整, 设置里带预览; 安卓 kit 同名同 props, 截图同一份 fixture</text>
+</svg>
