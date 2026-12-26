@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="334" font-family="sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/><text x="20" y="30" font-size="16" font-weight="bold">改前 (第一版 #1645 部署后, 按 01:00 UTC 小时计量折算) 四类约 107 行/h, 满载约 2,570 行/天</text>
+<text x="20" y="52" fill="#555">每回合至少一条 ctx_bridge 终态 UPDATE (约 2 行), 约 37 回合/h → 光终态约 74 行/h, 高于两成线 44</text>
+<text x="20" y="88">ctx_bridge 首条回调 forwarded→watching/replied</text><rect x="300" y="75" width="317" height="18" fill="#d9534f"/><text x="623" y="89">74</text>
+<text x="20" y="124">ctx_bridge 盯梢落定 watching→replied</text><rect x="300" y="111" width="94" height="18" fill="#d9534f"/><text x="400" y="125">22</text>
+<text x="20" y="160">ctx_bridge 续等/出错等</text><rect x="300" y="147" width="25" height="18" fill="#d9534f"/><text x="331" y="161">6</text>
+<text x="20" y="196">alarm.set</text><rect x="300" y="183" width="55" height="18" fill="#d9534f"/><text x="361" y="197">13</text>
+<text x="20" y="232">sqlite_sequence 手抬</text><rect x="300" y="219" width="2" height="18" fill="#d9534f"/><text x="306" y="233">0</text>
+<text x="20" y="268">topic_stat</text><rect x="300" y="255" width="21" height="18" fill="#d9534f"/><text x="327" y="269">5</text>
+</svg>
