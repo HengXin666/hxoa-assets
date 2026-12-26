@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" font-family="sans-serif" font-size="14">
+<rect width="760" height="420" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">读副本回落 CF 读行 (满载探针 90 s, 8 路同令牌并行)</text>
+<line x1="60" y1="360" x2="740" y2="360" stroke="#333"/>
+<rect x="100" y="80" width="140" height="280" fill="#d9534f"/><text x="170" y="72" text-anchor="middle">149,691 行</text><text x="170" y="385" text-anchor="middle">改前 (v2.31.13)</text>
+<rect x="320" y="297" width="140" height="63" fill="#f0ad4e"/><text x="390" y="289" text-anchor="middle">33,613 行 (22.5%)</text><text x="390" y="385" text-anchor="middle">只升 hxoad</text>
+<rect x="540" y="327" width="140" height="33" fill="#5cb85c"/><text x="610" y="319" text-anchor="middle">17,667 行 (11.8%)</text><text x="610" y="385" text-anchor="middle">hxoad + CF 细作废</text>
+<text x="20" y="410" font-size="12">折算线上: 峰值小时副本回落 18,049 行/h, 满载 433,176 行 (红线 50 万的 86.6%) → 约 2,130 行/h, 满载约 51,100 行 (红线 10.2%)</text>
+</svg>
