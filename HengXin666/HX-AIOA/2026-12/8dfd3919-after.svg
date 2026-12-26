@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 1100 460" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="1100" height="460" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold">改后: hxoad 在盯的回合, 网关非 final 回调在 Worker 交给盯它的 hxoad, 不进主 DO</text>
+<rect x="20" y="60" width="230" height="60" rx="8" fill="#e8f0fe" stroke="#555"/>
+<text x="30" y="80" font-size="13">云 Agent 网关 (UA node)</text>
+<text x="30" y="98" font-size="13">回调不变 (同一 URL, 同签名)</text>
+<rect x="310" y="50" width="380" height="120" rx="8" fill="#fff4d6" stroke="#555"/>
+<text x="320" y="70" font-size="13">CF Worker 回调代转 (新)</text>
+<text x="320" y="88" font-size="13">记着 (接入, replyTo) → 盯它的 hxoad</text>
+<text x="320" y="106" font-size="13">  来自主 Hub 回包头, 本实例内存, 带时限</text>
+<text x="320" y="124" font-size="13">命中且 status=done, final=false → 转 hxoad</text>
+<text x="320" y="142" font-size="13">没命中 / hxoad 不通 / 其余 → 照原路进 Hub</text>
+<rect x="310" y="260" width="380" height="90" rx="8" fill="#e3f6e5" stroke="#555"/>
+<text x="320" y="280" font-size="13">VPS hxoad POST /watch/nudge (新)</text>
+<text x="320" y="298" font-size="13">用盯梢里已存的回调密钥验签</text>
+<text x="320" y="316" font-size="13">立刻取一轮会话 (不加定时, 不加轮询)</text>
+<text x="320" y="334" font-size="13">变了照旧带原文回调一次</text>
+<rect x="760" y="50" width="320" height="120" rx="8" fill="#fde2e2" stroke="#555"/>
+<text x="770" y="70" font-size="13">主 Hub DO</text>
+<text x="770" y="88" font-size="13">首条回调 / run.started / run.failed</text>
+<text x="770" y="106" font-size="13">final / error / interrupted / 没记着的</text>
+<text x="770" y="124" font-size="13">  → 照旧进 DO</text>
+<text x="770" y="142" font-size="13">hxoad 带原文的回调 → 接上卡 (同今天)</text>
+<rect x="760" y="260" width="320" height="50" rx="8" fill="#f3f3f3" stroke="#555"/>
+<text x="770" y="280" font-size="13">群回合卡 (内容与时机不变)</text>
+<line x1="250" y1="90" x2="310" y2="90" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+<line x1="500" y1="170" x2="500" y2="260" stroke="#060" stroke-width="2" marker-end="url(#a)"/>
+<text x="510" y="220" font-size="12" fill="#060">命中: 转 hxoad, 回 200</text>
+<line x1="690" y1="110" x2="760" y2="110" stroke="#c00" stroke-width="2" marker-end="url(#a)"/>
+<text x="700" y="100" font-size="12" fill="#c00">没命中</text>
+<line x1="690" y1="300" x2="760" y2="150" stroke="#060" stroke-width="2" marker-end="url(#a)"/>
+<text x="700" y="250" font-size="12" fill="#060">hxoad 回调</text>
+<line x1="920" y1="170" x2="920" y2="260" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="398" font-size="12" fill="#333">每条回复从 "node 进一次 + hxoad 进一次" 变成 "只有 hxoad 进一次", DO 里不再为 node 回调出网取会话。</text>
+<text x="20" y="416" font-size="12" fill="#333">首条 / final / 出错 / 运行事件 / 没盯 / 换实例没记着 / hxoad 不通: 全照原路进主 Hub, 语义与时机不变。</text>
+<text x="20" y="434" font-size="12" fill="#333">群消息仍只写在主 Hub (CF); hxoad 只是被叫醒取一轮, 不存群消息。</text>
+</svg>
