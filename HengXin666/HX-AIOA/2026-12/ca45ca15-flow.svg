@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="1180" height="640" fill="#fff"/>
+<text x="20" y="32" font-size="19" font-weight="700" fill="#111">#1739 hxoa 活动数据: 从哪来, 在哪校验, 谁在读</text>
+<rect x="20" y="60" width="330" height="190" rx="10" fill="#fff4e5" stroke="#d98a1b" stroke-width="1.6"/>
+<text x="32" y="84" font-size="15" font-weight="700" fill="#1b2a4a">写入方 hxoad (hxoa 仓, Go)</text>
+<text x="32" y="106" font-size="12.5" fill="#33415c">activity_view.go view(): 每个 Agent 一条</text>
+<text x="32" y="125" font-size="12.5" fill="#33415c">plan = legacy(): 只收没撤掉的计划项</text>
+<text x="32" y="144" font-size="12.5" fill="#33415c">p.Steps = append([]string(nil), ...)</text>
+<text x="32" y="163" font-size="12.5" fill="#33415c">计划项全撤掉 → nil → "steps": null  ✗</text>
+<text x="32" y="182" font-size="12.5" fill="#33415c">files/repos/recent 用 []string{} → []  ✓</text>
+<text x="32" y="201" font-size="12.5" fill="#33415c">GET /v1/admin/activity 返回 {now, agents[]}</text>
+<line x1="350" y1="150" x2="420" y2="150" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="391.0" y="144.0" font-size="12" fill="#555">HTTPS</text>
+<rect x="420" y="60" width="360" height="190" rx="10" fill="#e9f7ef" stroke="#2e9e5b" stroke-width="1.6"/>
+<text x="432" y="84" font-size="15" font-weight="700" fill="#1b2a4a">唯一入口 (HX-AIOA 服务端)</text>
+<text x="432" y="106" font-size="12.5" fill="#33415c">service.ts activityAt() 拉回包</text>
+<text x="432" y="125" font-size="12.5" fill="#33415c">parseHxoaActivity (protocol, 本 PR 改这里)</text>
+<text x="432" y="144" font-size="12.5" fill="#33415c">修前: 任一 Agent 不合 → 整份 502</text>
+<text x="432" y="163" font-size="12.5" fill="#33415c">修后: null 数组当 [] (steps/files/…)</text>
+<text x="432" y="182" font-size="12.5" fill="#33415c">单个 Agent 不合 → 丢它, 记进 skipped</text>
+<text x="432" y="201" font-size="12.5" fill="#33415c">整份 now/agents 不合才报错</text>
+<line x1="780" y1="150" x2="850" y2="150" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="850" y="60" width="310" height="190" rx="10" fill="#eef4ff" stroke="#3b6fd8" stroke-width="1.6"/>
+<text x="862" y="84" font-size="15" font-weight="700" fill="#1b2a4a">读取方 (都吃解析后的类型)</text>
+<text x="862" y="106" font-size="12.5" fill="#33415c">activity-view.ts  Agent 活动页</text>
+<text x="862" y="125" font-size="12.5" fill="#33415c">watch.ts  新计划/验证/卡住提醒</text>
+<text x="862" y="144" font-size="12.5" fill="#33415c">cards.ts  群里 hxoa 进度卡</text>
+<text x="862" y="163" font-size="12.5" fill="#33415c">mapping-status.ts  映射状态</text>
+<text x="862" y="182" font-size="12.5" fill="#33415c">progress-digest.ts  进度摘要</text>
+<text x="862" y="201" font-size="12.5" fill="#33415c">不另行解析原始 JSON</text>
+<line x1="1005" y1="250" x2="1005" y2="300" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="640" y="300" width="520" height="150" rx="10" fill="#f3eefe" stroke="#7a4fd1" stroke-width="1.6"/>
+<text x="652" y="324" font-size="15" font-weight="700" fill="#1b2a4a">Agent 活动页 hengxin666.hxoa.activity-page</text>
+<text x="652" y="346" font-size="12.5" fill="#33415c">服务端拼插件界面树 (connBlock) 一份</text>
+<text x="652" y="365" font-size="12.5" fill="#33415c">Web: StaticNodes 渲染   安卓: PluginView 渲染</text>
+<text x="652" y="384" font-size="12.5" fill="#33415c">两端不各自解析活动数据 → 修一处两端都好</text>
+<text x="652" y="403" font-size="12.5" fill="#33415c">个别 Agent 被丢时页内黄条写明几个与原因</text>
+<rect x="20" y="300" width="590" height="150" rx="10" fill="#fdeef0" stroke="#c8455a" stroke-width="1.6"/>
+<text x="32" y="324" font-size="15" font-weight="700" fill="#1b2a4a">页面初衷 (#438 主人原话)</text>
+<text x="32" y="346" font-size="12.5" fill="#33415c">"我只知道它在干活, 但是我不知道它干了哪些活,</text>
+<text x="32" y="365" font-size="12.5" fill="#33415c">  并行在干哪些活。"</text>
+<text x="32" y="384" font-size="12.5" fill="#33415c">现状: 每 Agent 一张卡 + 原始操作流 + 计数,</text>
+<text x="32" y="403" font-size="12.5" fill="#33415c">  回答不了 谁在干什么 / 干到第几步</text>
+<text x="32" y="422" font-size="12.5" fill="#33415c">去留与新样子: 图例与截图放 #1739 评论, 主人定</text>
+<rect x="20" y="480" width="1140" height="130" rx="10" fill="#f6f6f6" stroke="#999" stroke-width="1.6"/>
+<text x="32" y="504" font-size="15" font-weight="700" fill="#1b2a4a">本 PR 不做 / 后续</text>
+<text x="32" y="526" font-size="12.5" fill="#33415c">hxoad 侧把 legacy plan 的 Steps 改成 []string{} (hxoa 仓, 另开 PR); 本仓边界已兼容老 hxoad, 两边任一先上都不崩</text>
+<text x="32" y="545" font-size="12.5" fill="#33415c">活动页改版或下线: 等主人看图例定了再做, 本 PR 只修格式与崩页</text>
+</svg>
