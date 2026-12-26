@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" font-family="sans-serif" font-size="13">
+<rect width="760" height="360" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改前: 建表/建索引/回填散在请求路径里</text>
+<g fill="#eef3ff" stroke="#3b5bdb">
+<rect x="20" y="50" width="160" height="44" rx="6"/><rect x="220" y="50" width="200" height="44" rx="6"/>
+<rect x="460" y="50" width="280" height="44" rx="6"/>
+<rect x="220" y="130" width="200" height="44" rx="6"/><rect x="460" y="130" width="280" height="44" rx="6"/>
+<rect x="220" y="210" width="200" height="44" rx="6"/><rect x="460" y="210" width="280" height="44" rx="6"/>
+</g>
+<g fill="#ffe3e3" stroke="#c92a2a"><rect x="460" y="290" width="280" height="54" rx="6"/></g>
+<text x="32" y="77">DO 唤醒 / 请求进来</text>
+<text x="232" y="70">Hub 构造: 40+ 个 store</text><text x="232" y="86">各自 CREATE / PRAGMA</text>
+<text x="472" y="70">每次唤醒重跑全部 DDL 与</text><text x="472" y="86">table_info 检查, 记在 init 下</text>
+<text x="232" y="150">GET plugin-slot</text><text x="232" y="166">插件 view 第一次用到</text>
+<text x="472" y="150">懒建 store / 插件服务 create()</text><text x="472" y="166">→ CREATE INDEX 现建</text>
+<text x="232" y="230">别的接口第一次用到</text><text x="232" y="246">(议题, 收藏, 网盘, hxoa…)</text>
+<text x="472" y="230">现改表 ALTER, 现回填 UPDATE/INSERT</text><text x="472" y="246">落在哪个请求算哪个</text>
+<text x="472" y="312" fill="#c92a2a">新索引上线后第一个请求埋单:</text><text x="472" y="330" fill="#c92a2a">一次读 12,408 行, 写 1,740 行</text>
+<g stroke="#555" fill="none" marker-end="url(#a)">
+<path d="M180 72 H220"/><path d="M420 72 H460"/><path d="M100 94 V152 H220"/><path d="M100 152 V232 H220"/>
+<path d="M420 152 H460"/><path d="M420 232 H460"/><path d="M600 174 V290"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#555"/></marker></defs>
+</svg>
