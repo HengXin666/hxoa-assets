@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" font-family="sans-serif" font-size="13">
+<rect width="760" height="250" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">不重建的两刀: 每次写几行 (改前 → 改后)</text>
+<text x="20" y="68">令牌插入/删除</text>
+<g transform="translate(140,50)">
+<rect width="90" height="26" fill="#4C78A8"/><text x="8" y="18" fill="#fff">表行</text>
+<rect x="92" width="90" height="26" fill="#72B7B2"/><text x="100" y="18" fill="#fff">id 主键</text>
+<rect x="184" width="90" height="26" fill="#72B7B2"/><text x="192" y="18" fill="#fff">hash 唯一</text>
+<rect x="276" width="90" height="26" fill="#eee" stroke="#E45756" stroke-dasharray="4"/><text x="284" y="18" fill="#E45756">uid 索引 删</text>
+<text x="380" y="18">4 → 3 行; 约 115 插 + 184 删/天 = -299</text>
+</g>
+<text x="20" y="128">交接包 PUT</text>
+<g transform="translate(140,110)">
+<rect width="90" height="26" fill="#4C78A8"/><text x="8" y="18" fill="#fff">upsert 记忆</text>
+<text x="100" y="18">文字没变: 1 → 0 行 (upsert 带 WHERE text IS NOT excluded.text)</text>
+</g>
+<text x="20" y="180">12-26 全天: 交接包 257 次写 317 行 (含 handoff 与 ctx/agents 记忆 351); 没变的比例部署后按 ctx cf 实测</text>
+<text x="20" y="205">合计: 每天 -299 行 (令牌) + 交接包没变的那部分 (≤ -351); 夜间时长不变, 不加请求</text>
+<text x="20" y="230">不动: 文件引用计数索引 file_orphan (#1884 线), ev 重建 (主人定不做)</text>
+</svg>
