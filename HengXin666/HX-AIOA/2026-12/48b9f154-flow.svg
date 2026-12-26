@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" font-family="sans-serif">
+<rect width="900" height="300" fill="#111827"/>
+<text x="30" y="40" fill="#f9fafb" font-size="22">工作区登录签发: 连不上不放弃, 查清单补签</text>
+<g font-size="16" fill="#e5e7eb">
+<rect x="30" y="80" width="180" height="70" rx="10" fill="#1f2937"/><text x="50" y="120">接入带工作区</text>
+<rect x="270" y="80" width="180" height="70" rx="10" fill="#1f2937"/><text x="290" y="120">签发连接令牌</text>
+<rect x="510" y="60" width="340" height="50" rx="10" fill="#065f46"/><text x="530" y="92">成功: 给登录</text>
+<rect x="510" y="125" width="340" height="50" rx="10" fill="#92400e"/><text x="530" y="157">连不上: 留标记+直授, 查清单补签</text>
+<rect x="510" y="190" width="340" height="50" rx="10" fill="#7f1d1d"/><text x="530" y="222">明确被拒: 去标记, 原因带原话</text>
+</g>
+<g stroke="#9ca3af" stroke-width="2"><path d="M210 115 H270"/><path d="M450 105 L510 85"/><path d="M450 115 H510"/><path d="M450 130 L510 215"/></g>
+</svg>
