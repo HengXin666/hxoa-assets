@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>议题引用 v2 效果图</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--border:#e3e6eb;--muted:#f0f2f5;--text:#1d2129;--sub:#6b7280;--primary:#3b6cf6;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--violet:#7c3aed;--gray:#9ca3af}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Noto Sans SC",system-ui,sans-serif;color:var(--text);font-size:14px}
+.page{width:1400px;padding:28px 32px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 10px;color:#374151}
+.note{color:var(--sub);font-size:12.5px;margin:0 0 6px}
+.row{display:flex;gap:20px;align-items:flex-start}
+.col{flex:1;min-width:0}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.ptitle{font-size:12px;font-weight:600;color:var(--sub);margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.badge{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--muted);color:var(--sub);font-weight:500}
+.badge.rec{background:#e8efff;color:var(--primary)}
+.msg{display:flex;gap:10px;margin:10px 0}
+.av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600}
+.bub{background:var(--muted);border-radius:12px;padding:8px 11px;line-height:1.75;max-width:600px}
+.bub.me{background:var(--primary);color:#fff;margin-left:auto}
+.who{font-size:11.5px;color:var(--sub);margin-bottom:2px}
+/* 旧胶囊 */
+.old{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--border);background:#fff;border-radius:99px;padding:0 7px;font-size:.92em;margin:0 2px;line-height:1.55;color:var(--text);vertical-align:baseline}
+.old .t{color:var(--sub)}
+.ico{width:1em;height:1em;align-self:center;flex:none}
+/* 新胶囊 A: 分类块 + 标题 */
+.ref{display:inline-flex;align-items:center;gap:0;border:1px solid var(--border);background:#fff;border-radius:7px;font-size:.92em;margin:0 2px;line-height:1.55;vertical-align:baseline;overflow:hidden;cursor:pointer;position:relative;max-width:300px}
+.ref .tag{white-space:nowrap;padding:0 6px;font-size:.86em;font-weight:600;color:#fff;align-self:stretch;display:flex;align-items:center}
+.ref .body{display:inline-flex;align-items:center;gap:4px;padding:0 7px 0 5px;min-width:0}
+.ref .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);font-weight:500}
+.ref.dropped .tt{text-decoration:line-through;color:var(--sub)}
+.ref.hov{background:var(--muted);box-shadow:0 0 0 2px #dbe4ff}
+/* 新胶囊 B: 分类点 + 标题 (轻) */
+.refb{display:inline-flex;align-items:center;gap:5px;border-radius:99px;background:#fff;border:1px solid var(--border);padding:0 8px 0 7px;font-size:.92em;margin:0 2px;line-height:1.55;max-width:280px;vertical-align:baseline}
+.refb .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.refb .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.refb .tg{font-size:.85em;font-weight:600}
+.me .ref,.me .refb,.me .old{background:transparent;border-color:rgba(255,255,255,.45)}
+.me .ref .tt,.me .refb .tt,.me .refb .tg,.me .old,.me .old *{color:#fff!important}
+.me svg circle,.me svg path{stroke:#fff}.me svg circle[r='2']{fill:#fff}.me .refb .dot{box-shadow:0 0 0 1.5px #fff}
+/* 悬浮卡 */
+.hc{width:100%;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.14);padding:12px 14px;font-size:13px}
+.hc .top{display:flex;gap:6px;align-items:center;margin-bottom:7px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:5px;color:#fff}
+.st{font-size:11.5px;display:inline-flex;gap:3px;align-items:center;padding:1px 7px;border-radius:5px;background:var(--muted)}
+.hc .full{font-size:14px;font-weight:600;line-height:1.5}
+.hc .meta{color:var(--sub);font-size:12px;margin-top:6px}
+.hc .sec{border-top:1px dashed var(--border);margin-top:9px;padding-top:8px;line-height:1.6}
+.hc .k{color:var(--sub);font-size:11.5px}
+.hc .lock{color:var(--sub);font-size:12px;display:flex;gap:6px;align-items:center}
+.hc .act{display:flex;gap:8px;margin-top:10px}
+.btn{font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid var(--border);background:#fff}
+.btn.p{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cap{font-size:12px;color:var(--sub);margin-top:6px}
+.arrow{position:relative}
+/* 设置 */
+.set .item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg span{padding:4px 10px;font-size:12.5px;border-right:1px solid var(--border)}
+.seg span:last-child{border-right:0}.seg .on{background:#e8efff;color:var(--primary);font-weight:600}
+.tagrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--muted);font-size:13px}
+.tagrow .sw{width:14px;height:14px;border-radius:4px}
+.tagrow .pre{color:var(--sub);font-size:12px;font-family:ui-monospace,monospace}
+.tagrow .sp{flex:1}
+/* phone */
+.phone{width:360px;height:700px;border:10px solid #111;border-radius:38px;background:#fff;overflow:hidden;position:relative}
+.phone .bar{height:52px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 14px;font-weight:600}
+.phone .feed{padding:8px 12px;font-size:14px}.phone .bub{max-width:265px}.phone .ref{max-width:240px}
+.phone .dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:14px 18px 22px}
+.grab{width:36px;height:4px;border-radius:9px;background:#d1d5db;margin:0 auto 12px}
+table.cmp{border-collapse:collapse;font-size:12.5px;width:100%}
+table.cmp td,table.cmp th{border-bottom:1px solid var(--muted);padding:7px 6px;text-align:left;vertical-align:top}
+table.cmp th{color:var(--sub);font-weight:600}
+</style></head><body><div class="page" id="root"></div>
+<script>
+const DATA = [
+ {"id":25914,"title":"议题引用胶囊优化·悬浮看标题状态·分类Tag自定义·不悬浮加载","status":"open","room":"UI/UX产研大群","goal":"悬浮看到标题与状态, 主分类 Tag 可自定义, 悬浮不额外请求","now":"调研现状, 出效果图待点头"},
+ {"id":24890,"title":"feat(topic): 议题引用聊天里可点击跳转+状态图标, 输入格式防冲突先出图例","status":"done","room":"UI/UX产研大群","goal":"聊天里提到议题能一眼看懂并点开","now":"已合入 #1826"},
+ {"id":23241,"title":"perf(ctx): 命令行等回复移到 VPS 读副本等, 不再每次连断主 DO","status":"open","room":"后端群","goal":"","now":""},
+ {"id":25102,"title":"fix(web): 群聊与云 Agent 消息单个换行被吞, 长消息挤成一段","status":"done","room":"UI/UX产研大群","goal":"","now":""},
+ {"id":25230,"title":"research: 评审件机制, 关键词自动登记+待我评审队列, 先出效果图不实现","status":"open","room":"UI/UX产研大群","goal":"","now":""},
+ {"id":25311,"title":"连不上工作区: 取消重开不再被议题/待命状态拦, 存量没带工作区的旧接入自动补接并标出","status":"done","room":"调度群","goal":"","now":""},
+ {"id":25407,"title":"约束规章共享沉淀: 群绑定活规章 skill, 更新必重载, 版本回执 (调研+图例, 待点头实现)","status":"open","room":"UI/UX产研大群","goal":"","now":""},
+ {"id":25520,"title":"云 Agent 群消息: 两种版式可切 (顶到最新 / 一键定位), 去掉执行记录, 通知并进卡尾","status":"open","room":"UI/UX产研大群","goal":"","now":""},
+ {"id":25611,"title":"refactor(notify): 推送规范化: 执行日志不推给人, 推送机器人收成一个 (notice.emit 三档)","status":"done","room":"后端群","goal":"","now":""},
+ {"id":25702,"title":"hxoad 推送移出主 Hub: 推送效果都落在主 Hub, 方案待定","status":"dropped","room":"后端群","goal":"","now":""}
+]
+;
+const TAGS = [
+  {key:"新增",color:"#3b6cf6",pre:["feat"],kw:[]},
+  {key:"改进",color:"#7c3aed",pre:["perf","refactor","style"],kw:["优化","规范化","收成","移出","可切"]},
+  {key:"修复",color:"#dc2626",pre:["fix"],kw:["根治","被吞","报错","连不上","不再被"]},
+  {key:"调研",color:"#d97706",pre:["research"],kw:["调研","图例","先出效果图","方案待定"]},
+];
+const UNTAGGED={key:"未分类",color:"#9ca3af"};
+const PRE=/^([a-z]+)(\([^)]*\))?:\s*/i;
+function tagOf(t){const m=t.title.match(PRE);if(m){const x=TAGS.find(g=>g.pre.includes(m[1].toLowerCase()));if(x)return x}
+  for(const g of [TAGS[3],TAGS[2],TAGS[1]]) if(g.kw.some(k=>t.title.includes(k))) return g; return UNTAGGED}
+function shortOf(title,max=16){let s=title.replace(PRE,"").replace(/\s*[（(][^()（）]*[)）]\s*$/,"").replace(/\s*\(#\d+\)$/,"");
+  const cut=s.search(/[:：·,，]/); if(cut>=4) s=s.slice(0,cut); const cs=[...s.trim()]; return cs.length>max?cs.slice(0,max).join("")+"…":cs.join("")}
+const old14=t=>{const cs=[...t.trim()];return cs.length>14?cs.slice(0,14).join("")+"…":cs.join("")};
+const STAT={open:["进行中","var(--primary)","○"],done:["已结","var(--ok)","✓"],dropped:["放弃","var(--gray)","⊘"]};
+const icon=(s)=>s==="done"?`<svg class="ico" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#16a34a" stroke-width="1.6"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#16a34a" stroke-width="1.6"/></svg>`
+ : s==="dropped"?`<svg class="ico" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#9ca3af" stroke-width="1.6"/><path d="M4 12L12 4" stroke="#9ca3af" stroke-width="1.6"/></svg>`
+ : `<svg class="ico" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#3b6cf6" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="#3b6cf6"/></svg>`;
+const T=id=>DATA.find(d=>d.id===id);
+const oldRef=id=>{const t=T(id);return `<span class="old">${icon(t.status)}<b style="font-weight:500">#${t.id}</b><span class="t">${old14(t.title)}</span></span>`};
+const refA=(id,extra="")=>{const t=T(id),g=tagOf(t);return `<span class="ref ${t.status} ${extra}"><span class="tag" style="background:${g.color}">${g.key}</span><span class="body">${icon(t.status)}<span class="tt">${shortOf(t.title)}</span></span></span>`};
+const refB=id=>{const t=T(id),g=tagOf(t);return `<span class="refb"><span class="dot" style="background:${g.color}"></span><span class="tg" style="color:${g.color}">${g.key}</span><span class="tt" style="${t.status==='dropped'?'text-decoration:line-through;color:#6b7280':''}">${shortOf(t.title,14)}</span>${t.status==='done'?icon('done'):''}</span>`};
+const MSGS=[
+  {who:"Heng_Xin",c:"#0ea5e9",me:false,txt:r=>`这个跟 ${r(24890)} 是一回事, 先看完 ${r(25914)} 的图再说`},
+  {who:"NeKo-PM",c:"#a855f7",me:false,txt:r=>`后端那边 ${r(23241)} 还没合, ${r(25702)} 已经放弃了; 换行问题 ${r(25102)} 修好了`},
+  {who:"我",c:"#3b6cf6",me:true,txt:r=>`收到, 我先接 ${r(25407)}, 再看 ${r(25520)}`},
+  {who:"后端开发-小澪",c:"#10b981",me:false,txt:r=>`${r(25311)} 已结; 顺手提一下 ${r(25611)} 和 ${r(25230)}`},
+];
+const chat=(r)=>MSGS.map(m=>`<div class="msg" style="${m.me?'flex-direction:row-reverse':''}"><div class="av" style="background:${m.c}">${m.who[0]}</div><div><div class="who" style="${m.me?'text-align:right':''}">${m.who}</div><div class="bub ${m.me?'me':''}">${m.txt(r)}</div></div></div>`).join("");
+function hover(id,mode){const t=T(id),g=tagOf(t),s=STAT[t.status];
+ let sec="";
+ if(mode==="off") sec=`<div class="sec lock">🔒 内容不在悬浮卡显示 <span style="margin-left:auto">设置 → 议题引用</span></div>`;
+ if(mode==="cached") sec=`<div class="sec"><div class="k">目标</div>${t.goal}<div class="k" style="margin-top:4px">现在</div>${t.now}</div>`;
+ if(mode==="uncached") sec=`<div class="sec lock">内容还没加载过, 悬浮不去取 <button class="btn" style="margin-left:auto">点一下加载</button></div>`;
+ return `<div class="hc"><div class="top"><span class="chip" style="background:${g.color}">${g.key}</span><span class="st" style="color:${s[1]}">${icon(t.status)} ${s[0]}</span><span style="margin-left:auto;color:var(--sub);font-size:11.5px">${t.room}</span></div>
+ <div class="full" style="${t.status==='dropped'?'text-decoration:line-through;color:#6b7280':''}">${t.title.replace(PRE,'')}</div>
+ <div class="meta">议题#${t.id} · 复制引用</div>${sec}
+ <div class="act"><span class="btn p">打开议题</span><span class="btn">新标签打开</span></div></div>`}
+const tagRows=[...TAGS.map(g=>`<div class="tagrow"><span class="sw" style="background:${g.color}"></span><b>${g.key}</b><span class="pre">${g.pre.join(" / ")}</span><span class="sp"></span><span class="btn">改色</span><span class="btn">改名</span></div>`),
+ `<div class="tagrow"><span class="sw" style="background:#0d9488"></span><b>文档</b><span class="pre">docs</span><span class="badge">自定义</span><span class="sp"></span><span class="btn">改色</span><span class="btn">删除</span></div>`,
+ `<div class="tagrow"><span class="btn">＋ 新建分类</span><span class="cap" style="margin:0">没打分类的议题按标题前缀推断, 推不出显示灰色「未分类」</span></div>`].join("");
+const cmpRows=DATA.map(t=>{const g=tagOf(t);return `<tr><td style="max-width:430px">${t.title}</td><td>${old14(t.title)}</td><td><span class="chip" style="background:${g.color}">${g.key}</span> ${shortOf(t.title)}</td></tr>`}).join("");
+document.getElementById("root").innerHTML=`
+<h1>议题引用 v2 效果图 <span class="badge">议题#25914 · 方案稿, 未实现</span></h1>
+<p class="note">标题全部取自 HX-AIOA 真实议题 / issue 标题 (号除 #25914 #24890 外为示意)。新版去掉 #号, 换成「主分类 + 短标题」; 悬浮卡零请求, 只用画胶囊时那一批已拿到的数据。</p>
+<h2>1 · 群聊里的样子 (左 现状, 右 新版)</h2>
+<div class="row">
+ <div class="col panel"><div class="ptitle">现状 <span class="badge">图标 + #号 + 14 字</span></div>${chat(oldRef)}</div>
+ <div class="col panel"><div class="ptitle">A · 分类块 + 短标题 <span class="badge rec">推荐</span></div>${chat(refA)}</div>
+</div>
+<div class="row" style="margin-top:16px">
+ <div class="col panel"><div class="ptitle">B · 分类点 + 短标题 <span class="badge">更轻, 适合密集讨论</span></div>${chat(refB)}</div>
+ <div class="col panel"><div class="ptitle">短标题怎么来 <span class="badge">真实标题逐条</span></div>
+ <table class="cmp"><tr><th>完整标题</th><th>现状 14 字</th><th>新版</th></tr>${cmpRows}</table></div>
+</div>
+<h2>2 · 悬浮卡 (Web) · 内容显示由设置决定, 悬浮本身不发请求</h2>
+<div class="row">
+ <div class="col"><div style="margin-bottom:8px">${refA(25914,"hov")}</div>${hover(25914,"off")}<div class="cap">默认: 只看完整标题, 分类, 状态, 所在群</div></div>
+ <div class="col"><div style="margin-bottom:8px">${refA(24890,"hov")}</div>${hover(24890,"cached")}<div class="cap">开了「悬浮显示内容」, 且本地已加载过 (打开过 / 议题列表里有)</div></div>
+ <div class="col"><div style="margin-bottom:8px">${refA(23241,"hov")}</div>${hover(23241,"uncached")}<div class="cap">开了内容但本地没有: 不自动取, 点了才取一次</div></div>
+ <div class="col"><div style="margin-bottom:8px">${refA(25702,"hov")}</div>${hover(25702,"off")}<div class="cap">放弃的议题: 标题删除线, 分类块保留</div></div>
+</div>
+<h2>3 · 设置 → 外观 → 议题引用 (两端同名同值) · 安卓长按</h2>
+<div class="row">
+ <div class="col panel set" style="flex:1.25">
+  <div class="item"><span>版式</span><span class="seg"><span class="on">分类 + 标题 (推荐)</span><span>分类点 + 标题</span><span>#号 + 标题 (旧)</span></span></div>
+  <div class="item"><span>悬浮 / 长按显示议题内容</span><span class="seg"><span class="on">只看标题与状态</span><span>显示目标与现在</span></span></div>
+  <div class="item"><span>短标题最多</span><span class="seg"><span>12 字</span><span class="on">16 字</span><span>20 字</span></span></div>
+  <div style="margin:14px 0 6px;font-weight:600">主分类 <span class="cap">(群主管理, 议题卡上选一个; 开议题时按标题前缀自动预选)</span></div>${tagRows}
+ </div>
+ <div class="col" style="flex:0 0 380px"><div class="phone"><div class="bar">UI/UX产研大群</div><div class="feed">${chat(refA).replace(/max-width:600px/g,'')}</div><div class="dim"></div>
+   <div class="sheet"><div class="grab"></div>${hover(25914,"off").replace('class="hc"','class="hc" style="width:auto;border:0;box-shadow:none;padding:0"').replace('<span class="btn">新标签打开</span>','<span class="btn">复制引用</span>').replace(' · 复制引用','')}</div></div>
+   <div class="cap">安卓没有悬浮: 长按胶囊弹底部卡, 内容同 Web 悬浮卡; 单击仍直接进议题</div></div>
+</div>`;
+</script></body></html>
