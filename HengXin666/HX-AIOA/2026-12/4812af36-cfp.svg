@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="270" font-family="sans-serif" font-size="13">
+<rect width="780" height="270" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">GET /ctx/cf 在主 Hub 里怎么等 (改前逐段 / 改后并行)</text>
+<text x="20" y="58">改前</text>
+<g transform="translate(70,44)">
+<rect width="110" height="22" fill="#4C78A8"/><text x="6" y="16" fill="#fff">CF 用量 (缓存)</text>
+<rect x="112" width="60" height="22" fill="#9D755D"/><text x="116" y="16" fill="#fff">本 Hub</text>
+<rect x="174" width="110" height="22" fill="#E45756"/><text x="180" y="16" fill="#fff">Watcher 计量</text>
+<rect x="286" width="100" height="22" fill="#4C78A8"/><text x="292" y="16" fill="#fff">账单对象</text>
+<rect x="388" width="90" height="22" fill="#E45756"/><text x="394" y="16" fill="#fff">子号 1</text>
+<rect x="480" width="90" height="22" fill="#E45756"/><text x="486" y="16" fill="#fff">子号 2…</text>
+<rect x="572" width="70" height="22" fill="#B279A2"/><text x="576" y="16" fill="#fff">WAE 补段</text>
+<rect x="644" width="70" height="22" fill="#4C78A8"/><text x="648" y="16" fill="#fff">小时曲线</text>
+</g>
+<text x="20" y="128">改后</text>
+<g transform="translate(70,100)">
+<rect width="110" height="22" fill="#4C78A8"/><text x="6" y="16" fill="#fff">CF 用量 (缓存)</text>
+<rect y="24" width="110" height="22" fill="#4C78A8"/><text x="6" y="40" fill="#fff">小时曲线</text>
+<rect x="0" y="48" width="60" height="22" fill="#9D755D"/><text x="4" y="64" fill="#fff">本 Hub</text>
+<rect x="62" y="48" width="110" height="22" fill="#E45756"/><text x="68" y="64" fill="#fff">Watcher 计量</text>
+<rect x="62" y="72" width="110" height="22" fill="#4C78A8"/><text x="68" y="88" fill="#fff">账单对象</text>
+<rect x="174" y="48" width="90" height="22" fill="#E45756"/><text x="180" y="64" fill="#fff">子号 1</text>
+<rect x="174" y="72" width="90" height="22" fill="#E45756"/><text x="180" y="88" fill="#fff">子号 2…</text>
+<rect x="266" y="48" width="70" height="22" fill="#B279A2"/><text x="270" y="64" fill="#fff">WAE 补段</text>
+</g>
+<text x="20" y="228">每段照旧实时取 (CF 用量与账单本来就是 10 分钟缓存, 不改), 数字不变旧; 主 Hub 等待的墙钟从各段之和变成最长那条链</text>
+<text x="20" y="250">12-26: 425 次, 平均 746 ms/次; 夜间 25 次/h, 24.8 s/h 在 DO 里 (约 3.1 GB-s/h)</text>
+</svg>
