@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" font-family="sans-serif" font-size="14">
+<style>.b{fill:#fff;stroke:#555;stroke-width:1.5}.r{fill:#fde8e8;stroke:#c0392b;stroke-width:1.5}.g{fill:#e6f6ea;stroke:#27ae60;stroke-width:1.5}.h{font-weight:bold;font-size:16}.a{stroke:#555;stroke-width:1.5;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#555"/></marker></defs>
+<text x="30" y="30" class="h">改前</text>
+<rect x="30" y="45" width="150" height="44" class="b"/><text x="45" y="72">PR 推送 / 合入 main</text>
+<line x1="180" y1="67" x2="225" y2="67" class="a"/>
+<rect x="225" y="45" width="230" height="44" class="b"/><text x="238" y="64">CI: 门禁 + 个别服务端单测</text><text x="238" y="81">(plugins / 私有插件)</text>
+<line x1="455" y1="67" x2="500" y2="67" class="a"/>
+<rect x="500" y="45" width="140" height="44" class="b"/><text x="515" y="72">绿 → 合入部署</text>
+<rect x="225" y="105" width="415" height="44" class="r"/><text x="238" y="124">server/test 全量 (约 460 个文件) 没人跑</text><text x="238" y="141">main 上 31 条长期红 (含冷唤醒 turn-zero-writes), 无人知道</text>
+<text x="30" y="200" class="h">改后</text>
+<rect x="30" y="215" width="150" height="44" class="b"/><text x="45" y="242">PR 推送 / 合入 main</text>
+<line x1="180" y1="237" x2="225" y2="237" class="a"/>
+<rect x="225" y="215" width="230" height="44" class="g"/><text x="238" y="234">CI 新任务: 服务端全量单测</text><text x="238" y="251">cd server; pnpm test</text>
+<line x1="455" y1="237" x2="500" y2="237" class="a"/>
+<rect x="500" y="215" width="140" height="44" class="g"/><text x="515" y="242">0 失败才绿</text>
+<line x1="640" y1="237" x2="685" y2="237" class="a"/>
+<rect x="685" y="215" width="150" height="44" class="b"/><text x="698" y="242">合入部署</text>
+<rect x="225" y="275" width="415" height="60" class="g"/><text x="238" y="295">31 条逐条处理: 代码错 → 修代码; 断言过时 → 改对并写理由</text><text x="238" y="313">不 skip / 不 todo / 不删测试; 新回归在 PR 上当场变红</text>
+</svg>
