@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14">
+  <rect width="860" height="330" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#111">B站观看同步: bgm 收藏查询卡住时</text>
+  <g>
+    <text x="20" y="66" font-weight="bold" fill="#b42318">修复前</text>
+    <rect x="20" y="78" width="150" height="44" rx="6" fill="#ecfdf3" stroke="#12b76a"/>
+    <text x="95" y="105" text-anchor="middle">B站历史 120 条 ✓</text>
+    <rect x="195" y="78" width="190" height="44" rx="6" fill="#fef3f2" stroke="#f04438"/>
+    <text x="290" y="98" text-anchor="middle">bgm 收藏 GET</text>
+    <text x="290" y="114" text-anchor="middle" font-size="12">3 次 × 30s 读超时</text>
+    <rect x="410" y="78" width="200" height="44" rx="6" fill="#fef3f2" stroke="#f04438"/>
+    <text x="510" y="98" text-anchor="middle">整次崩溃 ReadTimeout</text>
+    <text x="510" y="114" text-anchor="middle" font-size="12">候选/进度表全丢</text>
+    <rect x="635" y="78" width="205" height="44" rx="6" fill="#fef3f2" stroke="#f04438"/>
+    <text x="737" y="98" text-anchor="middle">失败通知 + 恢复通知</text>
+    <text x="737" y="114" text-anchor="middle" font-size="12">日志缓冲, 看不出卡哪步</text>
+    <path d="M170 100 H195 M385 100 H410 M610 100 H635" stroke="#667085" stroke-width="2"/>
+  </g>
+  <g>
+    <text x="20" y="176" font-weight="bold" fill="#027a48">修复后</text>
+    <rect x="20" y="188" width="150" height="44" rx="6" fill="#ecfdf3" stroke="#12b76a"/>
+    <text x="95" y="208" text-anchor="middle">B站历史 ✓</text>
+    <text x="95" y="224" text-anchor="middle" font-size="12">分页也重试</text>
+    <rect x="195" y="188" width="190" height="44" rx="6" fill="#fffaeb" stroke="#f79009"/>
+    <text x="290" y="208" text-anchor="middle">bgm 3 次都失败</text>
+    <text x="290" y="224" text-anchor="middle" font-size="12">本次判定不可用, 不再等</text>
+    <rect x="410" y="188" width="200" height="44" rx="6" fill="#ecfdf3" stroke="#12b76a"/>
+    <text x="510" y="208" text-anchor="middle">只跳过那部番</text>
+    <text x="510" y="224" text-anchor="middle" font-size="12">其他番照常, 进度表保存</text>
+    <rect x="635" y="188" width="205" height="44" rx="6" fill="#ecfdf3" stroke="#12b76a"/>
+    <text x="737" y="208" text-anchor="middle">运行成功 + ::warning</text>
+    <text x="737" y="224" text-anchor="middle" font-size="12">不发失败通知, 下次补上</text>
+    <path d="M170 210 H195 M385 210 H410 M610 210 H635" stroke="#667085" stroke-width="2"/>
+  </g>
+  <text x="20" y="276" fill="#344054">真失败时日志最后一行: ❌ 卡在「匹配 bgm 条目, 读取 bgm 收藏进度」: ReadTimeout GET api.bgm.tv/v0/users/…/collections/…</text>
+  <text x="20" y="304" fill="#667085" font-size="12">失败: 12-23 21:38, 12-25 21:37 (北京, bgm 晚高峰); 12-23 13:53 跑满 20 分钟被取消</text>
+</svg>
