@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" font-family="sans-serif" font-size="13">
+<rect width="900" height="470" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">改前: 副本作废后回落主 Hub, 每次都重读</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="20" y="50" width="150" height="46" rx="6" fill="#eef" stroke="#557"/><text x="35" y="78">CLI 读 (Agent 巡检)</text>
+<rect x="220" y="50" width="190" height="46" rx="6" fill="#eef" stroke="#557"/><text x="232" y="70">hxoad 读副本</text><text x="232" y="88" font-size="11">dirty / 新消息 / 重连 作废</text>
+<rect x="460" y="50" width="200" height="46" rx="6" fill="#fee" stroke="#a55"/><text x="472" y="70">主 Hub (DO)</text><text x="472" y="88" font-size="11">回落 miss_dirty</text>
+<line x1="170" y1="73" x2="218" y2="73" stroke="#333" marker-end="url(#a)"/>
+<line x1="410" y1="73" x2="458" y2="73" stroke="#333" marker-end="url(#a)"/>
+<rect x="40" y="130" width="400" height="70" rx="6" fill="#fff4e6" stroke="#c84"/>
+<text x="52" y="152" font-weight="bold">1. 读防护 guardedReader (每个回落都跑)</text>
+<text x="52" y="172">任务群 tasksOf: 每条触发 seq 逐条 bySeq 读 ev 取 ts</text>
+<text x="52" y="190" fill="#a33">议题详情约 5 行/次, 议题列表 / 群尾巴 / 搜索同样</text>
+<rect x="460" y="130" width="420" height="70" rx="6" fill="#fff4e6" stroke="#c84"/>
+<text x="472" y="152" font-weight="bold">2. 群尾巴 GET /ctx/messages</text>
+<text x="472" y="172">全局尾巴盖不住的群, 每次按页读 ev_stream</text>
+<text x="472" y="190" fill="#a33">约 70~85 行/次, 新来一条也整页重读</text>
+<rect x="40" y="220" width="400" height="90" rx="6" fill="#fff4e6" stroke="#c84"/>
+<text x="52" y="242" font-weight="bold">3. 桥接监控 GET /ctx/bridges</text>
+<text x="52" y="262">每次冷唤醒 warmBridge 都 memReset</text>
+<text x="52" y="280">→ 最近一回合内存表整个作废 + 删掉边缘那份底</text>
+<text x="52" y="298" fill="#a33">下一次 bridges 全部令牌 json_each 重读 约 180 行</text>
+<rect x="460" y="220" width="420" height="90" rx="6" fill="#fff4e6" stroke="#c84"/>
+<text x="472" y="242" font-weight="bold">4. 议题列表 / 详情</text>
+<text x="472" y="262">同 1 的读防护; 改一张旧落定行也整份删边缘底</text>
+<text x="472" y="280" fill="#a33">miss_dirty 三小时: 详情 4,444 / 列表 1,253</text>
+<text x="20" y="350" font-size="14" font-weight="bold">2026-12-26 10:00-13:00 UTC 实测 (hxaioa ctx cf): 合计约 15,850 行</text>
+<text x="20" y="372">topics 详情 miss_dirty 4,444 · messages 3,214 · bridges 1,208 · topics 列表 1,253</text>
+<text x="20" y="400" fill="#555">失效粒度: 新消息 / dirty / 重连让副本作废是对的, 但主 Hub 每次回答都从零读, 同一份数据被反复读</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" font-family="sans-serif" font-size="13">
+<rect width="900" height="470" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">改后: 回落照旧进主 Hub, 但读过的记住, 只按精确 key 作废</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="20" y="50" width="150" height="46" rx="6" fill="#eef" stroke="#557"/><text x="35" y="78">CLI 读 (Agent 巡检)</text>
+<rect x="220" y="50" width="190" height="46" rx="6" fill="#eef" stroke="#557"/><text x="232" y="70">hxoad 读副本 (不改)</text><text x="232" y="88" font-size="11">作废规则同 #1680</text>
+<rect x="460" y="50" width="200" height="46" rx="6" fill="#efe" stroke="#5a5"/><text x="472" y="70">主 Hub (DO)</text><text x="472" y="88" font-size="11">回落命中内存, 少读行</text>
+<line x1="170" y1="73" x2="218" y2="73" stroke="#333" marker-end="url(#a)"/>
+<line x1="410" y1="73" x2="458" y2="73" stroke="#333" marker-end="url(#a)"/>
+<rect x="40" y="130" width="400" height="70" rx="6" fill="#eefbea" stroke="#5a5"/>
+<text x="52" y="152" font-weight="bold">1. 读防护: 触发消息的时刻记在内存</text>
+<text x="52" y="172">普通消息 ts 跟 seq 走; 同 id 的写按条作废</text>
+<text x="52" y="190" fill="#363">清群 / 清墓碑整份丢; 每把令牌第一次读后 0 行</text>
+<rect x="460" y="130" width="420" height="70" rx="6" fill="#eefbea" stroke="#5a5"/>
+<text x="472" y="152" font-weight="bold">2. 群尾巴: 每群最新一页留内存</text>
+<text x="472" y="172">新消息追加到那一群的页尾, 改 / 删 / 插旧号只作废那一群</text>
+<text x="472" y="190" fill="#363">新来一条后回落 0 行, 结果与读库逐条相同</text>
+<rect x="40" y="220" width="400" height="90" rx="6" fill="#eefbea" stroke="#5a5"/>
+<text x="52" y="242" font-weight="bold">3. 桥接: 唤醒不再整份作废</text>
+<text x="52" y="262">叠层只改状态不改哪行最新, 拉回叠层只重置开着的行</text>
+<text x="52" y="280">最近一回合与边缘底保留; 改旧落定行只换那一把令牌</text>
+<text x="52" y="298" fill="#363">冷唤醒走边缘底 + 内存开着的行, 不再全表 json_each</text>
+<rect x="460" y="220" width="420" height="90" rx="6" fill="#eefbea" stroke="#5a5"/>
+<text x="472" y="242" font-weight="bold">4. 不变的</text>
+<text x="472" y="262">回应逐字节相同, 权限判断同一套 readGuard 与切点</text>
+<text x="472" y="280">不加轮询, 不动 hxoad, 群消息不走 VPS</text>
+<text x="472" y="298">不碰建索引与 DO 时长在做的那几处</text>
+<text x="20" y="350" font-size="14" font-weight="bold">目标: 每类 miss_dirty 读行 ≤ 改前 20%</text>
+<text x="20" y="372">topics 详情 ≤ 889 · messages ≤ 643 · bridges ≤ 242 · topics 列表 ≤ 251 (按三小时)</text>
+</svg>
