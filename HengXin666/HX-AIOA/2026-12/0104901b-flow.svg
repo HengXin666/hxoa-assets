@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" font-family="sans-serif" font-size="14">
+<rect width="980" height="420" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#111">PATCH /topics/:n (改卡) 与撤回改卡</text>
+<text x="20" y="62" font-size="16" font-weight="bold" fill="#b42318">改前: 7 行写 / 次 (workerd 实测)</text>
+<rect x="20" y="76" width="230" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="135" y="106" text-anchor="middle">UPDATE topic (1 行, #1583)</text>
+<rect x="290" y="76" width="300" height="50" rx="8" fill="#fef3f2" stroke="#b42318"/><text x="440" y="98" text-anchor="middle">群流卡 DELETE ev (1) + INSERT ev (5)</text><text x="440" y="116" text-anchor="middle" font-size="12">行 + id 唯一索引 + 去重索引 + 群流索引 + 自增序列</text>
+<rect x="630" y="76" width="330" height="50" rx="8" fill="#f2f4f7" stroke="#667085"/><text x="795" y="98" text-anchor="middle">卡换新 seq, 跳到群最底下</text><text x="795" y="116" text-anchor="middle" font-size="12">经管线投递, 读副本按新行同步</text>
+<line x1="250" y1="101" x2="288" y2="101" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="590" y1="101" x2="628" y2="101" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="150" font-size="12" fill="#b42318">计量: PATCH /ctx/topics/:n 2026-12-25 23:00 UTC 119 行写, 满载 2,856 行/天</text>
+<text x="20" y="190" font-size="16" font-weight="bold" fill="#067647">改后: 1 行写 / 次 (主人定: 卡留原位, 内容读时叠上)</text>
+<rect x="20" y="204" width="300" height="62" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="170" y="228" text-anchor="middle">UPDATE topic SET body, edits, card</text><text x="170" y="248" text-anchor="middle" font-size="12">卡的当前内容和议题同一行, 仍 1 行</text>
+<rect x="360" y="204" width="280" height="62" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="500" y="228" text-anchor="middle">实时帧: 同 id 同 seq 新内容</text><text x="500" y="248" text-anchor="middle" font-size="12">读副本收 dirty room, 不写库</text>
+<rect x="680" y="204" width="280" height="62" rx="8" fill="#ecfdf3" stroke="#067647"/><text x="820" y="228" text-anchor="middle">读时叠上 (只盖 seq 对得上的)</text><text x="820" y="248" text-anchor="middle" font-size="12">议题行每实例读一次; 重连补发带上</text>
+<line x1="320" y1="235" x2="358" y2="235" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<line x1="640" y1="235" x2="678" y2="235" stroke="#344054" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="294" width="940" height="106" rx="8" fill="#eff8ff" stroke="#175cd3"/>
+<text x="490" y="320" text-anchor="middle">不变: 卡上写什么, 改卡记录与撤回, 结议题 (照旧换到结单那一刻的 seq, 结论卡), 群流其他消息, 不加轮询</text>
+<text x="490" y="344" text-anchor="middle">变 (主人定): 改卡后卡留在开议题的位置, 不再跳到群最底下; 刷新与重连后内容是改后的</text>
+<text x="490" y="372" text-anchor="middle" font-size="12">满载: 2,856 → 约 408 行/天 (1/7, 约 14%), 目标 410 以内; 部署后整小时计量核对</text>
+</svg>
