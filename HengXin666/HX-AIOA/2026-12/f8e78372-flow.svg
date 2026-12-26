@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" font-family="sans-serif" font-size="14">
+<rect width="900" height="380" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">改前: 每次云 Agent 回调都按账号重读接入行与项目成员</text>
+<g fill="#fde2e2" stroke="#c33"><rect x="20" y="50" width="260" height="50" rx="6"/><rect x="310" y="50" width="260" height="50" rx="6"/><rect x="600" y="50" width="280" height="50" rx="6"/></g>
+<text x="30" y="80">hxoa_conn WHERE u=? (每次 2 行)</text><text x="320" y="80">hxoa_conn WHERE id=? AND u=? (1 行)</text><text x="610" y="80">project_member WHERE member=? (5 行)</text>
+<text x="20" y="130">2026-12-25 20-24 UTC: 这三条 4,193 行读 = 回调读的 43%, 全部读的 4%; 表几乎不改, 每次读到的都一样</text>
+<text x="20" y="190" font-size="18" font-weight="bold">改后: 走稳定结果缓存 (#1448 stable), 表被本 DO 增删改才作废</text>
+<g fill="#e2f5e2" stroke="#393"><rect x="20" y="210" width="260" height="50" rx="6"/><rect x="310" y="210" width="260" height="50" rx="6"/><rect x="600" y="210" width="280" height="50" rx="6"/></g>
+<text x="30" y="240">同实例第二次起: 0 行</text><text x="320" y="240">接入改动 (down_at 等) 即作废</text><text x="610" y="240">设成员即作废, 下次重查</text>
+<text x="20" y="300">缓存只在本 DO 内存 (init 期间查到的随 schema_ver 落库); 读到的永远是库里最新的, 不加轮询</text>
+<text x="20" y="340">目标: 这三条满载行读压到改前两成以内</text>
+</svg>
