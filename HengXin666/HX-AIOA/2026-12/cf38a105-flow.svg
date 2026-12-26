@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" font-family="sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">#22729 hook 入口回合卡之外的写: 改法</text>
+<g stroke="#333" fill="#f5f5f5"><rect x="20" y="50" width="250" height="60"/><rect x="320" y="50" width="260" height="60"/><rect x="630" y="50" width="250" height="60"/>
+<rect x="20" y="170" width="250" height="90"/><rect x="320" y="170" width="260" height="90"/><rect x="630" y="170" width="250" height="90"/></g>
+<text x="30" y="75">回调首段 → watching UPDATE</text><text x="30" y="95">同请求接着 bridgeEnd → replied UPDATE</text>
+<text x="330" y="75">回合卡原地落定 → rev</text><text x="330" y="95">UPDATE sqlite_sequence (手抬)</text>
+<text x="640" y="75">逐条回调叫醒盯梢</text><text x="640" y="95">setAlarm(现在) → 闹钟唤醒一次</text>
+<text x="30" y="195">watching 只记内存 (hold)</text><text x="30" y="215">落定一条写成 replied</text><text x="30" y="235">别的读写碰到先补写 / 读叠内存</text>
+<text x="330" y="195">rev = max(序列, 未盖住的 rev)+1</text><text x="330" y="215">下一次 INSERT 显式取号,</text><text x="330" y="235">合进插入本来就写的序列行</text>
+<text x="640" y="195">本实例当场排一次 drain</text><text x="640" y="215">(串行, 闹钟本体留着兜底回收)</text><text x="640" y="235">不设闹钟到现在, 不多醒一次</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="145" y1="110" x2="145" y2="168"/><line x1="450" y1="110" x2="450" y2="168"/><line x1="755" y1="110" x2="755" y2="168"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z"/></marker></defs>
+<text x="20" y="290" fill="#666">不变: 回合状态与可见行为, 回收后重建 (库里仍有 watching 的回合照旧), 不加轮询; 回合卡本身不动 (另一件)</text></svg>
