@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" font-family="sans-serif" font-size="14">
+<rect width="980" height="520" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">CF 干净日 · messages 扫描与副本 miss 压降 (前 / 后)</text>
+<text x="20" y="62" font-weight="bold" fill="#b00">改前 (冷实例: 每小时约 10 次冷唤醒, 内存落定记录与 ev 尾巴都没了)</text>
+<rect x="20" y="75" width="280" height="60" rx="6" fill="#fde8e8" stroke="#b00"/>
+<text x="30" y="98">GET /chats/{ch}/messages?since=</text><text x="30" y="120">游标早于 RevLog 起点</text>
+<rect x="340" y="75" width="300" height="60" rx="6" fill="#fde8e8" stroke="#b00"/>
+<text x="350" y="98">ev_rev (rev): 扫全部群 rev&gt;游标</text><text x="350" y="120">回表看 grp: 4,796 行 → 16 行</text>
+<line x1="300" y1="105" x2="340" y2="105" stroke="#333" marker-end="url(#a)"/>
+<rect x="20" y="150" width="280" height="60" rx="6" fill="#fde8e8" stroke="#b00"/>
+<text x="30" y="173">hxoad 读副本 miss_dirty / miss_new</text><text x="30" y="195">topics/:n · search · messages</text>
+<rect x="340" y="150" width="300" height="60" rx="6" fill="#fde8e8" stroke="#b00"/>
+<text x="350" y="173">尾巴不在内存 → 每页按索引读 ev</text><text x="350" y="195">议题页从不查尾巴: 合计 ~3,300 行/时</text>
+<line x1="300" y1="180" x2="340" y2="180" stroke="#333" marker-end="url(#a)"/>
+<text x="680" y="120" fill="#b00">首小时合计读约 8,100 行</text><text x="680" y="140" fill="#b00">满载 ×24 ≈ 19.4 万/天 (红线 50 万的 39%)</text>
+<text x="20" y="262" font-weight="bold" fill="#070">改后</text>
+<rect x="20" y="275" width="280" height="60" rx="6" fill="#e6f6e6" stroke="#070"/>
+<text x="30" y="298">GET /chats/{ch}/messages?since=</text><text x="30" y="320">冷实例游标早于起点</text>
+<rect x="340" y="275" width="300" height="60" rx="6" fill="#e6f6e6" stroke="#070"/>
+<text x="350" y="298">ev_grp_rev (grp, rev, seq) 部分索引</text><text x="350" y="320">只扫本群落定行, seq 在索引里判</text>
+<line x1="300" y1="305" x2="340" y2="305" stroke="#333" marker-end="url(#a)"/>
+<rect x="20" y="350" width="280" height="60" rx="6" fill="#e6f6e6" stroke="#070"/>
+<text x="30" y="373">外接令牌读 (guardedReader)</text><text x="30" y="395">副本回落 / 直读 都经这里</text>
+<rect x="340" y="350" width="300" height="60" rx="6" fill="#e6f6e6" stroke="#070"/>
+<text x="350" y="373">warmTail: 快照离 head ≤64 行才接</text><text x="350" y="395">读 MAX + 新行, 群页/议题页/搜索首段走尾巴</text>
+<line x1="300" y1="380" x2="340" y2="380" stroke="#333" marker-end="url(#a)"/>
+<rect x="340" y="425" width="300" height="50" rx="6" fill="#e6f6e6" stroke="#070"/>
+<text x="350" y="455">topicBefore 先问尾巴 (议题号=根 seq)</text>
+<text x="680" y="320" fill="#070">消息顺序 / 可见行为不变 (结果与读库逐条比对)</text>
+<text x="680" y="345" fill="#070">不加轮询, 不加落库; 一次性建索引</text>
+<text x="680" y="370" fill="#070">单测: 20 群冷读 1,600 → 80 行</text>
+<text x="680" y="395" fill="#070">冷实例三页 185 → 21 行</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
