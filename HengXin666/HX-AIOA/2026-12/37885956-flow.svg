@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" font-family="sans-serif" font-size="13">
+<rect width="980" height="470" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改前: 计量只存边缘缓存 + 每 20 分钟或 8,000 行落一次库</text>
+<g>
+<rect x="20" y="45" width="170" height="44" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="32" y="72">入口结束 leave()</text>
+<rect x="230" y="45" width="210" height="44" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="242" y="65">边缘缓存两格 (Cache API)</text><text x="242" y="82" fill="#666">易失, 本日 7 次两格全丢</text>
+<rect x="480" y="45" width="210" height="44" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="492" y="65">DO KV sql_meter</text><text x="492" y="82" fill="#666">20 分钟或 +8,000 行才落</text>
+<rect x="730" y="45" width="230" height="44" rx="6" fill="#fde8e8" stroke="#c0392b"/><text x="742" y="65">冷唤醒: 边缘没了从库接</text><text x="742" y="82" fill="#c0392b">上次落库后这段 = lost, 不知谁读的</text>
+<path d="M190 67 H230 M440 67 H480 M690 67 H730" stroke="#333" marker-end="url(#a)"/>
+</g>
+<text x="20" y="130" fill="#c0392b">2026-12-26 主 Hub: 7 段丢段, 回收丢段 lost 读 45,638 写 1,113; 05 UTC (13 时 UTC+8) 两段 9.7 + 16.7 分钟, 残差盲区 读 10,319</text>
+<line x1="20" y1="160" x2="960" y2="160" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="20" y="195" font-size="16" font-weight="bold">改后: 每个入口的增量再记一份流水到 Workers Analytics Engine (不占 DO 行写)</text>
+<g>
+<rect x="20" y="215" width="170" height="44" rx="6" fill="#e8f7ee" stroke="#2e8b57"/><text x="32" y="242">入口结束 leave()</text>
+<rect x="230" y="215" width="210" height="44" rx="6" fill="#e8f7ee" stroke="#2e8b57"/><text x="242" y="235">流水攒批 (按入口 r/w/次数)</text><text x="242" y="252" fill="#666">满 TAPE_ROWS 行或满 18 个入口就写</text>
+<rect x="480" y="215" width="210" height="44" rx="6" fill="#e8f7ee" stroke="#2e8b57"/><text x="492" y="235">WAE writeDataPoint</text><text x="492" y="252" fill="#666">免费 100,000 点/天, 预计几千</text>
+<path d="M190 237 H230 M440 237 H480" stroke="#333" marker-end="url(#a)"/>
+<rect x="230" y="300" width="460" height="44" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="242" y="320">原路径不变: 边缘缓存 + 按时间/行数落库 (语义不变)</text><text x="242" y="337" fill="#666">落库次数不变, 不新增轮询</text>
+<path d="M105 259 V322 H230" stroke="#333" marker-end="url(#a)"/>
+<rect x="730" y="215" width="230" height="129" rx="6" fill="#fff7e0" stroke="#d4a017"/><text x="742" y="238">ctx cf 出报表时 (只在有人跑时)</text><text x="742" y="258">按丢段时间窗查 WAE SQL</text><text x="742" y="278">丢段读写 → 归到具体入口</text><text x="742" y="298">没写进流水的尾巴才算 lost</text><text x="742" y="318" fill="#666">每段最多 TAPE_ROWS 行</text>
+<path d="M690 237 H730" stroke="#333" marker-end="url(#a)"/>
+</g>
+<text x="20" y="390">验收口径: 部署后同一 ctx cf 的 "回收丢段" 拆成 "流水补回 (按入口)" + "流水尾巴 (真没归属)", 尾巴每段 ≤ TAPE_ROWS;</text>
+<text x="20" y="410">计量自身成本: DO 行写 +0, 行读 +0, WAE 写点按满载 ≈ 1.4M 读 / 攒批阈值, 报表时 1 次 SQL 查询。</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#333"/></marker></defs>
+</svg>
