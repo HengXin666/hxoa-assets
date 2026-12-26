@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" font-family="sans-serif" font-size="14">
+<rect width="900" height="360" fill="#fff"/>
+<text x="20" y="28" font-size="18" font-weight="bold">改前: 主 Hub 每小时约 1,700 次入口事件, 空档平均约 2 秒, 被链成整小时计费</text>
+<g fill="#e8f0fe" stroke="#3367d6">
+<rect x="20" y="50" width="200" height="40"/><rect x="20" y="100" width="200" height="40"/><rect x="20" y="150" width="200" height="40"/><rect x="20" y="200" width="200" height="40"/><rect x="20" y="250" width="200" height="40"/></g>
+<text x="30" y="75">hxoad 推送 ~248/h</text><text x="30" y="125">云 Agent 回调 ~185/h</text><text x="30" y="175">ctx/agents GET+POST ~200/h</text><text x="30" y="225">CLI 流连接开+关 ~140/h</text><text x="30" y="275">副本回落 / ws ack / 其他 ~900/h</text>
+<g stroke="#555" marker-end="url(#a)"><line x1="220" y1="70" x2="360" y2="170"/><line x1="220" y1="120" x2="360" y2="170"/><line x1="220" y1="170" x2="360" y2="170"/><line x1="220" y1="220" x2="360" y2="170"/><line x1="220" y1="270" x2="360" y2="170"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<rect x="360" y="140" width="190" height="60" fill="#fde7e7" stroke="#c5221f"/><text x="372" y="165">主 Hub (DO "main")</text><text x="372" y="187">每个事件重置 ~10 秒休眠计时</text>
+<line x1="550" y1="170" x2="640" y2="170" stroke="#555" marker-end="url(#a)"/>
+<rect x="640" y="110" width="240" height="120" fill="#fff4e5" stroke="#e37400"/>
+<text x="650" y="135">14 时账单 3,451 秒 (431 GB-s)</text><text x="650" y="160">= 入口在跑 403 秒 (12%)</text><text x="650" y="185">+ 实例内空档 2,944 秒 (85%)</text><text x="650" y="210">+ 回收前尾巴 ~104 秒 (3%)</text>
+<text x="20" y="330">空档里挂着定时器/出站 fetch 的只占约 4% (holdTop: idle 240s vs timer+计量 10s); 不是某条常驻连接, 是事件太密</text>
+</svg>
