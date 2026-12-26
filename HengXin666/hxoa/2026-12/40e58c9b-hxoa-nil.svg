@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" font-family="Noto Sans CJK SC, PingFang SC, sans-serif"><rect width="980" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="18" font-weight="700">实时活动 JSON 里的 nil 切片 → null, 下游按数组解析就崩</text>
+<rect x="20" y="50" width="290" height="150" rx="10" fill="#fff4e5" stroke="#d98a1b" stroke-width="1.6"/><text x="32" y="74" font-size="14" font-weight="700">lanePlan.legacy()</text>
+<text x="32" y="96" font-size="12.5" fill="#333">计划项全撤掉 / 一项没有</text>
+<text x="32" y="115" font-size="12.5" fill="#333">out.Steps 保持 nil</text>
+<text x="32" y="134" font-size="12.5" fill="#333">修: Steps: []string{}</text>
+<rect x="345" y="50" width="290" height="150" rx="10" fill="#fff4e5" stroke="#d98a1b" stroke-width="1.6"/><text x="357" y="74" font-size="14" font-weight="700">actEntry.view()</text>
+<text x="357" y="96" font-size="12.5" fill="#333">p.Steps = append([]string(nil), …)</text>
+<text x="357" y="115" font-size="12.5" fill="#333">0 项 → nil → "steps": null</text>
+<text x="357" y="134" font-size="12.5" fill="#333">修: append([]string{}, …)</text>
+<rect x="670" y="50" width="290" height="150" rx="10" fill="#eef4ff" stroke="#3b6fd8" stroke-width="1.6"/><text x="682" y="74" font-size="14" font-weight="700">GET /v1/admin/activity</text>
+<text x="682" y="96" font-size="12.5" fill="#333">HX-AIOA parseHxoaActivity</text>
+<text x="682" y="115" font-size="12.5" fill="#333">steps 要数组 → 整页 502 (#1739)</text>
+<text x="682" y="134" font-size="12.5" fill="#333">HX-AIOA 侧已兼容 (PR #1747)</text>
+<line x1="310" y1="125" x2="345" y2="125" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/><line x1="635" y1="125" x2="670" y2="125" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="220" width="940" height="65" rx="10" fill="#e9f7ef" stroke="#2e9e5b" stroke-width="1.6"/><text x="32" y="244" font-size="14" font-weight="700">守门: activity_json_test.go 反射扫 Activity 与 Overview 全部字段</text>
+<text x="32" y="266" font-size="12.5" fill="#333">没有 omitempty 的切片字段一旦为 nil 就失败; 覆盖 新会话 / 空计划 / 计划项全撤 / 旧式计划 / 跑命令中 五种形状</text>
+</svg>
