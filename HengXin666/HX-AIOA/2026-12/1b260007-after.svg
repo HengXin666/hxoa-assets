@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="900" height="420" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold" fill="#222">改后: 一个额度读写口 (quota-known 读数簿) + 按需逐个补读</text>
+<rect x="20" y="50" width="260" height="70" rx="8" fill="#e6eefc" stroke="#555"/>
+<text x="30" y="70" fill="#111">hxaioa ctx pool / agents --pick</text>
+<text x="30" y="87" fill="#111">GET /ctx/agents?quota|pick</text>
+<text x="30" y="104" fill="#111">(不新增调用)</text>
+<rect x="330" y="50" width="270" height="105" rx="8" fill="#e3f4e1" stroke="#555"/>
+<text x="340" y="70" fill="#111">整份 /quota 熔断</text>
+<text x="340" y="87" fill="#111">失败/超时一次 -> 30 分钟不再取</text>
+<text x="340" y="104" fill="#111">(Worker 清单也不带 /quota)</text>
+<text x="340" y="121" fill="#111">过点探一次, 好了自动恢复</text>
+<text x="340" y="138" fill="#111">省掉每次 8 秒等待</text>
+<rect x="640" y="50" width="240" height="88" rx="8" fill="#e3f4e1" stroke="#555"/>
+<text x="650" y="70" fill="#111">读数簿 (每颁发人每网关)</text>
+<text x="650" y="87" fill="#111">内存 + Hub SQLite 一行</text>
+<text x="650" y="104" fill="#111">10 分钟最多写一行</text>
+<text x="650" y="121" fill="#111">DO 回收后读一行接上</text>
+<rect x="330" y="200" width="270" height="120" rx="8" fill="#e3f4e1" stroke="#555"/>
+<text x="340" y="220" fill="#111">逐个补读 (每次调用顺带)</text>
+<text x="340" y="237" fill="#111">空闲候选里没读数/读数超 3h 的</text>
+<text x="340" y="254" fill="#111">已接入优先, 最多 24 个, 并发 4</text>
+<text x="340" y="271" fill="#111">后台跑完, 不拖慢列表</text>
+<text x="340" y="288" fill="#111">失败的 2 小时内不重试</text>
+<rect x="640" y="200" width="240" height="120" rx="8" fill="#e6eefc" stroke="#555"/>
+<text x="650" y="220" fill="#111">所有取额度入口都写读数簿:</text>
+<text x="650" y="237" fill="#111">整份 /quota, 单账号, 网页批量</text>
+<text x="650" y="254" fill="#111">网页整份报告, 派前预检</text>
+<text x="650" y="271" fill="#111">pick 补读, 额度切换候选</text>
+<text x="650" y="288" fill="#111">列表只从读数簿回填</text>
+<rect x="20" y="200" width="260" height="105" rx="8" fill="#e3f4e1" stroke="#555"/>
+<text x="30" y="220" fill="#111">pick 回填后仍无人可派</text>
+<text x="30" y="237" fill="#111">才等补读最多 6 秒</text>
+<text x="30" y="254" fill="#111">(与原 #1783 一致)</text>
+<text x="30" y="271" fill="#111">其余调用不等</text>
+<rect x="20" y="350" width="860" height="50" rx="8" fill="#e3f4e1" stroke="#555"/>
+<text x="30" y="370" fill="#111">结果: 几次调用内空闲候选都有可信读数, 额度未知只剩读不出的 (如 Muse 账号需网页端); 网关对 Hark 的调用</text>
+<text x="30" y="387" fill="#111">从每次整份 ~630 次降到每次最多 24 次单查, 稳态约每 3 小时把每个账号读一次</text>
+<line x1="280" y1="85" x2="330" y2="85" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="600" y1="95" x2="640" y2="95" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="626.0" y="91.0" fill="#a33" font-size="12">命中/写回</text>
+<line x1="465" y1="155" x2="465" y2="200" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="471.0" y="173.5" fill="#a33" font-size="12">跳过整份</text>
+<line x1="600" y1="260" x2="640" y2="260" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="626.0" y="256.0" fill="#a33" font-size="12">写回</text>
+<line x1="280" y1="250" x2="330" y2="250" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>
