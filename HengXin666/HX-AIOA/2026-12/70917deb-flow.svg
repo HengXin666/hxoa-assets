@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="260" font-family="sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">实例醒来装开着的转发行 (BridgeOpen.load → BridgeVps.openRows), 消息/搜索/流/议题等入口谁先到谁装</text>
+<rect x="20" y="50" width="450" height="80" fill="#fdecea" stroke="#d9534f"/><text x="32" y="72" font-weight="bold">改前</text>
+<text x="32" y="92">gid IN json_each(全部令牌 ~880) × gopen (gid, seq&gt;floor)</text><text x="32" y="112">每把令牌探 1 次索引, 没行也算读 → ~880 + 返回 78</text>
+<rect x="520" y="50" width="460" height="80" fill="#eaf6ea" stroke="#5cb85c"/><text x="532" y="72" font-weight="bold">改后</text>
+<text x="532" y="92">跳读 rseq 拿有转发的群 (每群 1 行) × rseq (room, seq&gt;floor)</text><text x="532" y="112">读 ≈ 群数 + 近 7h 的转发行 (叠层下几乎全开着); 令牌在内存筛</text>
+<text x="20" y="160">不建索引, 不加写, 不加轮询; 返回的行与改前同一条 SQL 逐行一致 (单测对照); 没叠层时照旧整读 gopen</text>
+<text x="20" y="184">估: 每次 ~958 → ~90 行读; 峰值小时 ctx_bridge 读 19,420 → ~2,300, 满载 466k → ~55k 行/天 (红线 11%)</text>
+<text x="20" y="208">evSeqAt 二分取 floor (~20 行) 与其余 ctx_bridge 语句不变</text></svg>
