@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="760" height="360" fill="#fff"/>
+<text x="20" y="32" font-size="18" font-weight="bold">#1840 部署后对账 (线上 hxaioa ctx pool, 2026-12-27 04:30 UTC+8)</text>
+<text x="20" y="60" fill="#555">「已拒接 · 不再派」按类计数, 改前 (部署前 04:28) vs 改后 (存量复核跑完 04:30)</text>
+<g transform="translate(40,90)">
+<text x="0" y="16">工作区没开</text><rect x="120" y="2" width="320" height="18" fill="#e57373"/><text x="446" y="16">改前 32</text>
+<rect x="120" y="24" width="130" height="18" fill="#64b5f6"/><text x="256" y="38">改后 13</text>
+<text x="0" y="86">策略拒接</text><rect x="120" y="72" width="2" height="18" fill="#e57373"/><text x="128" y="86">改前 0</text>
+<rect x="120" y="94" width="70" height="18" fill="#64b5f6"/><text x="196" y="108">改后 7</text>
+<text x="0" y="156">回到可派池</text><rect x="120" y="164" width="120" height="18" fill="#81c784"/><text x="246" y="178">12 人 (交付 / 回执 / 回问 / 正在做)</text>
+<text x="0" y="226" fill="#333">拒接合计: 32 → 20 (不再派名单 19 人); 选人闸门不再挡交付与进度回复</text>
+<text x="0" y="250" fill="#333">桥接: 异常 9 → 8 (服务端开发-小验「做完了」改回空闲); 待确认但网关已忙 2 条仍在</text>
+</g>
+</svg>
