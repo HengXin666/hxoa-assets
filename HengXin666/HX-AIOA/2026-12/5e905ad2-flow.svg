@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="660" viewBox="0 0 1180 660" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14">
+<rect width="1180" height="660" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
+<text x="590" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">消息该去哪: 全部来源过同一切点, 只有 "要我决定 / 动手" 才推给我</text>
+<g>
+<rect x="20" y="60" width="250" height="560" rx="10" fill="#f4f6fa" stroke="#9aa5b8"/>
+<text x="145" y="86" text-anchor="middle" font-weight="bold">来源 (现有 14 处发消息点)</text>
+<g font-size="13" fill="#333">
+<text x="36" y="116">hxoa 关键节点提醒 (#438)</text><text x="36" y="134" fill="#c0392b" font-size="12">定了计划/在验证/要交付/跑了N分钟</text>
+<text x="36" y="160">hxoa 连不上了 / 已恢复</text>
+<text x="36" y="186">hxoa 进度卡 (群里原地更新)</text>
+<text x="36" y="212">云 Agent 正在回复 / 回复落定</text>
+<text x="36" y="238">GitHub 同步: 待办自动完成</text>
+<text x="36" y="264">GitHub 授权过期</text>
+<text x="36" y="290">插件自动放行</text>
+<text x="36" y="316">CF 额度日报 / 超额</text>
+<text x="36" y="342">项目审批 / 共享邀请</text>
+<text x="36" y="368">待办到点提醒</text>
+<text x="36" y="394">Agent 接入 / 指令更新</text>
+<text x="36" y="420">独立评审节点告警</text>
+<text x="36" y="446">终端审计</text>
+<text x="36" y="472">地铁行程 (live)</text>
+<text x="36" y="510" fill="#555">今天: 每个服务一个发送者,</text>
+<text x="36" y="528" fill="#555">各开一个 plugin-* / self:* 通知群,</text>
+<text x="36" y="546" fill="#555">没位置的群全落进 "私聊";</text>
+<text x="36" y="564" fill="#555">没给路由的默认规则 = push。</text>
+</g></g>
+<line x1="270" y1="340" x2="335" y2="340" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="340" y="250" width="250" height="180" rx="10" fill="#fff7e6" stroke="#e0a030" stroke-width="2"/>
+<text x="465" y="280" text-anchor="middle" font-weight="bold">切点 notice.route</text>
+<g font-size="13" fill="#333">
+<text x="356" y="306">core: 按 "通知等级" 分三档</text>
+<text x="356" y="330">入参: 来源, 事件种类, 主体,</text>
+<text x="356" y="348">        所属群/会话, 去重键</text>
+<text x="356" y="372">结果: need_me | result | log</text>
+<text x="356" y="396">插件 / 主人规则可 around 改写</text>
+<text x="356" y="414">(皮上盖皮, 不写 if 插件 id)</text>
+</g>
+<path d="M590,300 C640,300 640,130 690,130" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M590,340 L690,340" fill="none" stroke="#2c7be5" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M590,380 C640,380 640,540 690,540" fill="none" stroke="#7f8c8d" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="695" y="66" width="465" height="160" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+<text x="712" y="92" font-weight="bold" fill="#c0392b">① need_me: 要我决定 / 要我动手 → 推送 + 铃铛</text>
+<g font-size="13" fill="#333">
+<text x="712" y="116">Agent 卡住要我回答, 审批, 共享邀请, 授权过期要重授,</text>
+<text x="712" y="134">CF 超额, 工作区断开超过 10 分钟 (恢复时原地撤掉), 待办到点</text>
+<text x="712" y="160">去处: 一个共用发送者 "通知" (system:notice), 来源当标签,</text>
+<text x="712" y="178">进主人一个收件箱群 + 铃铛; 同一主体同 key 原地更新, 处理完撤掉</text>
+<text x="712" y="204" fill="#c0392b">只有这一档走 mipush / wxpusher / webpush</text>
+</g>
+<rect x="695" y="250" width="465" height="170" rx="10" fill="#eaf2fd" stroke="#2c7be5" stroke-width="2"/>
+<text x="712" y="276" font-weight="bold" fill="#2c7be5">② result: 有结果, 我回头会看 → 静默进它所属的群</text>
+<g font-size="13" fill="#333">
+<text x="712" y="300">PR 开了 / 合了, 云 Agent 回复落定 (发起的那次响一次),</text>
+<text x="712" y="318">议题结论, 评审结论, CF 日报</text>
+<text x="712" y="344">去处: 任务所在的群 / 议题 / 会话 (进度卡原地变成结果),</text>
+<text x="712" y="362">没有所属群的进收件箱但不响; 不新开通知群, 不进 "私聊"</text>
+<text x="712" y="388">云 Agent 例外: 主人自己在 App 里发起的那次,</text>
+<text x="712" y="406">回复落定响一次 (主人在等它)</text>
+</g>
+<rect x="695" y="444" width="465" height="180" rx="10" fill="#f2f3f4" stroke="#7f8c8d" stroke-width="2"/>
+<text x="712" y="470" font-weight="bold" fill="#555">③ log: 执行日志 → 不发消息, 只存</text>
+<g font-size="13" fill="#333">
+<text x="712" y="494">定了计划, 在验证, 要交付, 步骤推进, 跑了很久, 待办自动完成,</text>
+<text x="712" y="512">已恢复, 指令更新, Agent 接入, 自动放行, 终端审计</text>
+<text x="712" y="538">存在: 各服务已有的活动记录 (hxoa 活动页, 进度卡,</text>
+<text x="712" y="556">审计日志), 统一挂到 "活动" 入口, 需要时去看 / hxaioa 查</text>
+<text x="712" y="582">按满载算: 不新增轮询, 删掉 hxoa 30 秒拉活动的闹钟,</text>
+<text x="712" y="600">卡住改由 hxoad 已有的心跳推送判断 (每连接每分钟一次)</text>
+</g>
+</svg>
