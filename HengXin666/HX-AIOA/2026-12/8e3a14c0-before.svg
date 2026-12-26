@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="420" font-family="sans-serif" font-size="12">
+<rect width="940" height="420" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">改前: hxoad 每条推送都进主 Hub (13:00 UTC 峰值 326 次/小时, 占入口 10.2%)</text>
+<rect x="20" y="60" width="170" height="70" rx="8" fill="#e8f0fb" stroke="#4a90d9"/><text x="32" y="85">hxoad (本机 / VPS)</text><text x="32" y="105">心跳: 内容变了才推</text><text x="32" y="122">令牌事件: 连上/掉线/新建</text>
+<rect x="240" y="60" width="130" height="70" rx="8" fill="#f3f3f3" stroke="#999"/><text x="252" y="90">Worker</text><text x="252" y="110">原样转发</text>
+<rect x="420" y="50" width="500" height="250" rx="8" fill="#fde2dd" stroke="#e0533d"/><text x="432" y="72" font-weight="bold">主 Hub (DO, 每条都唤醒)</text>
+<text x="440" y="98">1 验签 (密钥在 Hub 库里), 防重放</text>
+<text x="440" y="120">2 内存在线/进度 (PushLive): 在线, 检查于, 最后活动, 名单</text>
+<text x="440" y="142">3 内容变了: WORKSPACE_UPDATE 帧发给所有客户端 + 活动页 pData</text>
+<text x="440" y="164">4 进度卡 (群消息, 30 秒节流, 存 Hub 库)</text>
+<text x="440" y="186">5 盯梢清单同步 / 心跳提醒 (HxoaWatcher RPC)</text>
+<text x="440" y="208">6 令牌事件: 名单 / 已用身份名</text>
+<text x="440" y="236">读的一侧也全在 Hub: 群信息工作区段, ctx/workspaces,</text>
+<text x="440" y="254">agent.work.card 的 liveProgress, onlineConns (派活选机)</text>
+<text x="440" y="280">客户端 (Web/安卓) 只连 Hub 这一条 WS</text>
+<line x1="190" y1="95" x2="240" y2="95" stroke="#333" marker-end="url(#a)"/><line x1="370" y1="95" x2="420" y2="95" stroke="#333" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="340" font-weight="bold">实测 (hxaioa ctx cf 计量, 2026-12-26 UTC)</text>
+<text x="20" y="362">推送入口 42–326 次/小时; 主连接上令牌事件占 9%–53% (hxoad token-audit 12–16 时)</text>
+<text x="20" y="382">推送自身活跃 0.3–98.7 s/小时 = 最多 12.3 GB-s/小时; 主 Hub 账单 409–441 GB-s/小时, 满载 10,842 GB-s/天</text>
+<text x="20" y="402">hxoad 指纹已去掉 at 与各条 last: 推来的心跳基本都是真变化 (状态, 步骤, 检查点, 在线名单)</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="440" font-family="sans-serif" font-size="12">
+<rect width="940" height="440" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">改后 (方案 A, 待定): 推送先进独立小 DO, 只有客户端要看到的变化才叫醒主 Hub</text>
+<rect x="20" y="60" width="150" height="60" rx="8" fill="#e8f0fb" stroke="#4a90d9"/><text x="32" y="85">hxoad</text><text x="32" y="105">推送不变</text>
+<rect x="210" y="60" width="110" height="60" rx="8" fill="#f3f3f3" stroke="#999"/><text x="222" y="85">Worker</text><text x="222" y="105">转到小 DO</text>
+<rect x="360" y="50" width="250" height="170" rx="8" fill="#e3f4e3" stroke="#3a9d3a"/><text x="372" y="72" font-weight="bold">HxoaLive (新小 DO, 无 WS 无定时)</text>
+<text x="372" y="96">验签 (密钥首次由 Hub 交来)</text><text x="372" y="116">在线/进度/最后活动 存这里</text><text x="372" y="136">回包即可休眠, 只计活跃毫秒</text><text x="372" y="160">只转发: 有人在看的变化,</text><text x="372" y="178">有进度卡的令牌, 名单增删,</text><text x="372" y="196">上下线切换, 提醒</text>
+<rect x="660" y="50" width="260" height="170" rx="8" fill="#fde2dd" stroke="#e0533d"/><text x="672" y="72" font-weight="bold">主 Hub</text>
+<text x="672" y="96">帧发客户端, 进度卡, 提醒</text><text x="672" y="116">读在线/进度时 RPC 问小 DO</text><text x="672" y="136">(群信息, ctx/workspaces,</text><text x="672" y="154">liveProgress, onlineConns)</text><text x="672" y="178">客户端声明在看哪条接入</text><text x="672" y="196">(新协议字段, Web + 安卓)</text>
+<line x1="170" y1="90" x2="210" y2="90" stroke="#333" marker-end="url(#a)"/><line x1="320" y1="90" x2="360" y2="90" stroke="#333" marker-end="url(#a)"/>
+<line x1="610" y1="120" x2="660" y2="120" stroke="#333" stroke-dasharray="5,4" marker-end="url(#a)"/><text x="612" y="112" font-size="11">少量转发</text>
+<line x1="660" y1="150" x2="610" y2="150" stroke="#333" stroke-dasharray="2,3" marker-end="url(#a)"/><text x="612" y="168" font-size="11">读 RPC</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="262" font-weight="bold">能省多少 (满载估算, 依据见正文)</text>
+<text x="20" y="284">进主 Hub: 峰值 3,205 → 约 2,879 次/小时 (推送 326 → 0 到几十, 视有多少客户端在看)</text>
+<text x="20" y="304">时长: 最多省推送自身活跃 98.7 s ≈ 12.3 GB-s/小时 (约 2.8%), 满载 10,842 → 约 10,546 GB-s/天</text>
+<text x="20" y="324">入口间隔平均 1.12 s → 1.25 s, 仍远低于约 10 s 的休眠门槛, 空档计费 (85%) 基本不动</text>
+<text x="20" y="352" font-weight="bold">代价</text>
+<text x="20" y="374">新 DO 类与迁移; Hub 内所有读在线/进度处改成先 RPC; 客户端协议加 "在看哪条接入" (Web + 安卓, 安卓只能 CI 构建)</text>
+<text x="20" y="394">不加客户端声明就只能对所有推送照发帧, 主 Hub 仍要每条唤醒, 等于没移出</text>
+<text x="20" y="420">方案 B (只改 hxoad): 连上/掉线事件并进紧随其后的那次心跳, 推送条数减 9%–53%, 时长省几 GB-s/小时以内</text>
+</svg>
