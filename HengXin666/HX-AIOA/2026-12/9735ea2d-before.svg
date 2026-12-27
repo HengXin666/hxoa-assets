@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">改前: 人员池带额度调用回落主 Hub (GET+POST /ctx/agents 回落 agents_whole)</text>
+<text x="20" y="46" fill="#555">每小时进主 DO 次数 (蓝), 撑醒秒数 keep (橙), 只靠它撑醒的秒数 solo (红); 来源 hxaioa ctx cf --json, 2026-12-27 UTC</text>
+<rect x="60" y="259" width="34" height="31" fill="#3b7dd8"/>
+<text x="62" y="255" font-size="11">80</text>
+<rect x="100" y="201" width="34" height="89" fill="#f0a030"/>
+<text x="102" y="197" font-size="11">228</text>
+<rect x="140" y="270" width="34" height="20" fill="#d84040"/>
+<text x="142" y="266" font-size="11">52</text>
+<text x="60" y="308">12-26 23:00</text>
+<rect x="195" y="242" width="34" height="48" fill="#3b7dd8"/>
+<text x="197" y="238" font-size="11">123</text>
+<rect x="235" y="114" width="34" height="176" fill="#f0a030"/>
+<text x="237" y="110" font-size="11">451</text>
+<rect x="275" y="255" width="34" height="35" fill="#d84040"/>
+<text x="277" y="251" font-size="11">90</text>
+<text x="195" y="308">12-27 00:00</text>
+<rect x="330" y="236" width="34" height="54" fill="#3b7dd8"/>
+<text x="332" y="232" font-size="11">139</text>
+<rect x="370" y="158" width="34" height="132" fill="#f0a030"/>
+<text x="372" y="154" font-size="11">339</text>
+<rect x="410" y="278" width="34" height="12" fill="#d84040"/>
+<text x="412" y="274" font-size="11">30</text>
+<text x="330" y="308">12-27 01:00</text>
+<rect x="465" y="244" width="34" height="46" fill="#3b7dd8"/>
+<text x="467" y="240" font-size="11">119</text>
+<rect x="505" y="120" width="34" height="170" fill="#f0a030"/>
+<text x="507" y="116" font-size="11">435</text>
+<rect x="545" y="257" width="34" height="33" fill="#d84040"/>
+<text x="547" y="253" font-size="11">84</text>
+<text x="465" y="308">12-27 02:00</text>
+<rect x="600" y="226" width="34" height="64" fill="#3b7dd8"/>
+<text x="602" y="222" font-size="11">163</text>
+<rect x="640" y="90" width="34" height="200" fill="#f0a030"/>
+<text x="642" y="86" font-size="11">512</text>
+<rect x="680" y="258" width="34" height="32" fill="#d84040"/>
+<text x="682" y="254" font-size="11">83</text>
+<text x="600" y="308">12-27 03:00</text>
+</svg>
