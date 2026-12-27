@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="290" viewBox="0 0 920 290" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#111">DO 行写入满载 (小时 × 24): 110,256 (110.3%) → 31,104 (31.1%)</text>
+<text x="20" y="52" font-size="12" fill="#555">00:00 是低峰 (回调 182 次, 改前峰值 350); 红线 10,000 仍超 3.1 倍, 剩下 60% 是 ev 写 (#1649 迁 VPS 在做)</text>
+<text x="20" y="94" font-size="13" fill="#111">满载 DO 行写入</text>
+<text x="40" y="116" font-size="12" fill="#555">改前</text>
+<rect x="90" y="102" width="520" height="18" fill="#9ca3af"/>
+<text x="618" y="116" font-size="12" fill="#111">110,256 行/天</text>
+<text x="40" y="140" font-size="12" fill="#555">改后</text>
+<rect x="90" y="126" width="147" height="18" fill="#2563eb"/>
+<text x="245" y="140" font-size="12" fill="#111">31,104 行/天</text>
+<text x="20" y="174" font-size="13" fill="#111">同一时段 00:00 小时写 (12-26 → 12-27)</text>
+<text x="40" y="196" font-size="12" fill="#555">改前</text>
+<rect x="90" y="182" width="520" height="18" fill="#9ca3af"/>
+<text x="618" y="196" font-size="12" fill="#111">1,947 行</text>
+<text x="40" y="220" font-size="12" fill="#555">改后</text>
+<rect x="90" y="206" width="346" height="18" fill="#2563eb"/>
+<text x="444" y="220" font-size="12" fill="#111">1,296 行</text>
+<text x="20" y="276" font-size="11" fill="#555">来源: hxaioa ctx cf --json (rows 口径), 改前 12-26 20:00 UTC / 全天, 改后 12-27 00:00 UTC 整小时 (23:00 有一次性迁移不算)</text>
+</svg>
