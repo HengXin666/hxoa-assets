@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="380" font-family="sans-serif" font-size="14">
+<rect width="940" height="380" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">改议题卡 (PATCH /ctx/topics/:n): 每次 2 行写 → 1 行</text>
+<text x="20" y="62" font-weight="bold" fill="#b00">改前</text>
+<rect x="20" y="72" width="900" height="50" rx="6" fill="#fde" stroke="#b00"/><text x="30" y="94">UPDATE topic SET body, edits, card: card 在部分索引 topic_card (id) WHERE card IS NOT NULL 的条件里</text><text x="30" y="113" font-size="12">每次 SET card 都连带重写索引行: 有卡的议题每次改 = 行 1 + 索引 1</text>
+<text x="20" y="152" font-weight="bold" fill="#070">改后</text>
+<rect x="20" y="162" width="900" height="50" rx="6" fill="#efe" stroke="#070"/><text x="30" y="184">索引改按标记列 hc: topic_hc (id) WHERE hc IS NOT NULL; hc 只在有无卡翻转时进 SET</text><text x="30" y="203" font-size="12">已有卡再改 = 行 1; 有无卡先看内存, 不知道按主键读 1 行 (读比写便宜 50 倍); 查卡照旧只走索引</text>
+<rect x="20" y="230" width="900" height="130" rx="6" fill="#f6f6f6" stroke="#999"/>
+<text x="35" y="254" font-weight="bold">PATCH 议题 UPDATE 行写 (满载口径)</text>
+<rect x="35" y="266" width="500" height="18" fill="#d55"/><text x="545" y="280">12-27 00:00–03:28 UTC: 90 次 180 行 (2/次), 约 51 行/时</text>
+<rect x="35" y="292" width="250" height="18" fill="#3a3"/><text x="295" y="306">改后 约 1/次 (第一次有卡那次仍 2), 约 26 行/时</text>
+<text x="35" y="340" font-size="12">12-26 全天: 337 次 420 行; 同类: 结议题 (改状态) 走 topic_room 必写, 不动</text>
+</svg>
