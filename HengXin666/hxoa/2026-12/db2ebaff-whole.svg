@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" font-family="sans-serif" font-size="11">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="22" font-size="15" font-weight="bold">改前: GET/POST /ctx/agents 进主 Hub 每小时次数, 其中 "回落 agents_whole" (UTC)</text>
+<rect x="50" y="111.6" width="20" height="158.4" fill="#9ecae9"/><text x="50" y="108.6">198</text>
+<text x="48" y="285">26 12:00</text>
+<rect x="102" y="58.79999999999998" width="20" height="211.20000000000002" fill="#9ecae9"/><text x="102" y="55.79999999999998">264</text>
+<text x="100" y="285">26 13:00</text>
+<rect x="154" y="103.6" width="20" height="166.4" fill="#9ecae9"/><text x="154" y="100.6">208</text>
+<text x="152" y="285">26 14:00</text>
+<rect x="206" y="161.2" width="20" height="108.80000000000001" fill="#9ecae9"/><text x="206" y="158.2">136</text>
+<text x="204" y="285">26 15:00</text>
+<rect x="258" y="109.19999999999999" width="20" height="160.8" fill="#9ecae9"/><text x="258" y="106.19999999999999">201</text>
+<text x="256" y="285">26 16:00</text>
+<rect x="310" y="135.6" width="20" height="134.4" fill="#9ecae9"/><text x="310" y="132.6">168</text>
+<text x="308" y="285">26 17:00</text>
+<rect x="362" y="131.6" width="20" height="138.4" fill="#9ecae9"/><text x="362" y="128.6">173</text>
+<text x="360" y="285">26 18:00</text>
+<rect x="414" y="65.19999999999999" width="20" height="204.8" fill="#9ecae9"/><text x="414" y="62.19999999999999">256</text>
+<rect x="434" y="269.2" width="16" height="0.8" fill="#E45756"/><text x="434" y="266.2" fill="#E45756">1</text>
+<text x="412" y="285">26 19:00</text>
+<rect x="466" y="47.599999999999994" width="20" height="222.4" fill="#9ecae9"/><text x="466" y="44.599999999999994">278</text>
+<rect x="486" y="242.8" width="16" height="27.200000000000003" fill="#E45756"/><text x="486" y="239.8" fill="#E45756">34</text>
+<text x="464" y="285">26 20:00</text>
+<rect x="518" y="63.599999999999994" width="20" height="206.4" fill="#9ecae9"/><text x="518" y="60.599999999999994">258</text>
+<rect x="538" y="267.6" width="16" height="2.4000000000000004" fill="#E45756"/><text x="538" y="264.6" fill="#E45756">3</text>
+<text x="516" y="285">26 21:00</text>
+<rect x="570" y="48.39999999999998" width="20" height="221.60000000000002" fill="#9ecae9"/><text x="570" y="45.39999999999998">277</text>
+<rect x="590" y="178.8" width="16" height="91.2" fill="#E45756"/><text x="590" y="175.8" fill="#E45756">114</text>
+<text x="568" y="285">26 22:00</text>
+<rect x="622" y="110.0" width="20" height="160.0" fill="#9ecae9"/><text x="622" y="107.0">200</text>
+<rect x="642" y="206.0" width="16" height="64.0" fill="#E45756"/><text x="642" y="203.0" fill="#E45756">80</text>
+<text x="620" y="285">26 23:00</text>
+<rect x="674" y="126.79999999999998" width="20" height="143.20000000000002" fill="#9ecae9"/><text x="674" y="123.79999999999998">179</text>
+<rect x="694" y="171.6" width="16" height="98.4" fill="#E45756"/><text x="694" y="168.6" fill="#E45756">123</text>
+<text x="672" y="285">27 00:00</text>
+<rect x="726" y="141.2" width="20" height="128.8" fill="#9ecae9"/><text x="726" y="138.2">161</text>
+<rect x="746" y="182.8" width="16" height="87.2" fill="#E45756"/><text x="746" y="179.8" fill="#E45756">109</text>
+<text x="724" y="285">27 01:00</text>
+<line x1="46" y1="270" x2="790" y2="270" stroke="#999"/>
+<rect x="520" y="34" width="12" height="12" fill="#9ecae9"/><text x="538" y="44">ctx/agents 进主 Hub (GET + POST)</text>
+<rect x="520" y="52" width="12" height="12" fill="#E45756"/><text x="538" y="62">其中读副本回落 agents_whole</text>
+<text x="20" y="308">12-26 20:00 起网关整份 /quota 5 秒内能回 (#1810), 不再熔断, 读副本遇带额度的调用一律交回主 Hub 取整份</text>
+</svg>
