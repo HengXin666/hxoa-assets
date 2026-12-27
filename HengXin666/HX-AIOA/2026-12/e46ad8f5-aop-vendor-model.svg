@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14">
+<rect width="1200" height="640" fill="#fafafa"/>
+<text x="24" y="36" font-size="20" font-weight="600">AOP 特化 · 方案 C 业务图例: 本地/云 × 厂商 → 模型 → 这个厂商收到的提示词</text>
+<text x="24" y="60" fill="#666">选型: Heng_Xin 2026-12-27 选 C (左厂商右列表, 只看 Web) · 实装 PR #2144 · 对照证据见 #2049 评论</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker></defs>
+<!-- column 1: family x vendor -->
+<rect x="24" y="84" width="250" height="520" rx="10" fill="#fff" stroke="#ddd"/>
+<text x="40" y="110" font-weight="600">① 授权 = 种类 + 产品</text>
+<text x="40" y="132" fill="#666">厂商键 family:product</text>
+<rect x="40" y="148" width="218" height="190" rx="8" fill="#eef5ff"/>
+<text x="52" y="170" font-weight="600" fill="#1a5fb4">云 Agent (cloud-user)</text>
+<text x="52" y="196">cloud:hark  ● 已改 2</text>
+<text x="52" y="220">cloud:grok</text>
+<text x="52" y="244">cloud:muse</text>
+<text x="52" y="268" fill="#666">其他云 → cloud:other</text>
+<text x="52" y="300" fill="#a00" font-size="12">Hark 适配器 guide() 为空 (#1167)</text>
+<text x="52" y="318" fill="#a00" font-size="12">→ 不收 agent-hark-guide</text>
+<rect x="40" y="352" width="218" height="236" rx="8" fill="#effaf1"/>
+<text x="52" y="374" font-weight="600" fill="#26803a">本地 Agent (local)</text>
+<text x="52" y="400">local:claude · local:codex</text>
+<text x="52" y="424">local:dsh · local:omp</text>
+<text x="52" y="448" fill="#666">(专用接入语, 只嵌任务段)</text>
+<text x="52" y="476">local:antigravity · opencode</text>
+<text x="52" y="500">local:pi · 其他</text>
+<text x="52" y="524" fill="#666">(ctx-grant 骨架 + 片段)</text>
+<text x="52" y="556" fill="#666" font-size="12">定时巡群/推送 (群密钥) 不是厂商,</text>
+<text x="52" y="574" fill="#666" font-size="12">不进厂商列表</text>
+<!-- column 2: model binding -->
+<rect x="320" y="84" width="300" height="520" rx="10" fill="#fff" stroke="#ddd"/>
+<text x="336" y="110" font-weight="600">② vendorModel(厂商) 选模型</text>
+<text x="336" y="140">1. 自己绑的 vendors[厂商]</text>
+<text x="336" y="164">2. 预设 DEFAULT_VENDORS</text>
+<text x="352" y="186" fill="#666">cloud:hark → Hark 特化</text>
+<text x="336" y="210">3. 旧的全局 active (兼容)</text>
+<text x="336" y="234">4. 模型没了 → 默认</text>
+<rect x="336" y="258" width="268" height="150" rx="8" fill="#fff7e6"/>
+<text x="348" y="282" font-weight="600">模型链 (只存 diff)</text>
+<text x="348" y="308">默认 ← Hark 特化 ← 厂商自己的</text>
+<text x="348" y="334" fill="#666">第一次在某厂商下改一步:</text>
+<text x="348" y="356" fill="#666">建这个厂商的模型并绑上</text>
+<text x="348" y="384" fill="#666">还原 = 删这步 diff → 回继承</text>
+<text x="336" y="440" font-weight="600">切点 prompt.model</text>
+<text x="336" y="464" fill="#666">{ id, model } → { text }</text>
+<text x="336" y="488" fill="#666">插件仍可叠切面改正文</text>
+<text x="336" y="530" fill="#a00" font-size="12">现状: workspacesText 仍读 core.prompts</text>
+<text x="336" y="548" fill="#a00" font-size="12">(grant-link.ts:241), 工作区 5 份</text>
+<text x="336" y="566" fill="#a00" font-size="12">不按厂商, 也不在列表里</text>
+<!-- column 3: page -->
+<rect x="666" y="84" width="510" height="520" rx="10" fill="#fff" stroke="#ddd"/>
+<text x="682" y="110" font-weight="600">③ 页面 C: 左厂商 · 右 vendorSteps(厂商)</text>
+<rect x="682" y="128" width="150" height="300" rx="8" fill="#f4f4f4"/>
+<text x="694" y="150" font-weight="600">厂商</text>
+<text x="694" y="174" fill="#666" font-size="12">云 Agent</text>
+<rect x="688" y="182" width="138" height="24" rx="5" fill="#e6e6e6"/>
+<text x="696" y="199">Hark  ● 已改 2</text>
+<text x="696" y="226">Grok Bot</text>
+<text x="696" y="250">Meta Muse</text>
+<text x="694" y="276" fill="#666" font-size="12">本地 Agent</text>
+<text x="696" y="298">Claude Code</text>
+<text x="696" y="320">Codex …</text>
+<text x="694" y="352" fill="#666" font-size="12">不分厂商</text>
+<text x="696" y="374">全部提示词与地图</text>
+<text x="696" y="396" fill="#666" font-size="12">(#/me/prompts/_all)</text>
+<rect x="846" y="128" width="314" height="300" rx="8" fill="#f4f4f4"/>
+<text x="858" y="150" font-weight="600">Hark  15</text>
+<text x="858" y="172" fill="#666" font-size="12">改了只对 Hark 生效; 改过的排最前</text>
+<text x="858" y="200">connect-parts#bot  ● 已改</text>
+<text x="858" y="224">connect-parts#listen  ● 已改</text>
+<text x="858" y="248">cloud-user</text>
+<text x="858" y="272">connect-parts#task / setup / keep</text>
+<text x="858" y="296">agent-connect-deliver / nudge</text>
+<text x="858" y="320">agent-handoff / mention-forward</text>
+<text x="858" y="344">agent-dispatch / init / init-delta</text>
+<text x="858" y="368">agent-kb-guide</text>
+<text x="858" y="392" fill="#a00" text-decoration="line-through">agent-hark-guide (Hark 收不到)</text>
+<text x="682" y="462" font-weight="600">点一行 → #/me/prompts/_vendor/&lt;厂商&gt;/&lt;步&gt;</text>
+<text x="682" y="486" fill="#666">正文起始 = 它现在收到的 · 保存只对它 · 还原回继承</text>
+<text x="682" y="520" font-weight="600">验收口径</text>
+<text x="682" y="544" fill="#666">在 Hark 下改一份 → Gemini CLI / Codex 同一份逐字是默认</text>
+<text x="682" y="568" fill="#666">列表 = 这个厂商真会收到的 (红字两处待 PR 收口)</text>
+<line x1="274" y1="300" x2="318" y2="300" stroke="#888" stroke-width="2" marker-end="url(#a)"/>
+<line x1="620" y1="300" x2="664" y2="300" stroke="#888" stroke-width="2" marker-end="url(#a)"/>
+</svg>
