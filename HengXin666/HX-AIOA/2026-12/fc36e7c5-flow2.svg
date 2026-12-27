@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="22" font-size="14" font-weight="bold">主人颁的令牌每条 ctx send / 回调 / 回执 → joinOnSend</text>
+<text x="20" y="55" font-weight="bold">改前</text>
+<rect x="70" y="40" width="190" height="26" fill="#e5e5e5"/><text x="76" y="58">主人不是群成员行 → joinOnSend</text>
+<rect x="270" y="40" width="200" height="26" fill="#fdd0a2"/><text x="276" y="58">projectFeed.change 记增量</text>
+<rect x="480" y="40" width="190" height="26" fill="#fc8d59"/><text x="486" y="58">400 ms setTimeout 撑醒主 Hub</text>
+<rect x="680" y="40" width="200" height="26" fill="#fdd0a2"/><text x="686" y="58">给主人发一帧一样的项目</text>
+<text x="20" y="115" font-weight="bold">改后</text>
+<rect x="70" y="100" width="190" height="26" fill="#e5e5e5"/><text x="76" y="118">主人不是群成员行 → joinOnSend</text>
+<rect x="270" y="100" width="300" height="26" fill="#d9f0d3"/><text x="276" y="118">joinsOnSend: 已在项目里 (只读判) → 直接返回</text>
+<text x="20" y="170" fill="#555">第一次发言加入项目照旧推增量与群资料; 加入判定 (DM, 已有角色, 看不到) 与改前同一份, 只是先判再记</text>
+</svg>
