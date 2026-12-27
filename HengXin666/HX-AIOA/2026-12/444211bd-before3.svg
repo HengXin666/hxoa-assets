@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" font-family="sans-serif" font-size="11"><rect width="100%" height="100%" fill="#fff"/>
+<text x="450.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">改前: 最新页回落 (ctx/messages · ctx/topics/:n 按页读库) 每小时读行, 12-26 01:00 – 12-27 02:00 UTC</text>
+<line x1="60" x2="880" y1="300.0" y2="300.0" stroke="#eee"/><text x="54" y="304.0" text-anchor="end">0</text>
+<line x1="60" x2="880" y1="237.5" y2="237.5" stroke="#eee"/><text x="54" y="241.5" text-anchor="end">400</text>
+<line x1="60" x2="880" y1="175.0" y2="175.0" stroke="#eee"/><text x="54" y="179.0" text-anchor="end">800</text>
+<line x1="60" x2="880" y1="112.5" y2="112.5" stroke="#eee"/><text x="54" y="116.5" text-anchor="end">1200</text>
+<line x1="60" x2="880" y1="50.0" y2="50.0" stroke="#eee"/><text x="54" y="54.0" text-anchor="end">1600</text>
+<rect x="65.0" y="225.0" width="24.9" height="75.0" fill="#d9534f"/>
+<text x="77.5" y="222.0" text-anchor="middle" font-size="8">480</text>
+<text x="77.5" y="314" text-anchor="middle" font-size="9">01</text>
+<rect x="96.2" y="76.4" width="24.9" height="223.6" fill="#d9534f"/>
+<text x="108.6" y="73.4" text-anchor="middle" font-size="8">1431</text>
+<rect x="127.3" y="150.6" width="24.9" height="149.4" fill="#d9534f"/>
+<text x="139.8" y="147.6" text-anchor="middle" font-size="8">956</text>
+<text x="139.8" y="314" text-anchor="middle" font-size="9">03</text>
+<rect x="158.5" y="157.8" width="24.9" height="142.2" fill="#d9534f"/>
+<text x="170.9" y="154.8" text-anchor="middle" font-size="8">910</text>
+<rect x="189.6" y="164.1" width="24.9" height="135.9" fill="#d9534f"/>
+<text x="202.1" y="161.1" text-anchor="middle" font-size="8">870</text>
+<text x="202.1" y="314" text-anchor="middle" font-size="9">05</text>
+<rect x="220.8" y="190.6" width="24.9" height="109.4" fill="#d9534f"/>
+<text x="233.2" y="187.6" text-anchor="middle" font-size="8">700</text>
+<rect x="251.9" y="196.9" width="24.9" height="103.1" fill="#d9534f"/>
+<text x="264.4" y="193.9" text-anchor="middle" font-size="8">660</text>
+<text x="264.4" y="314" text-anchor="middle" font-size="9">07</text>
+<rect x="283.1" y="181.2" width="24.9" height="118.8" fill="#d9534f"/>
+<text x="295.5" y="178.2" text-anchor="middle" font-size="8">760</text>
+<rect x="314.2" y="181.2" width="24.9" height="118.8" fill="#d9534f"/>
+<text x="326.7" y="178.2" text-anchor="middle" font-size="8">760</text>
+<text x="326.7" y="314" text-anchor="middle" font-size="9">09</text>
+<rect x="345.4" y="199.2" width="24.9" height="100.8" fill="#d9534f"/>
+<text x="357.8" y="196.2" text-anchor="middle" font-size="8">645</text>
+<rect x="376.5" y="93.8" width="24.9" height="206.2" fill="#d9534f"/>
+<text x="389.0" y="90.8" text-anchor="middle" font-size="8">1320</text>
+<text x="389.0" y="314" text-anchor="middle" font-size="9">11</text>
+<rect x="407.7" y="101.6" width="24.9" height="198.4" fill="#d9534f"/>
+<text x="420.2" y="98.6" text-anchor="middle" font-size="8">1270</text>
+<rect x="438.8" y="300.0" width="24.9" height="0.0" fill="#d9534f"/>
+<text x="451.3" y="314" text-anchor="middle" font-size="9">13</text>
+<rect x="470.0" y="300.0" width="24.9" height="0.0" fill="#d9534f"/>
+<rect x="501.2" y="192.3" width="24.9" height="107.7" fill="#d9534f"/>
+<text x="513.6" y="189.3" text-anchor="middle" font-size="8">689</text>
+<text x="513.6" y="314" text-anchor="middle" font-size="9">15</text>
+<rect x="532.3" y="260.9" width="24.9" height="39.1" fill="#d9534f"/>
+<text x="544.8" y="257.9" text-anchor="middle" font-size="8">250</text>
+<rect x="563.5" y="223.4" width="24.9" height="76.6" fill="#d9534f"/>
+<text x="575.9" y="220.4" text-anchor="middle" font-size="8">490</text>
+<text x="575.9" y="314" text-anchor="middle" font-size="9">17</text>
+<rect x="594.6" y="300.0" width="24.9" height="0.0" fill="#d9534f"/>
+<rect x="625.8" y="300.0" width="24.9" height="0.0" fill="#d9534f"/>
+<text x="638.2" y="314" text-anchor="middle" font-size="9">19</text>
+<rect x="656.9" y="236.1" width="24.9" height="63.9" fill="#d9534f"/>
+<text x="669.4" y="233.1" text-anchor="middle" font-size="8">409</text>
+<rect x="688.1" y="250.8" width="24.9" height="49.2" fill="#d9534f"/>
+<text x="700.5" y="247.8" text-anchor="middle" font-size="8">315</text>
+<text x="700.5" y="314" text-anchor="middle" font-size="9">21</text>
+<rect x="719.2" y="144.5" width="24.9" height="155.5" fill="#d9534f"/>
+<text x="731.7" y="141.5" text-anchor="middle" font-size="8">995</text>
+<rect x="750.4" y="221.7" width="24.9" height="78.3" fill="#d9534f"/>
+<text x="762.8" y="218.7" text-anchor="middle" font-size="8">501</text>
+<text x="762.8" y="314" text-anchor="middle" font-size="9">23</text>
+<rect x="781.5" y="81.6" width="24.9" height="218.4" fill="#d9534f"/>
+<text x="794.0" y="78.6" text-anchor="middle" font-size="8">1398</text>
+<rect x="812.7" y="106.2" width="24.9" height="193.8" fill="#d9534f"/>
+<text x="825.2" y="103.2" text-anchor="middle" font-size="8">1240</text>
+<text x="825.2" y="314" text-anchor="middle" font-size="9">01</text>
+<rect x="843.8" y="210.5" width="24.9" height="89.5" fill="#d9534f"/>
+<text x="856.3" y="207.5" text-anchor="middle" font-size="8">573</text>
+<text x="60" y="334">时 (UTC). 语句: ev WHERE topic = ? AND seq &lt; ? / ev_stream WHERE grp = ? AND seq &lt; ? (群流) ORDER BY seq DESC LIMIT ?, 不含搜索</text>
+<text x="60" y="352">入口: ctx/messages 副本回落 miss_dirty / miss_new / miss_dirty_room / miss_boot, ctx/topics/:n 副本回落 miss_dirty_room / miss_dirty, CLI backoff / relay_down</text>
+<text x="60" y="370">原因: 最新页只在实例内存 (#1741), 冷唤醒就整页重读; 页里一条原地改 (卡落定, 改正文) 或按旧号插 (开张卡落定) 整页作废重读</text>
+</svg>
