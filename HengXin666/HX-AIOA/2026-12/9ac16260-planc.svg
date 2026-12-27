@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" font-family="sans-serif" font-size="13">
+<rect width="920" height="470" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="26" font-size="16" font-weight="bold">方案 C: 工作区进度与在线点以 hxoad 为真源放 VPS, 主 Hub 只收要落库的事件</text>
+<text x="20" y="54" font-weight="bold" fill="#b00">现在</text>
+<g fill="#eef3ff" stroke="#3b6fd8"><rect x="20" y="64" width="150" height="46" rx="6"/><rect x="220" y="64" width="150" height="46" rx="6"/><rect x="420" y="64" width="170" height="46" rx="6"/><rect x="650" y="64" width="250" height="46" rx="6"/></g>
+<text x="32" y="92">hxoad 每拍心跳</text><text x="232" y="86">Worker 吞没变的</text><text x="232" y="102">进: step/lane/ws</text><text x="432" y="86">主 Hub: 进度卡+</text><text x="432" y="102">workspace_update 帧</text><text x="662" y="86">每个打开的端再 GET</text><text x="662" y="102">chats/{群}/ctx 进 Hub (放大)</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="170" y1="87" x2="218" y2="87"/><line x1="370" y1="87" x2="418" y2="87"/><line x1="590" y1="87" x2="648" y2="87"/></g>
+<text x="20" y="140">push 98–156 次/时 + 端回取 chats/{群}/ctx 70–100 次/时 + 活动页 pdata 6–12 次/时 ≈ 180–270 次/时 (主 Hub 全部请求 1,150–2,200 次/时的 10–13%)</text>
+<text x="20" y="178" font-weight="bold" fill="#1d6b2b">方案 C</text>
+<g fill="#effaf0" stroke="#2a8a3a"><rect x="20" y="190" width="170" height="60" rx="6"/><rect x="250" y="190" width="200" height="60" rx="6"/><rect x="520" y="190" width="380" height="60" rx="6"/></g>
+<text x="32" y="214">hxoad (VPS) 真源:</text><text x="32" y="234">步骤进度, 在线点</text>
+<text x="262" y="214">Worker: push_step 与只动</text><text x="262" y="234">在线点的不进 Hub (回 200)</text>
+<text x="532" y="214">Web/安卓工作区段与活动页: 经 hxoad 读副本</text><text x="532" y="234">直读 /state (总览令牌, #1115 已有), 不再进 Hub 回取</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="190" y1="220" x2="248" y2="220"/><line x1="190" y1="236" x2="518" y2="236"/></g>
+<rect x="250" y="280" width="650" height="60" fill="#fff8e6" stroke="#c90" rx="6"/>
+<text x="262" y="304">进主 Hub 的只剩要落库的: push_lane (代理开始/结束/失败 → 进度卡定稿), push_ws (工作区增删),</text>
+<text x="262" y="324">令牌创建/删除 (push_event); 仍走 hxoad 3 秒合批。群消息 (进度卡) 照旧在 Hub, 不走 VPS</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="350" y1="250" x2="350" y2="278"/></g>
+<text x="20" y="372" font-weight="bold">满载账 (主 Hub, 0.125 GB)</text>
+<text x="20" y="394">红线 1,300 GB-s/天 = 54 GB-s/时 ≈ 主 Hub 每时醒 433 s; 现已结算峰值 447.7 GB-s/时 ≈ 醒 3,580 s/时, 满载约 10,745 GB-s/天 (82.7%)</text>
+<text x="20" y="416">方案 C 拿掉约 150–230 次/时进 Hub (push_step + 回取), DO 请求约 −3,600 ~ −5,500 次/天 (额度 3.6–5.5%)</text>
+<text x="20" y="438">单靠 C 主 Hub 仍有 1,000–2,000 次/时、平均间隔 &lt; 4 s, 醒不睡: DO 时长省得少; 要回红线得把其余几类 (ws ack, hook, ctx/send, agents)</text>
+<text x="20" y="460">同样搬走或合批, 让请求聚成每时 ≤ 约 40 次唤醒、每次 ≤ 10 s</text>
+</svg>
