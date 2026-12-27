@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="140" font-family="sans-serif" font-size="13">
+<rect width="620" height="140" fill="#fff"/>
+<rect x="20" y="40" width="170" height="50" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="30" y="62">docs/img/avatar.png</text><text x="30" y="80">Q 版头像 512</text>
+<line x1="190" y1="65" x2="240" y2="65" stroke="#333" marker-end="url(#a)"/>
+<rect x="240" y="40" width="170" height="50" rx="6" fill="#e6f4ea" stroke="#1e7e34"/><text x="250" y="62">gui/assets/hx-hako.png</text><text x="250" y="80">256, qrc + hicolor</text>
+<line x1="410" y1="65" x2="460" y2="65" stroke="#333" marker-end="url(#a)"/>
+<rect x="460" y="30" width="140" height="70" rx="6" fill="#fff4e5" stroke="#d18a1f"/><text x="470" y="52">窗口图标</text><text x="470" y="70">侧栏头部</text><text x="470" y="88">开始菜单 / AppImage</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#333"/></marker></defs>
+</svg>
