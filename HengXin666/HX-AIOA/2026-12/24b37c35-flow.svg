@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<style>
+text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2430}
+.t{font-size:20px;font-weight:600}.h{font-size:15px;font-weight:600}.s{font-size:12.5px;fill:#5d6778}
+.box{fill:#fff;stroke:#c9d1dc;stroke-width:1.2;rx:10}.old{fill:#fff6f0;stroke:#f0b48a}.new{fill:#eef6ff;stroke:#8ab4f0}.core{fill:#effaf2;stroke:#7cc08e}
+.ar{stroke:#7a8494;stroke-width:1.4;fill:none;marker-end:url(#a)}.dash{stroke-dasharray:5 4}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8494"/></marker></defs>
+<rect width="1200" height="760" fill="#f7f8fa"/>
+<text x="30" y="40" class="t">头像库: 两套头像统一成 "头像包 + 头像引用 + 默认规则" (#29355 策划)</text>
+<text x="30" y="64" class="s">左: 今天两套各存各的; 中: 统一后的数据模型; 右: 任何地方画 Agent / 云网关账号头像都走同一个解析函数 (切点 avatar.resolve)</text>
+
+<text x="30" y="104" class="h">今天 (两套)</text>
+<rect x="30" y="116" width="330" height="150" class="box old"/>
+<text x="46" y="140" class="h">A. 接入 Agent (外接令牌)</text>
+<text x="46" y="164" class="s">grant.avatar = 图 id (接入人设, 所有人看到)</text>
+<text x="46" y="184" class="s">grant.faceSeed (首次接入生成, agent.face.generate)</text>
+<text x="46" y="204" class="s">兜底: 内置二次元 61 张[fnv32(seed) % 61]</text>
+<text x="46" y="224" class="s">服务端 agent.face 算好下发, 两端只画</text>
+<text x="46" y="248" class="s">改: 群资料 / 接入页 菜单 "更换头像"</text>
+<rect x="30" y="284" width="330" height="170" class="box old"/>
+<text x="46" y="308" class="h">B. 云 Agent 网关账号</text>
+<text x="46" y="332" class="s">账号设置 caFaces = {账号 id: 图 id} (各端同步)</text>
+<text x="46" y="352" class="s">本机 localStorage 看板娘序号 (不同步!)</text>
+<text x="46" y="372" class="s">兜底: 看板娘 12 张[fnv32(账号 id) % 12]</text>
+<text x="46" y="392" class="s">端里各算一遍 (Web Avatar.tsx / 安卓 CaAvatar.kt)</text>
+<text x="46" y="416" class="s">改: 账号信息栏 选看板娘 / 接入页 "更换头像"</text>
+<text x="46" y="440" class="s">两套素材, 两种存法, 两处解析</text>
+
+<text x="420" y="104" class="h">统一后 (一套)</text>
+<rect x="420" y="116" width="360" height="118" class="box new"/>
+<text x="436" y="140" class="h">AvatarPack 头像包</text>
+<text x="436" y="164" class="s">builtin:anime (61, 只读) · builtin:mascot (12, 只读)</text>
+<text x="436" y="184" class="s">u:&lt;id&gt; 用户自建 (主题名 + 图 id 列表, 可增删改)</text>
+<text x="436" y="204" class="s">p:&lt;插件&gt;/&lt;名&gt; 插件提供 (切点 avatar.packs, 只读)</text>
+<text x="436" y="224" class="s">新表 avatar_pack + /api/v1/avatar-packs</text>
+<rect x="420" y="250" width="360" height="98" class="box new"/>
+<text x="436" y="274" class="h">AvatarRef 头像引用 (一个字符串)</text>
+<text x="436" y="298" class="s">"img:&lt;图 id&gt;" 或 "pack:&lt;包 id&gt;#&lt;第几张&gt;"</text>
+<text x="436" y="318" class="s">存在原处: grant.avatar / caFaces[账号] 的值</text>
+<text x="436" y="338" class="s">旧值 (裸图 id) 按 img: 读, 不用改库</text>
+<rect x="420" y="364" width="360" height="90" class="box new"/>
+<text x="436" y="388" class="h">AvatarRules 默认规则 (没指定时)</text>
+<text x="436" y="412" class="s">agent → builtin:anime · cloud-account → builtin:mascot</text>
+<text x="436" y="432" class="s">可换成任意包; 默认值 = 今天的画法, 上线零变化</text>
+
+<text x="840" y="104" class="h">画头像 (两端, 两类对象同一条)</text>
+<rect x="840" y="116" width="330" height="338" class="box core"/>
+<text x="856" y="140" class="h">resolveFace(target, lib) 纯函数</text>
+<text x="856" y="168" class="s">1 指定的引用 (img: / pack:#) → 那张图</text>
+<text x="856" y="192" class="s">2 认得品牌且无图 → 品牌标 (Agent)</text>
+<text x="856" y="216" class="s">3 默认规则的包[fnv32(seed) % 张数]</text>
+<text x="856" y="240" class="s">   seed = faceSeed / 来源 id / 账号 id</text>
+<text x="856" y="264" class="s">4 包空或取不到 → 内置包兜底</text>
+<text x="856" y="296" class="s">协议层一份 (protocol/v1/avatar-library.ts),</text>
+<text x="856" y="316" class="s">服务端 agent.face 与两端 KitAvatar 都调它;</text>
+<text x="856" y="336" class="s">切点 avatar.resolve: 插件可整个换或盖一层</text>
+<text x="856" y="368" class="s">对照样例 fixtures/anime-avatar 不变</text>
+<text x="856" y="388" class="s">(默认规则下输出与今天逐条一致)</text>
+<text x="856" y="420" class="s">输出 Face → KitAvatar 画</text>
+
+<path d="M360 190 L420 290" class="ar"/>
+<path d="M360 350 L420 300" class="ar"/>
+<path d="M360 372 L420 405" class="ar dash"/>
+<path d="M780 176 L840 250" class="ar"/>
+<path d="M780 300 L840 270" class="ar"/>
+<path d="M780 410 L840 290" class="ar"/>
+
+<text x="30" y="500" class="h">迁移 (幂等, 可重复跑, 分三步上线)</text>
+<rect x="30" y="512" width="365" height="110" class="box"/>
+<text x="46" y="536" class="h">M1 只加不改</text>
+<text x="46" y="560" class="s">加协议类型 + resolveFace + 内置包常量;</text>
+<text x="46" y="580" class="s">解析器读旧值 (裸 id = img:); 默认规则 = 现状</text>
+<text x="46" y="604" class="s">验: 两端头像对照样例全过, 截图无变化</text>
+<rect x="418" y="512" width="365" height="110" class="box"/>
+<text x="434" y="536" class="h">M2 本机选择搬上服务端</text>
+<text x="434" y="560" class="s">端启动时: 本机看板娘序号 ≠ 默认 且 caFaces 没值</text>
+<text x="434" y="580" class="s">→ 写 caFaces[账号]="pack:builtin:mascot#NN", 删本机键</text>
+<text x="434" y="604" class="s">验: 换设备后看板娘选择还在</text>
+<rect x="806" y="512" width="364" height="110" class="box"/>
+<text x="822" y="536" class="h">M3 管理页 + 删旧路</text>
+<text x="822" y="560" class="s">设置 → 头像 (#/me/avatars) 上线; 删 AVATARS /</text>
+<text x="822" y="580" class="s">setAvatarIndex / CaAvatar 本机序号; 服务端迁移键 avatar_v2</text>
+<text x="822" y="604" class="s">验: rg 不再有 aioa.cloudAgent.avatar.</text>
+<path d="M395 567 L418 567" class="ar"/><path d="M783 567 L806 567" class="ar"/>
+
+<text x="30" y="664" class="h">设置管理页 (#/me/avatars, 我的 → 常用 → 头像)</text>
+<text x="30" y="688" class="s">#/me/avatars 总览: 默认规则 + 头像包列表 · #/me/avatars/pack/&lt;包 id&gt; 包详情: 改名, 上传 (KitImagePicker 头像裁剪), 删图, 设为默认</text>
+<text x="30" y="708" class="s">#/me/avatars/used 正在使用: 每个 Agent / 网关账号现在画的是哪张, 来自指定还是规则; 点头像仍是 KitAvatarEdit (单入口原则不变)</text>
+<text x="30" y="736" class="s">换某个对象的头像仍在对象自己的头像上点 (image.md 原则 1); 这页管素材与默认规则, 让 "可以自定义" 被看见</text>
+</svg>
