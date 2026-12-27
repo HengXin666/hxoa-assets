@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" font-family="sans-serif" font-size="14">
+<rect width="900" height="360" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">改前: relay 订阅每 60 秒重算一次, 推过的群全被当成 "读不到了"</text>
+<rect x="20" y="60" width="250" height="90" rx="8" fill="#eef" stroke="#557"/>
+<text x="35" y="85">旧订阅 (按需 widen 过)</text><text x="35" y="110">guard.only = {100008, 100014}</text><text x="35" y="135">filter.rooms 为空</text>
+<rect x="320" y="60" width="250" height="90" rx="8" fill="#fee" stroke="#a55"/>
+<text x="335" y="85">SUB_TTL 60s 后 subFor 重建</text><text x="335" y="110">guard.only = {} (还没 widen)</text><text x="335" y="135">scopeDirty(旧, 新)</text>
+<line x1="270" y1="105" x2="320" y2="105" stroke="#333" marker-end="url(#a)"/>
+<rect x="620" y="60" width="260" height="90" rx="8" fill="#fdd" stroke="#a33"/>
+<text x="635" y="85">每个推过的群各推</text><text x="635" y="110">ctx_relay_dirty room + topics</text><text x="635" y="135">(不带 seq, 整群作废)</text>
+<line x1="570" y1="105" x2="620" y2="105" stroke="#333" marker-end="url(#a)"/>
+<rect x="20" y="190" width="860" height="150" rx="8" fill="#f7f7f7" stroke="#999"/>
+<text x="35" y="215" font-weight="bold">hxoad 读副本: 这个群的议题页, 群尾巴, 搜索一分钟一丢 → 下一次读回落主 Hub (miss_dirty_room / miss_dirty_topics)</text>
+<text x="35" y="245">实测 (hxaioa ctx cf, 03 时 UTC): dirty_room + dirty_topics 回落 97 次/h (占全部回落 228 次的 43%), 其中议题详情 74 次</text>
+<text x="35" y="270">vps hxoad 日志: 巡检令牌每 5 分钟读 14217 / 21337 / 23111 等安静议题, 每次都是 why=dirty_room</text>
+<text x="35" y="295">旁听 relay 连接 (只读) 8 分钟: 群 100008 收到 2 次不带 seq 的 room + topics 帧, 同一毫秒随 pdata 帧到 (重算时机)</text>
+<text x="35" y="320">起点: #1816 (12-26 18:07 UTC) 改成按群比对后, dirty_room 从 0 涨到 50~100 次/h</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+</svg>
