@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker>
+  </defs>
+  <rect width="900" height="420" fill="#fff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold">F8 口令整理 · 浮窗状态机 (agent_polish.hud_*)</text>
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M190,110 L250,110"/>
+    <path d="M140,140 L140,300"/>
+    <path d="M470,110 L520,110"/>
+    <path d="M700,140 L700,200"/>
+    <path d="M640,140 L560,300"/>
+  </g>
+  <g>
+    <rect x="30" y="80" width="160" height="60" rx="10" fill="#eef5ff" stroke="#3b7dd8"/>
+    <text x="110" y="107" text-anchor="middle" font-weight="bold">1 听写中</text>
+    <text x="110" y="127" text-anchor="middle" font-size="12">WX 正在听…</text>
+
+    <rect x="250" y="80" width="220" height="60" rx="10" fill="#fff7e6" stroke="#d89b3b"/>
+    <text x="360" y="105" text-anchor="middle" font-weight="bold">2 命中 (停 0.6s)</text>
+    <text x="360" y="126" text-anchor="middle" font-size="12">✨ 命中「整理成汇报」→ 汇报</text>
+
+    <rect x="520" y="80" width="240" height="60" rx="10" fill="#fff7e6" stroke="#d89b3b"/>
+    <text x="640" y="105" text-anchor="middle" font-weight="bold">3 整理中</text>
+    <text x="640" y="126" text-anchor="middle" font-size="12">✨ 整理中…（汇报）→ AI 出字后换成预览</text>
+
+    <rect x="590" y="200" width="220" height="60" rx="10" fill="#eaf7ee" stroke="#3ba55c"/>
+    <text x="700" y="225" text-anchor="middle" font-weight="bold">5 成功</text>
+    <text x="700" y="246" text-anchor="middle" font-size="12">上屏整理版, 不多提示</text>
+
+    <rect x="400" y="300" width="360" height="90" rx="10" fill="#fdecec" stroke="#d84b4b"/>
+    <text x="580" y="322" text-anchor="middle" font-weight="bold">4 退回原文 (停 1.2s 再上屏原文)</text>
+    <text x="580" y="342" text-anchor="middle" font-size="12">事实核对不过 → ⚠ 整理稿与原话时间/数字不符, 已退回原文</text>
+    <text x="580" y="360" text-anchor="middle" font-size="12">超时 → ⚠ 整理超时(6s), 已退回原文</text>
+    <text x="580" y="378" text-anchor="middle" font-size="12">出错 / 空 → ⚠ 整理失败, 已退回原文</text>
+
+    <rect x="30" y="300" width="220" height="60" rx="10" fill="#f3f3f3" stroke="#888"/>
+    <text x="140" y="325" text-anchor="middle" font-weight="bold">没说口令</text>
+    <text x="140" y="346" text-anchor="middle" font-size="12">照旧上屏, 不加任何提示</text>
+  </g>
+  <text x="220" y="72" text-anchor="middle" font-size="12" fill="#555">松手+口令</text>
+  <text x="148" y="220" font-size="12" fill="#555">松手, 无口令</text>
+  <text x="708" y="180" font-size="12" fill="#555">通过</text>
+  <text x="560" y="230" font-size="12" fill="#555">失败</text>
+  <text x="30" y="405" font-size="12" fill="#777">AgentPolishHud=关 (WXV_AGENT_POLISH_HUD=0): 跳过 2 和 4 的提示行, 只显示 3</text>
+</svg>
