@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" font-family="sans-serif" font-size="13">
+<rect width="860" height="330" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<rect x="20" y="40" width="150" height="56" rx="8" fill="#eef3ff" stroke="#5470c6"/><text x="95" y="64" text-anchor="middle">BotArk 网关会话</text><text x="95" y="82" text-anchor="middle" fill="#666">hxoad 每 10 秒取一次</text>
+<rect x="230" y="40" width="170" height="56" rx="8" fill="#eef3ff" stroke="#5470c6"/><text x="315" y="64" text-anchor="middle">hxoad 指纹比对</text><text x="315" y="82" text-anchor="middle" fill="#666">watch.go step()</text>
+<line x1="170" y1="68" x2="228" y2="68" stroke="#444" marker-end="url(#a)"/>
+<rect x="460" y="10" width="190" height="56" rx="8" fill="#fff4e5" stroke="#e6a23c"/><text x="555" y="34" text-anchor="middle">里程碑变化</text><text x="555" y="52" text-anchor="middle" fill="#666">新消息/状态/出错/附件</text>
+<rect x="460" y="90" width="190" height="56" rx="8" fill="#eaf7ea" stroke="#67c23a"/><text x="555" y="114" text-anchor="middle">只动工具调用</text><text x="555" y="132" text-anchor="middle" fill="#666">toolCalls name:status</text>
+<line x1="400" y1="60" x2="458" y2="40" stroke="#444" marker-end="url(#a)"/><line x1="400" y1="76" x2="458" y2="116" stroke="#444" marker-end="url(#a)"/>
+<text x="680" y="34" fill="#e6a23c">合批窗 10 秒 (不变)</text>
+<text x="680" y="114" fill="#67c23a">改后: 合批窗 60 秒</text>
+<text x="680" y="132" fill="#999">改前: 10 秒</text>
+<rect x="300" y="200" width="260" height="56" rx="8" fill="#fdecec" stroke="#f56c6c"/><text x="430" y="224" text-anchor="middle">POST /cloud-agent/hook · 接口 hxoad</text><text x="430" y="242" text-anchor="middle" fill="#666">进主 Hub DO (撑醒, 计时长与请求)</text>
+<line x1="555" y1="66" x2="470" y2="198" stroke="#444" marker-end="url(#a)"/><line x1="555" y1="146" x2="450" y2="198" stroke="#444" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="20" y="295" fill="#333">回合卡: 新回复/定稿/出错/附件照旧 10 秒内到; 只有 "正在用工具 X" 那行动态最多晚 60 秒。网关自己的逐条回调经 Worker 叫醒 hxoad (#1882) 不变。</text>
+<text x="20" y="315" fill="#333">合批窗内后到的变化合进同一次回调, 带最新整页会话 (#1427), 不丢不乱序; merge_s=0 仍逐条发。</text>
+</svg>
