@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" font-family="sans-serif" font-size="12"><rect width="600" height="300" fill="#fff"/>
+<text x="300" y="20" text-anchor="middle" font-size="14" font-weight="bold">列议题冷读每小时读行 (主 Hub, 2026-12-27 UTC)</text>
+<line x1="60" y1="250.0" x2="580" y2="250.0" stroke="#ddd"/><text x="54" y="254.0" text-anchor="end" fill="#666">0</text>
+<line x1="60" y1="183.33333333333331" x2="580" y2="183.33333333333331" stroke="#ddd"/><text x="54" y="187.33333333333331" text-anchor="end" fill="#666">1000</text>
+<line x1="60" y1="116.66666666666666" x2="580" y2="116.66666666666666" stroke="#ddd"/><text x="54" y="120.66666666666666" text-anchor="end" fill="#666">2000</text>
+<line x1="60" y1="50.0" x2="580" y2="50.0" stroke="#ddd"/><text x="54" y="54.0" text-anchor="end" fill="#666">3000</text>
+<rect x="70" y="250.0" width="48" height="0.0" fill="#8ab4f8"/>
+<rect x="70" y="250.0" width="48" height="0.0" fill="#e8710a"/>
+<text x="94.0" y="266" text-anchor="middle">00 时</text>
+<rect x="128" y="250.0" width="48" height="0.0" fill="#8ab4f8"/>
+<rect x="128" y="250.0" width="48" height="0.0" fill="#e8710a"/>
+<text x="152.0" y="266" text-anchor="middle">01 时</text>
+<rect x="186" y="237.13333333333333" width="48" height="12.866666666666667" fill="#8ab4f8"/>
+<rect x="186" y="237.13333333333333" width="48" height="0.0" fill="#e8710a"/>
+<text x="210.0" y="233.13333333333333" text-anchor="middle">193</text>
+<text x="210.0" y="266" text-anchor="middle">02 时</text>
+<rect x="244" y="250.0" width="48" height="0.0" fill="#8ab4f8"/>
+<rect x="244" y="250.0" width="48" height="0.0" fill="#e8710a"/>
+<text x="268.0" y="266" text-anchor="middle">03 时</text>
+<rect x="302" y="242.33333333333334" width="48" height="7.666666666666667" fill="#8ab4f8"/>
+<rect x="302" y="242.33333333333334" width="48" height="0.0" fill="#e8710a"/>
+<text x="326.0" y="238.33333333333334" text-anchor="middle">115</text>
+<text x="326.0" y="266" text-anchor="middle">04 时</text>
+<rect x="360" y="154.0" width="48" height="96.0" fill="#8ab4f8"/>
+<rect x="360" y="154.0" width="48" height="0.0" fill="#e8710a"/>
+<text x="384.0" y="150.0" text-anchor="middle">1440</text>
+<text x="384.0" y="266" text-anchor="middle">05 时</text>
+<rect x="418" y="190.53333333333333" width="48" height="59.46666666666667" fill="#8ab4f8"/>
+<rect x="418" y="170.2" width="48" height="20.333333333333332" fill="#e8710a"/>
+<text x="442.0" y="166.2" text-anchor="middle">1197</text>
+<text x="442.0" y="266" text-anchor="middle">06 时</text>
+<rect x="476" y="157.73333333333335" width="48" height="92.26666666666667" fill="#8ab4f8"/>
+<rect x="476" y="56.000000000000014" width="48" height="101.73333333333333" fill="#e8710a"/>
+<text x="500.0" y="52.000000000000014" text-anchor="middle">2910</text>
+<text x="500.0" y="266" text-anchor="middle">07 时</text>
+<rect x="534" y="189.8" width="48" height="60.199999999999996" fill="#8ab4f8"/>
+<rect x="534" y="132.33333333333334" width="48" height="57.46666666666667" fill="#e8710a"/>
+<text x="558.0" y="128.33333333333334" text-anchor="middle">1765</text>
+<text x="558.0" y="266" text-anchor="middle">08 时</text>
+<line x1="461.2" y1="40" x2="461.2" y2="250" stroke="#d93025" stroke-dasharray="4 3"/><text x="457.2" y="52" text-anchor="end" fill="#d93025">06:55 #2038 部署</text>
+<rect x="70" y="272" width="12" height="12" fill="#e8710a"/><text x="88" y="282">topic_sum 按议题读 (改前 0)</text>
+<rect x="290" y="272" width="12" height="12" fill="#8ab4f8"/><text x="308" y="282">待并 (沿 ev_topic)</text>
+</svg>
