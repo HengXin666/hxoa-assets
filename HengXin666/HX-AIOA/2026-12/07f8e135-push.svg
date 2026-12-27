@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" font-family="sans-serif" font-size="13">
+<rect width="900" height="400" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">hxoad 推送进主 Hub: 按连接拆原因, 再整类搬离</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<g fill="#eef3ff" stroke="#3b6fd8"><rect x="20" y="50" width="160" height="56" rx="6"/><rect x="20" y="120" width="160" height="56" rx="6"/><rect x="260" y="80" width="200" height="66" rx="6"/></g>
+<text x="32" y="74">hxoad · vps</text><text x="32" y="94">v2.31.38 保活+名单合批</text>
+<text x="32" y="144">hxoad · hx-arch</text><text x="32" y="164">2.30.4 → 2.31.38 (本次升)</text>
+<text x="272" y="104">Worker push-worker</text><text x="272" y="124">验签/吞没变心跳/缓一拍</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="180" y1="78" x2="258" y2="105"/><line x1="180" y1="148" x2="258" y2="122"/><line x1="460" y1="113" x2="548" y2="113"/></g>
+<rect x="550" y="70" width="330" height="90" fill="#fff0f0" stroke="#d33" rx="6"/>
+<text x="562" y="92" font-weight="bold" fill="#b00">进主 Hub = 撑醒一次 (本 PR 起计量带原因·连接)</text>
+<text x="562" y="112">push_miss 冷实例没记密钥 · push_unchained 跨实例</text>
+<text x="562" y="130">push_changed 换步 · push_nokeep 旧版无保活</text>
+<text x="562" y="148">push_stale Hub 3 分钟没收 · push_event · push_sig</text>
+<rect x="20" y="200" width="860" height="180" fill="#effaf0" stroke="#2a8a3a" rx="6"/>
+<text x="32" y="222" font-weight="bold" fill="#1d6b2b">整类搬离主 Hub 的方案 (下一刀, 按拆出的原因定先后)</text>
+<text x="32" y="246">A 两台都到 2.31.38: nokeep 归零, 心跳 600 s 保活, 名单 3 s 合批 (本次)</text>
+<text x="32" y="268">B 密钥与指纹跨实例: 记进 Cache API (按连接), 冷实例/跨实例不再为拿密钥进 Hub → miss/unchained 归零</text>
+<text x="32" y="290">C 在线点与进度落 VPS: hxoad 自己就是真源, Web/安卓工作区页从 VPS 副本读 (同 ctx 读副本), 主 Hub 只收要落库的</text>
+<text x="32" y="312">   事件 (created/deleted, 进度卡定稿); changed 不再逐拍进 Hub</text>
+<text x="32" y="334">D 剩下进 Hub 的按 3 s 合批一次进 (同 #1994), 群消息不走 VPS, 不加轮询</text>
+<text x="32" y="362">目标: push 进主 Hub 从约 100–130 次/时 压到个位数, 主 Hub 不再被 hxoad 心跳撑醒</text>
+</svg>
