@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" font-family="sans-serif" font-size="14">
+<rect width="900" height="330" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">改前: 单群令牌每次接活/落定都让读副本整份作废 (tasks)</text>
+<rect x="20" y="60" width="240" height="80" rx="8" fill="#eef" stroke="#557"/>
+<text x="35" y="85">桥接 Agent 被 @ / 回合落定</text><text x="35" y="110">任务群 [] ↔ [本群]</text>
+<rect x="320" y="60" width="250" height="80" rx="8" fill="#fee" stroke="#a55"/>
+<text x="335" y="85">tasksMaybe: 任务群变了</text><text x="335" y="110">推 ctx_relay_dirty tasks</text>
+<rect x="630" y="60" width="250" height="80" rx="8" fill="#fdd" stroke="#a33"/>
+<text x="645" y="85">hxoad relayGuarded 全丢:</text><text x="645" y="110">群尾巴, 议题页, 搜索, 单条</text>
+<line x1="260" y1="100" x2="320" y2="100" stroke="#333" marker-end="url(#a)"/><line x1="570" y1="100" x2="630" y2="100" stroke="#333" marker-end="url(#a)"/>
+<rect x="20" y="170" width="860" height="140" rx="8" fill="#f7f7f7" stroke="#999"/>
+<text x="35" y="195" font-weight="bold">但读防护 core (readGuardCore) 对单群令牌原样放行: 任务群变了, 读得到的群和回应正文都不变</text>
+<text x="35" y="222">实测 (hxaioa ctx cf, measured): miss_dirty_tasks 回落 12-26 21~23 时 7 / 6 / 12, 12-27 00~03 时 8 / 13 / 15 / 8 次</text>
+<text x="35" y="247">今天累计: 群尾巴 660 句 2,049 行读, 议题详情 93 句 496 行读; 正好落在 Agent 刚被 @ 要读上下文的时候</text>
+<text x="35" y="272">桥接令牌都是单群范围 (scope room); 多群范围令牌 (项目/工作区) 任务群会改读防护, 照推</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+</svg>
