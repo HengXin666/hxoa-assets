@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="484" viewBox="0 0 1180 484" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="1180" height="484" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold">改前: 带额度的人员池读副本整份回落 CF, 每次进主 DO 一到两拍 (12-27 00:00 UTC)</text>
+<rect x="30" y="70" width="200" height="56" rx="8" fill="#e3f2fd" stroke="#555"/>
+<text x="130.0" y="92" font-size="13" text-anchor="middle" font-weight="bold">CLI ctx pool / bridges</text>
+<text x="130.0" y="109" font-size="11" text-anchor="middle">带额度 ?quota=1 / pick=1</text>
+<rect x="330" y="70" width="250" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="455.0" y="92" font-size="13" text-anchor="middle" font-weight="bold">hxoad 读副本 agents/src</text>
+<text x="455.0" y="109" font-size="11" text-anchor="middle">镜像 + 现取 /workspace</text>
+<rect x="700" y="60" width="220" height="76" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="810.0" y="82" font-size="13" text-anchor="middle" font-weight="bold">CLI 合成 (协议同一份)</text>
+<text x="810.0" y="99" font-size="11" text-anchor="middle">整份 /quota 不在熔断里</text>
+<rect x="700" y="170" width="220" height="56" rx="8" fill="#ef9a9a" stroke="#555"/>
+<text x="810.0" y="192" font-size="13" text-anchor="middle" font-weight="bold">回落 agents_whole</text>
+<text x="810.0" y="209" font-size="11" text-anchor="middle">当次改走 CF 原路</text>
+<rect x="330" y="250" width="250" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="455.0" y="272" font-size="13" text-anchor="middle" font-weight="bold">Worker GET /ctx/agents</text>
+<text x="455.0" y="289" font-size="11" text-anchor="middle">没记着清单: 先问 Hub</text>
+<rect x="330" y="340" width="250" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="455.0" y="362" font-size="13" text-anchor="middle" font-weight="bold">Worker POST (fill)</text>
+<text x="455.0" y="379" font-size="11" text-anchor="middle">代取 /workspace + /quota</text>
+<rect x="800" y="290" width="330" height="76" rx="8" fill="#ef9a9a" stroke="#555"/>
+<text x="965.0" y="312" font-size="13" text-anchor="middle" font-weight="bold">主 Hub DO (每次醒)</text>
+<text x="965.0" y="329" font-size="11" text-anchor="middle">GET 计划 50/h + POST 交回 73/h</text>
+<line x1="230" y1="98" x2="330" y2="98" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="284.0" y="93.0" font-size="11" fill="#333">①</text>
+<line x1="580" y1="98" x2="700" y2="98" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="644.0" y="93.0" font-size="11" fill="#333">②</text>
+<line x1="810" y1="136" x2="810" y2="170" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="814.0" y="148.0" font-size="11" fill="#333">③</text>
+<line x1="700" y1="210" x2="580" y2="270" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="644.0" y="235.0" font-size="11" fill="#333">④</text>
+<line x1="580" y1="278" x2="800" y2="310" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="694.0" y="289.0" font-size="11" fill="#333">GET 进 DO</text>
+<line x1="455" y1="306" x2="455" y2="340" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="459.0" y="318.0" font-size="11" fill="#333">⑤</text>
+<line x1="580" y1="368" x2="800" y2="345" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="694.0" y="351.5" font-size="11" fill="#333">POST 进 DO</text>
+<text x="20" y="430" font-size="12" fill="#333">12-27 00:00 已结算小时: ctx/agents 回落 agents_whole POST 73 次 单去省 66.5 s + GET 50 次 单去省 23.5 s ≈ 90 s ≈ 11.3 GB-s/h (主 DO 403.6 GB-s, 入口 1,262)。</text>
+<text x="20" y="448" font-size="12" fill="#333">12-26 22:00 起出现 (#1810 修好整份 /quota 后不再熔断, agents-mirror.ts 判 off&lt;=now 就回落): 22:00 114, 23:00 80, 00:00 123, 01:00 (未结算) 92 次。</text>
+<text x="20" y="466" font-size="12" fill="#333">调用方: ctx bridges / pool / failover / swap / dispatch auto 都带 quota=1 或 pick=1。整份额度在 Hub 只缓存 30 秒 (QUOTA_TTL_MS)。</text>
+</svg>
