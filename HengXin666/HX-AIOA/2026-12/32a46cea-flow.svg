@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="640" viewBox="0 0 860 640" font-family="sans-serif" font-size="13">
+<rect width="860" height="640" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<style>.b{fill:#eef4ff;stroke:#3b6fd8;stroke-width:1.5}.d{fill:#fff7e6;stroke:#d8902b;stroke-width:1.5}.ok{fill:#eaf7ee;stroke:#2f9a52;stroke-width:1.5}.bad{fill:#fdecec;stroke:#d24b4b;stroke-width:1.5}.l{stroke:#555;stroke-width:1.4;fill:none;marker-end:url(#a)}.t{fill:#666;font-size:12px}</style>
+<text x="430" y="26" text-anchor="middle" font-size="16" font-weight="bold">点引用 / 定位到某条消息 (切点 ui.chat.message.jump, 规则 = 协议 msgJumpStep)</text>
+<rect class="b" x="300" y="44" width="260" height="40" rx="8"/><text x="430" y="69" text-anchor="middle">入口: 引用块, 通知, 搜索, 收藏, 议题树 ...</text>
+<rect class="d" x="300" y="110" width="260" height="40" rx="8"/><text x="430" y="135" text-anchor="middle">本地已加载? (含收在桥接串里)</text>
+<rect class="ok" x="640" y="110" width="190" height="40" rx="8"/><text x="735" y="135" text-anchor="middle">滚过去 + 高亮</text>
+<rect class="b" x="300" y="180" width="260" height="40" rx="8"/><text x="430" y="198" text-anchor="middle">探一条: GET /events/seq?seqs=目标</text><text x="430" y="213" text-anchor="middle" class="t">1 行读, 已有接口, 按读权限过滤</text>
+<rect class="d" x="300" y="250" width="260" height="40" rx="8"/><text x="430" y="275" text-anchor="middle">在哪?</text>
+<rect class="bad" x="20" y="320" width="240" height="56" rx="8"/><text x="140" y="342" text-anchor="middle">没取到: 清空了 / 撤回删除 / 无权限</text><text x="140" y="362" text-anchor="middle" class="t">toast 写明原因; 网络错带 "重试"</text>
+<rect class="b" x="300" y="320" width="260" height="56" rx="8"/><text x="430" y="342" text-anchor="middle">在议题里 (topic / 被议题收走)</text><text x="430" y="362" text-anchor="middle" class="t">打开议题 #/chat/群/topic/id/seq 再定位</text>
+<rect class="b" x="600" y="320" width="240" height="56" rx="8"/><text x="720" y="342" text-anchor="middle">在别的群</text><text x="720" y="362" text-anchor="middle" class="t">打开那个群 #/chat/群/seq 再定位</text>
+<rect class="b" x="300" y="410" width="260" height="56" rx="8"/><text x="430" y="432" text-anchor="middle">在本群更早处: 往前拉</text><text x="430" y="452" text-anchor="middle" class="t">before=最早一条, limit=min(500, 差+20)</text>
+<rect class="d" x="300" y="496" width="260" height="40" rx="8"/><text x="430" y="521" text-anchor="middle">拉到了? (线程连续, 无缺口)</text>
+<rect class="ok" x="640" y="496" width="190" height="40" rx="8"/><text x="735" y="521" text-anchor="middle">滚过去 + 高亮</text>
+<rect class="bad" x="20" y="560" width="300" height="56" rx="8"/><text x="170" y="582" text-anchor="middle">翻满 10 页 (约 5000 条) 还没到</text><text x="170" y="602" text-anchor="middle" class="t">"原消息太早了" + "继续加载"</text>
+<path class="l" d="M430,84 V110"/><path class="l" d="M560,130 H640"/><text x="600" y="124" class="t">有</text>
+<path class="l" d="M430,150 V180"/><text x="438" y="168" class="t">没有</text>
+<path class="l" d="M430,220 V250"/>
+<path class="l" d="M300,270 H140 V320"/><path class="l" d="M430,290 V320"/><path class="l" d="M560,270 H720 V320"/>
+<path class="l" d="M430,376 V410"/><text x="438" y="398" class="t">本群群流</text>
+<path class="l" d="M430,466 V496"/><path class="l" d="M560,516 H640"/><text x="600" y="510" class="t">到了</text>
+<path class="l" d="M300,516 H170 V560"/><text x="230" y="510" class="t">没到且没更多页了</text>
+<path class="l" d="M560,526 Q600,580 560,440 " stroke-dasharray="4 3"/><text x="586" y="566" class="t">还有更多: 再拉一页</text>
+</svg>
