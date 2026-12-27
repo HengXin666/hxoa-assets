@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="430" viewBox="0 0 1180 430" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="1180" height="430" fill="#fff"/>
+<text x="20" y="32" font-size="16" font-weight="bold">改前: 主 Hub DO 周期性 / 探活类入口每小时进 DO 次数 (hxaioa ctx cf, 12-26 22:00–12-27 00:50 UTC)</text>
+<rect x="740" y="44" width="14" height="14" fill="#a5d6a7" stroke="#666"/><text x="758" y="56" font-size="12">已停</text>
+<rect x="845" y="44" width="14" height="14" fill="#ef9a9a" stroke="#666"/><text x="863" y="56" font-size="12">本刀</text>
+<rect x="950" y="44" width="14" height="14" fill="#fff59d" stroke="#666"/><text x="968" y="56" font-size="12">他线/不动</text>
+<rect x="1055" y="44" width="14" height="14" fill="#cfd8dc" stroke="#666"/><text x="1073" y="56" font-size="12">留</text>
+<text x="440" y="85" font-size="12" text-anchor="end">ctx/messages · 接口 probe-1794 (23:00)</text>
+<rect x="450" y="70" width="622.6" height="20" fill="#a5d6a7" stroke="#666"/>
+<text x="1078.6" y="85" font-size="12">566 次/时 [已停]</text>
+<text x="440" y="111" font-size="12" text-anchor="end">ctx/messages+topics · 接口 cmp-1870 (22:00)</text>
+<rect x="450" y="96" width="446.6" height="20" fill="#a5d6a7" stroke="#666"/>
+<text x="902.6" y="111" font-size="12">406 次/时 [已停]</text>
+<text x="440" y="137" font-size="12" text-anchor="end">ctx/listen · cli · 回落 backoff (22:00)</text>
+<rect x="450" y="122" width="178.2" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="634.2" y="137" font-size="12">162 次/时 [本刀]</text>
+<text x="440" y="163" font-size="12" text-anchor="end">ctx/listen · cli · 回落 backoff (23:00)</text>
+<rect x="450" y="148" width="57.2" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="513.2" y="163" font-size="12">52 次/时 [本刀]</text>
+<text x="440" y="189" font-size="12" text-anchor="end">其他读 · cli · 回落 backoff (23:00)</text>
+<rect x="450" y="174" width="12.1" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="468.1" y="189" font-size="12">11 次/时 [本刀]</text>
+<text x="440" y="215" font-size="12" text-anchor="end">ctx/stream · cli · watch (22:00)</text>
+<rect x="450" y="200" width="46.2" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="502.2" y="215" font-size="12">42 次/时 [本刀]</text>
+<text x="440" y="241" font-size="12" text-anchor="end">ctx/stream · cli · watch (23:00)</text>
+<rect x="450" y="226" width="31.9" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="487.9" y="241" font-size="12">29 次/时 [本刀]</text>
+<text x="440" y="267" font-size="12" text-anchor="end">ctx/relay · cli 问直连谁 (峰值)</text>
+<rect x="450" y="252" width="51.7" height="20" fill="#fff59d" stroke="#666"/>
+<text x="507.7" y="267" font-size="12">47 次/时 [他线/不动]</text>
+<text x="440" y="293" font-size="12" text-anchor="end">ctx/stream · cli 无调用方 (旧 CLI, 00:00)</text>
+<rect x="450" y="278" width="73.7" height="20" fill="#fff59d" stroke="#666"/>
+<text x="529.7" y="293" font-size="12">67 次/时 [他线/不动]</text>
+<text x="440" y="319" font-size="12" text-anchor="end">ctx/stream · 接口 Go-http-client (23:00)</text>
+<rect x="450" y="304" width="16.5" height="20" fill="#fff59d" stroke="#666"/>
+<text x="472.5" y="319" font-size="12">15 次/时 [他线/不动]</text>
+<text x="440" y="345" font-size="12" text-anchor="end">health / version / curl 手动</text>
+<rect x="450" y="330" width="11.0" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="467.0" y="345" font-size="12">10 次/时 [留]</text>
+<text x="20" y="372" font-size="12" fill="#333">撑醒 (链式空档模型单去可省墙钟, saveTop): cmp-1870 22:00 328 s ≈ 41.0 GB-s; probe-1794 23:00 93 s ≈ 11.6 GB-s (keep 归因 709 s ≈ 88.7 GB-s);</text>
+<text x="20" y="390" font-size="12" fill="#333">listen backoff 19:00 11.7 s ≈ 1.5 GB-s; watch 00:00 (50 分钟) 25.9 s ≈ 3.2 GB-s。主 DO 账单 23:00 418.4 GB-s, 目标 54。</text>
+<text x="20" y="408" font-size="12" fill="#333">probe-1794 / cmp-1870 同一外接令牌 ctx_fcbb08726fc687f2, 不在本 VPS 跑; 23:50 UTC 起 0 次 (#1909 已记)。</text>
+</svg>

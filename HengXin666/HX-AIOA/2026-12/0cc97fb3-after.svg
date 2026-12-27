@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="378" viewBox="0 0 1180 378" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="1180" height="378" fill="#fff"/>
+<text x="20" y="32" font-size="16" font-weight="bold">改后 (预计): 探针已停; ctx watch 先挂 VPS 副本; 连上过又断的 relay_down 只跳 60 秒</text>
+<rect x="740" y="44" width="14" height="14" fill="#a5d6a7" stroke="#666"/><text x="758" y="56" font-size="12">已停</text>
+<rect x="845" y="44" width="14" height="14" fill="#ef9a9a" stroke="#666"/><text x="863" y="56" font-size="12">本刀</text>
+<rect x="950" y="44" width="14" height="14" fill="#fff59d" stroke="#666"/><text x="968" y="56" font-size="12">他线/不动</text>
+<rect x="1055" y="44" width="14" height="14" fill="#cfd8dc" stroke="#666"/><text x="1073" y="56" font-size="12">留</text>
+<text x="440" y="85" font-size="12" text-anchor="end">ctx/messages · 接口 probe-1794</text>
+<rect x="450" y="70" width="2.0" height="20" fill="#a5d6a7" stroke="#666"/>
+<text x="458.0" y="85" font-size="12">0 次/时 [已停]</text>
+<text x="440" y="111" font-size="12" text-anchor="end">ctx/messages+topics · 接口 cmp-1870</text>
+<rect x="450" y="96" width="2.0" height="20" fill="#a5d6a7" stroke="#666"/>
+<text x="458.0" y="111" font-size="12">0 次/时 [已停]</text>
+<text x="440" y="137" font-size="12" text-anchor="end">ctx/listen · cli · 回落 backoff (预计)</text>
+<rect x="450" y="122" width="11.0" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="467.0" y="137" font-size="12">10 次/时 [本刀]</text>
+<text x="440" y="163" font-size="12" text-anchor="end">其他读 · cli · 回落 backoff (预计)</text>
+<rect x="450" y="148" width="3.3" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="459.3" y="163" font-size="12">3 次/时 [本刀]</text>
+<text x="440" y="189" font-size="12" text-anchor="end">ctx/stream · cli · watch (预计)</text>
+<rect x="450" y="174" width="2.2" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="458.2" y="189" font-size="12">2 次/时 [本刀]</text>
+<text x="440" y="215" font-size="12" text-anchor="end">ctx/relay · cli 问直连谁</text>
+<rect x="450" y="200" width="51.7" height="20" fill="#fff59d" stroke="#666"/>
+<text x="507.7" y="215" font-size="12">47 次/时 [他线/不动]</text>
+<text x="440" y="241" font-size="12" text-anchor="end">ctx/stream · cli 无调用方 (旧 CLI)</text>
+<rect x="450" y="226" width="73.7" height="20" fill="#fff59d" stroke="#666"/>
+<text x="529.7" y="241" font-size="12">67 次/时 [他线/不动]</text>
+<text x="440" y="267" font-size="12" text-anchor="end">ctx/stream · 接口 Go-http-client</text>
+<rect x="450" y="252" width="16.5" height="20" fill="#fff59d" stroke="#666"/>
+<text x="472.5" y="267" font-size="12">15 次/时 [他线/不动]</text>
+<text x="440" y="293" font-size="12" text-anchor="end">health / version / curl 手动</text>
+<rect x="450" y="278" width="11.0" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="467.0" y="293" font-size="12">10 次/时 [留]</text>
+<text x="20" y="320" font-size="12" fill="#333">ctx watch: 消息流与操作状态都先长轮询 hxoad (同 ctx sub, #1837), 副本答不了才开 CF WS 并带原因, 开着 WS 时副本能用了就换回。</text>
+<text x="20" y="338" font-size="12" fill="#333">relay_down: 这台 10 分钟内答过就只跳 60 秒 (Hub 部署重连), 没答过的照旧 10 分钟; relay_unauthorized 不变。</text>
+<text x="20" y="356" font-size="12" fill="#333">预计少撑醒 (单去模型): watch ≈ 3–4 GB-s/h, backoff ≈ 1–2 GB-s/h; 探针 (已停) ≈ 11.6 GB-s/h (23:00 口径)。</text>
+</svg>
