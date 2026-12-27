@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" font-family="sans-serif" font-size="14">
+<rect width="720" height="200" fill="#fff"/>
+<text x="20" y="28" font-weight="bold">wxv-pinyin 拼音内核默认值</text>
+<rect x="20" y="50" width="200" height="50" rx="8" fill="#fde2e2" stroke="#c33"/><text x="32" y="80">之前: imed.sh (DLL loader)</text>
+<rect x="260" y="50" width="200" height="50" rx="8" fill="#e2f4e4" stroke="#393"/><text x="272" y="80">之后: np-imed 原生内核</text>
+<line x1="220" y1="75" x2="258" y2="75" stroke="#333" marker-end="url(#a)"/>
+<rect x="500" y="50" width="200" height="50" rx="8" fill="#eef" stroke="#55a"/><text x="512" y="72">wxl-imed.sock</text><text x="512" y="92">(协议不变)</text>
+<line x1="460" y1="75" x2="498" y2="75" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="140">install.sh: 找到 np-imed 启动脚本才登记微信拼音; 设置页/概览页去掉 DLL 对照内核</text>
+<text x="20" y="165">概览页核对 wxl-imed.sock 由哪个进程提供 (np-imed / wxl-imed)</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z"/></marker></defs>
+</svg>
