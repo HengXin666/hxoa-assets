@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="676" viewBox="0 0 1180 676" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="1180" height="676" fill="#fff"/>
+<text x="20" y="32" font-size="16" font-weight="bold">改前: cloud-agent hook 每次调用的 DO 行读写 (12-26 08–24 UTC 3,471 次, 读 19.97 / 写 2.56)</text>
+<rect x="660" y="40" width="14" height="14" fill="#cfd8dc" stroke="#666"/><text x="678" y="52" font-size="12">留</text>
+<rect x="760" y="40" width="14" height="14" fill="#ef9a9a" stroke="#666"/><text x="778" y="52" font-size="12">本刀</text>
+<rect x="860" y="40" width="14" height="14" fill="#fff59d" stroke="#666"/><text x="878" y="52" font-size="12">他线</text>
+<rect x="960" y="40" width="14" height="14" fill="#a5d6a7" stroke="#666"/><text x="978" y="52" font-size="12">已上线</text>
+<rect x="1060" y="40" width="14" height="14" fill="#e0e0e0" stroke="#666"/><text x="1078" y="52" font-size="12">未分</text>
+<text x="20" y="78" font-size="14" font-weight="bold">读 19.97 行/次</text>
+<rect x="340" y="88" width="177.8" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="103" font-size="12" text-anchor="end">ctx_bridge 冷装整表扫描  4.94  [本刀]</text>
+<rect x="340" y="112" width="54.4" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="127" font-size="12" text-anchor="end">ev 去重键查卡 (3.4 次/调用)  1.51  [本刀]</text>
+<rect x="340" y="136" width="32.4" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="151" font-size="12" text-anchor="end">群资料/成员冷装  0.90  [本刀]</text>
+<rect x="340" y="160" width="18.7" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="175" font-size="12" text-anchor="end">ev 单行/尾巴  0.52  [本刀]</text>
+<rect x="340" y="184" width="42.5" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="199" font-size="12" text-anchor="end">ev 写语句自带读  1.18  [留]</text>
+<rect x="340" y="208" width="15.8" height="20" fill="#fff59d" stroke="#666"/>
+<text x="330" y="223" font-size="12" text-anchor="end">ctx_bridge 写语句自带读  0.44  [他线]</text>
+<rect x="340" y="232" width="23.8" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="247" font-size="12" text-anchor="end">议题/file/其他已分  0.66  [留]</text>
+<rect x="340" y="256" width="352.8" height="20" fill="#e0e0e0" stroke="#666"/>
+<text x="330" y="271" font-size="12" text-anchor="end">计量封顶未分 (rest)  9.80  [未分]</text>
+<text x="20" y="308" font-size="14" font-weight="bold">写 2.56 行/次</text>
+<rect x="340" y="318" width="419.1" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="333" font-size="12" text-anchor="end">ev 插行 (首段/回执换新 seq)  1.27  [留]</text>
+<rect x="340" y="342" width="89.1" height="20" fill="#a5d6a7" stroke="#666"/>
+<text x="330" y="357" font-size="12" text-anchor="end">ev_cid 索引那行 (#1900)  0.27  [已上线]</text>
+<rect x="340" y="366" width="118.8" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="381" font-size="12" text-anchor="end">ev 原地落定  0.36  [留]</text>
+<rect x="340" y="390" width="36.3" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="405" font-size="12" text-anchor="end">ev 删旧版 (跳最新)  0.11  [留]</text>
+<rect x="340" y="414" width="29.7" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="429" font-size="12" text-anchor="end">file 附件  0.09  [留]</text>
+<rect x="340" y="438" width="19.8" height="20" fill="#a5d6a7" stroke="#666"/>
+<text x="330" y="453" font-size="12" text-anchor="end">file 合写省下 (#1885)  0.06  [已上线]</text>
+<rect x="340" y="462" width="42.9" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="477" font-size="12" text-anchor="end">setAlarm 兜底/媒体  0.13  [本刀]</text>
+<rect x="340" y="486" width="26.4" height="20" fill="#fff59d" stroke="#666"/>
+<text x="330" y="501" font-size="12" text-anchor="end">ctx_bridge 状态写  0.08  [他线]</text>
+<rect x="340" y="510" width="23.1" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="525" font-size="12" text-anchor="end">topic_sum/stat + ctx_cause  0.07  [留]</text>
+<rect x="340" y="534" width="9.9" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="549" font-size="12" text-anchor="end">议题卡补去重键 UPDATE  0.03  [本刀]</text>
+<rect x="340" y="558" width="29.7" height="20" fill="#e0e0e0" stroke="#666"/>
+<text x="330" y="573" font-size="12" text-anchor="end">其他/未分  0.09  [未分]</text>
+<text x="20" y="612" font-size="12" fill="#333">满载: aioa.cf_meter 12-26 20:00 UTC hook 350 次, 读 6,970 / 写 1,098 = 19.9 / 3.14 每次 (群里的 19.8 / 3.06 是 #1885 的估算改后)。</text>
+<text x="20" y="630" font-size="12" fill="#333">拆分: hxaioa ctx cf --json .sql.rows (08 时起现行代码, 语句表封顶, rest 未分); 红 本刀, 黄 他线 (#1869), 绿 已上线他刀, 灰 留, 浅灰 未分。</text>
+<text x="20" y="648" font-size="12" fill="#333">写的约 80% 是群消息本身 (回合卡插行 / 原地落定 / 跳最新), 按约束留 CF。</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="628" viewBox="0 0 1180 628" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="1180" height="628" fill="#fff"/>
+<text x="20" y="32" font-size="16" font-weight="bold">改后 (估): 读 19.97 → 约 13.6 (rest 不动), 写 2.56 → 约 2.11 (已上线 −0.33, 本刀 −0.12)</text>
+<rect x="660" y="40" width="14" height="14" fill="#cfd8dc" stroke="#666"/><text x="678" y="52" font-size="12">留</text>
+<rect x="760" y="40" width="14" height="14" fill="#ef9a9a" stroke="#666"/><text x="778" y="52" font-size="12">本刀</text>
+<rect x="860" y="40" width="14" height="14" fill="#fff59d" stroke="#666"/><text x="878" y="52" font-size="12">他线</text>
+<rect x="960" y="40" width="14" height="14" fill="#a5d6a7" stroke="#666"/><text x="978" y="52" font-size="12">已上线</text>
+<rect x="1060" y="40" width="14" height="14" fill="#e0e0e0" stroke="#666"/><text x="1078" y="52" font-size="12">未分</text>
+<text x="20" y="78" font-size="14" font-weight="bold">读 约 13.6 行/次</text>
+<rect x="340" y="88" width="14.4" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="103" font-size="12" text-anchor="end">ctx_bridge 按本令牌装 (P1)  0.40  [本刀]</text>
+<rect x="340" y="112" width="14.4" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="127" font-size="12" text-anchor="end">ev 去重键实例内记住 (P2)  0.40  [本刀]</text>
+<rect x="340" y="136" width="16.2" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="151" font-size="12" text-anchor="end">群资料/成员走内存 (P3)  0.45  [本刀]</text>
+<rect x="340" y="160" width="9.0" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="175" font-size="12" text-anchor="end">ev 单行/尾巴走尾巴 (P3)  0.25  [本刀]</text>
+<rect x="340" y="184" width="42.5" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="199" font-size="12" text-anchor="end">ev 写语句自带读  1.18  [留]</text>
+<rect x="340" y="208" width="15.8" height="20" fill="#fff59d" stroke="#666"/>
+<text x="330" y="223" font-size="12" text-anchor="end">ctx_bridge 写语句自带读  0.44  [他线]</text>
+<rect x="340" y="232" width="23.8" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="247" font-size="12" text-anchor="end">议题/file/其他已分  0.66  [留]</text>
+<rect x="340" y="256" width="352.8" height="20" fill="#e0e0e0" stroke="#666"/>
+<text x="330" y="271" font-size="12" text-anchor="end">rest (h0 拆开后再定)  9.80  [未分]</text>
+<text x="20" y="308" font-size="14" font-weight="bold">写 约 2.11 行/次</text>
+<rect x="340" y="318" width="419.1" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="333" font-size="12" text-anchor="end">ev 插行  1.27  [留]</text>
+<rect x="340" y="342" width="118.8" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="357" font-size="12" text-anchor="end">ev 原地落定  0.36  [留]</text>
+<rect x="340" y="366" width="36.3" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="381" font-size="12" text-anchor="end">ev 删旧版 (跳最新)  0.11  [留]</text>
+<rect x="340" y="390" width="29.7" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="405" font-size="12" text-anchor="end">file 附件  0.09  [留]</text>
+<rect x="340" y="414" width="13.2" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="429" font-size="12" text-anchor="end">setAlarm (P5 在盯交 hxoad)  0.04  [本刀]</text>
+<rect x="340" y="438" width="26.4" height="20" fill="#fff59d" stroke="#666"/>
+<text x="330" y="453" font-size="12" text-anchor="end">ctx_bridge 状态写  0.08  [他线]</text>
+<rect x="340" y="462" width="23.1" height="20" fill="#cfd8dc" stroke="#666"/>
+<text x="330" y="477" font-size="12" text-anchor="end">topic_sum/stat + ctx_cause  0.07  [留]</text>
+<rect x="340" y="486" width="2.0" height="20" fill="#ef9a9a" stroke="#666"/>
+<text x="330" y="501" font-size="12" text-anchor="end">议题卡去重键 (P4 插行带上)  0.00  [本刀]</text>
+<rect x="340" y="510" width="29.7" height="20" fill="#e0e0e0" stroke="#666"/>
+<text x="330" y="525" font-size="12" text-anchor="end">其他/未分  0.09  [未分]</text>
+<text x="20" y="564" font-size="12" fill="#333">P1 定稿 / 出错 / 回调按本令牌装开着与刚落定的转发行, 不整表装; P2 实例内记住去重键到 seq (含查无); P3 群资料与单行读走已有内存;</text>
+<text x="20" y="582" font-size="12" fill="#333">P4 议题卡开张插行就带去重键; P5 hxoad 在盯期间不排 31 分钟兜底闹钟, 离线 / lost 当场回落。rest 由 h0 量具拆开后追加到本单。</text>
+<text x="20" y="600" font-size="12" fill="#333">#1900 (ev_cid) 与 #1885 (file 合写) 12-26 22:44 / 23:18 UTC 才上线, 改前以 12-27 00:00 UTC 整点重取为准。</text>
+</svg>
