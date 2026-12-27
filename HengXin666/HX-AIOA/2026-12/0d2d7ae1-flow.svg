@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460" font-family="sans-serif" font-size="13">
+<rect width="980" height="460" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">待办 / 看板 / 议题: 数据与同步 (改后)</text>
+<rect x="20" y="50" width="280" height="120" rx="8" fill="#eef5ff" stroke="#3366cc"/>
+<text x="32" y="72" font-weight="bold">待办 (点子待办插件)</text>
+<text x="32" y="92">pdata hengxin666.todo/items (D1)</text>
+<text x="32" y="110">行 id = 群:待办id, 归颁发人账号</text>
+<text x="32" y="128">字段 repo+issue (GitHub), src, review</text>
+<text x="32" y="148" fill="#cc3300">新增: topic (议题 id)</text>
+<rect x="350" y="50" width="280" height="120" rx="8" fill="#eef5ff" stroke="#3366cc"/>
+<text x="362" y="72" font-weight="bold">看板 (ctx board #1062)</text>
+<text x="362" y="92">同一张表, 群 = plugin-todo</text>
+<text x="362" y="110">行 id = b.令牌id.活id, lead 盖章</text>
+<text x="362" y="128">回合落定 → 进行中改挂起</text>
+<text x="362" y="148" fill="#cc3300">新增: board set --topic</text>
+<rect x="680" y="50" width="280" height="120" rx="8" fill="#fff5e6" stroke="#cc8800"/>
+<text x="692" y="72" font-weight="bold">议题 (topic #830)</text>
+<text x="692" y="92">Hub DO SQLite 表 topic</text>
+<text x="692" y="110">status open / done / dropped</text>
+<text x="692" y="128">结单 closeTopic → 结论卡</text>
+<text x="692" y="148" fill="#999">原来与待办无任何关联字段</text>
+<rect x="20" y="230" width="280" height="80" rx="8" fill="#e8f7ec" stroke="#2e8b57"/>
+<text x="32" y="254" font-weight="bold">点头 (评审件 review.transition)</text>
+<text x="32" y="274">主人在界面点 approve</text>
+<text x="32" y="292">评审件行 → done</text>
+<rect x="680" y="230" width="280" height="80" rx="8" fill="#e8f7ec" stroke="#2e8b57"/>
+<text x="692" y="254" font-weight="bold">结单 (新切点 topic.settled)</text>
+<text x="692" y="274">closeTopic 存完后跑</text>
+<text x="692" y="292">core: 空; 待办插件挂切面</text>
+<rect x="330" y="230" width="320" height="110" rx="8" fill="#fde8e8" stroke="#cc3333"/>
+<text x="342" y="254" font-weight="bold">todo.topic.follow (待办插件切点)</text>
+<text x="342" y="274">找 topic=N 的待办与看板行</text>
+<text x="342" y="292">点头: 待进行/挂起 → 进行中</text>
+<text x="342" y="310">结单: 未完成 → 已完成; 放弃同步放弃</text>
+<text x="342" y="328">一次 upsert + syncTodos 推两端</text>
+<path d="M300,270 L330,280" stroke="#333" marker-end="url(#a)"/>
+<path d="M680,270 L650,280" stroke="#333" marker-end="url(#a)"/>
+<path d="M490,230 L180,172" stroke="#cc3333" marker-end="url(#a)"/>
+<path d="M490,230 L490,172" stroke="#cc3333" marker-end="url(#a)"/>
+<rect x="20" y="370" width="940" height="70" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="32" y="394" font-weight="bold">读取</text>
+<text x="32" y="414" font-size="12">外接令牌: GET /ctx/todos?room=群[&amp;topic=N] (op read.todos, 要 read, 范围看得到该群) → hxaioa ctx todos; ctx topic N 末尾列关联待办</text>
+<text x="32" y="432" font-size="12">人: pdata_sync / chat_sync 推送 (原有); 议题卡改动走 ctx stream dirty topics (原有)</text>
+</svg>
