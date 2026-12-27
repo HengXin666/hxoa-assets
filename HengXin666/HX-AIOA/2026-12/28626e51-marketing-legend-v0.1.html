@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>营销产品部 · 方案图例 v0.1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* ---------- 图例：按真实比例绘制的官网样稿 ---------- */
+      .x-mock-wrap { margin-top: 24px; }
+      .x-mock-bar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 8px 16px; margin-bottom: 12px;
+      }
+      .x-mock-bar p { margin: 0; font: var(--type-small); color: var(--text-secondary); }
+      .x-toggle {
+        font: var(--type-label); color: var(--text-primary); background: transparent;
+        border: 1px solid var(--stroke-primary); border-radius: var(--r-pill);
+        min-height: var(--tap); padding: 0 16px; cursor: pointer;
+      }
+      .x-toggle:hover { background: var(--hover-wash); }
+      .x-fit { position: relative; overflow: hidden; border-radius: var(--r-m); }
+      .x-fit.is-actual { overflow-x: auto; }
+      .x-fit > .x-canvas { width: 1280px; transform-origin: 0 0; }
+      .x-fit.is-actual > .x-canvas { transform: none !important; }
+
+      /* 浏览器外框 */
+      .x-browser {
+        --ann: color-mix(in srgb, var(--fill-system-orange) 70%, var(--text-secondary));
+        width: 1280px; background: var(--fill-primary-on);
+        border: 1px solid var(--stroke-primary); border-radius: var(--r-m); overflow: hidden;
+        font-family: var(--sans); color: var(--text-primary);
+      }
+      .x-chrome {
+        height: 44px; display: flex; align-items: center; gap: 16px; padding: 0 16px;
+        background: var(--fill-tertiary); border-bottom: 1px solid var(--stroke-primary);
+      }
+      .x-lights { display: flex; gap: 8px; }
+      .x-lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--stroke-primary); display: block; }
+      .x-url {
+        flex: 0 1 520px; margin: 0 auto; height: 28px; border-radius: var(--r-pill);
+        background: var(--fill-primary-on); display: flex; align-items: center; justify-content: center; gap: 10px;
+        font: var(--type-small); color: var(--text-secondary);
+      }
+      .x-url b { color: var(--text-primary); font-weight: var(--weight-regular); }
+      .x-url .x-ann-tag { margin: 0; }
+      .x-chrome-spacer { width: 52px; }
+
+      /* 视口 */
+      .x-viewport { position: relative; background: var(--fill-primary-on); }
+      .x-viewport--nav { height: 520px; }
+      .x-ghost {
+        position: absolute; left: 0; right: 0; top: 64px; padding-top: 96px; text-align: center;
+        opacity: 0.18; pointer-events: none;
+      }
+      .x-ghost h4 { margin: 0; font-size: 56px; line-height: 1.15; font-weight: var(--weight-bold); }
+      .x-ghost p { margin: 16px 0 0; font-size: 20px; }
+
+      /* 顶部导航 */
+      .x-nav { position: relative; height: 64px; border-bottom: 1px solid var(--stroke-secondary); background: var(--fill-primary-on); z-index: 2; }
+      .x-nav__in { max-width: 1200px; height: 64px; margin: 0 auto; display: flex; align-items: center; }
+      .x-logo { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: var(--weight-bold); letter-spacing: 0.01em; }
+      .x-logo i {
+        width: 28px; height: 28px; border-radius: 8px; background: var(--fill-primary); display: grid; place-items: center;
+        color: var(--text-primary-on); font-style: normal; font-size: 12px; font-weight: var(--weight-bold);
+      }
+      .x-menu { display: flex; align-items: center; gap: 4px; margin: 0 0 0 40px; padding: 0; list-style: none; height: 64px; }
+      .x-menu > li { position: relative; height: 64px; display: flex; align-items: center; }
+      .x-menu__btn {
+        font: var(--weight-medium) 15px/1 var(--sans); color: var(--text-secondary); background: none; border: 0;
+        height: 44px; min-width: 44px; padding: 0 12px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
+      }
+      .x-menu__btn:hover, .x-menu > li.is-open > .x-menu__btn { color: var(--text-primary); background: var(--fill-tertiary); }
+      .x-menu__btn svg { width: 12px; height: 12px; transition: transform var(--dur-quick) var(--ease-out); }
+      .x-menu > li.is-open > .x-menu__btn svg { transform: rotate(180deg); }
+      .x-nav__right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+      .x-ghbtn, .x-lang {
+        height: 36px; padding: 0 12px; border: 1px solid var(--stroke-primary); border-radius: 8px;
+        display: flex; align-items: center; gap: 6px; font: var(--weight-medium) 14px/1 var(--sans);
+      }
+      .x-lang { border-color: transparent; color: var(--text-secondary); }
+      .x-ghbtn svg, .x-lang svg { width: 16px; height: 16px; }
+      .x-cta {
+        height: 36px; padding: 0 16px; border-radius: 8px; background: var(--fill-primary); color: var(--text-primary-on);
+        display: flex; align-items: center; font: var(--weight-medium) 14px/1 var(--sans);
+      }
+
+      /* 下拉面板 */
+      .x-panel {
+        position: absolute; top: 60px; left: -16px; display: none; z-index: 3;
+        background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); border-radius: 14px;
+        box-shadow: var(--hark-shadow);
+      }
+      .x-menu > li.is-open > .x-panel { display: block; }
+      .x-panel--community { width: 560px; left: -230px; }
+      .x-panel--small { width: 300px; padding: 8px; }
+      .x-panel__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 12px; }
+      .x-panel__col h5 { margin: 4px 10px 6px; font: var(--weight-medium) 12px/1.3 var(--sans); color: var(--text-secondary); letter-spacing: 0.04em; }
+      .x-item {
+        display: flex; gap: 12px; align-items: flex-start; min-height: 56px; padding: 9px 10px; box-sizing: border-box;
+        border-radius: 10px;
+      }
+      .x-item:hover { background: var(--hover-wash); }
+      .x-item__ic {
+        flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--fill-tertiary);
+        display: grid; place-items: center; color: var(--text-primary);
+      }
+      .x-item__ic svg { width: 16px; height: 16px; }
+      .x-item b { display: block; font: var(--weight-bold) 14px/1.35 var(--sans); }
+      .x-item span { display: block; font: var(--weight-regular) 12.5px/1.4 var(--sans); color: var(--text-secondary); }
+      .x-panel__strip {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 12px 22px; border-top: 1px solid var(--stroke-secondary); background: var(--fill-tertiary);
+        border-radius: 0 0 14px 14px; font: var(--weight-regular) 13px/1.3 var(--sans); color: var(--text-secondary);
+      }
+      .x-panel__strip b { color: var(--text-primary); font-weight: var(--weight-medium); }
+      .x-panel--small .x-item { min-height: 44px; align-items: center; }
+
+      /* 设计标注 */
+      .x-ann, .x-ann-tag { font: var(--weight-medium) 12px/1 var(--sans); color: var(--ann); white-space: nowrap; }
+      .x-ann-tag { border: 1px dashed var(--ann); border-radius: 4px; padding: 3px 6px; }
+      .x-dim { position: absolute; z-index: 4; pointer-events: none; }
+      .x-dim--v { border-left: 1px solid var(--ann); }
+      .x-dim--v::before, .x-dim--v::after, .x-dim--h::before, .x-dim--h::after { content: ""; position: absolute; background: var(--ann); }
+      .x-dim--v::before, .x-dim--v::after { left: -5px; width: 9px; height: 1px; }
+      .x-dim--v::before { top: 0; } .x-dim--v::after { bottom: 0; }
+      .x-dim--h { border-top: 1px solid var(--ann); }
+      .x-dim--h::before, .x-dim--h::after { top: -5px; width: 1px; height: 9px; }
+      .x-dim--h::before { left: 0; } .x-dim--h::after { right: 0; }
+      .x-dim .x-ann { position: absolute; background: var(--fill-primary-on); padding: 2px 4px; }
+      .x-dim--v .x-ann { top: 50%; left: 8px; transform: translateY(-50%); }
+      .x-dim--h .x-ann { left: 50%; top: -9px; transform: translateX(-50%); }
+      .x-guide { position: absolute; z-index: 1; border-left: 1px dashed var(--ann); opacity: 0.6; pointer-events: none; }
+      .x-hl { position: absolute; z-index: 4; border: 1px dashed var(--ann); border-radius: 10px; pointer-events: none; }
+
+      /* Hero 样稿 */
+      .x-viewport--hero { height: 500px; overflow: hidden; }
+      .x-hero { max-width: 1200px; margin: 0 auto; padding-top: 88px; text-align: center; position: relative; }
+      .x-hero h4 { margin: 0; font-size: 56px; line-height: 1.15; font-weight: var(--weight-bold); letter-spacing: -0.01em; }
+      .x-hero p { margin: 20px auto 0; max-width: 640px; font-size: 20px; line-height: 1.5; color: var(--text-secondary); }
+      .x-hero__btns { display: flex; justify-content: center; gap: 12px; margin-top: 36px; }
+      .x-hero__btn {
+        height: 48px; padding: 0 24px; border-radius: 12px; display: flex; align-items: center;
+        font: var(--weight-medium) 16px/1 var(--sans); border: 1px solid var(--stroke-primary);
+      }
+      .x-hero__btn--pri { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      .x-cmd {
+        display: inline-flex; align-items: center; gap: 14px; height: 40px; margin-top: 28px; padding: 0 8px 0 16px;
+        border-radius: var(--r-pill); background: var(--fill-tertiary); font: 400 14px/1 "Geist Mono", ui-monospace, monospace;
+      }
+      .x-cmd em { font-style: normal; color: var(--text-secondary); }
+      .x-cmd i {
+        width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--fill-primary-on);
+        color: var(--text-secondary);
+      }
+      .x-cmd svg { width: 14px; height: 14px; }
+
+      /* 三步小流程 */
+      .x-flow { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: f; }
+      .x-flow li {
+        position: relative; padding: 16px 20px; border: 1px solid var(--stroke-primary); border-radius: var(--r-m);
+        font: var(--type-body-strong); counter-increment: f;
+      }
+      .x-flow li::before { content: "0" counter(f); display: block; font: var(--type-caption); color: var(--text-secondary); margin-bottom: 6px; }
+      .x-flow li small { display: block; margin-top: 4px; font: var(--type-small); color: var(--text-secondary); }
+      .x-flow li:not(:last-child)::after {
+        content: "→"; position: absolute; right: -12px; top: 50%; transform: translate(50%, -50%);
+        font: var(--type-body); color: var(--text-secondary);
+      }
+      @media (max-width: 720px) {
+        .x-flow { grid-template-columns: 1fr; }
+        .x-flow li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -12px; transform: translate(50%, 50%); }
+      }
+      .x-tree { margin: 0; padding-left: 1.4em; }
+      .x-tree li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">方案图例 v0.1 · 给 Heng_Xin（HX-AIOA 主人）审阅</p>
+            <h1>营销产品部 = 对外的嘴和门面</h1>
+            <p class="hero__sub">负责外部营销筹备、官网编写、产品营销策略化内容；不负责开发。有开发需求 → 群内商讨 → 写成需求交开发群 / Agent。</p>
+            <p class="hero__meta">参考 kettu.sh 的信息架构与品味 · 内容全部为 HX-AIOA 自有，未照抄 · 这是成品图例，不是开发交付</p>
+          </div>
+          <aside class="callout" aria-label="状态">
+            <p class="callout__head"><span class="hark-mark" data-size="16"></span> 状态：待主人点头</p>
+            <p class="callout__lead"><strong>请对本图例点头或给修改意见。</strong>点头后再拆开发需求，本阶段不写代码。</p>
+            <a class="btn" data-hark-action="approve-legend">点头通过，开始拆开发需求</a>
+            <a class="btn" data-hark-action="request-changes">我有修改意见</a>
+          </aside>
+        </section>
+
+        <section class="section" id="duties" data-nav="职责">
+          <div class="head">
+            <p class="head__eyebrow">01 · 职责分工</p>
+            <h2>三件事归我们，写代码不归我们。</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>官网编写</h3>
+              <ul>
+                <li>信息架构、页面文案</li>
+                <li>截图 / 动图素材清单</li>
+                <li>中英文版本</li>
+                <li>更新日志页文案</li>
+              </ul>
+              <p class="quote">产出：页面文案稿 + 结构图 → 交开发实现。</p>
+            </div>
+            <div>
+              <h3>外部营销筹备</h3>
+              <ul>
+                <li>渠道：GitHub README / Release、V2EX、少数派、X、即刻、B站演示视频</li>
+                <li>发布节奏</li>
+                <li>社区群（QQ / Telegram）搭建方案</li>
+                <li>物料：Logo 用法、社交预览图、演示 GIF</li>
+              </ul>
+            </div>
+            <div>
+              <h3>产品营销策略化内容</h3>
+              <ul>
+                <li>定位与卖点提炼</li>
+                <li>目标用户画像：独立开发者 / 重度 Agent 用户 / 想全私有部署的人</li>
+                <li>竞品对照、FAQ</li>
+                <li>对外话术统一</li>
+              </ul>
+            </div>
+            <div>
+              <h3>不做</h3>
+              <p class="quote">写代码、改仓库、部署。</p>
+              <p>需要开发时：在本群商讨 → 营销策划写需求说明（含验收）→ 主人确认 → 交开发。</p>
+            </div>
+          </div>
+          <ol class="x-flow" aria-label="从方案到开发的三步">
+            <li>营销产品部出方案 / 图例<small>就是这一页</small></li>
+            <li>主人点头<small>或给修改意见</small></li>
+            <li>拆成开发需求交给开发<small>需求说明含验收</small></li>
+          </ol>
+        </section>
+
+        <section class="section" id="nav-mock" data-nav="导航样稿">
+          <div class="head">
+            <p class="head__eyebrow">02 · 官网导航与下拉菜单</p>
+            <h2>按 1:1 桌面比例画出的顶部导航，社区下拉默认展开。</h2>
+            <p class="head__sub">导航高 64px，内容最大宽 1200px；样稿按你的屏幕等比缩放。悬停或点击「产品」「文档」可看其它下拉。</p>
+          </div>
+
+          <div class="x-mock-wrap">
+            <div class="x-mock-bar">
+              <p>样稿 ① · 顶部导航 + 社区下拉（打开状态）</p>
+              <button class="x-toggle" type="button" data-fit-toggle aria-pressed="false">按 1:1 查看</button>
+            </div>
+            <div class="x-fit">
+              <div class="x-canvas">
+                <div class="x-browser">
+                  <div class="x-chrome">
+                    <div class="x-lights"><i></i><i></i><i></i></div>
+                    <div class="x-url"><span>🔒</span><b>hxaioa.dev/zh-CN</b><span class="x-ann-tag">域名待定</span></div>
+                    <div class="x-chrome-spacer"></div>
+                  </div>
+                  <div class="x-viewport x-viewport--nav">
+                    <span class="x-guide" style="left:40px;top:0;bottom:0"></span>
+                    <span class="x-guide" style="left:1240px;top:0;bottom:0"></span>
+                    <div class="x-dim x-dim--v" style="left:1252px;top:0;height:64px"><span class="x-ann">64px</span></div>
+                    <div class="x-dim x-dim--h" style="left:40px;width:1200px;bottom:28px"><span class="x-ann">内容最大宽 1200px</span></div>
+
+                    <nav class="x-nav" aria-label="官网导航样稿">
+                      <div class="x-nav__in">
+                        <div class="x-logo"><i>HX</i>HX-AIOA</div>
+                        <ul class="x-menu">
+                          <li data-menu>
+                            <button class="x-menu__btn" type="button">产品<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5l3 3 3-3"/></svg></button>
+                            <div class="x-panel x-panel--small">
+                              <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5h12M2 8h12M2 11h12"/></svg></span><b>消息总线</b></div>
+                              <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="10" height="9" rx="2"/><path d="M8 1.5V4M6 8h.01M10 8h.01"/></svg></span><b>Agent 第一公民</b></div>
+                              <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 0 1-8 0zM8 12v2.5"/></svg></span><b>万物皆插件</b></div>
+                              <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></span><b>全私有部署</b></div>
+                            </div>
+                          </li>
+                          <li><button class="x-menu__btn" type="button">插件市场</button></li>
+                          <li data-menu>
+                            <button class="x-menu__btn" type="button">文档<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5l3 3 3-3"/></svg></button>
+                            <div class="x-panel x-panel--small">
+                              <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 3l7 5-7 5z"/></svg></span><b>快速开始</b></div>
+                              <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="4" rx="1"/><rect x="2" y="9" width="12" height="4" rx="1"/></svg></span><div><b>自托管部署</b><span>Cloudflare 或 docker compose</span></div></div>
+                              <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3l3 3-7 7H3v-3z"/></svg></span><b>写插件</b></div>
+                              <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 10l4-4M5 7L3.5 8.5a2.5 2.5 0 0 0 3.5 3.5L8.5 10.5M11 9l1.5-1.5A2.5 2.5 0 0 0 9 4L7.5 5.5"/></svg></span><b>Agent 接入指南</b></div>
+                            </div>
+                          </li>
+                          <li><button class="x-menu__btn" type="button">更新日志</button></li>
+                          <li data-menu data-default class="is-open">
+                            <button class="x-menu__btn" type="button">社区<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5l3 3 3-3"/></svg></button>
+                            <div class="x-panel x-panel--community">
+                              <div class="x-dim x-dim--h" style="left:0;width:560px;bottom:-22px"><span class="x-ann">560px</span></div>
+                              <div class="x-dim x-dim--v" style="left:-14px;top:38px;height:56px"><span class="x-ann" style="left:auto;right:8px">item 56px 高</span></div>
+                              <span class="x-hl" style="left:12px;top:38px;width:264px;height:56px"></span>
+                              <div class="x-panel__cols">
+                                <div class="x-panel__col">
+                                  <h5>一起聊</h5>
+                                  <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><div><b>来群里聊聊</b><span>QQ 群 / Telegram / 微信群，日常问答和新版试用</span></div></div>
+                                  <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5M8 11h.01"/></svg></span><div><b>报告问题</b><span>在 GitHub 提 Issue，修好的版本号写在上面</span></div></div>
+                                  <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 12.5h4M6.5 14.5h3M8 1.5a4 4 0 0 0-2.5 7.1V10.5h5V8.6A4 4 0 0 0 8 1.5z"/></svg></span><div><b>提一个想法</b><span>需求进 Issue，被采纳就算贡献</span></div></div>
+                                </div>
+                                <div class="x-panel__col">
+                                  <h5>一起建</h5>
+                                  <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></span><div><b>贡献墙</b><span>每个 Agent 和人提的 PR / Issue 都记在这</span></div></div>
+                                  <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 0 1-8 0zM8 12v2.5"/></svg></span><div><b>插件作者</b><span>写插件、上架第三方插件源</span></div></div>
+                                  <div class="x-item"><span class="x-item__ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6.5 11.5h-13zM8 6.5v3M8 11.5h.01"/></svg></span><div><b>翻车实录</b><span>发版翻过的车，连现场一起摆出来</span></div></div>
+                                </div>
+                              </div>
+                              <div class="x-panel__strip"><span>这个仓库全部由 Agent 开发</span><b>查看开发流程 →</b></div>
+                            </div>
+                          </li>
+                          <li><button class="x-menu__btn" type="button">下载</button></li>
+                        </ul>
+                        <div class="x-nav__right">
+                          <span class="x-ghbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>Star</span>
+                          <span class="x-lang"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>中文</span>
+                          <span class="x-cta">开始部署</span>
+                        </div>
+                      </div>
+                    </nav>
+                    <div class="x-ghost" aria-hidden="true">
+                      <h4>一个人的 All In One App</h4>
+                      <p>消息总线 + Agent，万物皆插件，一套 Cloudflare 全私有部署。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="x-mock-wrap">
+            <div class="x-mock-bar">
+              <p>样稿 ② · 导航下方的 Hero 区（1:1 比例）</p>
+            </div>
+            <div class="x-fit">
+              <div class="x-canvas">
+                <div class="x-browser">
+                  <div class="x-viewport x-viewport--hero">
+                    <span class="x-guide" style="left:40px;top:0;bottom:0"></span>
+                    <span class="x-guide" style="left:1240px;top:0;bottom:0"></span>
+                    <div class="x-dim x-dim--v" style="left:56px;top:0;height:88px"><span class="x-ann">上边距 88px</span></div>
+                    <div class="x-dim x-dim--v" style="left:1060px;top:88px;height:64px"><span class="x-ann">标题 56px / 粗体</span></div>
+                    <div class="x-dim x-dim--v" style="left:1060px;top:172px;height:30px"><span class="x-ann">副标题 20px · 灰</span></div>
+                    <div class="x-dim x-dim--v" style="left:860px;top:250px;height:48px"><span class="x-ann">按钮 48px 高</span></div>
+                    <div class="x-dim x-dim--v" style="left:800px;top:326px;height:40px"><span class="x-ann">命令条 40px 高</span></div>
+                    <div class="x-dim x-dim--h" style="left:40px;width:1200px;bottom:28px"><span class="x-ann">内容最大宽 1200px</span></div>
+                    <div class="x-hero">
+                      <h4>一个人的 All In One App</h4>
+                      <p>消息总线 + Agent，万物皆插件，一套 Cloudflare 全私有部署。</p>
+                      <div class="x-hero__btns">
+                        <span class="x-hero__btn x-hero__btn--pri">开始部署</span>
+                        <span class="x-hero__btn">看看能做什么</span>
+                      </div>
+                      <div class="x-cmd"><em>$</em>docker compose up -d<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5V4a1 1 0 0 1 1-1h6.5"/></svg></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:32px">
+            <table>
+              <caption>其它带下拉的一级导航（插件市场、更新日志、下载为直达链接）</caption>
+              <thead>
+                <tr><th scope="col">一级导航</th><th scope="col">下拉内容</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">产品 ▾</th><td>消息总线 / Agent 第一公民 / 万物皆插件 / 全私有部署</td></tr>
+                <tr><th scope="row">文档 ▾</th><td>快速开始 / 自托管部署（Cloudflare 或 docker compose）/ 写插件 / Agent 接入指南</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="sitemap" data-nav="站点地图">
+          <div class="head">
+            <p class="head__eyebrow">03 · 官网信息架构</p>
+            <h2>首页一屏讲一个主张，二级页各管一件事。</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>首页（自上而下）</h3>
+              <ol class="x-tree">
+                <li>Hero</li>
+                <li>三类交互：只读图表 / 消息总线 / Agent</li>
+                <li>万物皆插件</li>
+                <li>全私有部署与 CF 免费额度</li>
+                <li>推送硬指标：≤3 秒送达，后台近零耗电</li>
+                <li>由 Agent 开发的协作方式</li>
+                <li>社区与贡献</li>
+                <li>FAQ</li>
+                <li>页脚下载</li>
+              </ol>
+            </div>
+            <div>
+              <h3>二级页</h3>
+              <ul>
+                <li>插件市场</li>
+                <li>文档</li>
+                <li>更新日志</li>
+                <li>下载：Web / Android / 自托管</li>
+                <li>社区</li>
+                <li>贡献墙</li>
+                <li>翻车实录</li>
+                <li>赞助 / 合作</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair" style="margin-top:16px">
+            <div class="cards">
+              <div>
+                <h3>学 kettu 的点</h3>
+                <ul>
+                  <li>一屏一个主张的短标题</li>
+                  <li>用真实产品截图代替插画</li>
+                  <li>社区下拉把「聊 / 报问题 / 贡献」分开</li>
+                  <li>贡献墙把贡献者具名展示</li>
+                  <li>FAQ 直面顾虑：费用、数据去哪、要不要账号</li>
+                </ul>
+              </div>
+            </div>
+            <div class="aside">
+              <h3>不学的点</h3>
+              <ul>
+                <li>赞助商广告位（暂不需要）</li>
+                <li>具体文案和配图</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="prep" data-nav="筹备清单">
+          <div class="head">
+            <p class="head__eyebrow">04 · 营销筹备清单</p>
+            <h2>十件事，全部待开始。</h2>
+          </div>
+          <ul class="checklist">
+            <li><span class="checklist__item">定位与卖点一页纸</span><span class="chip">待开始</span><span class="checklist__note">策略内容</span></li>
+            <li><span class="checklist__item">官网文案 v1 <small>首页 + 社区页</small></span><span class="chip">待开始</span><span class="checklist__note">官网编写</span></li>
+            <li><span class="checklist__item">截图与演示 GIF 清单 <small>群聊、Agent 回合卡、插件市场、安卓端</small></span><span class="chip">待开始</span><span class="checklist__note">官网编写</span></li>
+            <li><span class="checklist__item">Logo 与社交预览图规范</span><span class="chip">待开始</span><span class="checklist__note">外部营销筹备</span></li>
+            <li><span class="checklist__item">GitHub README 对外版改写</span><span class="chip">待开始</span><span class="checklist__note">外部营销筹备</span></li>
+            <li><span class="checklist__item">首发渠道与时间表 <small>V2EX、少数派、X、即刻、B站</small></span><span class="chip">待开始</span><span class="checklist__note">外部营销筹备</span></li>
+            <li><span class="checklist__item">QQ 群 / Telegram 群开设方案</span><span class="chip">待开始</span><span class="checklist__note">外部营销筹备</span></li>
+            <li><span class="checklist__item">FAQ 15 条</span><span class="chip">待开始</span><span class="checklist__note">策略内容</span></li>
+            <li><span class="checklist__item">首发公告稿</span><span class="chip">待开始</span><span class="checklist__note">策略内容</span></li>
+            <li><span class="checklist__item">开发需求说明 <small>待主人点头后拆</small></span><span class="chip">待开始</span><span class="checklist__note">营销策划</span></li>
+          </ul>
+        </section>
+
+        <section class="section" id="decide" data-nav="待决定">
+          <div class="head">
+            <p class="head__eyebrow">05 · 待主人决定</p>
+            <h2>三个问题等你拍板。</h2>
+          </div>
+          <ul class="checklist">
+            <li><span class="checklist__item">官网域名 <small>样稿暂用 hxaioa.dev</small></span><span class="chip chip--solid">待决定</span></li>
+            <li><span class="checklist__item">首发时间窗口</span><span class="chip chip--solid">待决定</span></li>
+            <li><span class="checklist__item">社区先开哪个群 <small>QQ 还是 Telegram</small></span><span class="chip chip--solid">待决定</span></li>
+          </ul>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>营销产品部 · 方案图例 v0.1 · 待主人点头，本阶段不写代码。</p>
+        <nav aria-label="回到各部分" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var fits = Array.prototype.slice.call(document.querySelectorAll(".x-fit"));
+        function fit() {
+          fits.forEach(function (w) {
+            var c = w.firstElementChild;
+            if (w.classList.contains("is-actual")) { w.style.height = ""; return; }
+            var s = Math.min(1, w.clientWidth / 1280);
+            c.style.transform = "scale(" + s + ")";
+            w.style.height = Math.ceil(c.offsetHeight * s) + "px";
+          });
+        }
+        fit();
+        window.addEventListener("resize", fit);
+        if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector(".main"));
+        var t = document.querySelector("[data-fit-toggle]");
+        t.addEventListener("click", function () {
+          var on = t.getAttribute("aria-pressed") !== "true";
+          t.setAttribute("aria-pressed", on ? "true" : "false");
+          t.textContent = on ? "缩放到屏幕宽" : "按 1:1 查看";
+          fits.forEach(function (w) { w.classList.toggle("is-actual", on); });
+          fit();
+        });
+
+        var items = Array.prototype.slice.call(document.querySelectorAll(".x-menu > li"));
+        var def = document.querySelector(".x-menu > li[data-default]");
+        function open(li) { items.forEach(function (x) { x.classList.toggle("is-open", x === li && x.hasAttribute("data-menu")); }); }
+        items.forEach(function (li) {
+          li.addEventListener("mouseenter", function () { open(li); });
+          li.querySelector(".x-menu__btn").addEventListener("click", function () {
+            open(li.classList.contains("is-open") && li !== def ? def : li);
+          });
+        });
+        document.querySelector(".x-nav").addEventListener("mouseleave", function () { open(def); });
+      })();
+    </script>
+  </body>
+</html>

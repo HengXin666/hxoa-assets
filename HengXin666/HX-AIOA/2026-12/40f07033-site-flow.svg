@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="960" height="420" fill="#fafafa"/>
+<text x="24" y="34" font-size="18" font-weight="bold" fill="#111">官网 site/ : 独立构建, 跟随 main 重建, 可选双部署</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<g fill="#fff" stroke="#999">
+<rect x="24" y="70" width="200" height="150" rx="10"/>
+<rect x="290" y="70" width="210" height="150" rx="10"/>
+<rect x="570" y="60" width="170" height="70" rx="10"/>
+<rect x="570" y="160" width="170" height="70" rx="10"/>
+<rect x="290" y="270" width="210" height="110" rx="10"/>
+<rect x="780" y="60" width="160" height="170" rx="10" stroke-dasharray="4 3"/>
+</g>
+<g fill="#111">
+<text x="40" y="96" font-weight="bold">main 上的提交 (数据源)</text>
+<text x="40" y="122">site/** 官网源码</text>
+<text x="40" y="144">PR 的 ## 更新说明 → 更新日志</text>
+<text x="40" y="166">plugins/*/清单 → 插件市场</text>
+<text x="40" y="188">docs/*.md → 文档</text>
+<text x="40" y="210">git / GH API → 贡献墙</text>
+<text x="306" y="96" font-weight="bold">site.yml (GitHub Actions)</text>
+<text x="306" y="122">paths 过滤 + 手动 + 每日兜底</text>
+<text x="306" y="144">pnpm --filter site gen:content</text>
+<text x="306" y="166">pnpm --filter site build</text>
+<text x="306" y="188">→ 纯静态 site/dist</text>
+<text x="306" y="210">构建一次, 两处共用产物</text>
+<text x="586" y="88" font-weight="bold">GitHub Pages</text>
+<text x="586" y="112">vars.SITE_GH_PAGES=1 才发</text>
+<text x="586" y="188" font-weight="bold">Cloudflare Pages</text>
+<text x="586" y="212">vars.SITE_CF_PAGES=1 才发</text>
+<text x="306" y="296" font-weight="bold">与主项目的边界</text>
+<text x="306" y="320">不进 server/ client/ 构建</text>
+<text x="306" y="342">不碰 Worker / DO, 无 Functions</text>
+<text x="306" y="364">只复用 HX-UI 令牌与件</text>
+<text x="796" y="88" font-weight="bold">自定义域名</text>
+<text x="796" y="112">(待定)</text>
+<text x="796" y="140">两处都可绑</text>
+<text x="796" y="162">先 CF 后 GH</text>
+<text x="796" y="184">或只开一处</text>
+</g>
+<g stroke="#555" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<line x1="224" y1="145" x2="286" y2="145"/>
+<line x1="500" y1="130" x2="566" y2="98"/>
+<line x1="500" y1="160" x2="566" y2="195"/>
+<line x1="740" y1="95" x2="776" y2="110"/>
+<line x1="740" y1="195" x2="776" y2="180"/>
+</g>
+</svg>
