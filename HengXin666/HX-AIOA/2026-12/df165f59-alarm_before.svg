@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">改前: 闹钟写入 setAlarm 每小时行写 (UTC 12-26 02 时 ~ 12-27 01 时)</text>
+<line x1="60" y1="250" x2="740" y2="250" stroke="#eee"/><text x="54" y="254" text-anchor="end" fill="#666">0</text>
+<line x1="60" y1="208" x2="740" y2="208" stroke="#eee"/><text x="54" y="212" text-anchor="end" fill="#666">20</text>
+<line x1="60" y1="166" x2="740" y2="166" stroke="#eee"/><text x="54" y="170" text-anchor="end" fill="#666">41</text>
+<line x1="60" y1="124" x2="740" y2="124" stroke="#eee"/><text x="54" y="128" text-anchor="end" fill="#666">61</text>
+<line x1="60" y1="82" x2="740" y2="82" stroke="#eee"/><text x="54" y="86" text-anchor="end" fill="#666">82</text>
+<line x1="60" y1="40" x2="740" y2="40" stroke="#eee"/><text x="54" y="44" text-anchor="end" fill="#666">102</text>
+<rect x="66" y="98" width="16" height="152" fill="#9db7e0"/>
+<rect x="66" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="74" y="94" text-anchor="middle">74</text><text x="74" y="266" text-anchor="middle" fill="#444">02</text>
+<rect x="94" y="94" width="16" height="156" fill="#9db7e0"/>
+<rect x="94" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="102" y="90" text-anchor="middle">76</text><text x="102" y="266" text-anchor="middle" fill="#444">03</text>
+<rect x="122" y="56" width="16" height="194" fill="#9db7e0"/>
+<rect x="122" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="130" y="52" text-anchor="middle">94</text><text x="130" y="266" text-anchor="middle" fill="#444">04</text>
+<rect x="150" y="203" width="16" height="47" fill="#9db7e0"/>
+<rect x="150" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="158" y="199" text-anchor="middle">23</text><text x="158" y="266" text-anchor="middle" fill="#444">05</text>
+<rect x="178" y="149" width="16" height="101" fill="#9db7e0"/>
+<rect x="178" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="186" y="145" text-anchor="middle">49</text><text x="186" y="266" text-anchor="middle" fill="#444">06</text>
+<rect x="206" y="143" width="16" height="107" fill="#9db7e0"/>
+<rect x="206" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="214" y="139" text-anchor="middle">52</text><text x="214" y="266" text-anchor="middle" fill="#444">07</text>
+<rect x="234" y="161" width="16" height="89" fill="#9db7e0"/>
+<rect x="234" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="241" y="157" text-anchor="middle">43</text><text x="241" y="266" text-anchor="middle" fill="#444">08</text>
+<rect x="261" y="135" width="16" height="115" fill="#9db7e0"/>
+<rect x="261" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="269" y="131" text-anchor="middle">56</text><text x="269" y="266" text-anchor="middle" fill="#444">09</text>
+<rect x="289" y="73" width="16" height="177" fill="#9db7e0"/>
+<rect x="289" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="297" y="69" text-anchor="middle">86</text><text x="297" y="266" text-anchor="middle" fill="#444">10</text>
+<rect x="317" y="166" width="16" height="84" fill="#9db7e0"/>
+<rect x="317" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="325" y="162" text-anchor="middle">41</text><text x="325" y="266" text-anchor="middle" fill="#444">11</text>
+<rect x="345" y="110" width="16" height="140" fill="#9db7e0"/>
+<rect x="345" y="248" width="16" height="2" fill="#e0785a"/>
+<text x="353" y="106" text-anchor="middle">68</text><text x="353" y="266" text-anchor="middle" fill="#444">12</text>
+<rect x="373" y="94" width="16" height="156" fill="#9db7e0"/>
+<rect x="373" y="248" width="16" height="2" fill="#e0785a"/>
+<text x="381" y="90" text-anchor="middle">76</text><text x="381" y="266" text-anchor="middle" fill="#444">13</text>
+<rect x="401" y="124" width="16" height="126" fill="#9db7e0"/>
+<rect x="401" y="248" width="16" height="2" fill="#e0785a"/>
+<text x="409" y="120" text-anchor="middle">61</text><text x="409" y="266" text-anchor="middle" fill="#444">14</text>
+<rect x="429" y="133" width="16" height="117" fill="#9db7e0"/>
+<rect x="429" y="246" width="16" height="4" fill="#e0785a"/>
+<text x="437" y="129" text-anchor="middle">57</text><text x="437" y="266" text-anchor="middle" fill="#444">15</text>
+<rect x="457" y="54" width="16" height="196" fill="#9db7e0"/>
+<rect x="457" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="465" y="50" text-anchor="middle">95</text><text x="465" y="266" text-anchor="middle" fill="#444">16</text>
+<rect x="485" y="94" width="16" height="156" fill="#9db7e0"/>
+<rect x="485" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="493" y="90" text-anchor="middle">76</text><text x="493" y="266" text-anchor="middle" fill="#444">17</text>
+<rect x="513" y="89" width="16" height="161" fill="#9db7e0"/>
+<rect x="513" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="521" y="85" text-anchor="middle">78</text><text x="521" y="266" text-anchor="middle" fill="#444">18</text>
+<rect x="541" y="40" width="16" height="210" fill="#9db7e0"/>
+<rect x="541" y="244" width="16" height="6" fill="#e0785a"/>
+<text x="549" y="36" text-anchor="middle">102</text><text x="549" y="266" text-anchor="middle" fill="#444">19</text>
+<rect x="568" y="46" width="16" height="204" fill="#9db7e0"/>
+<rect x="568" y="246" width="16" height="4" fill="#e0785a"/>
+<text x="576" y="42" text-anchor="middle">99</text><text x="576" y="266" text-anchor="middle" fill="#444">20</text>
+<rect x="596" y="63" width="16" height="187" fill="#9db7e0"/>
+<rect x="596" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="604" y="59" text-anchor="middle">91</text><text x="604" y="266" text-anchor="middle" fill="#444">21</text>
+<rect x="624" y="44" width="16" height="206" fill="#9db7e0"/>
+<rect x="624" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="632" y="40" text-anchor="middle">100</text><text x="632" y="266" text-anchor="middle" fill="#444">22</text>
+<rect x="652" y="85" width="16" height="165" fill="#9db7e0"/>
+<rect x="652" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="660" y="81" text-anchor="middle">80</text><text x="660" y="266" text-anchor="middle" fill="#444">23</text>
+<rect x="680" y="89" width="16" height="161" fill="#9db7e0"/>
+<rect x="680" y="250" width="16" height="0" fill="#e0785a"/>
+<text x="688" y="85" text-anchor="middle">78</text><text x="688" y="266" text-anchor="middle" fill="#444">00</text>
+<rect x="708" y="73" width="16" height="177" fill="#9db7e0"/>
+<rect x="708" y="248" width="16" height="2" fill="#e0785a"/>
+<text x="716" y="69" text-anchor="middle">86</text><text x="716" y="266" text-anchor="middle" fill="#444">01</text>
+<rect x="60" y="280" width="12" height="12" fill="#9db7e0"/><text x="78" y="291">setAlarm 行写 (全部 DO, 每小时)</text>
+<rect x="420" y="280" width="12" height="12" fill="#e0785a"/><text x="438" y="291">闹钟醒了没事做 (入口 alarm, 次)</text>
+<text x="60" y="312" fill="#222">满载 = 最忙一小时 102 (12-26 19 时) x 24 = 2,448 行/天 = 全账号日额度 (100,000) 的 2.45%</text>
+<text x="60" y="328" fill="#222">按入口 (24h): hook 536, ctx/send 241, 闹钟触发后重设 255, HxoaWatcher 40</text>
+<text x="60" y="344" fill="#222">来源: hxaioa ctx cf --prev --json 与当天 --json 的 sql.hours[].alarmW</text>
+</svg>
