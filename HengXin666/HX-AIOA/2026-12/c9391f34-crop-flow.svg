@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" font-family="sans-serif" font-size="13"><rect width="900" height="200" fill="#14171f"/>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8aa4ff"/></marker></defs>
+<g fill="#1f2430" stroke="#5b6478"><rect x="20" y="50" width="180" height="90" rx="10"/><rect x="240" y="50" width="200" height="90" rx="10"/><rect x="480" y="50" width="190" height="90" rx="10"/><rect x="710" y="50" width="170" height="90" rx="10"/></g>
+<g fill="#e8ecf4" font-weight="600"><text x="32" y="76">ImagePickerHost</text><text x="252" y="76">HX-UI-KT 裁剪 (要改)</text><text x="492" y="76">App: GifCrop.crop</text><text x="722" y="76">PUT /avatars</text></g>
+<g fill="#a9b1c3" font-size="12"><text x="32" y="98">GIF 原文件 raw</text><text x="32" y="116">首帧 + inSampleSize</text><text x="252" y="98">KitPicked 加 crop 矩形</text><text x="252" y="116">与 raw (默认 null)</text><text x="492" y="98">矩形乘回原图坐标</text><text x="492" y="116">逐帧裁成 256 方 GIF</text><text x="722" y="98">image/gif</text><text x="722" y="116">上限 512KB</text></g>
+<g stroke="#8aa4ff" stroke-width="2" marker-end="url(#m)"><path d="M200,95H240"/><path d="M440,95H480"/><path d="M670,95H710"/></g>
+<text x="20" y="30" fill="#8aa4ff" font-weight="700">安卓 GIF 头像裁剪: 缺的只是 kit 交回取景矩形</text></svg>
