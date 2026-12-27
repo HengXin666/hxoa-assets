@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="sans-serif" font-size="13">
+  <rect width="860" height="360" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#444"/></marker></defs>
+  <text x="20" y="28" font-size="16" font-weight="bold">#2224 后台安静: 一条连接不断, 只停发界面专用的流式帧</text>
+  <rect x="20" y="60" width="250" height="110" rx="10" fill="#eef5ff" stroke="#3b6fd8"/>
+  <text x="34" y="84" font-weight="bold">安卓界面进程</text>
+  <text x="34" y="106">前台: 绑上 :link (#1301)</text>
+  <text x="34" y="126">切走 90 秒后解绑</text>
+  <text x="34" y="150" fill="#3b6fd8">回前台: 重读本群 + PushBus 补取</text>
+  <rect x="300" y="60" width="230" height="110" rx="10" fill="#eefbf0" stroke="#2e9d4b"/>
+  <text x="314" y="84" font-weight="bold">:link 进程 (唯一 WebSocket)</text>
+  <text x="314" y="106">第一个界面绑上 → quiet:false</text>
+  <text x="314" y="126">最后一个界面走 → quiet:true</text>
+  <text x="314" y="150">重连时无界面 → URL 带 quiet=1</text>
+  <rect x="610" y="60" width="230" height="110" rx="10" fill="#fff6e8" stroke="#d98a1c"/>
+  <text x="624" y="84" font-weight="bold">服务端 Sockets 发帧闸</text>
+  <text x="624" y="106">附件 quiet=true 的连接</text>
+  <text x="624" y="126">跳过 QUIET_DROP_FRAMES</text>
+  <text x="624" y="150">其余帧原样即时发</text>
+  <line x1="270" y1="115" x2="296" y2="115" stroke="#444" marker-end="url(#a)"/>
+  <line x1="530" y1="115" x2="606" y2="115" stroke="#444" marker-end="url(#a)"/>
+  <rect x="300" y="210" width="260" height="120" rx="10" fill="#fdeeee" stroke="#c94040"/>
+  <text x="314" y="234" font-weight="bold" fill="#c94040">安静时不发 (只给界面画)</text>
+  <text x="314" y="256">turn / turn_gone 回合临时帧</text>
+  <text x="314" y="276">hosts 主机卡 (Agent GUI 索引)</text>
+  <text x="314" y="296">mention_status, workspace_update</text>
+  <text x="314" y="316">ca_reply</text>
+  <rect x="580" y="210" width="260" height="120" rx="10" fill="#eefbf0" stroke="#2e9d4b"/>
+  <text x="594" y="234" font-weight="bold" fill="#2e9d4b">照常即时发 (消息及时到)</text>
+  <text x="594" y="256">ev / msg 消息, 撤回, 落定</text>
+  <text x="594" y="276">task, sent 回执, reaction</text>
+  <text x="594" y="296">chat_sync, settings, agents ...</text>
+  <text x="594" y="316">连接本身不断, 心跳与看门狗不变</text>
+  <line x1="725" y1="170" x2="430" y2="206" stroke="#c94040" stroke-dasharray="5,4" marker-end="url(#a)"/>
+  <line x1="725" y1="170" x2="710" y2="206" stroke="#2e9d4b" marker-end="url(#a)"/>
+  <text x="20" y="230" font-weight="bold">前台另一处</text>
+  <text x="20" y="252">消息列表的秒钟:</text>
+  <text x="20" y="272">只有本群有 presence 的行</text>
+  <text x="20" y="292">才读它, 其余行不再</text>
+  <text x="20" y="312">每秒重组一次</text>
+</svg>
