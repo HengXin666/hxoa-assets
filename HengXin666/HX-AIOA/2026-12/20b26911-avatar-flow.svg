@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box{fill:#f8fafc;stroke:#94a3b8;stroke-width:1.5;rx:10}
+      .old{fill:#fff7ed;stroke:#fb923c}
+      .new{fill:#eff6ff;stroke:#3b82f6}
+      .pt{fill:#f0fdf4;stroke:#22c55e}
+      .t{font-weight:700;font-size:15px;fill:#0f172a}
+      .s{fill:#334155;font-size:13px}
+      .h{font-weight:700;font-size:17px;fill:#0f172a}
+      .ln{stroke:#64748b;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .dash{stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="30" y="36" class="h">头像统一: 现状两套 → 迁移 → 一个模型 → 一个切点 → 两端 KitAvatar</text>
+
+  <text x="30" y="72" class="t" fill="#c2410c">现状 (各存各的)</text>
+  <rect x="30" y="84" width="330" height="150" class="box old"/>
+  <text x="46" y="108" class="t">A. 接入 Agent (外接令牌 / 定时巡群)</text>
+  <text x="46" y="132" class="s">令牌上 avatar (图 id) + seed (种子)</text>
+  <text x="46" y="152" class="s">切点 agent.face → AgentFace</text>
+  <text x="46" y="172" class="s">兜底: 内置二次元 61 张, animeAvatarIndex(seed)</text>
+  <text x="46" y="192" class="s">群资料右键 改名与头像 → senders</text>
+  <text x="46" y="212" class="s">改: 只有颁发人 (agent.grant.profile)</text>
+
+  <rect x="30" y="250" width="330" height="170" class="box old"/>
+  <text x="46" y="274" class="t">B. 云 Agent 网关账号 (Hark, Muse ...)</text>
+  <text x="46" y="298" class="s">上游给 avatarShape / avatarColor (没用上)</text>
+  <text x="46" y="318" class="s">账号设置 caFaces = { 账号 id: 图 id }</text>
+  <text x="46" y="338" class="s">本机 localStorage / SharedPreferences</text>
+  <text x="46" y="358" class="s">  选的看板娘序号 (只在这台设备)</text>
+  <text x="46" y="378" class="s">兜底: 看板娘 12 张, mascotIndex(账号 id)</text>
+  <text x="46" y="398" class="s">切点 ui.agent.face (只在客户端)</text>
+
+  <rect x="30" y="436" width="330" height="90" class="box old"/>
+  <text x="46" y="460" class="t">C. 系统发送者 / 人</text>
+  <text x="46" y="484" class="s">senders 表 avatar; 人: user.avatar</text>
+  <text x="46" y="504" class="s">本期不动, 只接进同一个解析切点</text>
+
+  <text x="420" y="72" class="t" fill="#1d4ed8">迁移 (服务端启动时, 幂等)</text>
+  <rect x="420" y="84" width="330" height="200" class="box new"/>
+  <text x="436" y="108" class="t">adoptAvatarRefs()</text>
+  <text x="436" y="132" class="s">1. 令牌 avatar → { photo }</text>
+  <text x="436" y="152" class="s">   令牌 seed → { seed } (原样, 画出来不变)</text>
+  <text x="436" y="172" class="s">2. caFaces[id] → 网关账号 { photo }</text>
+  <text x="436" y="192" class="s">3. 两端本机序号: 首次登录上报一次</text>
+  <text x="436" y="212" class="s">   → { pack: builtin.mascot, item: n }</text>
+  <text x="436" y="232" class="s">4. 已有新字段的不动; 旧键保留一个版本</text>
+  <text x="436" y="252" class="s">   只读兼容, 下个版本删 (先迁调用方再删)</text>
+  <text x="436" y="272" class="s">fixtures: protocol/fixtures/avatar-ref/*.json</text>
+
+  <rect x="420" y="300" width="330" height="226" class="box new"/>
+  <text x="436" y="324" class="t">统一模型 (protocol/src/v1/avatar.ts)</text>
+  <text x="436" y="348" class="s">AvatarRef =</text>
+  <text x="436" y="368" class="s">  | { photo: 图 id }      上传的图</text>
+  <text x="436" y="388" class="s">  | { pack: 包 id, item: 序号 }  从包里选</text>
+  <text x="436" y="408" class="s">  | { seed: 字符串 }      自动 (兜底包里按哈希)</text>
+  <text x="436" y="432" class="s">AvatarPack = { id, name, source: builtin|user|plugin,</text>
+  <text x="436" y="452" class="s">  items: 图 id[] 或内置资源, for: agent|gateway|any }</text>
+  <text x="436" y="476" class="s">AvatarHolder = { kind: agent|gateway|sender, id }</text>
+  <text x="436" y="500" class="s">存: 服务端 avatars 表 holder → AvatarRef</text>
+  <text x="436" y="518" class="s">     packs 表 (用户包), 图仍走 /avatars/{id}</text>
+
+  <text x="810" y="72" class="t" fill="#15803d">切点 (万物皆插件)</text>
+  <rect x="810" y="84" width="360" height="200" class="box pt"/>
+  <text x="826" y="108" class="t">服务端</text>
+  <text x="826" y="132" class="s">avatar.packs     列出可选的包 (插件可加包)</text>
+  <text x="826" y="152" class="s">avatar.resolve   holder → AvatarRef</text>
+  <text x="826" y="172" class="s">                  (原 agent.face 并进来)</text>
+  <text x="826" y="192" class="s">avatar.set       谁能改 (原 agent.grant.profile)</text>
+  <text x="826" y="212" class="s">avatar.default   没设时用哪个包 (按 kind)</text>
+  <text x="826" y="236" class="t">界面</text>
+  <text x="826" y="260" class="s">ui.avatar.fallback (已有) · ui.settings.avatars</text>
+
+  <rect x="810" y="300" width="360" height="226" class="box pt"/>
+  <text x="826" y="324" class="t">两端只画一个件</text>
+  <text x="826" y="348" class="s">KitAvatar face 新增 { ref: AvatarRef }</text>
+  <text x="826" y="368" class="s">Web client/web/src/ui/kit/avatar.tsx</text>
+  <text x="826" y="388" class="s">安卓 kit/KitAvatar.kt  (同名同值)</text>
+  <text x="826" y="412" class="s">删: cloudagent/Avatar.tsx 的本机序号,</text>
+  <text x="826" y="432" class="s">     CaAvatars / CaFaces (安卓) 的第二套</text>
+  <text x="826" y="456" class="s">设置 → 常用 → 头像 (新页)</text>
+  <text x="826" y="476" class="s">  头像包 · 没设头像时 · 谁在用</text>
+  <text x="826" y="500" class="s">换头像窗口: 群资料右键 / 接哪个账号 右键</text>
+  <text x="826" y="518" class="s">  都打开同一个 (patterns/image.md)</text>
+
+  <path class="ln" d="M360,160 L420,160"/>
+  <path class="ln" d="M360,330 L420,190"/>
+  <path class="ln dash" d="M360,480 L420,480"/>
+  <path class="ln" d="M585,284 L585,300"/>
+  <path class="ln" d="M750,410 L810,180"/>
+  <path class="ln" d="M990,284 L990,300"/>
+
+  <text x="30" y="572" class="h">分期 (等 Heng_Xin 点头后按序开 PR)</text>
+  <rect x="30" y="586" width="270" height="140" class="box"/>
+  <text x="46" y="610" class="t">P1 协议 + 迁移</text>
+  <text x="46" y="634" class="s">avatar.ts 类型与 fixtures</text>
+  <text x="46" y="654" class="s">服务端 avatars / packs 表</text>
+  <text x="46" y="674" class="s">adoptAvatarRefs 幂等迁移</text>
+  <text x="46" y="694" class="s">验收: 迁移前后两端截图同图</text>
+
+  <rect x="320" y="586" width="270" height="140" class="box"/>
+  <text x="336" y="610" class="t">P2 两端换成一套</text>
+  <text x="336" y="634" class="s">KitAvatar 认 ref, 删第二套</text>
+  <text x="336" y="654" class="s">网关账号头像跨设备一致</text>
+  <text x="336" y="674" class="s">头像核对 workflow 加规则</text>
+  <text x="336" y="694" class="s">验收: 换设备看到同一张</text>
+
+  <rect x="610" y="586" width="270" height="140" class="box"/>
+  <text x="626" y="610" class="t">P3 设置 → 头像 (Web)</text>
+  <text x="626" y="634" class="s">头像包 / 没设头像时 / 谁在用</text>
+  <text x="626" y="654" class="s">换头像窗口 + 包详情</text>
+  <text x="626" y="674" class="s">自定义包: 多图 / zip 上传</text>
+  <text x="626" y="694" class="s">验收: 新建包给 Agent 用上</text>
+
+  <rect x="900" y="586" width="270" height="140" class="box"/>
+  <text x="916" y="610" class="t">P4 安卓同页 + 插件包</text>
+  <text x="916" y="634" class="s">我的 → 头像, 同一份数据</text>
+  <text x="916" y="654" class="s">插件清单 provides.avatarPacks</text>
+  <text x="916" y="674" class="s">停用插件 → 回到默认</text>
+  <text x="916" y="694" class="s">验收: 插件包出现在两端</text>
+  <path class="ln" d="M300,656 L320,656"/>
+  <path class="ln" d="M590,656 L610,656"/>
+  <path class="ln" d="M880,656 L900,656"/>
+</svg>
