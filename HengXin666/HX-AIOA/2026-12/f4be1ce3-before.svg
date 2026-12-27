@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" font-family="sans-serif" font-size="14">
+<rect width="900" height="360" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">核实: #2004 后 05 时 tasks 回落仍 19 次, 两处没跳过</text>
+<rect x="20" y="50" width="420" height="120" rx="8" fill="#fee" stroke="#a55"/>
+<text x="35" y="75" font-weight="bold">一, 基线只在内存 (taskSets)</text>
+<text x="35" y="100">主 Hub 休眠醒来就丢, 醒后这把令牌第一次</text>
+<text x="35" y="122">任务群判定一律当 "变了" 推 tasks</text>
+<text x="35" y="148">05 时冷唤醒 39 次 (measured, ctx cf cold)</text>
+<rect x="460" y="50" width="420" height="120" rx="8" fill="#fee" stroke="#a55"/>
+<text x="475" y="75" font-weight="bold">二, 多群令牌任务收尾也推</text>
+<text x="475" y="100">[群A] 变 [] 时读防护通常不变, 旧缓存多带的</text>
+<text x="475" y="122">跨群读标记 Hub 按此刻任务群本就不记</text>
+<text x="475" y="148">05 时被 @ 的多群令牌 (NeKo-PM) 3 次只是本群</text>
+<rect x="20" y="190" width="860" height="150" rx="8" fill="#f7f7f7" stroke="#999"/>
+<text x="35" y="215">实测 miss_dirty_tasks 回落 (hxaioa ctx cf, measured): 12-26 21~23 时 7 / 6 / 12, 12-27 00~04 时 8 / 13 / 15 / 8 / 7</text>
+<text x="35" y="240">05 时 19 (#2004 05:04 部署后), 其中群尾巴 11, 议题详情 8</text>
+<text x="35" y="272">改: 基线记进读副本连接附件 (休眠照认); 变了先判旧缓存还对不对:</text>
+<text x="35" y="296">新增要记跨群读的群 (now 非空, 群不在 now, was 空或群在 was) 才不对; 再比两组任务群的读防护结果</text>
+<text x="35" y="320">单群令牌照旧不推; 多群接新活照推</text>
+</svg>
