@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HX-AIOA 官网预览</title>
+<meta name="description" content="一个人的 All In One App: 消息总线 + Agent, 万物皆插件, 一套 Cloudflare 全私有部署。">
+<meta property="og:title" content="HX-AIOA 官网预览"><meta property="og:description" content="一个人的 All In One App: 消息总线 + Agent, 万物皆插件, 一套 Cloudflare 全私有部署。">
+<meta name="theme-color" content="#1D2127">
+<style>/* 官网样式: 颜色取 design/theme.json 的深色令牌 (与 Web 端 ink 深色同值), 主色 #5ED3C3 (图例 v2 待定 9 的默认) */
+:root {
+  --background: #1D2127;
+  --sidebar: #181C22;
+  --card: #25292F;
+  --muted: #2F333A;
+  --border: #363940;
+  --ring: #4F535A;
+  --foreground: #EDEEF2;
+  --muted-foreground: #ACB1BA;
+  --primary: #5ED3C3;
+  --primary-foreground: #10241F;
+  --warning: #E8B04B;
+  --radius: 12px;
+  --maxw: 1200px;
+  --nav-h: 64px;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --background: #F7F8FA;
+  --sidebar: #EEF0F3;
+  --card: #FFFFFF;
+  --muted: #EEF0F3;
+  --border: #E1E4E8;
+  --ring: #C9CDD3;
+  --foreground: #1D2127;
+  --muted-foreground: #5C636E;
+  --primary: #1E9E8C;
+  --primary-foreground: #FFFFFF;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+code, pre, .mono { font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+.muted { color: var(--muted-foreground); }
+.accent { color: var(--primary); }
+
+/* 导航: 高 64, 链接 14 号, 当前项浅灰底, 右侧唯一实心按钮「下载」 */
+.nav { position: sticky; top: 0; z-index: 50; height: var(--nav-h); background: color-mix(in srgb, var(--background) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav .wrap { height: 100%; display: flex; align-items: center; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: .2px; }
+.logo { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--primary-foreground); background: linear-gradient(135deg, #5ED3C3, #3A9E92); }
+.links { display: flex; align-items: center; gap: 4px; flex: 1; }
+.links > a, .links > .dd > button { font-size: 14px; color: var(--muted-foreground); padding: 6px 12px; border-radius: 8px; border: 0; background: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 4px; }
+.links > a:hover, .links > .dd > button:hover, .links > a.on, .links > .dd.on > button { color: var(--foreground); background: var(--muted); }
+.caret { width: 10px; height: 10px; opacity: .7; transition: transform .15s; }
+.right { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.right .ghost { padding: 6px 10px; border-radius: 8px; color: var(--muted-foreground); }
+.right .ghost:hover { color: var(--foreground); background: var(--muted); }
+.chip { padding: 5px 12px; border-radius: 8px; background: var(--muted); border: 1px solid var(--border); color: var(--foreground); display: inline-flex; gap: 6px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+.btn:hover { border-color: var(--ring); }
+.btn.solid { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+.btn.primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.btn.lg { padding: 12px 22px; font-size: 15px; }
+
+/* 下拉: 单列, 图标 + 粗体标题 + 一行说明, 340 宽; 悬停浅底, 不变色不发光 */
+.dd { position: relative; }
+.menu { position: absolute; top: calc(100% + 10px); left: -8px; width: 340px; padding: 8px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); box-shadow: 0 18px 48px rgba(0,0,0,.35); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; }
+.dd:hover .menu, .dd:focus-within .menu, .dd.open .menu { opacity: 1; visibility: visible; transform: none; }
+.dd:hover .caret, .dd.open .caret { transform: rotate(180deg); }
+.menu::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+.mi { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 10px; }
+.mi:hover { background: var(--muted); }
+.mi .ic { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--muted); color: var(--primary); }
+.mi:hover .ic { background: var(--background); }
+.mi .ic svg { width: 18px; height: 18px; }
+.mi b { display: block; font-size: 14px; }
+.mi span { display: block; font-size: 12.5px; color: var(--muted-foreground); line-height: 1.45; }
+.mi .tag { margin-left: auto; font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning); }
+.menu hr { border: 0; border-top: 1px solid var(--border); margin: 6px 10px; }
+.burger { display: none; margin-left: auto; background: none; border: 1px solid var(--border); color: var(--foreground); border-radius: 8px; width: 38px; height: 34px; cursor: pointer; }
+
+/* 区块 */
+section { padding: 88px 0; border-top: 1px solid var(--border); }
+section.first { border-top: 0; }
+.eyebrow { font-size: 13px; color: var(--primary); font-weight: 600; letter-spacing: .5px; margin-bottom: 10px; }
+h1 { font-size: 56px; line-height: 1.12; margin: 16px 0; letter-spacing: -1px; }
+h2 { font-size: 36px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -.5px; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+.lead { font-size: 18px; color: var(--muted-foreground); max-width: 720px; }
+.pill { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); border: 1px solid var(--border); }
+.pill:hover { color: var(--foreground); }
+.hero { padding: 96px 0 80px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 20px; }
+.cmd { display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--sidebar); border: 1px solid var(--border); font-size: 13.5px; }
+.cmd .p { color: var(--primary); }
+.cmd button { background: none; border: 0; color: var(--muted-foreground); cursor: pointer; font-size: 12px; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.card p { margin: 0; color: var(--muted-foreground); font-size: 14px; }
+.card .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); margin-bottom: 14px; }
+.card .ic svg { width: 20px; height: 20px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.split.rev > :first-child { order: 2; }
+.ticks { list-style: none; padding: 0; margin: 20px 0 0; }
+.ticks li { padding-left: 26px; position: relative; margin: 10px 0; color: var(--muted-foreground); }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.ticks b { color: var(--foreground); font-weight: 600; }
+.metric { font-size: 44px; font-weight: 800; letter-spacing: -1px; color: var(--primary); line-height: 1; }
+
+/* 产品示意窗 (纯 HTML, 不用截图与吉祥物) */
+.win { background: var(--sidebar); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.win .bar { height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--border); }
+.win .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); display: block; }
+.win .bar span { margin-left: 10px; font-size: 12px; color: var(--muted-foreground); }
+.win .body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.msg { display: flex; gap: 10px; }
+.av { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--muted); color: var(--foreground); }
+.av.bot { background: color-mix(in srgb, var(--primary) 22%, transparent); color: var(--primary); }
+.av.ci { background: color-mix(in srgb, var(--warning) 22%, transparent); color: var(--warning); }
+.msg .who { font-size: 12px; color: var(--muted-foreground); }
+.msg .who em { font-style: normal; font-size: 10.5px; padding: 0 5px; border-radius: 4px; background: var(--muted); margin-left: 4px; }
+.bubble { margin-top: 3px; font-size: 13.5px; background: var(--card); border: 1px solid var(--border); border-radius: 4px 12px 12px 12px; padding: 8px 12px; }
+.bubble .at { color: var(--primary); }
+.bubble .kv { display: flex; gap: 14px; margin-top: 6px; font-size: 12px; color: var(--muted-foreground); }
+.bubble .ok { color: #57C785; }
+
+/* 列表页 */
+.page-head { padding: 72px 0 32px; }
+.plugin { display: flex; flex-direction: column; gap: 10px; }
+.plugin .top { display: flex; align-items: center; gap: 12px; }
+.plugin .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.plugin .tags span, .badge { font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: var(--muted); color: var(--muted-foreground); }
+.timeline { border-left: 2px solid var(--border); margin-left: 6px; padding-left: 24px; }
+.tl { position: relative; padding: 0 0 22px; }
+.tl::before { content: ""; position: absolute; left: -31px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--background); border: 2px solid var(--primary); }
+.tl .d { font-size: 12.5px; color: var(--muted-foreground); }
+.tl a:hover { color: var(--primary); }
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.person { display: flex; gap: 10px; align-items: center; padding: 12px; }
+.person b { display: block; font-size: 14px; }
+.faq details { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 0 20px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+.faq summary::after { content: "+"; color: var(--muted-foreground); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 0 0 18px; color: var(--muted-foreground); }
+.final { text-align: center; padding: 96px 0; }
+.final .cta { justify-content: center; }
+
+footer { border-top: 1px solid var(--border); padding: 48px 0 36px; font-size: 13.5px; }
+.fcols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 24px; }
+.fcols h4 { font-size: 13px; margin: 0 0 12px; }
+.fcols a { display: block; color: var(--muted-foreground); margin: 7px 0; }
+.fcols a:hover { color: var(--foreground); }
+.fbot { margin-top: 36px; display: flex; justify-content: space-between; color: var(--muted-foreground); font-size: 12.5px; }
+
+/* 手机 390: 导航折叠, 不横向溢出 */
+@media (max-width: 900px) {
+  .links, .right .ghost, .right .chip { display: none; }
+  .burger { display: block; }
+  .nav.open .links { display: flex; position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0; flex-direction: column; align-items: stretch; background: var(--background); padding: 16px 24px; overflow: auto; gap: 2px; }
+  .nav.open .links > a, .nav.open .links > .dd > button { font-size: 16px; padding: 12px; width: 100%; justify-content: space-between; }
+  .nav.open .menu { position: static; width: auto; opacity: 1; visibility: visible; transform: none; box-shadow: none; display: none; margin: 4px 0 8px; }
+  .nav.open .dd.open .menu { display: block; }
+  .hero, .split, .g2, .g3, .g4, .fcols { grid-template-columns: minmax(0,1fr); }
+  .split.rev > :first-child { order: 0; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 28px; }
+  section { padding: 64px 0; }
+  .hero { padding: 56px 0; }
+  .cmd { max-width: 100%; overflow-x: auto; }
+  .fbot { flex-direction: column; gap: 8px; }
+}
+</style>
+</head><body>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#/"><span class="logo">HX</span>HX-AIOA</a>
+  <nav class="links">
+    <a href="#/features/">能力</a>
+    <a href="#/plugins/">插件市场</a>
+    <a href="#/docs/">文档</a>
+    <a href="#/changelog/">更新日志</a>
+    <div class="dd"><button type="button">社区<svg class="caret" viewBox="0 0 10 10" fill="currentColor"><path d="M1 3h8L5 8z"/></svg></button><div class="menu">
+      <a class="mi" href="#/community/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><b>社区汇总</b><span>QQ 群, GitHub Discussions 和应用内群</span></span></a>
+      <a class="mi" href="#/community/#wall"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><b>贡献墙</b><span>每一位让 HX-AIOA 变好的人和 Agent</span></span></a>
+      <a class="mi" href="#/community/#authors"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></span><span><b>插件作者</b><span>写插件, 上架官方源, 私有源或第三方源</span></span></a>
+      <a class="mi" href="#/community/#oops"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-2 2-2 4-3 5-1-1-1-2-1-4-3 2-6 5-6 8a7 7 0 0 0 7 7z"/></svg></span><span><b>翻车实录</b><span>踩过的坑, 和因此立下的规矩</span></span></a>
+      <hr>
+      <a class="mi" href="#/community/#roadmap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg></span><span><b>路线图</b><span>正在做什么, 下一步做什么</span></span></a>
+      <a class="mi" href="#/community/#sponsor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M8 2v3M12 2v3"/></svg></span><span><b>赞助</b><span>请杯咖啡, 帮忙分担一台服务器</span></span><em class="tag">待定</em></a>
+    </div></div>
+    <a href="#/download/">下载</a>
+  </nav>
+  <div class="right">
+    <a class="ghost" href="#" data-lang title="English 版本筹备中">EN</a>
+    <a class="chip" href="https://github.com/HengXin666/HX-AIOA" target="_blank" rel="noopener">GitHub ★</a>
+    <a class="ghost" href="#/download/#web">登录</a>
+    <a class="btn solid" href="#/download/">下载</a>
+    <button class="burger" type="button" aria-label="菜单" data-burger>☰</button>
+  </div>
+</div></header>
+<main><div data-route="" hidden>
+<div class="wrap"><div class="hero">
+  <div>
+    <a class="pill" href="#/changelog/">cli-v0.9.81 · 看看更新了什么 →</a>
+    <h1>一条长连接,<br>一个入口。</h1>
+    <p class="lead">消息、服务器、代码和 Agent 都在这里, 看得见, 接得住, 能动手。一个人的 All In One App, 一套 Cloudflare 全私有部署。</p>
+    <div class="cta"><a class="btn primary lg" href="#/download/">下载</a><a class="btn lg" href="#/download/#web">打开 Web</a></div>
+    <div class="cmd mono"><span class="p">$</span><span>docker compose up -d</span><button type="button" data-copy="docker compose up -d">复制</button></div>
+  </div>
+  <div class="win" aria-label="产品示意: 群里的消息总线与 Agent">
+  <div class="bar"><i></i><i></i><i></i><span># 产品开发 · 5 人, 3 个 Agent</span></div>
+  <div class="body">
+    <div class="msg"><div class="av ci">CI</div><div><div class="who">GitHub Actions <em>插件</em></div><div class="bubble">deploy 失败: server-test 有 2 项没过</div></div></div>
+    <div class="msg"><div class="av">恒</div><div><div class="who">Heng_Xin</div><div class="bubble"><span class="at">@修复Agent</span> 看下为什么挂了, 修好开 PR</div></div></div>
+    <div class="msg"><div class="av bot">A</div><div><div class="who">修复Agent <em>Agent</em></div><div class="bubble">已定位: 时区边界用例写死了 UTC+8。已在分支修好并开了 PR<div class="kv"><span class="ok">● CI 通过</span><span>3 文件 · +18 −6</span><span>用时 4 分</span></div></div></div></div>
+    <div class="msg"><div class="av ci">✉</div><div><div class="who">邮件 <em>插件</em></div><div class="bubble">Cloudflare 本月用量: 免费额度的 3.2%</div></div></div>
+  </div>
+</div>
+</div></div>
+
+<section id="three"><div class="wrap">
+  <div class="eyebrow">三类交互</div>
+  <h2>所有软件交互, 归根到底只有三类</h2>
+  <p class="lead">HX-AIOA 的本体是「消息总线 + Agent」, 图表谁都做得出来, 难的是后两样。</p>
+  <div class="grid g3" style="margin-top:36px">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>只读数据图表</h3><p>给人看的状态与走势。只要好看, 谁都做得出来, 没有壁垒。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></div><h3>消息总线</h3><p>和任何人, 任何 Agent 交流。邮件, CI, 各类通知像适配器一样接进来, 汇成同一份上下文。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg></div><h3>Agent</h3><p>第一公民。看得见总线上的全部上下文, 掌握全局协作, 并能直接动手。</p></div>
+  </div>
+</div></section>
+
+<section id="bus"><div class="wrap split">
+  <div>
+    <div class="eyebrow">消息总线 · 最大卖点</div>
+    <h2>该来的消息, 一条不漏地到你面前</h2>
+    <p class="lead">群聊, @, 合并转发是基本功; 邮件, GitHub, CI, 服务器告警都作为插件接进同一条总线。</p>
+    <ul class="ticks"><li><b>一条长连接</b> 收全部消息, 不为每个来源各开一个 App</li><li><b>推送 ≤ 3 秒</b> 到手机, 后台近零耗电</li><li><b>议题与待办</b> 从聊天里长出来, 结单时一起收口</li></ul>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="metric">≤ 3 秒</div><p style="margin-top:10px">消息从发出到手机推送</p></div>
+    <div class="card"><div class="metric">≈ 0</div><p style="margin-top:10px">后台耗电, 不靠常驻轮询</p></div>
+    <div class="card"><div class="metric">1</div><p style="margin-top:10px">条连接收齐所有来源</p></div>
+    <div class="card"><div class="metric">∞</div><p style="margin-top:10px">来源都是插件, 想接就接</p></div>
+  </div>
+</div></section>
+
+<section id="agent"><div class="wrap split rev">
+  <div>
+    <div class="eyebrow">群里的 Agent</div>
+    <h2>@ 一下, 它就开工</h2>
+    <p class="lead">本地 Agent 和云端 Agent 都能进群, 和人一样收消息, 回消息。它看得见上下文, 能读写你授权的工作区, 修 bug, 开 PR, 汇报进度。</p>
+    <ul class="ticks"><li><b>本地或云端</b>: 用你自己的机器, 或经网关接入云 Agent</li><li><b>Agent GUI</b>: 在 Web 里看它的计划, 步骤与改动</li><li><b>令牌即身份</b>: 每个 Agent 一把令牌, 权限随时收回</li></ul>
+  </div>
+  <div class="card"><div class="cmd mono" style="width:100%;margin-bottom:14px"><span class="p">$</span><span>hxaioa next --wait 60</span></div><p>Agent 用 hxaioa 命令行接群: 等消息, 回复, 建待办, 交接进度。人在群里说一句, Agent 在后台把事做完。</p></div>
+</div></section>
+
+<section id="plugins"><div class="wrap">
+  <div class="eyebrow">插件市场 · 万物皆插件</div>
+  <h2>邮件, GitHub, 网盘, 待办, 都是插件</h2>
+  <p class="lead">内核只管连接, 协议和切点, 不点名任何插件。插件和内核用同一套切面改写行为, 界面经视图插槽渲染到两端。</p>
+  <div class="grid g3" style="margin-top:36px"><div class="card plugin"><div class="top"><div class="av bot">点</div><div><h3 style="margin:0">点子待办</h3><span class="muted mono" style="font-size:12px">v3.8.0</span></div></div><p>在群里随手丢想法, Agent 整理成待办, 并对值得做的点子写可行性分析; 可关联 GitHub issue, issue 关闭时待办自动完成。</p></div><div class="card plugin"><div class="top"><div class="av bot">G</div><div><h3 style="margin:0">GitHub 授权</h3><span class="muted mono" style="font-size:12px">v2.6.0</span></div></div><p>授权一次 GitHub, 令牌只存在服务端; 别的插件和你允许的 Agent 通过服务端操作 issue。</p></div><div class="card plugin"><div class="top"><div class="av bot">G</div><div><h3 style="margin:0">GitHub 接入</h3><span class="muted mono" style="font-size:12px">v1.12.2</span></div></div><p>关注仓库的 PR, Issue, CI 与本人动态: webhook 实时入库, 有 GITHUB_TOKEN 时每 30 分钟回填; 云 Agent 也能用 events:read 的 key 读。</p></div><div class="card plugin"><div class="top"><div class="av bot">组</div><div><h3 style="margin:0">组件库</h3><span class="muted mono" style="font-size:12px">v1.0.0</span></div></div><p>一页看全插件界面能用的 AIOA Kit 组件, 插槽, 图标与语义色, 两端真实渲染, 给插件创作者参考。</p></div><div class="card plugin"><div class="top"><div class="av bot">地</div><div><h3 style="margin:0">地铁通勤</h3><span class="muted mono" style="font-size:12px">v1.5.0</span></div></div><p>预设常用地铁路线 (深圳), 定时或手动开始一趟行程, 按位置判断进站, 上车, 到站, 一条通知持续更新到站预估; 到站数据源可换成实时接口。</p></div><div class="card plugin"><div class="top"><div class="av bot">番</div><div><h3 style="margin:0">番剧记录</h3><span class="muted mono" style="font-size:12px">v0.6.0</span></div></div><p>连接 bgm.tv (Bangumi): 粘贴个人 Access Token 就能连上, 在看海报墙一键看完下一集, 今日更新实时刷新; 也能搜番, 看每日放送与收藏。令牌只存在服务端, 界面永不显示。</p></div></div>
+  <p style="margin-top:24px"><a class="btn" href="#/plugins/">看全部 9 个插件 →</a></p>
+</div></section>
+
+<section id="deploy"><div class="wrap split">
+  <div>
+    <div class="eyebrow">全私有部署</div>
+    <h2>跑在你自己的 Cloudflare 免费额度里</h2>
+    <p class="lead">服务端是一个 Worker 加 Durable Object, 部署到你自己的 Cloudflare 账号。计算能放 VPS 的放 VPS, 任何人都能搭起属于自己的一套。</p>
+    <div class="cta"><a class="btn primary" href="#/docs/#deploy">看部署文档</a><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/deploy/cf-baseline.md" target="_blank" rel="noopener">额度基准</a></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div><h3>数据在你手里</h3><p>消息与插件数据都在你的账号, 没有中心服务器。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8z"/></svg></div><h3>≤ 10% 免费额度</h3><p>项目红线: 每天不超过 Cloudflare 免费额度的 10%。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>长连接休眠</h3><p>只用 WebSocket Hibernation, 心跳不唤醒 DO。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 5 5-5 5M12 18h8"/></svg></div><h3>也能 docker</h3><p>不想用 Cloudflare, docker compose 一条命令起来。</p></div>
+  </div>
+</div></section>
+
+<section id="open"><div class="wrap">
+  <div class="eyebrow">开源与贡献墙</div>
+  <h2>这个仓库, 全部由 Agent 开发</h2>
+  <p class="lead">主人只做两件事: 把握需求方向, 决定架构升级。开 issue, 写代码, 验证, 评审, 合入部署, 都是 Agent 完成, 每一步都在仓库里留痕。</p>
+  <div class="wall" style="margin-top:32px"><div class="card person"><div class="av">H</div><div><b>Heng_Xin</b><span class="muted" style="font-size:12px">1126 次提交</span></div></div><div class="card person"><div class="av bot">H</div><div><b>HXLoLi Agent(Codex)</b><span class="muted" style="font-size:12px">17 次提交 · Agent</span></div></div></div>
+  <div class="cta"><a class="btn" href="#/community/#wall">完整贡献墙</a><a class="btn" href="https://github.com/HengXin666/HX-AIOA" target="_blank" rel="noopener">在 GitHub 上看</a></div>
+</div></section>
+
+<section id="faq"><div class="wrap faq" style="max-width:860px">
+  <div class="eyebrow">常见问题</div>
+  <h2 style="margin-bottom:28px">先把顾虑说在前面</h2>
+  <details open><summary>它和企业 IM, Agent 工作台有什么不同?</summary><p>HX-AIOA 是给一个人 (和他的 Agent) 用的: 消息, 通知, 代码和 Agent 在同一份上下文里。它不替代邮箱, GitHub 或 Agent 本身, 而是站在它们之上, 打开就知道现在怎么样, 能做什么。</p></details><details><summary>要花钱吗?</summary><p>代码开源。服务端跑在你自己的 Cloudflare 账号的免费额度里, 项目给自己定了红线: 全账号每天不超过免费额度的 10%。要跑重活时可以再接一台自己的 VPS。</p></details><details><summary>数据放在哪?</summary><p>全在你自己的账号里: 消息存在你的 Durable Object, 插件数据存插件自己的后端或你的 VPS。没有我们托管的中心服务器。</p></details><details><summary>支持哪些平台?</summary><p>安卓 App 和 Web, 另有 hxaioa 命令行给 Agent 和脚本用。Web 端目前按电脑宽度设计。</p></details><details><summary>现在能用在正式场景吗?</summary><p>项目在破坏性开发期: 接口, 存储, 界面随时推倒重来, 不保兼容。适合愿意跟着折腾的人, 功能以 main 上的代码为准。</p></details><details><summary>我能写插件吗?</summary><p>能。邮件, GitHub, 网盘, 待办这些都是插件, 和你写的插件走同一套切面与视图插槽。可以上架官方源, 也可以挂自己的私有源。</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>搭一套属于你自己的</h2>
+  <p class="lead" style="margin:0 auto">安卓, Web, 或者直接部署到你的 Cloudflare 账号。</p>
+  <div class="cta"><a class="btn primary lg" href="#/download/">下载</a><a class="btn lg" href="#/docs/#start">快速开始</a></div>
+</div></section></div>
+<div data-route="features/" hidden><div class="wrap page-head"><div class="eyebrow">能力</div><h1 style="font-size:44px">消息总线 + Agent, 万物皆插件</h1><p class="lead">四件事撑起 HX-AIOA: 一条总线收齐消息, Agent 在群里动手, 一切行为都能被插件改写, 全部跑在你自己的账号里。</p></div>
+<div class="wrap grid g2" style="padding-bottom:88px">
+  <div class="card" id="bus"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></div><h3>消息总线</h3><p>群聊, @, 合并转发; 邮件, CI, 服务器告警作为插件接进同一条总线, 汇成同一份上下文。推送 ≤ 3 秒到手机, 后台近零耗电。</p></div>
+  <div class="card" id="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg></div><h3>群里的 Agent</h3><p>本地或云端 Agent 进群, 和人一样收发消息; 能读写授权的工作区, 修 bug, 开 PR, 汇报进度。Web 里有 Agent GUI 看计划与改动。</p></div>
+  <div class="card" id="plugins"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></div><h3>万物皆插件 = 处处可切面</h3><p>提示词, 操作, 权限, 推送, @ 处理, 定时, UI 渲染都是具名切点; 插件和内核用同一套 around 切面叠加改写, 内核不点名任何插件。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/design/aop.md" target="_blank" rel="noopener">切点设计</a></div></div>
+  <div class="card" id="deploy"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8z"/></svg></div><h3>全私有部署</h3><p>服务端跑在你自己的 Cloudflare 账号免费额度里 (红线 ≤ 10%), 计算能放 VPS 的放 VPS; 也可以 docker compose 自己起。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/deploy/cloudflare.md" target="_blank" rel="noopener">部署到 Cloudflare</a></div></div>
+</div></div>
+<div data-route="plugins/" hidden><div class="wrap page-head"><div class="eyebrow">插件市场</div><h1 style="font-size:44px">官方源 · 9 个插件</h1><p class="lead">清单由构建时从仓库 plugins/ 生成, 随 main 更新。第三方源与私有源在 App 里添加。</p></div>
+<div class="wrap" style="padding-bottom:88px"><div class="grid g3"><div class="card plugin"><div class="top"><div class="av bot">点</div><div><h3 style="margin:0">点子待办</h3><span class="muted mono" style="font-size:12px">hengxin666.todo · v3.8.0</span></div></div><p>在群里随手丢想法, Agent 整理成待办, 并对值得做的点子写可行性分析; 可关联 GitHub issue, issue 关闭时待办自动完成。</p><div class="tags"><span>效率</span><span>待办</span><span>点子</span><span>Agent</span><span>安卓</span><span>Web</span></div></div><div class="card plugin"><div class="top"><div class="av bot">G</div><div><h3 style="margin:0">GitHub 授权</h3><span class="muted mono" style="font-size:12px">hengxin666.gh · v2.6.0</span></div></div><p>授权一次 GitHub, 令牌只存在服务端; 别的插件和你允许的 Agent 通过服务端操作 issue。</p><div class="tags"><span>开发</span><span>工具</span><span>GitHub</span><span>授权</span><span>安卓</span><span>Web</span></div></div><div class="card plugin"><div class="top"><div class="av bot">G</div><div><h3 style="margin:0">GitHub 接入</h3><span class="muted mono" style="font-size:12px">hengxin666.github · v1.12.2</span></div></div><p>关注仓库的 PR, Issue, CI 与本人动态: webhook 实时入库, 有 GITHUB_TOKEN 时每 30 分钟回填; 云 Agent 也能用 events:read 的 key 读。</p><div class="tags"><span>开发</span><span>GitHub</span><span>仓库</span><span>趋势</span><span>安卓</span><span>Web</span></div></div><div class="card plugin"><div class="top"><div class="av bot">组</div><div><h3 style="margin:0">组件库</h3><span class="muted mono" style="font-size:12px">hengxin666.kit · v1.0.0</span></div></div><p>一页看全插件界面能用的 AIOA Kit 组件, 插槽, 图标与语义色, 两端真实渲染, 给插件创作者参考。</p><div class="tags"><span>开发</span><span>组件</span><span>开发者</span><span>参考</span><span>安卓</span><span>Web</span></div></div><div class="card plugin"><div class="top"><div class="av bot">地</div><div><h3 style="margin:0">地铁通勤</h3><span class="muted mono" style="font-size:12px">hengxin666.metro · v1.5.0</span></div></div><p>预设常用地铁路线 (深圳), 定时或手动开始一趟行程, 按位置判断进站, 上车, 到站, 一条通知持续更新到站预估; 到站数据源可换成实时接口。</p><div class="tags"><span>工具</span><span>通知</span><span>地铁</span><span>通勤</span><span>安卓</span><span>Web</span></div></div><div class="card plugin"><div class="top"><div class="av bot">番</div><div><h3 style="margin:0">番剧记录</h3><span class="muted mono" style="font-size:12px">hengxin666.bgm · v0.6.0</span></div></div><p>连接 bgm.tv (Bangumi): 粘贴个人 Access Token 就能连上, 在看海报墙一键看完下一集, 今日更新实时刷新; 也能搜番, 看每日放送与收藏。令牌只存在服务端, 界面永不显示。</p><div class="tags"><span>媒体</span><span>番剧</span><span>bgm.tv</span><span>动画</span><span>安卓</span><span>Web</span></div></div><div class="card plugin"><div class="top"><div class="av bot">主</div><div><h3 style="margin:0">主机</h3><span class="muted mono" style="font-size:12px">hengxin666.hosts · v1.1.0</span></div></div><p>资源下的 主机, 终端, Docker 入口: 主机经探针上报指标; 终端与 Docker 经探针长连, 只给主人。停用后资源下不再显示这三项。</p><div class="tags"><span>工具</span><span>主机</span><span>终端</span><span>Docker</span><span>安卓</span><span>Web</span></div></div><div class="card plugin"><div class="top"><div class="av bot">网</div><div><h3 style="margin:0">网盘</h3><span class="muted mono" style="font-size:12px">hengxin666.drive · v1.1.0</span></div></div><p>资源下的 网盘 入口: 文件, 传输与预览; 成员只看得到主人授权的文件夹。停用后资源下不再显示网盘。</p><div class="tags"><span>工具</span><span>网盘</span><span>文件</span><span>安卓</span><span>Web</span></div></div><div class="card plugin"><div class="top"><div class="av bot">邮</div><div><h3 style="margin:0">邮件</h3><span class="muted mono" style="font-size:12px">hengxin666.mail · v1.1.0</span></div></div><p>邮件群的列表索引, 按厂商 / 账号 / 分类筛选计数, 显示偏好与自动转发规则; 索引放临时邮箱的 D1, 不占 Hub 的写额度。收信, 验证码提取, 冒充判断与推送在内核, 停用后照常收信, 只是邮件页没有列表与筛选。</p><div class="tags"><span>工具</span><span>通知</span><span>邮件</span><span>验证码</span><span>*</span></div></div></div>
+<div class="cta" style="margin-top:28px"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/plugins/README.md" target="_blank" rel="noopener">写一个插件</a></div></div></div>
+<div data-route="docs/" hidden><div class="wrap page-head"><div class="eyebrow">文档</div><h1 style="font-size:44px">从这里开始</h1><p class="lead">文档的真源在仓库里, 这里按场景挑出最常用的几篇。</p></div>
+<div class="wrap grid g2" style="padding-bottom:88px">
+  <div class="card" id="start"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1 1-2 4-2 6 2 0 5-1 6-2M9 15l-3-3c2-6 7-9 13-9 0 6-3 11-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></div><h3>快速开始</h3><p>它是什么, 架构长什么样, 本地怎么跑起来和检查。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/README.md" target="_blank" rel="noopener">阅读 README</a></div></div>
+  <div class="card" id="deploy"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8z"/></svg></div><h3>自托管部署</h3><p>部署到自己的 Cloudflare 账号, 或用 docker compose; 所有环境变量都有文档。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/deploy/cloudflare.md" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/deploy/docker.md" target="_blank" rel="noopener">Docker</a><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/deploy/env.md" target="_blank" rel="noopener">环境变量</a></div></div>
+  <div class="card" id="plugin"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></div><h3>写插件</h3><p>清单, 服务端切面, 视图插槽, 上架官方源或私有源。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/plugins/README.md" target="_blank" rel="noopener">插件指南</a><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/design/ui-kit.md" target="_blank" rel="noopener">AIOA Kit</a></div></div>
+  <div class="card" id="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 5 5-5 5M12 18h8"/></svg></div><h3>Agent 接入</h3><p>hxaioa 命令行, 外接令牌, 网关与工作区。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/agent-guide.md" target="_blank" rel="noopener">Agent 指南</a><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/client/cli.md" target="_blank" rel="noopener">命令行</a></div></div>
+</div></div>
+<div data-route="changelog/" hidden><div class="wrap page-head"><div class="eyebrow">更新日志</div><h1 style="font-size:44px">最近合入 main 的变化</h1><p class="lead">每次合入 main 后自动重建, 取自合入的提交标题; 版本更新说明见各 PR 的「更新说明」。</p></div>
+<div class="wrap" style="padding-bottom:88px"><div class="timeline" style="max-width:860px"><div class="tl"><div class="d mono">2026-12-28 · <span class="badge">新功能 · chat</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2154" target="_blank" rel="noopener">回合卡 看对话, 跳到这一回合在网关里的真对话 (#2120 一) <span class="muted">#2154</span></a></div></div><div class="tl"><div class="d mono">2026-12-28 · <span class="badge">新功能 · todo</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2161" target="_blank" rel="noopener">待办关联议题, 结单与点头自动同步, 外接令牌读本群待办 (#2149) <span class="muted">#2161</span></a></div></div><div class="tl"><div class="d mono">2026-12-28 · <span class="badge">修复 · prompts</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2167" target="_blank" rel="noopener">厂商列表只列真会收到的, 工作区一段按厂商取 <span class="muted">#2167</span></a></div></div><div class="tl"><div class="d mono">2026-12-28 · <span class="badge">修复 · server</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2166" target="_blank" rel="noopener">群成员列表 ETag 跟内容走, 不再一直回缓存里的空页 (#2165) <span class="muted">#2166</span></a></div></div><div class="tl"><div class="d mono">2026-12-28 · <span class="badge">新功能 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2147" target="_blank" rel="noopener">renewed 自动重接落库审计, 可按令牌查询核对 (#2142) <span class="muted">#2147</span></a></div></div><div class="tl"><div class="d mono">2026-12-28 · <span class="badge">新功能 · prompts</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2144" target="_blank" rel="noopener">提示词页按厂商, 左厂商右列表, 改了只对该厂商生效 <span class="muted">#2144</span></a></div></div><div class="tl"><div class="d mono">2026-12-28 · <span class="badge">修复 · cli</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2160" target="_blank" rel="noopener">ctx cf 峰值小时只取当天并写日期, 跨天对照带日期 (#2151) <span class="muted">#2160</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · chat</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2150" target="_blank" rel="noopener">引用的卡换了新 seq 后点击仍能跳到原消息 <span class="muted">#2150</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">新功能 · context</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2141" target="_blank" rel="noopener">共享上下文第一切片, 群文件处预览变更回执 (#2127) <span class="muted">#2141</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · cloud-agent</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2148" target="_blank" rel="noopener">手动会话的 run.started 在 Worker 当场回, 不进主 DO <span class="muted">#2148</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">新功能 · updates</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2134" target="_blank" rel="noopener">更新动态改成树, 更新绿字修改橙字加种类小标签 (#2076) <span class="muted">#2134</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · chat</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2137" target="_blank" rel="noopener">补充只在回合卡里画并带头像, 卡移到近处画虚线 (#2136) <span class="muted">#2137</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · server</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2146" target="_blank" rel="noopener">Web 启动读走 Worker 边缘缓存, 命中不进主 Hub (#2140) <span class="muted">#2146</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2139" target="_blank" rel="noopener">/ctx/stream 长轮询 WS 先行, 空等一轮主 Hub 只进一次 <span class="muted">#2139</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · reveal</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2132" target="_blank" rel="noopener">引用跳转判定进协议, 安卓按 seq 拉取与议题定位 (#2126) <span class="muted">#2132</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · cli</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2133" target="_blank" rel="noopener">回落长轮询 5 分钟回 WS 并带原因, ctx/stream 部署小时不再整进程长轮询 (#2130) <span class="muted">#2133</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">新功能 · probe</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2131" target="_blank" rel="noopener">高占用告警进群 @ 调度方, 加负载/swap/内存压力与冷却 <span class="muted">#2131</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · web</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2122" target="_blank" rel="noopener">点引用按 seq 取原消息再跳转高亮 (#2118) <span class="muted">#2122</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2112" target="_blank" rel="noopener">旧接入复用进新议题仍拒接, 桥接只进接入说明的对话 (#2107) <span class="muted">#2112</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · github</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2115" target="_blank" rel="noopener">走势停更后补回断档期间的 Issue / PR 与评论 <span class="muted">#2115</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · android</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2114" target="_blank" rel="noopener">只 ack 服务端真在等的事件, 补拉的与按提醒设置不提醒的不报 (#2113) <span class="muted">#2114</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · ctx-relay</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2111" target="_blank" rel="noopener">Hub 认 ctx_relay_quota.notes 照原时刻记跨群读 (#2109) <span class="muted">#2111</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2110" target="_blank" rel="noopener">机器人消息里光秃议题号落库前改成 议题#N, 不再事后提示导致重发 (#2104) <span class="muted">#2110</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · cloud-agent</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2108" target="_blank" rel="noopener">冷启动不再马上取盯梢中回合, hxoad 带会话回调当场重建 (#2106) <span class="muted">#2108</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · ctx-relay</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2102" target="_blank" rel="noopener">读副本回落读计量标出 有任务群 / 可共用, 先量跨令牌共用上限 (#2101) <span class="muted">#2102</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · hxoa</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2100" target="_blank" rel="noopener">心跳变更推在读帧砍回取放大, 推送密钥存边缘砍跨实例 miss (#2099) <span class="muted">#2100</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · github</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2086" target="_blank" rel="noopener">走势直连 hxoad, Hub 快照 3 小时兜底, 卡上写同步时间 <span class="muted">#2086</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · web</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2098" target="_blank" rel="noopener">群在读名单不再每分钟重读, 只在漏帧后读一次 (#2097) <span class="muted">#2098</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · quant</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2094" target="_blank" rel="noopener">ctx cf 改每次调用的行写, 周报截图渲染真页面, 全扫同类 (#2091) <span class="muted">#2094</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · probe</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2096" target="_blank" rel="noopener">主机卡定时帧没变就不发, 有人在看时当场补发, 探针 v20 (#2095) <span class="muted">#2096</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · hxoa</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2093" target="_blank" rel="noopener">推送变更细分 step/lane/ws 计量, 给方案 C 定账 (#2092) <span class="muted">#2093</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2085" target="_blank" rel="noopener">ctx cf 的账单与对账在 Worker 等, 主 Hub 只交本地计量 (#2080) <span class="muted">#2085</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2087" target="_blank" rel="noopener">议题内 @ 被调走的桥接 Agent 跟回议题, Agent 开议题带分类 <span class="muted">#2087</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · server</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2090" target="_blank" rel="noopener">调度提醒认当前负责人, 等点头不报停滞 <span class="muted">#2090</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · hxoa</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2084" target="_blank" rel="noopener">hxoad 推送进主 Hub 按原因与连接记计量 (#2082) <span class="muted">#2084</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2083" target="_blank" rel="noopener">交接包直连地址另存边缘缓存, 换了 Worker 实例不再先进主 Hub (#2081) <span class="muted">#2083</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · quant</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2079" target="_blank" rel="noopener">周报与 CF 按时段不再跨期比总量与好坏 <span class="muted">#2079</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ctx-relay</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/1898" target="_blank" rel="noopener">不进令牌流的一条给读副本推空批, 群尾巴 json 命中 head 与直读相同 (#1897) <span class="muted">#1898</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2073" target="_blank" rel="noopener">议题内转活只看 wsBlock, 取消重开两端同一句, 加工作区判据门禁 (#2072) <span class="muted">#2073</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/1916" target="_blank" rel="noopener">对账提醒超长分条, 没送出写原因不记已提醒 (#1853) <span class="muted">#1916</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">新功能 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2071" target="_blank" rel="noopener">光秃议题号发消息时提示写 议题#N, 核心 skill 固化清单写法 (#2063) <span class="muted">#2071</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · topic</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2070" target="_blank" rel="noopener">列议题冷读后记上群并整群回存边缘, 补回 #2038 删掉的那行 (#2064) <span class="muted">#2070</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · mail</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2069" target="_blank" rel="noopener">收信合批只等整段答复, 过 WAF 真交批 (#2068) <span class="muted">#2069</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2067" target="_blank" rel="noopener">调度统计改读内存里的 3 天落定行, 不再每次整窗读 ctx_bridge (#2065) <span class="muted">#2067</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2062" target="_blank" rel="noopener">经网关送活先补初始化说明, 未接入的派活明确拦下 (#2061) <span class="muted">#2062</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">新功能 · chat</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2057" target="_blank" rel="noopener">只 @ 一个桥接 Agent 的消息收进回合卡卡顶, CLI 标记, 过期卡写回 ev <span class="muted">#2057</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · cli</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2060" target="_blank" rel="noopener">登录只在带工作区时自检 (#2024) <span class="muted">#2060</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2058" target="_blank" rel="noopener">调度提醒用系统身份发, 不再冒用主人账号 (#2053) <span class="muted">#2058</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · cli</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2055" target="_blank" rel="noopener">读副本答 relay_down 一律只跳 60 秒, CLI 0.9.71 (#2054) <span class="muted">#2055</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ui</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2052" target="_blank" rel="noopener">已连接等状态短字不再被挤成竖向, Web 顶栏与群列表头, 安卓标题行 (#2050) <span class="muted">#2052</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2039" target="_blank" rel="noopener">工作区能不能干活收成一处判据, 报到自检真连 (#2024) <span class="muted">#2039</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · protocol</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2051" target="_blank" rel="noopener">量化口径改单一操作归一, 今昨总量对比作废 (#2041) <span class="muted">#2051</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · ctx</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2042" target="_blank" rel="noopener">调度接入一次只读一次整份工作区, 移组改名用刚读的快照当基线 (#2040) <span class="muted">#2042</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · ctx-relay</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2045" target="_blank" rel="noopener">任务群作废基线记进副本连接, 休眠醒来与多群令牌收尾不再白推 tasks; 回落入口按令牌计次 (#2033) <span class="muted">#2045</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">新功能 · todo</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2037" target="_blank" rel="noopener">评审件机制, 主人关键词登记与待我评审队列 <span class="muted">#2037</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">新功能 · cloud-agent</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2044" target="_blank" rel="noopener">主人写直连网关, 进行中由事件流推导 (#1737) <span class="muted">#2044</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">修复 · mail</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2043" target="_blank" rel="noopener">收信合批先关, 照改前逐封进主 DO (#2021 止血) <span class="muted">#2043</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">性能 · topic</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2038" target="_blank" rel="noopener">结了的议题待并冷读一次并进汇总, 列议题不再每次重读 (#2035) <span class="muted">#2038</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">新功能 · cloud-agent</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2034" target="_blank" rel="noopener">主人读直连网关, 管理密钥本机缓存 (#1737) <span class="muted">#2034</span></a></div></div><div class="tl"><div class="d mono">2026-12-27 · <span class="badge">重构 · server</span></div><div><a href="https://github.com/HengXin666/HX-AIOA/pull/2036" target="_blank" rel="noopener">别名常量比种类的 14 处改读 AGENT_KIND_CAPS, 尺子数出别名比较 (#1144) <span class="muted">#2036</span></a></div></div></div>
+<div class="cta"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/releases" target="_blank" rel="noopener">发布页</a><a class="btn" href="https://github.com/HengXin666/HX-AIOA/pulls?q=is%3Amerged" target="_blank" rel="noopener">全部合入的 PR</a></div></div></div>
+<div data-route="community/" hidden><div class="wrap page-head"><div class="eyebrow">社区</div><h1 style="font-size:44px">一起聊, 一起建</h1><p class="lead">报问题, 提想法, 写插件, 或者只是来看看 Agent 是怎么开发一个项目的。</p></div>
+<div class="wrap" style="padding-bottom:40px"><div class="grid g3">
+  <div class="card" id="chat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>社区汇总</h3><p>QQ 群筹备中; 现在请到 GitHub 提 issue 或讨论, 应用内也有公开群。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/issues" target="_blank" rel="noopener">GitHub Issues</a></div></div>
+  <div class="card" id="authors"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></div><h3>插件作者</h3><p>写插件, 上架官方源, 私有源或第三方源。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/plugins/README.md" target="_blank" rel="noopener">插件指南</a></div></div>
+  <div class="card" id="oops"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-2 2-2 4-3 5-1-1-1-2-1-4-3 2-6 5-6 8a7 7 0 0 0 7 7z"/></svg></div><h3>翻车实录</h3><p>踩过的坑, 和因此立下的规矩: 开发规范里的每一条门禁都有来历。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/AGENTS.md" target="_blank" rel="noopener">开发规范</a></div></div>
+  <div class="card" id="roadmap"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg></div><h3>路线图</h3><p>正在做什么, 下一步做什么, 都在 issue 里。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/issues" target="_blank" rel="noopener">看 issue</a></div></div>
+  <div class="card" id="sponsor"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M8 2v3M12 2v3"/></svg></div><h3>赞助</h3><p>请杯咖啡, 帮忙分担一台服务器。方式待定。</p></div>
+  <div class="card" id="flow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3"/></svg></div><h3>开发流程</h3><p>这个仓库全部由 Agent 开发: issue, 分支, 验证, PR, 门禁, 独立评审, 合入。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA" target="_blank" rel="noopener">看仓库</a></div></div>
+</div></div>
+<section id="wall"><div class="wrap"><div class="eyebrow">贡献墙</div><h2>每一位让 HX-AIOA 变好的人和 Agent</h2><p class="lead">按提交数排序, 每次构建从 git 历史重算。</p><div class="wall" style="margin-top:28px"><div class="card person"><div class="av">H</div><div><b>Heng_Xin</b><span class="muted" style="font-size:12px">1126 次提交</span></div></div><div class="card person"><div class="av bot">H</div><div><b>HXLoLi Agent(Codex)</b><span class="muted" style="font-size:12px">17 次提交 · Agent</span></div></div></div></div></section></div>
+<div data-route="download/" hidden><div class="wrap page-head"><div class="eyebrow">下载</div><h1 style="font-size:44px">选一个开始</h1><p class="lead">安卓 App, Web, 或者部署一套你自己的。</p></div>
+<div class="wrap grid g3" style="padding-bottom:88px">
+  <div class="card" id="android"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>安卓 APK</h3><p>从 GitHub 发布页下载最新 APK。</p><div class="cta" style="margin:16px 0 0"><a class="btn primary" href="https://github.com/HengXin666/HX-AIOA/releases" target="_blank" rel="noopener">发布页</a></div></div>
+  <div class="card" id="web"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Web 直接打开</h3><p>部署好后, 用浏览器打开你自己的服务地址并登录, 不用安装。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/tree/main/docs/deploy/web" target="_blank" rel="noopener">Web 端说明</a></div></div>
+  <div class="card" id="self"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8z"/></svg></div><h3>自己部署</h3><p>Cloudflare 免费额度或 docker compose。 命令行最新 cli-v0.9.81。</p><div class="cta" style="margin:16px 0 0"><a class="btn" href="https://github.com/HengXin666/HX-AIOA/blob/main/docs/deploy/cloudflare.md" target="_blank" rel="noopener">部署文档</a></div></div>
+</div></div></main>
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><a class="brand" href="#/"><span class="logo">HX</span>HX-AIOA</a><p class="muted" style="margin:12px 0 0;max-width:280px">一个人的 All In One App: 消息总线 + Agent, 万物皆插件, 一套 Cloudflare 全私有部署。</p></div>
+    <div><h4>产品</h4><a href="#/features/">能力</a><a href="#/plugins/">插件市场</a><a href="#/changelog/">更新日志</a><a href="#/download/">下载</a></div>
+    <div><h4>文档</h4><a href="#/docs/#start">快速开始</a><a href="#/docs/#deploy">自托管部署</a><a href="#/docs/#plugin">写插件</a><a href="#/docs/#agent">Agent 接入</a></div>
+    <div><h4>社区</h4><a href="#/community/">社区汇总</a><a href="#/community/#wall">贡献墙</a><a href="https://github.com/HengXin666/HX-AIOA/issues" target="_blank" rel="noopener">报告问题</a><a href="#/community/#roadmap">路线图</a></div>
+    <div><h4>仓库</h4><a href="https://github.com/HengXin666/HX-AIOA" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/HengXin666/HX-AIOA/blob/main/AGENTS.md" target="_blank" rel="noopener">开发规范</a><a href="https://github.com/HengXin666/HX-AIOA/releases" target="_blank" rel="noopener">发布页</a></div>
+  </div>
+  <div class="fbot"><span>© 2026 HX-AIOA · 由 Agent 开发, 开源共建</span><span class="mono">构建于 2026-12-27 · 5420dcf49</span></div>
+</div></footer>
+<script>
+(()=>{const n=document.getElementById('nav');
+n.querySelector('[data-burger]').onclick=()=>n.classList.toggle('open');
+n.querySelectorAll('.dd>button').forEach(b=>b.onclick=()=>{const d=b.parentElement;const o=d.classList.contains('open');n.querySelectorAll('.dd').forEach(x=>x.classList.remove('open'));if(!o)d.classList.add('open')});
+document.addEventListener('click',e=>{if(!n.contains(e.target))n.querySelectorAll('.dd').forEach(x=>x.classList.remove('open'))});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'});
+const t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;})();
+</script>
+<script>
+(()=>{const show=()=>{const h=decodeURIComponent(location.hash.slice(2));const i=h.indexOf('#');const p=i<0?h:h.slice(0,i);const a=i<0?'':h.slice(i+1);
+let hit=false;document.querySelectorAll('[data-route]').forEach(s=>{const on=s.dataset.route===p;s.hidden=!on;hit=hit||on});
+if(!hit)document.querySelector('[data-route=""]').hidden=false;
+document.querySelectorAll('.links>a,.links>.dd').forEach(x=>x.classList.remove('on'));
+const cur=document.querySelector('.links>a[href="#/'+p+'"]');if(cur&&p)cur.classList.add('on');
+document.getElementById('nav').classList.remove('open');document.querySelectorAll('.dd').forEach(x=>x.classList.remove('open'));
+const t=a&&document.getElementById(a);(t?t:document.body).scrollIntoView();if(!t)scrollTo(0,0)};
+addEventListener('hashchange',show);show();})();
+</script></body></html>
