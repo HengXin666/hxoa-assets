@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" font-family="Noto Sans SC, PingFang SC, sans-serif">
+<style>.t{font-size:13px;fill:#1f2328}.s{font-size:11px;fill:#57606a}.h{font-size:15px;font-weight:700;fill:#1f2328}.n{font-size:11px;font-weight:700;fill:#fff}.c{font-size:12px;fill:#1f2328}</style>
+<rect width="1000" height="680" fill="#ffffff"/>
+<text x="24" y="32" class="h">看板优化图例: Agent 看板 (总览 → 日常, BotBoard.tsx / BotChart.tsx) 改后样子, 编号对应右侧借鉴点</text>
+<!-- card -->
+<rect x="24" y="52" width="620" height="420" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="44" y="80" class="h">Agent 看板</text><text x="128" y="80" class="s">12</text>
+<text x="160" y="80" class="c">忙着 3 个 · 并发 5 路 · 北京时间</text>
+<circle cx="160" cy="92" r="0" /><rect x="154" y="66" width="200" height="20" rx="4" fill="none" stroke="#cf222e" stroke-dasharray="3 2"/>
+<circle cx="366" cy="76" r="9" fill="#cf222e"/><text x="362" y="80" class="n">4</text>
+<!-- toolbar -->
+<rect x="44" y="96" width="10" height="7" fill="#0969da"/><text x="58" y="104" class="s">已记录</text>
+<rect x="100" y="96" width="10" height="7" fill="#1a7f37"/><text x="114" y="104" class="s">进行中</text>
+<rect x="160" y="96" width="10" height="7" fill="#0a3069"/><text x="174" y="104" class="s">并发</text>
+<rect x="208" y="96" width="10" height="7" fill="#bf8700"/><text x="222" y="104" class="s">等我确认</text>
+<rect x="430" y="92" width="150" height="18" rx="4" fill="#eaeef2"/><text x="440" y="105" class="s">全天 24h | 工作时段 | 近3h</text><rect x="586" y="92" width="38" height="18" rx="4" fill="#eaeef2"/><text x="596" y="105" class="s">1×</text>
+<!-- ruler -->
+<line x1="200" y1="128" x2="624" y2="128" stroke="#d0d7de"/>
+<text x="200" y="124" class="s">00:00</text><text x="300" y="124" class="s">06:00</text><text x="400" y="124" class="s">12:00</text><text x="500" y="124" class="s">18:00</text><text x="596" y="124" class="s">24:00</text>
+<!-- amber lane -->
+<rect x="44" y="136" width="580" height="30" fill="#fff8c5"/>
+<text x="54" y="156" class="t" fill="#9a6700">等我确认 3</text>
+<rect x="420" y="145" width="60" height="12" rx="2" fill="#bf8700" opacity=".45"/>
+<rect x="470" y="145" width="70" height="12" rx="2" fill="#bf8700" opacity=".9"/>
+<rect x="540" y="145" width="22" height="12" rx="2" fill="#bf8700" opacity=".6"/>
+<text x="572" y="156" class="s">已忽略 1</text>
+<circle cx="630" cy="151" r="9" fill="#cf222e"/><text x="626" y="155" class="n">1</text>
+<!-- rows -->
+<g>
+<circle cx="56" cy="186" r="8" fill="#1a7f37"/><text x="52.5" y="190" class="n">2</text>
+<text x="70" y="190" class="t">前端开发-衡汀</text><text x="160" y="190" class="s">3 小时 10 分</text>
+<line x1="200" y1="186" x2="624" y2="186" stroke="#d0d7de"/>
+<rect x="300" y="180" width="80" height="12" rx="2" fill="#0969da"/>
+<rect x="410" y="180" width="110" height="12" rx="2" fill="#1a7f37"/>
+<rect x="440" y="180" width="40" height="12" rx="2" fill="#0a3069"/>
+</g>
+<circle cx="24" cy="186" r="0"/>
+<circle cx="640" cy="186" r="9" fill="#cf222e"/><text x="636" y="190" class="n">2</text>
+<g>
+<circle cx="56" cy="216" r="5" fill="#1a7f37"/>
+<text x="70" y="220" class="t">服务端开发-小尾</text><text x="160" y="220" class="s"></text>
+<line x1="200" y1="216" x2="624" y2="216" stroke="#d0d7de"/>
+<rect x="250" y="210" width="40" height="12" rx="2" fill="#0969da"/><rect x="520" y="210" width="60" height="12" rx="2" fill="#1a7f37"/>
+</g>
+<g>
+<circle cx="56" cy="246" r="5" fill="#bf8700"/>
+<text x="70" y="250" class="t">安卓开发-22</text>
+<line x1="200" y1="246" x2="624" y2="246" stroke="#d0d7de"/>
+<rect x="330" y="240" width="90" height="12" rx="2" fill="#0969da"/>
+</g>
+<g>
+<circle cx="56" cy="276" r="5" fill="#8c959f"/>
+<text x="70" y="280" class="t" fill="#8c959f">导出防覆盖4</text>
+<line x1="200" y1="276" x2="624" y2="276" stroke="#d0d7de"/>
+</g>
+<line x1="540" y1="128" x2="540" y2="300" stroke="#bf8700" stroke-width="2"/>
+<rect x="522" y="112" width="38" height="16" rx="3" fill="#fff" stroke="#bf8700"/><text x="526" y="124" class="s" fill="#9a6700">21:36</text>
+<!-- detail card -->
+<rect x="300" y="300" width="270" height="150" rx="8" fill="#fff" stroke="#d0d7de"/>
+<circle cx="316" cy="318" r="5" fill="#1a7f37"/><text x="328" y="322" class="t" font-weight="700">前端开发-衡汀</text>
+<text x="316" y="344" class="c">18:30 → 21:36 · 合并 4 段</text>
+<rect x="316" y="354" width="62" height="18" rx="9" fill="#dafbe1"/><text x="324" y="367" class="s" fill="#1a7f37">有效 2h40m</text>
+<rect x="384" y="354" width="56" height="18" rx="9" fill="#eaeef2"/><text x="392" y="367" class="s">空档 26m</text>
+<rect x="446" y="354" width="66" height="18" rx="9" fill="#ddf4ff"/><text x="454" y="367" class="s" fill="#0a3069">并发 48m</text>
+<text x="316" y="392" class="s">18:30 → 19:40 · 1 小时 10 分</text>
+<text x="316" y="410" class="s">19:52 → 21:36 · 1 小时 44 分 (2 路)</text>
+<rect x="316" y="420" width="96" height="20" rx="4" fill="#eaeef2"/><text x="326" y="434" class="s">打开这次对话 ↗</text>
+<circle cx="580" cy="312" r="9" fill="#cf222e"/><text x="576" y="316" class="n">3</text>
+<!-- right column legend -->
+<text x="668" y="72" class="h">视频 (Bot 工作面板 v1.5.6) → 本看板</text>
+<g class="c">
+<circle cx="676" cy="102" r="9" fill="#cf222e"/><text x="672" y="106" class="n">1</text>
+<text x="692" y="98" class="t" font-weight="700">「等我确认」置顶琥珀轨 (00:20)</text>
+<text x="692" y="116" class="s">现状: 只在行名后写红色数字 attention, 看不出卡了多久</text>
+<text x="692" y="132" class="s">改为: 时间轴最上一行琥珀轨, 来源 = 需要我 (等我确认的任务</text>
+<text x="692" y="148" class="s">created→现在 + need_me 事件); 叠得越多颜色越深; 点块出卡片</text>
+<text x="692" y="164" class="s">可 忽略 (只存本机), 行尾「已忽略 N」点开恢复</text>
+<circle cx="676" cy="198" r="9" fill="#cf222e"/><text x="672" y="202" class="n">2</text>
+<text x="692" y="194" class="t" font-weight="700">单 Agent 并发可视化 (01:49)</text>
+<text x="692" y="212" class="s">现状: 绿点只表示在干活, sessions 字段没用上</text>
+<text x="692" y="228" class="s">改为: sessions ≥ 2 时绿点原地变数字; 轨道里同时</text>
+<text x="692" y="244" class="s">重叠的时段叠一层深色 (并发)</text>
+<circle cx="676" cy="278" r="9" fill="#cf222e"/><text x="672" y="282" class="n">3</text>
+<text x="692" y="274" class="t" font-weight="700">分段提示卡算真实有效时长 (01:49)</text>
+<text x="692" y="292" class="s">现状: 明细卡只有 起止 · 有效 · 合并段数</text>
+<text x="692" y="308" class="s">改为: 彩色标签 有效 / 空档 / 并发; 每段写几路</text>
+<circle cx="676" cy="342" r="9" fill="#cf222e"/><text x="672" y="346" class="n">4</text>
+<text x="692" y="338" class="t" font-weight="700">顶栏汇总 (01:49)</text>
+<text x="692" y="356" class="s">现状: 「≥3 进行中 · 北京时间」</text>
+<text x="692" y="372" class="s">改为: 「忙着 3 个 · 并发 5 路 · 北京时间」</text>
+<text x="668" y="410" class="t" font-weight="700">已有, 不重做</text>
+<text x="668" y="428" class="s">刻度尺滚轮缩放 / 1·2·4× / 范围 4 档 / 合并相邻段 / 拖动读值</text>
+<text x="668" y="444" class="s">(#17938 已照 v1.5.0 做过)</text>
+<text x="668" y="476" class="t" font-weight="700">这次不做 (原因)</text>
+<text x="668" y="494" class="s">降噪胶囊 91%: 总览「需要我」已按 need_me 分层, 另开单</text>
+<text x="668" y="510" class="s">悬浮卡拉宽: 卡宽 240 够用, 收益小</text>
+<text x="668" y="526" class="s">2.3GB 提速: 数据直连 hxoad 流式, 不是同一瓶颈</text>
+<text x="668" y="542" class="s">安卓 Boards 同口径: Web 合入后另开安卓单</text>
+</g>
+<!-- flow -->
+<text x="24" y="510" class="h">数据从哪来</text>
+<rect x="24" y="524" width="150" height="44" rx="8" fill="#ddf4ff" stroke="#54aeff"/><text x="36" y="544" class="c">hxoad 直连流</text><text x="36" y="560" class="s">BotRow: segs, sessions</text>
+<rect x="24" y="584" width="150" height="44" rx="8" fill="#fff8c5" stroke="#d4a72c"/><text x="36" y="604" class="c">Hub feed (已有)</text><text x="36" y="620" class="s">等我确认任务, need_me</text>
+<rect x="230" y="550" width="170" height="50" rx="8" fill="#f6f8fa" stroke="#8c959f"/><text x="242" y="572" class="c">bot-timeline.ts 纯函数</text><text x="242" y="588" class="s">depth() 并发层, gaps()</text>
+<rect x="456" y="550" width="170" height="50" rx="8" fill="#f6f8fa" stroke="#8c959f"/><text x="468" y="572" class="c">BotChart 轨道 + 琥珀轨</text><text x="468" y="588" class="s">切点 ui.overview.bots.*</text>
+<path d="M174 546 L230 570 M174 606 L230 580 M400 575 L456 575" stroke="#57606a" fill="none" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#57606a"/></marker></defs>
+<text x="24" y="660" class="s">不加接口, 不改 hxoad 与 Hub; 只动 client/web/src/ui/overview 下的 BotBoard / BotChart / bot-timeline (+ 自测)。</text>
+</svg>
