@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="bold">灵动岛 音乐: 暂停 / 音乐条 / 页面状态</text>
+
+  <text x="20" y="65" font-weight="bold">1 暂停</text>
+  <rect x="20" y="75" width="170" height="44" rx="8" fill="#eef" stroke="#557"/>
+  <text x="30" y="102">点暂停 (MediaPage)</text>
+  <rect x="230" y="75" width="200" height="44" rx="8" fill="#eef" stroke="#557"/>
+  <text x="240" y="95">MprisProvider PlayPause</text>
+  <text x="240" y="112" font-size="12">日志: 发出 / 失败 / 状态变化</text>
+  <rect x="470" y="75" width="170" height="44" rx="8" fill="#eef" stroke="#557"/>
+  <text x="480" y="102">播放器 Playing→Paused</text>
+  <rect x="680" y="75" width="200" height="44" rx="8" fill="#efe" stroke="#575"/>
+  <text x="690" y="95">测试: 真鼠标点击</text>
+  <text x="690" y="112" font-size="12">假 MPRIS + 私有总线, 两个方向</text>
+  <path d="M190 97 H230 M430 97 H470 M640 97 H680" stroke="#333" marker-end="url(#a)"/>
+
+  <text x="20" y="170" font-weight="bold">2 音乐条</text>
+  <rect x="20" y="180" width="200" height="60" rx="8" fill="#fee" stroke="#755"/>
+  <text x="30" y="203">之前: 默认输出的监听</text>
+  <text x="30" y="223" font-size="12">播放器固定在 HDMI, 默认可变 → 0 帧</text>
+  <rect x="260" y="180" width="270" height="60" rx="8" fill="#eef" stroke="#557"/>
+  <text x="270" y="203">MPRIS pid → PipeWire client → 流节点</text>
+  <text x="270" y="223" font-size="12">→ link → 那个 Sink 的 monitor (target.object)</text>
+  <rect x="570" y="180" width="310" height="60" rx="8" fill="#efe" stroke="#575"/>
+  <text x="580" y="203">路由变化 (link 增删) 重新接; 找不到用默认</text>
+  <text x="580" y="223" font-size="12">日志: 听哪个输出, 多少 buffer, 多少帧</text>
+  <path d="M220 210 H260 M530 210 H570" stroke="#333" marker-end="url(#a)"/>
+
+  <text x="20" y="290" font-weight="bold">3 页面状态</text>
+  <rect x="20" y="300" width="380" height="60" rx="8" fill="#fee" stroke="#755"/>
+  <text x="30" y="323">之前: shown → open → setOpen → changed (全部)</text>
+  <text x="30" y="343" font-size="12">→ 读胶囊卡的绑定 → shown: Binding loop</text>
+  <rect x="440" y="300" width="440" height="60" rx="8" fill="#efe" stroke="#575"/>
+  <text x="450" y="323">每个值一个信号, 只在变化时发; sync 用 Qt.callLater</text>
+  <text x="450" y="343" font-size="12">测试遇到 Binding loop 警告即失败</text>
+  <path d="M400 330 H440" stroke="#333" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#333"/></marker></defs>
+  <text x="20" y="400" font-size="12" fill="#666">有余力: 音量 / 循环 / 随机 (播放器支持才显示), 音频设备卡</text>
+</svg>
