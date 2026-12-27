@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" font-family="sans-serif" font-size="13">
+<rect width="760" height="260" fill="#fff"/>
+<text x="20" y="26" font-size="15" font-weight="bold">预览备份 (capture --dry-run) 提速与实时进度</text>
+<text x="20" y="56" font-weight="bold" fill="#c0392b">修复前</text>
+<rect x="20" y="66" width="160" height="40" rx="6" fill="#fde8e8" stroke="#c0392b"/><text x="30" y="91">临时完整克隆 5 s</text>
+<rect x="200" y="66" width="170" height="40" rx="6" fill="#fde8e8" stroke="#c0392b"/><text x="210" y="91">tags + meta 3 次联网</text>
+<rect x="390" y="66" width="170" height="40" rx="6" fill="#fde8e8" stroke="#c0392b"/><text x="400" y="91">逐项串行, 全量重算</text>
+<rect x="580" y="66" width="160" height="40" rx="6" fill="#fde8e8" stroke="#c0392b"/><text x="590" y="91">结束才出 JSON</text>
+<text x="20" y="140" font-weight="bold" fill="#1e7e34">修复后</text>
+<rect x="20" y="150" width="200" height="54" rx="6" fill="#e6f4ea" stroke="#1e7e34"/><text x="30" y="173">对比本地 snapshot.json</text><text x="30" y="193">ls-remote 并行查新</text>
+<rect x="240" y="150" width="200" height="54" rx="6" fill="#e6f4ea" stroke="#1e7e34"/><text x="250" y="173">stat 缓存跳过未变文件</text><text x="250" y="193">4 线程, 慢项先跑</text>
+<rect x="460" y="150" width="280" height="54" rx="6" fill="#e6f4ea" stroke="#1e7e34"/><text x="470" y="173">stderr 逐行进度事件 -> 界面进度条</text><text x="470" y="193">可停止; 失败显示横幅和重试</text>
+<text x="20" y="240" fill="#555">合成数据: 2.06 s -> 1.09 s (热), 慢远端 4.12 s -> 1.00 s; 首个进度事件约 30 ms</text>
+</svg>
