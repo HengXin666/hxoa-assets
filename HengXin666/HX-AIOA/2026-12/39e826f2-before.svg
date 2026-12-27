@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#16181d"/>
+<text x="20" y="28" fill="#e8e8ea" font-size="16">改前: hook 回调在主 Hub 的活跃时长 (12-27 01:00-02:00 UTC, 40 回合)</text>
+<text x="20" y="50" fill="#9aa0a6">条长 = 这一小时该种类合计 act 毫秒; 右侧: 次数 · 每次毫秒 · 行写</text>
+<text x="20" y="85" fill="#e8e8ea">首条</text>
+<rect x="110" y="73" width="420" height="18" fill="#e06c75" rx="3"/>
+<text x="540" y="86" fill="#c8c8cc">77,624 ms</text>
+<text x="600" y="85" fill="#9aa0a6">40 次 · 1941 ms · 写 171</text>
+<text x="20" y="115" fill="#e8e8ea">定稿</text>
+<rect x="110" y="103" width="76" height="18" fill="#61afef" rx="3"/>
+<text x="196" y="116" fill="#c8c8cc">14,182 ms</text>
+<text x="600" y="115" fill="#9aa0a6">44 次 · 322 ms · 写 237</text>
+<text x="20" y="145" fill="#e8e8ea">hxoad</text>
+<rect x="110" y="133" width="52" height="18" fill="#61afef" rx="3"/>
+<text x="172" y="146" fill="#c8c8cc">9,753 ms</text>
+<text x="600" y="145" fill="#9aa0a6">118 次 · 83 ms · 写 183</text>
+<text x="20" y="175" fill="#e8e8ea">非桥接</text>
+<rect x="110" y="163" width="51" height="18" fill="#61afef" rx="3"/>
+<text x="171" y="176" fill="#c8c8cc">9,587 ms</text>
+<text x="600" y="175" fill="#9aa0a6">19 次 · 505 ms · 写 0</text>
+<text x="20" y="205" fill="#e8e8ea">后续在盯</text>
+<rect x="110" y="193" width="27" height="18" fill="#61afef" rx="3"/>
+<text x="147" y="206" fill="#c8c8cc">5,131 ms</text>
+<text x="600" y="205" fill="#9aa0a6">7 次 · 733 ms · 写 0</text>
+<text x="20" y="235" fill="#e8e8ea">运行</text>
+<rect x="110" y="223" width="19" height="18" fill="#61afef" rx="3"/>
+<text x="139" y="236" fill="#c8c8cc">3,681 ms</text>
+<text x="600" y="235" fill="#9aa0a6">51 次 · 72 ms · 写 151</text>
+<text x="20" y="265" fill="#e8e8ea">出错</text>
+<rect x="110" y="253" width="2" height="18" fill="#61afef" rx="3"/>
+<text x="122" y="266" fill="#c8c8cc">541 ms</text>
+<text x="600" y="265" fill="#9aa0a6">3 次 · 180 ms · 写 9</text>
+<text x="20" y="295" fill="#e8e8ea">后续</text>
+<rect x="110" y="283" width="2" height="18" fill="#61afef" rx="3"/>
+<text x="122" y="296" fill="#c8c8cc">459 ms</text>
+<text x="600" y="295" fill="#9aa0a6">9 次 · 51 ms · 写 0</text>
+<text x="20" y="325" fill="#e8e8ea">node</text>
+<rect x="110" y="313" width="2" height="18" fill="#61afef" rx="3"/>
+<text x="121" y="326" fill="#c8c8cc">199 ms</text>
+<text x="600" y="325" fill="#9aa0a6">1 次 · 199 ms · 写 0</text>
+<text x="20" y="365" fill="#e8e8ea">每回合: 回调 7.3 次, 行写 18.77, 活跃 3.03 秒 (≈0.379 GB-s)</text>
+<text x="20" y="387" fill="#e5c07b">首条每次约 1.9 秒在等网关取会话 (BotArk), 占 hook 活跃时长 64%</text>
+<text x="20" y="409" fill="#9aa0a6">来源: hxaioa ctx cf --json (sql.hours[].act / entries / rows), 2026-12-27 02:37 UTC 取</text>
+</svg>
