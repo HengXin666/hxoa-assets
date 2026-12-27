@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" font-family="sans-serif" font-size="13">
+<style>.b{fill:#1f2430;stroke:#5b6478;rx:10}.t{fill:#e8ecf4;font-weight:600}.s{fill:#a9b1c3;font-size:12px}.a{stroke:#8aa4ff;stroke-width:2;fill:none;marker-end:url(#m)}.h{fill:#8aa4ff;font-weight:700;font-size:14px}</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8aa4ff"/></marker></defs>
+<rect width="1120" height="520" fill="#14171f"/>
+<text x="24" y="34" class="h">GIF 动态头像: 选图 → 裁剪 → 存 → 设置页 / 各处画 (#2129, 对齐 #2123 设置 → 头像)</text>
+<text x="24" y="70" class="h">Web</text>
+<rect x="24" y="82" width="200" height="74" class="b"/><text x="36" y="106" class="t">KitImagePicker 选 GIF</text><text x="36" y="126" class="s">设置页 上传一张 / 包里加图</text><text x="36" y="144" class="s">群资料, 接哪个账号 同一个窗口</text>
+<rect x="264" y="82" width="230" height="74" class="b"/><text x="276" y="106" class="t">裁剪弹窗 + 保留动画开关</text><text x="276" y="126" class="s">ui.avatar.crop: 取景矩形</text><text x="276" y="144" class="s">浏览器里 gifCrop 逐帧裁到 256</text>
+<path d="M224,119H264" class="a"/>
+<text x="24" y="210" class="h">安卓</text>
+<rect x="24" y="222" width="200" height="90" class="b"/><text x="36" y="246" class="t">ImagePickerHost</text><text x="36" y="266" class="s">已带 GIF 原文件 (raw)</text><text x="36" y="284" class="s">首帧按 inSampleSize 缩过,</text><text x="36" y="302" class="s">矩形要乘回原图坐标</text>
+<rect x="264" y="222" width="230" height="90" class="b"/><text x="276" y="246" class="t">HX-UI KitImagePicker</text><text x="276" y="266" class="s">KitPicked 加 crop 矩形 + raw</text><text x="276" y="284" class="s">(hx-ui-kt 先发版)</text><text x="276" y="302" class="s">不在手机上重编码 GIF</text>
+<path d="M224,267H264" class="a"/>
+<rect x="540" y="140" width="250" height="110" class="b"/><text x="552" y="164" class="t">PUT /avatars (avatar.put)</text><text x="552" y="184" class="s">image/gif, 魔数 GIF8, 上限 1 MB</text><text x="552" y="204" class="s">?crop=x,y,side: 服务端同一份</text><text x="552" y="222" class="s">gifCrop (安卓走这条)</text><text x="552" y="240" class="s">id = 内容哈希, 只增不删</text>
+<path d="M494,119C520,119 516,170 540,170" class="a"/><path d="M494,267C520,267 516,220 540,220" class="a"/>
+<rect x="830" y="82" width="266" height="96" class="b"/><text x="842" y="106" class="t">avatar_ref (#2123 数据面)</text><text x="842" y="126" class="s">{ photo: id } 不变, 不加 mime 字段</text><text x="842" y="144" class="s">动不动看图本身; 包里一张 = 图 id</text><text x="842" y="162" class="s">包详情显示帧数 (读头一次算好)</text>
+<path d="M790,180C810,180 808,130 830,130" class="a"/>
+<rect x="830" y="214" width="266" height="122" class="b"/><text x="842" y="238" class="t">画头像 (KitAvatar, 两端同名)</text><text x="842" y="258" class="s">Web: &lt;img&gt; 原生会动</text><text x="842" y="276" class="s">安卓 API 28+: ImageDecoder →</text><text x="842" y="294" class="s">AnimatedImageDrawable; 26-27 画首帧</text><text x="842" y="312" class="s">看不见 / 进后台停 (零耗电)</text><text x="842" y="330" class="s">切点 ui.avatar.motion: 哪里动</text>
+<path d="M790,215C810,215 808,270 830,270" class="a"/>
+<rect x="24" y="370" width="1072" height="128" class="b"/><text x="36" y="394" class="t">要 Heng_Xin 定: 列表里动不动 (原型 &amp;gif=all / &amp;gif=still 两种)</text>
+<text x="36" y="418" class="s">A 处处都动: 设置页, 消息流, @ 候选, 成员栏, 胶囊里都在动; 最直观, 群里多个动图时会花, 安卓列表一屏几十个解码器在跑。</text>
+<text x="36" y="440" class="s">B 列表只画首帧 + "动图" 标, 资料卡 / 大头像 / 换头像窗口 / 包详情才动 (推荐): 看得出是动图, 不抢消息的注意力, 安卓只在少数位置解码。</text>
+<text x="36" y="462" class="s">两种都走同一个切点 ui.avatar.motion (入参: 头像位置, 尺寸, 是否在屏; 结果: 动 / 首帧), core 按选定的那种; 插件可以改成别的规则。</text>
+<text x="36" y="484" class="s">不做: 在手机上重编码 GIF, APNG / WebP 动图 (先只认 GIF), 把内置包换成动图。</text>
+</svg>
