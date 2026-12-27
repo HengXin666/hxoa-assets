@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="230" font-family="sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="24" font-size="15" font-weight="bold">CLI 读副本答 relay_down 之后: 改前跳 10 分钟 / 改后跳 60 秒</text>
+<rect x="20" y="50" width="150" height="34" fill="#f2f2f2" stroke="#999"/><text x="95" y="72" text-anchor="middle">读 (listen 等)</text>
+<rect x="210" y="50" width="170" height="34" fill="#f2f2f2" stroke="#999"/><text x="295" y="72" text-anchor="middle">VPS 副本答 relay_down</text>
+<line x1="170" y1="67" x2="208" y2="67" stroke="#333" marker-end="url(#a)"/>
+<rect x="420" y="40" width="380" height="34" fill="#fde2e1" stroke="#d9534f"/><text x="610" y="62" text-anchor="middle">改前: 没答成过的跳 10 分钟, 其间读全进主 Hub (backoff)</text>
+<rect x="420" y="90" width="380" height="34" fill="#e3f2e3" stroke="#2e7d32"/><text x="610" y="112" text-anchor="middle">改后: 一律跳 60 秒, 到点再试副本 (只碰 VPS)</text>
+<line x1="380" y1="62" x2="418" y2="57" stroke="#333" marker-end="url(#a)"/><line x1="380" y1="72" x2="418" y2="107" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="160" fill="#555">relay_down 多是 Hub 部署 / DO 重启后 hxoad 在重连 (hxoad 已在窗口内等过 10 秒), 一分钟内多半已连上;</text>
+<text x="20" y="182" fill="#555">真一直连不上时, 每分钟多一次副本请求 (VPS), 进 CF 的次数与改前相同 (回落原因记 relay_down)。</text>
+<text x="20" y="204" fill="#555">relay_unauthorized (副本不认这把令牌) 照旧跳 10 分钟。</text></svg>
