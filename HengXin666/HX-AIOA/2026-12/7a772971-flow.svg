@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="sans-serif" font-size="13">
+<rect width="900" height="420" fill="#0f1115"/>
+<text x="20" y="28" fill="#e6e6e6" font-size="16" font-weight="bold">补充消息: 改前两份 / 改后只在卡里 (#29821)</text>
+<g fill="none" stroke="#5b6478" stroke-width="1.5">
+<rect x="20" y="50" width="200" height="54" rx="8"/><rect x="270" y="50" width="250" height="54" rx="8"/><rect x="570" y="50" width="310" height="54" rx="8"/>
+<rect x="270" y="130" width="250" height="54" rx="8"/><rect x="570" y="130" width="310" height="54" rx="8" stroke="#d9534f"/>
+</g>
+<text x="32" y="74" fill="#e6e6e6">主人引用回合补充一句</text><text x="32" y="94" fill="#9aa3b2">seq=S</text>
+<text x="282" y="74" fill="#e6e6e6">服务端 #805 写进回合卡</text><text x="282" y="94" fill="#9aa3b2">note.ins = S</text>
+<text x="582" y="74" fill="#e6e6e6">卡里画补充气泡 (无头像, #827)</text><text x="582" y="94" fill="#9aa3b2">TurnInsert</text>
+<text x="282" y="154" fill="#e6e6e6">端上 #904 chatConvs</text><text x="282" y="174" fill="#9aa3b2">只看引用链, 不读 ins</text>
+<text x="582" y="154" fill="#f0a0a0">群流原位再画一份 S (重复)</text><text x="582" y="174" fill="#9aa3b2">"根与补充留在原位"</text>
+<g stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"><line x1="220" y1="77" x2="266" y2="77"/><line x1="520" y1="77" x2="566" y2="77"/><line x1="220" y1="90" x2="266" y2="150"/><line x1="520" y1="157" x2="566" y2="157"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3b2"/></marker></defs>
+<line x1="20" y1="210" x2="880" y2="210" stroke="#333a46"/>
+<text x="20" y="236" fill="#7fd18b" font-size="14" font-weight="bold">改后</text>
+<g fill="none" stroke="#3f8f52" stroke-width="1.5"><rect x="20" y="250" width="270" height="58" rx="8"/><rect x="310" y="250" width="270" height="58" rx="8"/><rect x="600" y="250" width="280" height="58" rx="8"/>
+<rect x="20" y="330" width="860" height="70" rx="8"/></g>
+<text x="32" y="274" fill="#e6e6e6">协议 turnMoved: 卡 ins 里的补充</text><text x="32" y="294" fill="#9aa3b2">chatConvs.hidden += S, 根不画已回复</text>
+<text x="322" y="274" fill="#e6e6e6">note.uid = 补充人</text><text x="322" y="294" fill="#9aa3b2">卡内气泡右边画他的头像</text>
+<text x="612" y="274" fill="#e6e6e6">turnLayout: 隔 ≤3 条算近</text><text x="612" y="294" fill="#9aa3b2">near + link → 虚线连到卡</text>
+<text x="32" y="354" fill="#e6e6e6">版式 A 顶到最新: 原位 ○ ┊ (近) / "Hark 的消息已移到最新 ↓" (远, 隔 4 条以上)</text>
+<text x="32" y="378" fill="#9aa3b2">两端共用样例: protocol/fixtures/msg-card/turn-moved.json, turn-layout/cases.json (near / link); 改回去样例就挂</text>
+</svg>
