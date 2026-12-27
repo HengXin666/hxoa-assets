@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="980" height="560" fill="#0f1115"/>
+<style>.b{fill:#1b1f27;stroke:#4b5563;rx:8}.c{fill:#1e2a3a;stroke:#60a5fa}.p{fill:#2a1e3a;stroke:#a78bfa;stroke-dasharray:5 4}.t{fill:#e5e7eb}.s{fill:#9ca3af;font-size:11}.a{stroke:#9ca3af;stroke-width:1.5;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9ca3af"/></marker></defs>
+<text x="20" y="28" class="t" font-size="17">HX-Erabu: 一个核心, 三种前端 (phase 1 实线, phase 2/3 虚线)</text>
+<rect x="20" y="50" width="200" height="56" class="b"/><text x="32" y="74" class="t">Firefox / Chrome / Qt / GTK</text><text x="32" y="94" class="s">org.freedesktop.portal.FileChooser</text>
+<rect x="260" y="50" width="200" height="56" class="b"/><text x="272" y="74" class="t">xdg-desktop-portal</text><text x="272" y="94" class="s">portals.conf: FileChooser=hxerabu;kde</text>
+<rect x="500" y="50" width="200" height="56" class="b"/><text x="512" y="74" class="t">xdg-desktop-portal-kde</text><text x="512" y="94" class="s">其余全部接口 + 兜底</text>
+<rect x="740" y="50" width="220" height="56" class="b"/><text x="752" y="74" class="t">hx-pick (CLI, kdialog 兼容)</text><text x="752" y="94" class="s">直连常驻服务, 不在就进程内开</text>
+<path d="M220,78H258" class="a"/><path d="M460,78H498" class="a"/>
+<path d="M360,106V150" class="a"/><path d="M850,106V150" class="a"/>
+<rect x="240" y="150" width="720" height="84" class="c"/><text x="256" y="174" class="t">常驻后端 hx-erabu --portal (systemd user unit, MemoryMax/CPUQuota, OnFailure 自动回退 KDE)</text>
+<text x="256" y="196" class="s">PortalService: impl.portal.FileChooser OpenFile/SaveFile/SaveFiles + impl.portal.Request.Close; 引擎与窗口预热, 关窗即释放 + malloc_trim</text>
+<text x="256" y="216" class="s">界面加载失败 → 原样转发给 KDE 的实现 (进程内兜底)</text>
+<rect x="20" y="270" width="940" height="170" class="b"/><text x="36" y="294" class="t">core (纯 C++/Qt Core, 有单测, 不依赖 QML)</text>
+<g class="s">
+<rect x="36" y="306" width="140" height="56" class="c"/><text x="46" y="328" class="t">PickRequest</text><text x="46" y="348">a{sv} → 类型, 结果</text>
+<rect x="186" y="306" width="140" height="56" class="c"/><text x="196" y="328" class="t">Location 接口</text><text x="196" y="348">list/stat/watch/uri</text>
+<rect x="336" y="306" width="140" height="56" class="c"/><text x="346" y="328" class="t">KdeSync</text><text x="346" y="348">places/recent/隐藏</text>
+<rect x="486" y="306" width="140" height="56" class="c"/><text x="496" y="328" class="t">Devices</text><text x="496" y="348">UDisks2 + mountinfo</text>
+<rect x="636" y="306" width="140" height="56" class="c"/><text x="646" y="328" class="t">IconTheme</text><text x="646" y="348">VS Code → KDE 图标</text>
+<rect x="786" y="306" width="160" height="56" class="c"/><text x="796" y="328" class="t">Prefs</text><text x="796" y="348">隐藏规则/每目录视图/每应用</text>
+<rect x="36" y="372" width="440" height="56" class="c"/><text x="46" y="394" class="t">LocalLocation (phase 1)</text><text x="46" y="414">QDir 列目录 + inotify 只在窗口开着时; 缩略图走 freedesktop 缓存 (与 Dolphin 共用)</text>
+<rect x="486" y="372" width="460" height="56" class="p"/><text x="496" y="394" class="t">CfDriveLocation (phase 3)</text><text x="496" y="414">cfdb.woa.qzz.io REST: 列目录/下载到缓存再返回 file:// / 上传保存</text>
+</g>
+<rect x="20" y="470" width="300" height="64" class="c"/><text x="36" y="494" class="t">PickerWindow.qml (phase 1)</text><text x="36" y="514" class="s">树 + 列表/网格 + 路径栏 + 预览, HX-UI-Qt</text>
+<rect x="340" y="470" width="300" height="64" class="p"/><text x="356" y="494" class="t">ManagerWindow.qml (phase 2)</text><text x="356" y="514" class="s">同一套 core + 视图组件, 加多标签/文件操作</text>
+<rect x="660" y="470" width="300" height="64" class="b"/><text x="676" y="494" class="t">HX-UI-Qt</text><text x="676" y="514" class="s">PathBar 等通用组件进组件库</text>
+<path d="M170,440V468" class="a"/><path d="M490,440V468" class="a"/>
+</svg>
