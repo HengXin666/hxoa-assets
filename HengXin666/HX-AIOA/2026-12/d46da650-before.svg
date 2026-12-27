@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改前: 列议题冷读, 结了的议题每次沿 ev_topic 重读待并 (05:00 UTC 计量)</text>
+<text x="20" y="62">ctx/kb (2 次)</text><rect x="210" y="48" width="262" height="20" fill="#e5484d"/><text x="480" y="63">524 行 / 118 句</text>
+<text x="20" y="96">chats/{群}/topics 安卓 (6 次)</text><rect x="210" y="82" width="233" height="20" fill="#e5484d"/><text x="450" y="97">467 行 / 116 句</text>
+<text x="20" y="130">ctx/topics (2 次)</text><rect x="210" y="116" width="224" height="20" fill="#e5484d"/><text x="440" y="131">449 行 / 109 句</text>
+<text x="20" y="170" font-weight="bold">合计 1,440 行/时 (该小时全部读 21,287 行的 6.8%), 群 100008 只有 1 个进行中议题</text>
+<text x="20" y="205" font-size="15" font-weight="bold">改后</text>
+<text x="20" y="232">结了的议题冷读装出待并 → 当场并进 topic_sum 写回 1 行 (每个议题只一次)</text>
+<text x="20" y="256">之后冷读: 汇总 1 行 + 待并 0 行; 只有进行中的议题还读待并</text>
+<rect x="210" y="266" width="4" height="20" fill="#30a46c"/><text x="222" y="281">估 30~60 行/时</text>
+</svg>
