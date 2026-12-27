@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="Inter, 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">
+<rect width="1200" height="700" fill="#1d2028"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3b82f6"/></marker></defs>
+<text x="24" y="38" fill="#e8e8ea" font-size="20" font-weight="700">图例 2 · 接入 Agent 右键 → 无损替换</text>
+<text x="24" y="62" fill="#9aa0aa" font-size="13">左: 群里的 Agent 行菜单 (现有 useAgentMenu, 切点 ui.chat.rail.agent.menu), 只加一项; 右: 替换窗口 (KitOverlay)</text>
+<!-- row -->
+<rect x="24" y="86" width="380" height="64" rx="8" fill="#262932"/>
+<circle cx="48" cy="110" r="12" fill="#f2f2f2"/><text x="70" y="108" fill="#e8e8ea" font-size="13">恒心的 Hark</text><text x="70" y="128" fill="#9aa0aa" font-size="12">我 接入 · 云 Agent · 桥接</text>
+<text x="70" y="144" fill="#9aa0aa" font-size="11">额度取不到</text><text x="380" y="114" fill="#9aa0aa" font-size="12">⋯</text>
+<!-- menu -->
+<rect x="120" y="150" width="236" height="300" rx="10" fill="#2b2e38" stroke="#3a3e4a"/>
+<text x="144" y="178" fill="#e8e8ea" font-size="13">💬 和它对话</text><text x="144" y="206" fill="#e8e8ea" font-size="13">⚙ 管理</text>
+<line x1="120" y1="220" x2="356" y2="220" stroke="#3a3e4a"/>
+<text x="144" y="246" fill="#e8e8ea" font-size="13">⎘ 复制名字</text>
+<line x1="120" y1="260" x2="356" y2="260" stroke="#3a3e4a"/>
+<text x="144" y="286" fill="#e8e8ea" font-size="13">✎ 改名与头像</text>
+<line x1="120" y1="300" x2="356" y2="300" stroke="#3a3e4a"/>
+<rect x="128" y="308" width="220" height="30" rx="6" fill="#1d3a6b" stroke="#3b82f6"/>
+<text x="144" y="328" fill="#cfe0ff" font-size="13" font-weight="600">⇄ 替换为另一个 Agent…</text>
+<text x="144" y="362" fill="#e8e8ea" font-size="13">↻ 取消并重新接入</text>
+<text x="144" y="392" fill="#ef6b6b" font-size="13">⊖ 移出群</text>
+<text x="132" y="430" fill="#9aa0aa" font-size="11">条件同重新接入: 我接入 + 有网关目标</text>
+<text x="24" y="482" fill="#f5c542" font-size="12">新增一项, 放在 取消并重新接入 上面 (同组, 非危险色)</text>
+<text x="24" y="504" fill="#9aa0aa" font-size="12">区别: 取消并重新接入 = 同一个网关 Agent 换新令牌 (先收回旧的)</text>
+<text x="24" y="524" fill="#9aa0aa" font-size="12">          替换 = 换成另一个网关 Agent / 账号, 先接成新的再收旧的</text>
+<text x="24" y="544" fill="#9aa0aa" font-size="12">议题页 Agent 行与侧栏 Agent 状态行 (#1507) 共用这份菜单, 一起有</text>
+<path d="M352 323 L 440 323" stroke="#3b82f6" stroke-width="2" marker-end="url(#a)"/>
+<!-- dialog -->
+<rect x="446" y="86" width="730" height="590" rx="14" fill="#262932" stroke="#3a3e4a"/>
+<text x="470" y="118" fill="#e8e8ea" font-size="16" font-weight="700">替换 恒心的 Hark</text><text x="1150" y="116" fill="#9aa0aa" font-size="14">✕</text>
+<text x="470" y="140" fill="#9aa0aa" font-size="12">在 Web 端 · 议题 #29353 里 · 现在接的是 gw_hark / Hark 账号 A (额度取不到)</text>
+<text x="470" y="172" fill="#e8e8ea" font-size="13" font-weight="600">换成</text>
+<rect x="470" y="182" width="330" height="236" rx="8" fill="#1f2229"/>
+<text x="484" y="204" fill="#9aa0aa" font-size="11.5">复用接入窗口账号列表, 按 swapCandidates 排</text>
+<rect x="478" y="214" width="314" height="44" rx="6" fill="#1d3a6b"/><text x="490" y="234" fill="#e8e8ea" font-size="12.5">✓ Hark 账号 B</text><text x="490" y="251" fill="#9aa0aa" font-size="11">空闲 · 额度充足 · 同平台 · 推荐</text>
+<text x="490" y="282" fill="#e8e8ea" font-size="12.5">Muse 账号 C</text><text x="490" y="299" fill="#9aa0aa" font-size="11">空闲 · 额度 40%</text>
+<text x="490" y="330" fill="#6f7582" font-size="12.5">Hark 账号 D</text><text x="490" y="347" fill="#6f7582" font-size="11">忙 · 在 #29001 议题桥接中 (不可选, 写原因)</text>
+<text x="490" y="378" fill="#6f7582" font-size="12.5">Grok 账号 E</text><text x="490" y="395" fill="#6f7582" font-size="11">仅本地使用 (不可选)</text>
+<!-- keep list -->
+<text x="822" y="172" fill="#e8e8ea" font-size="13" font-weight="600">会保留</text>
+<g fill="#c9ccd3" font-size="12">
+<text x="822" y="198">✓ 名字 "恒心的 Hark" 与头像 (群里看着是同一个)</text>
+<text x="822" y="220">✓ 所在群 / 议题成员身份, 范围</text>
+<text x="822" y="242">✓ 权限, 谁能 @ 它, 有效期剩余</text>
+<text x="822" y="264">✓ 回复归档到群, 信息流开关, 分组</text>
+<text x="822" y="286">✓ 工作区授权 (原样搬给新令牌)</text>
+<text x="822" y="308">✓ 交接包 (进度 / 结论 / 待办 / 长期记忆)</text>
+<text x="834" y="326" fill="#9aa0aa" font-size="11">  拼进新 Agent 的接入语, 新对话开头就有</text>
+<text x="822" y="348">✓ 手上没落定的那条活: 报到后转给它</text>
+</g>
+<text x="822" y="382" fill="#e8e8ea" font-size="13" font-weight="600">不保留</text>
+<g fill="#9aa0aa" font-size="12">
+<text x="822" y="406">✗ 旧对话本身 (留在旧账号里, 旧回合卡 看对话 仍可看)</text>
+<text x="822" y="428">✗ 旧令牌 (成功后收回); 旧消息仍挂旧 id, 显示不变</text>
+</g>
+<!-- progress -->
+<text x="470" y="452" fill="#e8e8ea" font-size="13" font-weight="600">进度 (点替换后原地变成步骤, 同接入进度 #653)</text>
+<g font-size="12">
+<circle cx="480" cy="478" r="6" fill="#22c55e"/><text x="494" y="482" fill="#c9ccd3">① 预检新目标: 网关通, 不忙, 额度够, 不在别的桥接</text>
+<circle cx="480" cy="502" r="6" fill="#22c55e"/><text x="494" y="506" fill="#c9ccd3">② 铸新令牌 (暂不占名字, 不进 @ 候选) + 搬交接包</text>
+<circle cx="480" cy="526" r="6" fill="#3b82f6"/><text x="494" y="530" fill="#c9ccd3">③ 接入说明直送新 Agent, 等它报到 (时限内)</text>
+<circle cx="480" cy="550" r="6" fill="none" stroke="#6f7582"/><text x="494" y="554" fill="#9aa0aa">④ 一次切换: 名字 / 头像 / 议题 / 工作区 交给新令牌, 收回旧令牌</text>
+<circle cx="480" cy="574" r="6" fill="none" stroke="#6f7582"/><text x="494" y="578" fill="#9aa0aa">⑤ 群里 (议题里) 一行系统提示: 恒心的 Hark 已换到 Hark 账号 B</text>
+</g>
+<rect x="470" y="596" width="682" height="40" rx="8" fill="#3a2a2a"/>
+<text x="484" y="621" fill="#f2b8b8" font-size="12">失败 (①–④ 任一步): 收回新令牌, 旧的原样在岗 (没断过), 窗口停在失败那步写原因 + 重试 / 换一个</text>
+<rect x="1000" y="646" width="152" height="24" rx="6" fill="#3b82f6"/><text x="1036" y="663" fill="#fff" font-size="12.5" font-weight="600">替换</text>
+<text x="900" y="663" fill="#9aa0aa" font-size="12.5">取消</text>
+</svg>

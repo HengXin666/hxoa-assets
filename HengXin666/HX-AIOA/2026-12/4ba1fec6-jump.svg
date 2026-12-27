@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Inter, 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">
+<rect width="1200" height="640" fill="#1d2028"/>
+<text x="24" y="38" fill="#e8e8ea" font-size="20" font-weight="700">图例 1 · 回合卡 → 跳到这一回合所在的真对话</text>
+<text x="24" y="62" fill="#9aa0aa" font-size="13">左: 群里桥接云 Agent 的回合卡 (现有 TurnCardView + 卡尾 turn-tail), 只在卡尾加一个键; 右: 点了之后 (按看的人是谁分三种)</text>
+<!-- turn card -->
+<circle cx="52" cy="112" r="18" fill="#f3d9c4"/>
+<text x="80" y="108" fill="#e0b54a" font-size="13">Hark</text><rect x="116" y="95" width="58" height="20" rx="6" fill="#2c303a"/><text x="124" y="110" fill="#e8e8ea" font-size="12">云 Agent</text><text x="182" y="110" fill="#9aa0aa" font-size="12">13:04</text>
+<rect x="80" y="122" width="520" height="300" rx="14" fill="#2a2d36"/>
+<rect x="94" y="136" width="492" height="24" rx="6" fill="#343844"/><text x="108" y="153" fill="#c9ccd3" font-size="12">↰ 回复 HX</text>
+<text x="96" y="186" fill="#e8e8ea" font-size="13">收到, 开始做。三家各配一张实际界面图, 再画一张布局对比的线框图…</text>
+<rect x="96" y="200" width="180" height="120" rx="6" fill="#1f2230"/><rect x="290" y="200" width="180" height="120" rx="6" fill="#262a33"/>
+<text x="96" y="338" fill="#9aa0aa" font-size="12">群晖 DSM 7 桌面</text><text x="290" y="338" fill="#9aa0aa" font-size="12">飞牛 fnOS 桌面</text>
+<rect x="96" y="352" width="490" height="56" rx="8" fill="#252831" stroke="#353946"/>
+<circle cx="110" cy="371" r="3.5" fill="#3b82f6"/><text x="118" y="375" fill="#e8e8ea" font-size="12">工作中</text><text x="164" y="375" fill="#9aa0aa" font-size="12">◌ 正在执行 generate_image · 刚刚</text>
+<text x="110" y="396" fill="#9aa0aa" font-size="12">文字 1 段  图片 2 张</text>
+<!-- new key -->
+<rect x="470" y="361" width="104" height="26" rx="6" fill="#1d3a6b" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="482" y="379" fill="#cfe0ff" font-size="12.5" font-weight="600">看对话 ↗</text>
+<rect x="466" y="357" width="112" height="34" rx="8" fill="none" stroke="#f5c542" stroke-dasharray="4 3"/>
+<text x="80" y="448" fill="#f5c542" font-size="12">新增: 卡尾首行右端一个键 "看对话 ↗" (切点 ui.chat.turn.open-conv)</text>
+<text x="80" y="472" fill="#9aa0aa" font-size="12">• 只给桥接云 Agent 的回合卡 (face 上有 conv); CLI 直发 / 本地 Agent 没有真对话, 不出键</text>
+<text x="80" y="492" fill="#9aa0aa" font-size="12">• 服务端在回合开始时把当时的会话盖进卡: face.conv = { grant, accountId, projectId }</text>
+<text x="80" y="512" fill="#9aa0aa" font-size="12">  (取 ctx_session(gid, room)); 之后换号 / 改目标 / 替换, 旧卡仍跳回它自己那段对话</text>
+<text x="80" y="532" fill="#9aa0aa" font-size="12">• Multica 排法: 同一个键放在收起行 turnFoldSummary 的右端</text>
+<!-- arrow -->
+<path d="M590 374 C 640 374, 640 140, 680 140" stroke="#3b82f6" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3b82f6"/></marker></defs>
+<!-- right A -->
+<rect x="684" y="90" width="492" height="196" rx="12" fill="#262932" stroke="#353946"/>
+<text x="700" y="114" fill="#e8e8ea" font-size="14" font-weight="700">A. 我接入的 (issuer = 我): 复用「和它对话」窗口</text>
+<rect x="700" y="126" width="460" height="104" rx="8" fill="#1f2229"/>
+<text x="714" y="146" fill="#e8e8ea" font-size="12.5" font-weight="600">Hark</text><text x="756" y="146" fill="#9aa0aa" font-size="11.5">云 Agent · 用户触发 · 桥接 · 恒心 接入 · 网关账号 xx</text>
+<rect x="714" y="156" width="432" height="30" rx="6" fill="#2c303a"/><text x="724" y="176" fill="#c9ccd3" font-size="12">嵌 face.conv 那段对话 (不是 target 现在的), 滚到回合开始时间, 找不到停底部</text>
+<rect x="714" y="194" width="432" height="26" rx="6" fill="#2c303a"/><text x="724" y="212" fill="#c9ccd3" font-size="12">若已不是当前对话: 顶上一行淡提示 "这是换号前的对话"</text>
+<text x="860" y="270" fill="#9aa0aa" font-size="12">⌖ 在群里查看</text><text x="970" y="270" fill="#cfe0ff" font-size="12">↗ 打开完整对话 (新标签页)</text>
+<!-- right B -->
+<rect x="684" y="300" width="492" height="120" rx="12" fill="#262932" stroke="#353946"/>
+<text x="700" y="324" fill="#e8e8ea" font-size="14" font-weight="700">B. 别人接入的: 键照出, 点开只给一句在哪</text>
+<text x="700" y="350" fill="#c9ccd3" font-size="12.5">"这段对话在 小红 的网关账号里, 只有接入人能看" (协议 agentChatNote)</text>
+<text x="700" y="372" fill="#9aa0aa" font-size="12">+ 在群里查看; 不给 打开完整对话 (成员打不开别人的网关账号)</text>
+<text x="700" y="396" fill="#9aa0aa" font-size="12">键悬停提示同一句, 不藏键: 让人知道真对话存在</text>
+<!-- right C -->
+<rect x="684" y="434" width="492" height="110" rx="12" fill="#262932" stroke="#353946"/>
+<text x="700" y="458" fill="#e8e8ea" font-size="14" font-weight="700">C. 对话读不到 (账号删了 / 网关离线)</text>
+<text x="700" y="484" fill="#c9ccd3" font-size="12.5">窗口里是现有的 "读不到这个账号 · 重试" 块, 不白屏</text>
+<text x="700" y="506" fill="#9aa0aa" font-size="12">只有 conv 缺 projectId (还没开对话) 时: 打开账号最新对话</text>
+<text x="24" y="600" fill="#6f7582" font-size="11.5">两端同做: 安卓 MsgCardView 卡尾同位置一个键 → 现有 Agent 对话页。只加入口, 不改回合卡排法 (#1835 版式 A/B 都适用)。</text>
+</svg>
