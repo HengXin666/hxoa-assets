@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="980" height="560" fill="#fff"/>
+  <text x="490" y="28" text-anchor="middle" font-size="17" font-weight="bold">hxoa desk: 仅 KDE Plasma (Wayland) 的电脑操作</text>
+
+  <!-- client -->
+  <rect x="20" y="60" width="210" height="190" rx="8" fill="#eef4ff" stroke="#2d7ff9"/>
+  <text x="125" y="82" text-anchor="middle" font-weight="bold">远端 AI: hxoa 客户端</text>
+  <text x="34" y="106">hxoa desk shot → s3.jpg</text>
+  <text x="34" y="126">  + 布局 + 坐标映射一行</text>
+  <text x="34" y="148">hxoa desk click 812,440 --in s3</text>
+  <text x="34" y="170">move / drag / scroll</text>
+  <text x="34" y="190">key ctrl+v / type "中文"</text>
+  <text x="34" y="210">windows / focus</text>
+  <text x="34" y="236" fill="#888">Hello.desk=false 时: 未知命令</text>
+
+  <!-- server -->
+  <rect x="290" y="60" width="330" height="300" rx="8" fill="#f6f6f6" stroke="#444"/>
+  <text x="455" y="82" text-anchor="middle" font-weight="bold">hxoad</text>
+  <rect x="306" y="96" width="298" height="62" rx="6" fill="#fff4e0" stroke="#e0a030"/>
+  <text x="318" y="116" font-weight="bold">能力门 (probe, 缓存)</text>
+  <text x="318" y="136">KWin 在会话 DBus + Wayland 套接字</text>
+  <text x="318" y="152">+ spectacle + /dev/uinput 可写</text>
+  <rect x="306" y="168" width="298" height="44" rx="6" fill="#fff" stroke="#999"/>
+  <text x="318" y="188">连接门: exec 开, 非只读, 无 paths, 非严格</text>
+  <text x="318" y="205" fill="#888">任一不满足: 404 与未知路径完全一样</text>
+  <rect x="306" y="222" width="140" height="124" rx="6" fill="#fff" stroke="#999"/>
+  <text x="316" y="242" font-weight="bold">/v1/desk/shot</text>
+  <text x="316" y="262">裁剪 / 缩放 / JPEG</text>
+  <text x="316" y="282">Shot 记录:</text>
+  <text x="316" y="300">区域 + 每逻辑像素</text>
+  <text x="316" y="318">的图像像素</text>
+  <rect x="456" y="222" width="148" height="124" rx="6" fill="#fff" stroke="#999"/>
+  <text x="466" y="242" font-weight="bold">/v1/desk/act</text>
+  <text x="466" y="262">op 表: move click</text>
+  <text x="466" y="280">drag scroll key type</text>
+  <text x="466" y="298">windows focus</text>
+  <text x="466" y="320">--in s3 → 逻辑坐标</text>
+  <text x="466" y="338" fill="#888">记进当前 pstack step</text>
+
+  <!-- desktop -->
+  <rect x="680" y="60" width="280" height="420" rx="8" fill="#eefaf0" stroke="#2a9d4a"/>
+  <text x="820" y="82" text-anchor="middle" font-weight="bold">用户的 KDE 桌面</text>
+  <rect x="696" y="96" width="248" height="44" rx="6" fill="#fff" stroke="#999"/>
+  <text x="708" y="116">spectacle -b -n -f (整桌面 PNG)</text>
+  <text x="708" y="133" fill="#888">图像 / 逻辑包围盒 = 统一倍数</text>
+  <rect x="696" y="150" width="248" height="62" rx="6" fill="#fff" stroke="#999"/>
+  <text x="708" y="170">uinput 绝对指针 (EV_ABS 0..32767)</text>
+  <text x="708" y="188">映射整个逻辑包围盒, 实测误差 0 px</text>
+  <text x="708" y="205">+ uinput 键盘 (组合键)</text>
+  <rect x="696" y="222" width="248" height="44" rx="6" fill="#fff" stroke="#999"/>
+  <text x="708" y="242">wl-copy 粘贴 → 还原原剪贴板</text>
+  <text x="708" y="259" fill="#888">中文不走输入法, 无候选框</text>
+  <rect x="696" y="276" width="248" height="44" rx="6" fill="#fff" stroke="#999"/>
+  <text x="708" y="296">KWin 脚本 (qdbus6 + journal)</text>
+  <text x="708" y="313" fill="#888">窗口列表 / 切换焦点 / 活动窗口</text>
+  <rect x="696" y="330" width="248" height="136" rx="6" fill="#e8f0ff" stroke="#2d7ff9"/>
+  <text x="708" y="350" font-weight="bold">虚拟光标 overlay</text>
+  <text x="708" y="370">qml + layer-shell-qt (已随 Plasma 装)</text>
+  <text x="708" y="388">每屏一个 Overlay 层, 输入穿透</text>
+  <text x="708" y="406">不抢焦点; 点击水波纹; 动作标签</text>
+  <text x="708" y="424">读 state.json (原子替换)</text>
+  <text x="708" y="442">空闲淡出, 空闲久了/会话结束退出</text>
+  <circle cx="916" cy="446" r="9" fill="#2d7ff9" fill-opacity="0.2" stroke="#2d7ff9" stroke-width="2"/>
+
+  <!-- arrows -->
+  <line x1="230" y1="130" x2="288" y2="130" stroke="#555" marker-end="url(#a)"/>
+  <text x="236" y="122" font-size="11" fill="#555">HTTPS</text>
+  <line x1="446" y1="284" x2="456" y2="284" stroke="#555"/>
+  <line x1="446" y1="250" x2="694" y2="118" stroke="#555" marker-end="url(#a)"/>
+  <line x1="604" y1="260" x2="694" y2="180" stroke="#555" marker-end="url(#a)"/>
+  <line x1="604" y1="280" x2="694" y2="244" stroke="#555" marker-end="url(#a)"/>
+  <line x1="604" y1="300" x2="694" y2="298" stroke="#555" marker-end="url(#a)"/>
+  <line x1="604" y1="330" x2="694" y2="380" stroke="#555" marker-end="url(#a)"/>
+  <line x1="288" y1="300" x2="232" y2="200" stroke="#555" marker-end="url(#a)"/>
+  <text x="236" y="276" font-size="11" fill="#555">JPEG + 映射</text>
+
+  <!-- non-kde -->
+  <rect x="20" y="400" width="600" height="140" rx="8" fill="#fafafa" stroke="#bbb" stroke-dasharray="5 4"/>
+  <text x="34" y="424" font-weight="bold">其他机器 (GNOME, X11, macOS, Windows, 无桌面服务器)</text>
+  <text x="34" y="448">没有 /v1/desk 路由效果 (与未知路径同一 404), Hello 无 desk 字段, guide 无桌面段落</text>
+  <text x="34" y="470">客户端 hxoa desk 打印 "未知命令 desk"</text>
+  <text x="34" y="500" font-weight="bold">后续 issue (不在本 PR)</text>
+  <text x="34" y="522">AT-SPI 控件树 (desk tree, 按控件点击, 读字段值) + 提交/支付类按钮的拒绝名单</text>
+</svg>
