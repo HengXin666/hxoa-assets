@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="380" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="24" font-size="15" font-weight="bold">改前: POST /ctx/dispatch-bridge 在主 Hub 里的活跃秒数 / 小时 (12-26 09:00 – 12-27 05:00 UTC)</text>
+<text x="20" y="44" fill="#555">柱上是 秒 (次数, 每次秒数); 每次接入在 Hub 里读 3 次整份 /workspace (约 360 KB): 锁定检查, 找人, 移组改名</text>
+<rect x="60" y="117" width="46" height="183" fill="#d9534f"/>
+<text x="83.0" y="101" text-anchor="middle">122s</text><text x="83.0" y="113" text-anchor="middle" font-size="10">39次 3.1s</text>
+<text x="83.0" y="316" text-anchor="middle">09</text>
+<rect x="118" y="99" width="46" height="201" fill="#d9534f"/>
+<text x="141.0" y="83" text-anchor="middle">134s</text><text x="141.0" y="95" text-anchor="middle" font-size="10">36次 3.7s</text>
+<text x="141.0" y="316" text-anchor="middle">11</text>
+<rect x="176" y="85" width="46" height="215" fill="#d9534f"/>
+<text x="199.0" y="69" text-anchor="middle">143s</text><text x="199.0" y="81" text-anchor="middle" font-size="10">38次 3.8s</text>
+<text x="199.0" y="316" text-anchor="middle">12</text>
+<rect x="234" y="164" width="46" height="136" fill="#d9534f"/>
+<text x="257.0" y="148" text-anchor="middle">91s</text><text x="257.0" y="160" text-anchor="middle" font-size="10">20次 4.5s</text>
+<text x="257.0" y="316" text-anchor="middle">15</text>
+<rect x="292" y="141" width="46" height="159" fill="#d9534f"/>
+<text x="315.0" y="125" text-anchor="middle">106s</text><text x="315.0" y="137" text-anchor="middle" font-size="10">31次 3.4s</text>
+<text x="315.0" y="316" text-anchor="middle">16</text>
+<rect x="350" y="237" width="46" height="63" fill="#d9534f"/>
+<text x="373.0" y="221" text-anchor="middle">42s</text><text x="373.0" y="233" text-anchor="middle" font-size="10">13次 3.2s</text>
+<text x="373.0" y="316" text-anchor="middle">17</text>
+<rect x="408" y="74" width="46" height="226" fill="#d9534f"/>
+<text x="431.0" y="58" text-anchor="middle">151s</text><text x="431.0" y="70" text-anchor="middle" font-size="10">42次 3.6s</text>
+<text x="431.0" y="316" text-anchor="middle">19</text>
+<rect x="466" y="169" width="46" height="131" fill="#d9534f"/>
+<text x="489.0" y="153" text-anchor="middle">88s</text><text x="489.0" y="165" text-anchor="middle" font-size="10">34次 2.6s</text>
+<text x="489.0" y="316" text-anchor="middle">20</text>
+<rect x="524" y="243" width="46" height="57" fill="#d9534f"/>
+<text x="547.0" y="227" text-anchor="middle">38s</text><text x="547.0" y="239" text-anchor="middle" font-size="10">14次 2.7s</text>
+<text x="547.0" y="316" text-anchor="middle">22</text>
+<rect x="582" y="257" width="46" height="43" fill="#d9534f"/>
+<text x="605.0" y="241" text-anchor="middle">29s</text><text x="605.0" y="253" text-anchor="middle" font-size="10">11次 2.6s</text>
+<text x="605.0" y="316" text-anchor="middle">23</text>
+<rect x="640" y="275" width="46" height="25" fill="#d9534f"/>
+<text x="663.0" y="259" text-anchor="middle">16s</text><text x="663.0" y="271" text-anchor="middle" font-size="10">8次 2.1s</text>
+<text x="663.0" y="316" text-anchor="middle">04</text>
+<rect x="698" y="177" width="46" height="123" fill="#d9534f"/>
+<text x="721.0" y="161" text-anchor="middle">82s</text><text x="721.0" y="173" text-anchor="middle" font-size="10">25次 3.3s</text>
+<text x="721.0" y="316" text-anchor="middle">05</text>
+<line x1="55" y1="300" x2="800" y2="300" stroke="#333"/>
+<text x="20" y="350" fill="#2e7d32">改后: 锁定检查与找人共用一次读, 移组改名第一次提交用这份当基线 (带 rev, 落后照旧重读) → 每次 3 次读变 1 次</text></svg>
