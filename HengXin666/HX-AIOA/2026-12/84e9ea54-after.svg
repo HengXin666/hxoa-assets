@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">夜间 stream 每小时读行: 改前实测 vs 改后估算 (CLI 单群令牌全局尾巴扫描按单测 850→7 折算)</text>
+<line x1="70" x2="740" y1="320.0" y2="320.0" stroke="#eee"/><text x="62" y="324.0" text-anchor="end">0</text>
+<line x1="70" x2="740" y1="255.0" y2="255.0" stroke="#eee"/><text x="62" y="259.0" text-anchor="end">2000</text>
+<line x1="70" x2="740" y1="190.0" y2="190.0" stroke="#eee"/><text x="62" y="194.0" text-anchor="end">4000</text>
+<line x1="70" x2="740" y1="125.0" y2="125.0" stroke="#eee"/><text x="62" y="129.0" text-anchor="end">6000</text>
+<line x1="70" x2="740" y1="60.0" y2="60.0" stroke="#eee"/><text x="62" y="64.0" text-anchor="end">8000</text>
+<rect x="90" y="283.9575" width="34" height="36.0425" fill="#d9534f"/><text x="107.0" y="279.9575" text-anchor="middle" font-size="10">1109</text>
+<rect x="128" y="283.9575" width="34" height="36.0425" fill="#5cb85c"/><text x="145.0" y="279.9575" text-anchor="middle" font-size="10">1109</text>
+<text x="126" y="336" text-anchor="middle">15:00</text>
+<rect x="182" y="87.95000000000002" width="34" height="232.04999999999998" fill="#d9534f"/><text x="199.0" y="83.95000000000002" text-anchor="middle" font-size="10">7140</text>
+<rect x="220" y="152.3325" width="34" height="167.6675" fill="#5cb85c"/><text x="237.0" y="148.3325" text-anchor="middle" font-size="10">5159</text>
+<text x="218" y="336" text-anchor="middle">16:00</text>
+<rect x="274" y="297.5425" width="34" height="22.4575" fill="#d9534f"/><text x="291.0" y="293.5425" text-anchor="middle" font-size="10">691</text>
+<rect x="312" y="297.5425" width="34" height="22.4575" fill="#5cb85c"/><text x="329.0" y="293.5425" text-anchor="middle" font-size="10">691</text>
+<text x="310" y="336" text-anchor="middle">17:00</text>
+<rect x="366" y="264.9775" width="34" height="55.0225" fill="#d9534f"/><text x="383.0" y="260.9775" text-anchor="middle" font-size="10">1693</text>
+<rect x="404" y="302.19" width="34" height="17.810000000000002" fill="#5cb85c"/><text x="421.0" y="298.19" text-anchor="middle" font-size="10">548</text>
+<text x="402" y="336" text-anchor="middle">18:00</text>
+<rect x="458" y="160.36" width="34" height="159.64" fill="#d9534f"/><text x="475.0" y="156.36" text-anchor="middle" font-size="10">4912</text>
+<rect x="496" y="278.0425" width="34" height="41.957499999999996" fill="#5cb85c"/><text x="513.0" y="274.0425" text-anchor="middle" font-size="10">1291</text>
+<text x="494" y="336" text-anchor="middle">19:00</text>
+<rect x="550" y="81.74249999999998" width="34" height="238.25750000000002" fill="#d9534f"/><text x="567.0" y="77.74249999999998" text-anchor="middle" font-size="10">7331</text>
+<rect x="588" y="122.79000000000002" width="34" height="197.20999999999998" fill="#5cb85c"/><text x="605.0" y="118.79000000000002" text-anchor="middle" font-size="10">6068</text>
+<text x="586" y="336" text-anchor="middle">20:00</text>
+<rect x="642" y="320.0" width="34" height="0.0" fill="#d9534f"/><text x="659.0" y="316.0" text-anchor="middle" font-size="10">0</text>
+<rect x="680" y="320.0" width="34" height="0.0" fill="#5cb85c"/><text x="697.0" y="316.0" text-anchor="middle" font-size="10">0</text>
+<text x="678" y="336" text-anchor="middle">21:00</text>
+<rect x="80" y="372" width="14" height="14" fill="#d9534f"/><text x="100" y="384">改前 2026-12-26 实测 (ctx cf), 夜间 7 小时 22,876 行</text>
+<rect x="80" y="392" width="14" height="14" fill="#5cb85c"/><text x="100" y="404">改后估算约 14,900 行 (全局尾巴 8,076→约 66; 20:00 一次性回补 5,348 行与 hxoad 1,432 行未扣)</text>
+</svg>
