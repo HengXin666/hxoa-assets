@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="sans-serif" font-size="13">
+<rect width="860" height="360" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">缩略图加载: 现在 vs 改后</text>
+<text x="20" y="58" font-weight="bold" fill="#b42318">现在 (FIFO, 隐藏的面板也请求)</text>
+<g fill="#fde4e1" stroke="#b42318">
+<rect x="20" y="70" width="150" height="40" rx="6"/><rect x="190" y="70" width="190" height="40" rx="6"/><rect x="400" y="70" width="190" height="40" rx="6"/><rect x="610" y="70" width="230" height="40" rx="6"/>
+</g>
+<text x="30" y="95">打开 a15.png</text><text x="200" y="88">隐藏的网格: ~38 张缩略图</text><text x="200" y="104">先进队列</text>
+<text x="410" y="88">缩略图池 2 线程 FIFO</text><text x="410" y="104">按到达顺序做</text><text x="620" y="88">底部胶片 13 张排在后面</text><text x="620" y="104">5.6 s 才齐; 再进一次命中缓存</text>
+<g stroke="#b42318" stroke-width="2" marker-end="url(#a)"><line x1="170" y1="90" x2="188" y2="90"/><line x1="380" y1="90" x2="398" y2="90"/><line x1="590" y1="90" x2="608" y2="90"/></g>
+<text x="20" y="170" font-weight="bold" fill="#067647">改后</text>
+<g fill="#dcfae6" stroke="#067647">
+<rect x="20" y="182" width="150" height="64" rx="6"/><rect x="190" y="182" width="190" height="64" rx="6"/><rect x="400" y="182" width="190" height="64" rx="6"/><rect x="610" y="182" width="230" height="64" rx="6"/>
+</g>
+<text x="30" y="204">打开 a15.png</text><text x="30" y="222">fit 解码立刻请求</text>
+<text x="200" y="204">隐藏面板不请求</text><text x="200" y="222">(model.active=false,</text><text x="200" y="236">隐藏时取消在途请求)</text>
+<text x="410" y="204">新请求批次先做,</text><text x="410" y="222">看图页自己的预览插队</text>
+<text x="620" y="204">胶片每张一好就显示</text><text x="620" y="222">预取前后两张在其后</text>
+<g stroke="#067647" stroke-width="2" marker-end="url(#b)"><line x1="170" y1="210" x2="188" y2="210"/><line x1="380" y1="210" x2="398" y2="210"/><line x1="590" y1="210" x2="608" y2="210"/></g>
+<text x="20" y="290">取消的请求照 Qt 文档补发 finished(), 不再泄漏 QQuickImageResponse</text>
+<text x="20" y="314">度量: hx-miru --bench-open + scripts/load-bench.sh, 冷缓存, 3 次中位数</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#b42318"/></marker>
+<marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#067647"/></marker></defs>
+</svg>
