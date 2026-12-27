@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+  <rect width="980" height="560" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+  <text x="20" y="30" font-size="18" font-weight="bold">#28146 桥接回合卡: 数据链路与存储位置</text>
+  <rect x="20" y="55" width="200" height="56" rx="8" fill="#eef4ff" stroke="#4a7bd0"/>
+  <text x="120" y="78" text-anchor="middle">用户发言 (只 @ Hark)</text>
+  <text x="120" y="98" text-anchor="middle" font-size="12">pipeline.fromInput</text>
+  <rect x="300" y="55" width="300" height="56" rx="8" fill="#e8f7ee" stroke="#2f9e5b"/>
+  <text x="450" y="78" text-anchor="middle" font-weight="bold">ev (CF Durable Object SQLite)</text>
+  <text x="450" y="98" text-anchor="middle" font-size="12">聊天记录唯一真源 · store.ev.* 切点 · hub.ts EventStore</text>
+  <line x1="220" y1="83" x2="298" y2="83" stroke="#555" marker-end="url(#a)"/>
+  <rect x="20" y="160" width="200" height="56" rx="8" fill="#fff6e5" stroke="#d08a1e"/>
+  <text x="120" y="183" text-anchor="middle">桥接 Agent 一回合</text>
+  <text x="120" y="203" text-anchor="middle" font-size="12">storeTurn (agent.turn.store)</text>
+  <line x1="120" y1="111" x2="120" y2="158" stroke="#555" marker-end="url(#a)"/>
+  <rect x="300" y="160" width="300" height="56" rx="8" fill="#e8f7ee" stroke="#2f9e5b"/>
+  <text x="450" y="183" text-anchor="middle">首段: 插 ev 一行定位置 (reply -> 用户那条)</text>
+  <text x="450" y="203" text-anchor="middle" font-size="12">stepLive · pins()</text>
+  <line x1="220" y1="188" x2="298" y2="188" stroke="#555" marker-end="url(#a)"/>
+  <rect x="660" y="160" width="300" height="56" rx="8" fill="#fbeaea" stroke="#c0392b"/>
+  <text x="810" y="183" text-anchor="middle">中间各版: 主人 VPS pstore</text>
+  <text x="810" y="203" text-anchor="middle" font-size="12">cloud-agent.turns (只放进行中的卡) + 临时帧</text>
+  <line x1="600" y1="188" x2="658" y2="188" stroke="#555" marker-end="url(#a)"/>
+  <rect x="300" y="260" width="300" height="56" rx="8" fill="#e8f7ee" stroke="#2f9e5b"/>
+  <text x="450" y="283" text-anchor="middle">落定: ev 那一行原地写 (seq 不变)</text>
+  <text x="450" y="303" text-anchor="middle" font-size="12">settleLive · settleInPlace · 然后删 VPS 副本</text>
+  <line x1="810" y1="216" x2="600" y2="280" stroke="#555" marker-end="url(#a)"/>
+  <rect x="660" y="260" width="300" height="56" rx="8" fill="#fff6e5" stroke="#d08a1e"/>
+  <text x="810" y="283" text-anchor="middle">过期 (崩在落定前, &gt;24h): 改后</text>
+  <text x="810" y="303" text-anchor="middle" font-size="12">先把 VPS 最新版写回 ev 那一行, 再删副本</text>
+  <line x1="810" y1="216" x2="810" y2="258" stroke="#555" marker-end="url(#a)"/>
+  <line x1="660" y1="288" x2="602" y2="288" stroke="#555" marker-end="url(#a)"/>
+  <rect x="20" y="370" width="280" height="80" rx="8" fill="#eef4ff" stroke="#4a7bd0"/>
+  <text x="160" y="395" text-anchor="middle" font-weight="bold">Web + 安卓 渲染 (改后)</text>
+  <text x="160" y="417" text-anchor="middle" font-size="12">协议 chatConvs.asks (turnAsks)</text>
+  <text x="160" y="437" text-anchor="middle" font-size="12">只 @ 一个: 收进卡顶; 多 @: 留气泡</text>
+  <rect x="350" y="370" width="280" height="80" rx="8" fill="#eef4ff" stroke="#4a7bd0"/>
+  <text x="490" y="395" text-anchor="middle" font-weight="bold">接口 GET /chats/:ch/messages</text>
+  <text x="490" y="417" text-anchor="middle" font-size="12">照常返回用户那条 (服务端不藏)</text>
+  <text x="490" y="437" text-anchor="middle" font-size="12">since / before / slim 都在</text>
+  <rect x="680" y="370" width="280" height="80" rx="8" fill="#eef4ff" stroke="#4a7bd0"/>
+  <text x="820" y="395" text-anchor="middle" font-weight="bold">CLI hxaioa history (改后)</text>
+  <text x="820" y="417" text-anchor="middle" font-size="12">那条照常写进 .txt / .jsonl</text>
+  <text x="820" y="437" text-anchor="middle" font-size="12">行首后标 [收进回合卡 #卡]</text>
+  <line x1="450" y1="316" x2="160" y2="368" stroke="#555" marker-end="url(#a)"/>
+  <line x1="450" y1="316" x2="490" y2="368" stroke="#555" marker-end="url(#a)"/>
+  <line x1="630" y1="410" x2="678" y2="410" stroke="#555" marker-end="url(#a)"/>
+  <text x="20" y="490" font-size="13">结论: 聊天记录全在 CF ev; VPS 只放进行中的回合卡, 落定即删; 过期卡删前先写回 ev, 不留一截只在 VPS。</text>
+  <text x="20" y="512" font-size="13">用户消息存储不动, 只在两端渲染时折进回合卡卡顶; CLI 与接口照常检索到。</text>
+</svg>
