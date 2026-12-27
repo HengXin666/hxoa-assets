@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="330" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="780" height="330" fill="#fff"/>
+<text x="12" y="24" font-size="15" font-weight="bold">#30230 续: 安卓议题列表补 "N 个在干活" (切点 ui.chat.topic.rail, 同 Web 右栏)</text>
+<g stroke="#888" fill="#f3f6ff">
+<rect x="12" y="44" width="220" height="40" rx="6"/><rect x="12" y="94" width="220" height="40" rx="6"/><rect x="12" y="144" width="220" height="40" rx="6"/><rect x="12" y="194" width="220" height="40" rx="6"/>
+</g>
+<text x="22" y="62">在读名单 CtxChatBot</text><text x="22" y="78" font-size="11" fill="#555">topic 范围, card, hxoa 心跳 progress</text>
+<text x="22" y="112">presence typing</text><text x="22" y="128" font-size="11" fill="#555">工作中 (ctx:), 此刻动态 work.live</text>
+<text x="22" y="162">议题参与者 Topic.people</text><text x="22" y="178" font-size="11" fill="#555">服务端给的 people</text>
+<text x="22" y="212">已加载消息里的进度卡</text><text x="22" y="228" font-size="11" fill="#555">threadCards (群开着时)</text>
+<g stroke="#555" fill="none"><path d="M232 64 L300 140"/><path d="M232 114 L300 140"/><path d="M232 164 L300 140"/><path d="M232 214 L300 140"/></g>
+<rect x="300" y="105" width="210" height="70" rx="6" fill="#fff7e6" stroke="#c90"/>
+<text x="310" y="128" font-weight="bold">proto RailWorkers.of</text>
+<text x="310" y="146" font-size="11" fill="#555">照 Web workersOf + agentGlance</text>
+<text x="310" y="162" font-size="11" fill="#555">单测 RailWorkersTest</text>
+<path d="M510 140 L560 140" stroke="#555"/>
+<rect x="560" y="44" width="208" height="110" rx="6" fill="#eef9ee" stroke="#4a4"/>
+<text x="570" y="66" font-weight="bold">默认收起 (OPEN=false)</text>
+<text x="570" y="88">› ●● 2 个在干活</text>
+<text x="570" y="110" font-size="11" fill="#555">点这一行只开合, 不进议题</text>
+<text x="570" y="128" font-size="11" fill="#555">按人按群记在本机</text>
+<rect x="560" y="170" width="208" height="110" rx="6" fill="#eef9ee" stroke="#4a4"/>
+<text x="570" y="192" font-weight="bold">展开</text>
+<text x="570" y="212" font-size="12">头像 名字 ........ [工作中]</text>
+<text x="570" y="230" font-size="12">第 n/m 步 · 步骤名 · 此刻动态</text>
+<text x="570" y="248" font-size="12">━━━━━ 细进度条</text>
+<text x="570" y="266" font-size="11" fill="#555">卡住: [需要你看] + 卡点</text>
+<path d="M664 154 L664 170" stroke="#555"/>
+<text x="12" y="300" font-size="12" fill="#333">挂在议题列表 (群顶栏 "议题 N" / 群信息 "议题" 行) 每个进行中议题行下, 与 Web TopicRail 的 RailWorkers 同位置同口径; 没人在干活时不画。</text>
+</svg>
