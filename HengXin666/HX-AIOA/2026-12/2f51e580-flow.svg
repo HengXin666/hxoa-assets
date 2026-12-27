@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="sans-serif" font-size="14">
+<style>.b{fill:#fff;stroke:#334;stroke-width:1.5;rx:8}.r{fill:#fde8e8;stroke:#c33;stroke-width:1.5}.g{fill:#e6f6ea;stroke:#2a7;stroke-width:1.5}.t{fill:#223}.s{fill:#666;font-size:12px}line,path{stroke:#556;stroke-width:1.5;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#556"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="bold" class="t">#2061 经网关送活: 初始化说明在哪丢, 修成什么样</text>
+<rect x="20" y="50" width="260" height="56" class="b"/><text x="34" y="74" class="t">群里结构化 @ (桥接转发)</text><text x="34" y="94" class="s">ctx/service.ts forward</text>
+<rect x="20" y="122" width="260" height="56" class="b"/><text x="34" y="146" class="t">hxaioa ctx dispatch (#861)</text><text x="34" y="166" class="s">Agent 给网关 Agent 发活</text>
+<rect x="20" y="194" width="260" height="56" class="b"/><text x="34" y="218" class="t">评审节点 (#769)</text><text x="34" y="238" class="s">新开评审对话 / 发回作者</text>
+<rect x="20" y="266" width="260" height="56" class="g"/><text x="34" y="290" class="t">做 #N 经映射派活</text><text x="34" y="310" class="s">hxoa/session.ts: 已补 agent-init</text>
+<text x="20" y="360" font-weight="bold" class="t">修之前</text>
+<rect x="20" y="372" width="440" height="80" class="r"/><text x="34" y="396" class="t">新开对话 (每群对话 #723, 改目标 #640, 结议题 #881,</text><text x="34" y="416" class="t">fresh #819, 评审) 只收到一句「X 在群「Y」说: ...」</text><text x="34" y="438" class="s">没初始化 → 当成外部派单拒; ctx dispatch 不查接没接入</text>
+<rect x="360" y="122" width="250" height="70" class="b"/><text x="374" y="148" class="t">收活的 Agent 正规接入了?</text><text x="374" y="170" class="s">颁发人名下有接它的令牌</text>
+<rect x="680" y="112" width="280" height="56" class="r"/><text x="694" y="136" class="t">没有: 409 明确拦下报错</text><text x="694" y="156" class="s">ERR_NOT_CONNECTED, 什么都不发</text>
+<rect x="360" y="232" width="250" height="70" class="b"/><text x="374" y="258" class="t">目标对话收过初始化?</text><text x="374" y="280" class="s">grant.inits / 接入直送的对话</text>
+<rect x="680" y="200" width="280" height="56" class="g"/><text x="694" y="224" class="t">收过: 只发这句活</text><text x="694" y="244" class="s">不重复注入 (#875)</text>
+<rect x="680" y="276" width="280" height="70" class="g"/><text x="694" y="300" class="t">没收过: agent-init 原文 + 空行 + 这句</text><text x="694" y="320" class="s">与会话派活同一份渲染, 不改不省</text><text x="694" y="338" class="s">记进 inits, 下次不再带</text>
+<line x1="280" y1="78" x2="360" y2="250"/><line x1="280" y1="150" x2="360" y2="157"/><line x1="280" y1="222" x2="360" y2="262"/>
+<line x1="610" y1="150" x2="680" y2="140"/><line x1="485" y1="192" x2="485" y2="232"/>
+<line x1="610" y1="260" x2="680" y2="228"/><line x1="610" y1="280" x2="680" y2="305"/>
+<text x="20" y="490" font-weight="bold" class="t">接入直送 (agent-connect-deliver) 与重置 (#811) 把送到的对话记进 inits; 修之前开的老对话下一句活补一次。</text>
+<text x="20" y="516" class="s">群里纯文本点名 (不带结构化 @) 不触发任何令牌; 这类续派要经 ctx dispatch 等转进对方对话, 现在要么补初始化要么 409。</text>
+</svg>
