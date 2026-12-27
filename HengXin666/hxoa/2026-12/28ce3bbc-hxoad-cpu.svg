@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" font-family="sans-serif" font-size="14">
+<rect width="900" height="360" fill="#fff"/>
+<text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold">hxoad 2.31.40 on VPS: where the CPU goes (measured 12-27 15:50 UTC)</text>
+<rect x="20" y="50" width="260" height="290" rx="8" fill="#fdecea" stroke="#d93025"/>
+<text x="150" y="74" text-anchor="middle" font-weight="bold">Evidence</text>
+<text x="32" y="100">own CPU 75% (20s /proc sample)</text>
+<text x="32" y="122">2h03m CPU in 3h01m uptime</text>
+<text x="32" y="144">74 threads, 206 fds, 58 TCP</text>
+<text x="32" y="166">~190 worker worktrees in HX-AIOA</text>
+<text x="32" y="188">box: ~270 new processes/s</text>
+<text x="32" y="210">10s sample of hxoad children:</text>
+<text x="32" y="232">  28 git status --porcelain</text>
+<text x="32" y="254">  12 git rev-list --left-right</text>
+<text x="32" y="276">load 36-54 on 7 cores, PSI 95%</text>
+<text x="32" y="298">no pprof (7071 serves the SPA)</text>
+<rect x="320" y="50" width="260" height="290" rx="8" fill="#fef7e0" stroke="#f9ab00"/>
+<text x="450" y="74" text-anchor="middle" font-weight="bold">Suspects in code</text>
+<text x="332" y="100">GET /api/workspaces: per token</text>
+<text x="332" y="122">  workerStatus = 3 git calls,</text>
+<text x="332" y="144">  uncached (admin.go:151,</text>
+<text x="332" y="166">  workers.go:134)</text>
+<text x="332" y="194">ovLoop rebuilds overview rows</text>
+<text x="332" y="216">  every 1s per open stream</text>
+<text x="332" y="238">  (overview.go:34, 505)</text>
+<text x="332" y="266">turnWatch tick every 1s</text>
+<text x="332" y="288">  (watch.go:117)</text>
+<rect x="620" y="50" width="260" height="290" rx="8" fill="#e6f4ea" stroke="#188038"/>
+<text x="750" y="74" text-anchor="middle" font-weight="bold">Proposed</text>
+<text x="632" y="100">1 expose net/http/pprof on</text>
+<text x="632" y="122">  127.0.0.1 behind a flag,</text>
+<text x="632" y="144">  then attribute with a profile</text>
+<text x="632" y="172">2 cache workerStatus 30s,</text>
+<text x="632" y="194">  invalidate on write/merge</text>
+<text x="632" y="222">3 ovLoop: 1s to 5s or push</text>
+<text x="632" y="244">  only on activity change</text>
+<text x="632" y="272">4 recycle idle worker trees</text>
+<text x="632" y="300">accept: hxoad own CPU &lt; 20%</text>
+</svg>
