@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="320" font-family="sans-serif" font-size="13">
+<rect width="860" height="320" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<rect x="20" y="30" width="190" height="60" rx="8" fill="#fdecec" stroke="#f56c6c"/><text x="115" y="55" text-anchor="middle">主 Hub 冷唤醒</text><text x="115" y="74" text-anchor="middle" fill="#666">内存盯梢表清空 (每时 33–45 次)</text>
+<rect x="290" y="30" width="230" height="60" rx="8" fill="#eef3ff" stroke="#5470c6"/><text x="405" y="55" text-anchor="middle">bridgeSeed: 盯梢中回合推成冷行</text><text x="405" y="74" text-anchor="middle" fill="#666">bridge-watch.ts</text>
+<line x1="210" y1="60" x2="288" y2="60" stroke="#444" marker-end="url(#a)"/>
+<rect x="600" y="10" width="240" height="56" rx="8" fill="#fdecec" stroke="#f56c6c"/><text x="720" y="34" text-anchor="middle">改前: next = 此刻</text><text x="720" y="52" text-anchor="middle" fill="#666">闹钟 · 冷行 立刻响, DO 里出网取会话</text>
+<rect x="600" y="90" width="240" height="56" rx="8" fill="#eaf7ea" stroke="#67c23a"/><text x="720" y="114" text-anchor="middle">改后 (逐条回调网关): 回音后 5 分钟</text><text x="720" y="132" text-anchor="middle" fill="#666">安静超过 5 分钟才马上取</text>
+<line x1="520" y1="52" x2="598" y2="38" stroke="#f56c6c" stroke-dasharray="5,4" marker-end="url(#a)"/><line x1="520" y1="68" x2="598" y2="118" stroke="#67c23a" marker-end="url(#a)"/>
+<rect x="290" y="190" width="230" height="64" rx="8" fill="#fff4e5" stroke="#e6a23c"/><text x="405" y="214" text-anchor="middle">hxoad 回调 (带整页会话 #1427)</text><text x="405" y="234" text-anchor="middle" fill="#666">本来就会叫醒主 Hub</text>
+<rect x="600" y="190" width="240" height="64" rx="8" fill="#eaf7ea" stroke="#67c23a"/><text x="720" y="214" text-anchor="middle">改后: 冷行当场用带来的会话重建</text><text x="720" y="234" text-anchor="middle" fill="#666">并重交 hxoad, 不起闹钟不出网</text>
+<line x1="520" y1="222" x2="598" y2="222" stroke="#67c23a" marker-end="url(#a)"/>
+<text x="20" y="296" fill="#333">旧网关 (不逐条回调) 照旧马上取; 回调没带会话 (lost / 太大) 照旧叫醒后取; 31 分钟期限, 落定, 附件不变。</text>
+</svg>
