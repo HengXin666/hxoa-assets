@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" font-family="sans-serif" font-size="14">
+<rect width="860" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改前</text>
+<rect x="20" y="45" width="180" height="50" rx="8" fill="#fde2e2" stroke="#c33"/><text x="32" y="75">Agent (hxaioa plugin ls)</text>
+<rect x="240" y="45" width="250" height="50" rx="8" fill="#eee" stroke="#888"/><text x="250" y="68">drive / mail / hosts: 无 actions</text><text x="250" y="86">Agent 看不见, 只能人点界面</text>
+<rect x="530" y="45" width="300" height="50" rx="8" fill="#fde2e2" stroke="#c33"/><text x="540" y="68">内核 18 个文件点名插件 id</text><text x="540" y="86">(hub.ts, ctx/*, plugins/registry...)</text>
+<line x1="200" y1="70" x2="240" y2="70" stroke="#c33" stroke-dasharray="5,4"/>
+<text x="20" y="168" font-size="16" font-weight="bold">改后</text>
+<rect x="20" y="185" width="180" height="50" rx="8" fill="#e2f5e2" stroke="#393"/><text x="32" y="215">Agent (hxaioa plugin run)</text>
+<rect x="240" y="185" width="250" height="50" rx="8" fill="#e2f5e2" stroke="#393"/><text x="250" y="208">清单 actions + 切点 plugin.*</text><text x="250" y="226">Agent 可见 5 → 8</text>
+<rect x="530" y="185" width="300" height="50" rx="8" fill="#e2f5e2" stroke="#393"/><text x="540" y="208">内核经注册点取插件, 点名 ≤ 10</text><text x="540" y="226">进棘轮只减不增</text>
+<line x1="200" y1="210" x2="240" y2="210" stroke="#393" stroke-width="2"/>
+<text x="20" y="285" fill="#555">量法: node tools/arch-patrol.mjs 的 plugins.matrix 与 dup.kernelPluginIdFiles</text>
+</svg>
