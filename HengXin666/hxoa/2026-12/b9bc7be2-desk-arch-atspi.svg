@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1000" height="600" fill="#fff"/>
+<text x="500" y="28" text-anchor="middle" font-size="17" font-weight="bold">hxoa desk: KDE 专用, AT-SPI 优先, 默认不碰用户的鼠标键盘焦点</text>
+<rect x="20" y="60" width="230" height="250" rx="8" fill="#eef4ff" stroke="#2d7ff9"/>
+<text x="135.0" y="82" text-anchor="middle" font-weight="bold">远端 AI: hxoa 客户端</text>
+<text x="32" y="106" fill="#222">hxoa desk shot → s3.jpg</text>
+<text x="32" y="126" fill="#222">hxoa desk windows / layout</text>
+<text x="32" y="146" fill="#222">hxoa desk tree / find</text>
+<text x="32" y="166" fill="#222">hxoa desk elem e12 press</text>
+<text x="32" y="186" fill="#222">  set "中文" / select / value</text>
+<text x="32" y="206" fill="#c0392b">真实输入 (需 --real-input):</text>
+<text x="32" y="226" fill="#c0392b">  move click drag scroll</text>
+<text x="32" y="246" fill="#c0392b">  key type focus</text>
+<text x="32" y="266" fill="#888">非 KDE: 未知命令 desk</text>
+<rect x="300" y="60" width="330" height="300" rx="8" fill="#f6f6f6" stroke="#444"/>
+<text x="465.0" y="82" text-anchor="middle" font-weight="bold">hxoad</text>
+<text x="312" y="106" fill="#222">能力门 (探测缓存 30s / 5min)</text>
+<text x="312" y="126" fill="#222">  KWin DBus + Wayland + spectacle</text>
+<text x="312" y="146" fill="#222">  + qdbus6 + kscreen-doctor + wl-clip</text>
+<text x="312" y="166" fill="#888">  不满足: 404 与未知路径逐字节相同</text>
+<text x="312" y="186" fill="#222">连接门: 能 exec, 非 ro, 无 paths, 非严格</text>
+<text x="312" y="206" fill="#222">/v1/desk/shot: 裁剪 缩放 JPEG</text>
+<text x="312" y="226" fill="#222">  Shot 记录 {crop, scale} 每令牌 32 张</text>
+<text x="312" y="246" fill="#222">/v1/desk/act: op 表</text>
+<text x="312" y="266" fill="#222">  tree find elem windows layout</text>
+<text x="312" y="286" fill="#c0392b">  real 为假时 move..focus → denied</text>
+<text x="312" y="306" fill="#222">每个动作记进当前 pstack step</text>
+<rect x="680" y="60" width="300" height="150" rx="8" fill="#eafaf0" stroke="#27ae60"/>
+<text x="830.0" y="82" text-anchor="middle" font-weight="bold">AT-SPI (默认路径)</text>
+<text x="692" y="106" fill="#222">atspi.py: python3 + python-gobject</text>
+<text x="692" y="126" fill="#222">元素路径 pid:frame/i/j</text>
+<text x="692" y="146" fill="#222">Action / EditableText / Selection</text>
+<text x="692" y="166" fill="#222">Value / Component.scrollTo</text>
+<text x="692" y="186" fill="#222">不动指针, 不抢焦点, 不经剪贴板</text>
+<rect x="680" y="230" width="300" height="130" rx="8" fill="#fff6e5" stroke="#e69a17"/>
+<text x="830.0" y="252" text-anchor="middle" font-weight="bold">虚拟光标 overlay (只做示意)</text>
+<text x="692" y="276" fill="#222">qml + layer-shell-qt, 每屏一层</text>
+<text x="692" y="296" fill="#222">输入穿透, 不要键盘, 不抢焦点</text>
+<text x="692" y="316" fill="#222">滑到元素中心, 水波纹, 动作标签</text>
+<text x="692" y="336" fill="#222">5s 淡出, 2min 或 bye 退出</text>
+<rect x="680" y="380" width="300" height="130" rx="8" fill="#fdeeee" stroke="#c0392b" stroke-dasharray="6,4"/>
+<text x="830.0" y="402" text-anchor="middle" font-weight="bold">真实输入 (显式开启)</text>
+<text x="692" y="426" fill="#c0392b">/dev/uinput 绝对指针 + 键盘</text>
+<text x="692" y="446" fill="#222">首次 real 请求才建, 闲 10min 删</text>
+<text x="692" y="466" fill="#222">type: wl-copy 粘贴后还原剪贴板</text>
+<text x="692" y="486" fill="#c0392b">会占用用户的鼠标和键盘焦点</text>
+<rect x="300" y="390" width="330" height="120" rx="8" fill="#f3f0ff" stroke="#7d5fff"/>
+<text x="465.0" y="412" text-anchor="middle" font-weight="bold">KDE 截图与窗口</text>
+<text x="312" y="436" fill="#222">spectacle -b -n -f 整桌面 (先藏光标)</text>
+<text x="312" y="456" fill="#222">KWin 脚本: 窗口列表 / focus</text>
+<text x="312" y="476" fill="#222">kscreen-doctor: 逻辑布局多屏多缩放</text>
+<text x="312" y="496" fill="#222">窗口框 + 元素窗口内坐标 → 桌面坐标</text>
+<line x1="250" y1="150" x2="300" y2="150" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="275" y="142" font-size="12" fill="#555" text-anchor="middle">HTTP</text>
+<line x1="630" y1="120" x2="680" y2="120" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="630" y1="280" x2="680" y2="280" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="655" y="272" font-size="12" fill="#555" text-anchor="middle">Show</text>
+<line x1="630" y1="340" x2="680" y2="430" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="665" y="380" font-size="12" fill="#555" text-anchor="middle">real</text>
+<line x1="465" y1="360" x2="465" y2="390" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="20" y="560" font-size="12" fill="#888">默认: 元素经 AT-SPI 操作, 用户继续用自己的鼠标键盘; 红色部分只在用户明确同意后带 --real-input 才可用。</text>
+</svg>
