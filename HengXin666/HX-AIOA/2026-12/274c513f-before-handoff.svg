@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">改前: 交接包每次存取都进主 Hub (2026-12-27 UTC, 计量 ctx cf)</text>
+<rect x="20" y="44" width="150" height="40" rx="6" fill="#e5e7eb"/><text x="34" y="69">Agent (hxaioa)</text>
+<rect x="230" y="44" width="120" height="40" rx="6" fill="#e5e7eb"/><text x="262" y="69">Worker</text>
+<rect x="410" y="44" width="160" height="40" rx="6" fill="#fca5a5"/><text x="424" y="69">主 Hub (DO 醒)</text>
+<rect x="630" y="44" width="130" height="40" rx="6" fill="#e5e7eb"/><text x="646" y="69">Hub 库 记忆表</text>
+<line x1="170" y1="64" x2="230" y2="64" stroke="#333" marker-end="url(#a)"/><line x1="350" y1="64" x2="410" y2="64" stroke="#333" marker-end="url(#a)"/><line x1="570" y1="64" x2="630" y2="64" stroke="#333" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="110" fill="#444">PUT/GET /ctx/handoff 每轮一次, 每次都过主 Hub 验令牌、读改写库</text>
+<text x="20" y="140" font-weight="bold">时</text><text x="80" y="140" font-weight="bold">PUT 次数</text><text x="170" y="140" font-weight="bold">PUT 单去能省</text><text x="300" y="140" font-weight="bold">GET 次数</text><text x="380" y="140" font-weight="bold">主 Hub 能睡着</text><text x="520" y="140" font-weight="bold">账单</text>
+<text x="20" y="182">00:00</text><text x="80" y="182">22</text>
+<rect x="170" y="168" width="40" height="20" fill="#ef4444"/><text x="216" y="182">9.9 s</text>
+<text x="300" y="182">3</text><text x="380" y="182">604.5 s / 3600</text><text x="520" y="182">403.56 GB-s</text>
+<text x="20" y="232">01:00</text><text x="80" y="232">25</text>
+<rect x="170" y="218" width="98" height="20" fill="#ef4444"/><text x="274" y="232">24.6 s</text>
+<text x="300" y="232">5</text><text x="380" y="232">373.0 s / 3600</text><text x="520" y="232">447.68 GB-s</text>
+<text x="20" y="282">02:00</text><text x="80" y="282">27</text>
+<rect x="170" y="268" width="58" height="20" fill="#ef4444"/><text x="234" y="282">14.6 s</text>
+<text x="300" y="282">7</text><text x="380" y="282">666.7 s / 3600</text><text x="520" y="282">432.61 GB-s</text>
+<text x="20" y="332">03:00</text><text x="80" y="332">23</text>
+<rect x="170" y="318" width="88" height="20" fill="#ef4444"/><text x="264" y="332">22.1 s</text>
+<text x="300" y="332">2</text><text x="380" y="332">484.4 s / 3600</text><text x="520" y="332">435.92 GB-s</text>
+<text x="20" y="390" fill="#666">03:00 为结算中读数; 单去能省 = sql.hours[].solo (去掉这一类主 Hub 能多睡的秒), 能睡着 = 3600 - chainSec</text></svg>
