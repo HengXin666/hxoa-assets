@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="150" font-family="sans-serif" font-size="13">
+<rect width="700" height="150" fill="#fff"/>
+<rect x="20" y="20" width="200" height="50" rx="6" fill="#fde8e8" stroke="#c0392b"/><text x="30" y="42">最新 Release client-v0.3.11</text><text x="30" y="60">(2026-12-20)</text>
+<rect x="250" y="20" width="200" height="50" rx="6" fill="#fff4e5" stroke="#d18a1f"/><text x="260" y="42">代码 0.3.14 未发版</text><text x="260" y="60">本机是自建 c086a46</text>
+<rect x="480" y="20" width="200" height="50" rx="6" fill="#e6f4ea" stroke="#1e7e34"/><text x="490" y="42">升 0.3.15, 打 client-v0.3.15</text><text x="490" y="60">CI 出 AppImage + 自更新</text>
+<line x1="220" y1="45" x2="250" y2="45" stroke="#333"/><line x1="450" y1="45" x2="480" y2="45" stroke="#333"/>
+<text x="20" y="105">0.3.11 之后 108 个提交, 含 #126 单实例修复; ~/Apps 换成 0.3.15, 旧的两个 0.3.14 自建包删掉一份</text>
+</svg>
