@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="462" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="34" font-size="20" font-weight="bold" fill="#222">#2021 不靠早回头的合批: 六种做法评估 (收益 0.4–0.9 GB-s/时 ≈ 额度 0.1–0.2%)</text>
+<rect x="20" y="60" width="940" height="54" rx="8" fill="#f6f7f9" stroke="#d0d4da"/>
+<text x="34" y="82" font-size="15" font-weight="bold" fill="#222">A hxoad 存信回200, 窗口后批推 Worker→DO</text>
+<text x="34" y="104" font-size="13" fill="#555">VPS 落盘成投递必经; 补投/持久去重/回落乱序; Worker 请求反增</text>
+<rect x="830" y="74" width="110" height="26" rx="13" fill="#c62828"/><text x="885" y="92" font-size="13" fill="#fff" text-anchor="middle">不通过</text>
+<rect x="20" y="122" width="940" height="54" rx="8" fill="#f6f7f9" stroke="#d0d4da"/>
+<text x="34" y="144" font-size="15" font-weight="bold" fill="#222">B 主 DO 醒着才放行</text>
+<text x="34" y="166" font-size="13" fill="#555">Worker 不知 DO 醒没醒, 问一次就是一次进 DO</text>
+<rect x="830" y="136" width="110" height="26" rx="13" fill="#c62828"/><text x="885" y="154" font-size="13" fill="#fff" text-anchor="middle">做不到</text>
+<rect x="20" y="184" width="940" height="54" rx="8" fill="#f6f7f9" stroke="#d0d4da"/>
+<text x="34" y="206" font-size="15" font-weight="bold" fill="#222">C Worker waitUntil 攒批</text>
+<text x="34" y="228" font-size="13" fill="#555">email() 返回即算收下, isolate 回收丢信; 跨 isolate 也攒不到一起</text>
+<rect x="830" y="198" width="110" height="26" rx="13" fill="#c62828"/><text x="885" y="216" font-size="13" fill="#fff" text-anchor="middle">不通过</text>
+<rect x="20" y="246" width="940" height="54" rx="8" fill="#f6f7f9" stroke="#d0d4da"/>
+<text x="34" y="268" font-size="15" font-weight="bold" fill="#222">D 小缓冲 DO + alarm 攒批</text>
+<text x="34" y="290" font-size="13" fill="#555">每封仍进一次 DO, alarm 另算请求: DO 请求反增</text>
+<rect x="830" y="260" width="110" height="26" rx="13" fill="#c62828"/><text x="885" y="278" font-size="13" fill="#fff" text-anchor="middle">不通过</text>
+<rect x="20" y="308" width="940" height="54" rx="8" fill="#f6f7f9" stroke="#d0d4da"/>
+<text x="34" y="330" font-size="15" font-weight="bold" fill="#222">E CF Queues 批消费 (10 s)</text>
+<text x="34" y="352" font-size="13" fill="#555">持久且免 VPS, 但占新额度 30–60%/天, 超额 429; 不保序; >128 KB 要回落</text>
+<rect x="830" y="322" width="110" height="26" rx="13" fill="#ef6c00"/><text x="885" y="340" font-size="13" fill="#fff" text-anchor="middle">不值</text>
+<rect x="20" y="370" width="940" height="54" rx="8" fill="#f6f7f9" stroke="#d0d4da"/>
+<text x="34" y="392" font-size="15" font-weight="bold" fill="#222">F 短探活 + 不早回头的整段挂起</text>
+<text x="34" y="414" font-size="13" fill="#555">保住原设计全部保证; 卡死时最坏白等 ~25 s; 每封 +10 s 可见延迟</text>
+<rect x="830" y="384" width="110" height="26" rx="13" fill="#ef6c00"/><text x="885" y="402" font-size="13" fill="#fff" text-anchor="middle">可做, 不值</text>
+<text x="20" y="450" font-size="13" fill="#333">结论: 维持 MAIL_HOLD_ON=false 逐封直进, 不重开; 额度吃紧再按 F 重评</text></svg>
