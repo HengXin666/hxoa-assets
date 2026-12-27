@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="440" font-family="sans-serif" font-size="14">
+<rect width="940" height="440" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">冷唤醒已落定回合扫描: 改前 vs 改后</text>
+<text x="20" y="62" font-weight="bold" fill="#b00">改前: 任何一处问转发行 (在线状态帧 / 在跑回合 / 排队) 都整表装两段</text>
+<rect x="20" y="72" width="250" height="52" rx="6" fill="#fde" stroke="#b00"/><text x="30" y="94">在线状态帧 (一个群)</text><text x="30" y="113" font-size="12">回调 / 消息页 / 议题页回落</text>
+<rect x="300" y="72" width="300" height="52" rx="6" fill="#fde" stroke="#b00"/><text x="310" y="94">load(): 全部群近 35 分钟落定的</text><text x="310" y="113" font-size="12">ctx_bridge_settled 约 214 行 / 次, 一次唤醒 2 次</text>
+<rect x="630" y="72" width="290" height="52" rx="6" fill="#fde" stroke="#b00"/><text x="640" y="94">+ 全部群近 7 小时开着的</text><text x="640" y="113" font-size="12">跳读各群 约 297 行 / 次</text>
+<path d="M270 98h30M600 98h30" stroke="#b00" stroke-width="2"/>
+<text x="20" y="160" font-weight="bold" fill="#070">改后</text>
+<rect x="20" y="170" width="250" height="52" rx="6" fill="#efe" stroke="#070"/><text x="30" y="192">在线状态帧 (一个群)</text><text x="30" y="211" font-size="12">只重建这个群</text>
+<rect x="300" y="170" width="620" height="52" rx="6" fill="#efe" stroke="#070"/><text x="310" y="192">按 (room, seq) 只读这个群近一段 (开着的 + 落定的), 叠层只对这个群</text><text x="310" y="211" font-size="12">结果与顺序同整表装后筛这个群; 之后靠写入 (put) 跟上</text>
+<path d="M270 196h30" stroke="#070" stroke-width="2"/>
+<rect x="20" y="232" width="250" height="52" rx="6" fill="#efe" stroke="#070"/><text x="30" y="254">在跑回合 / 排队 / 快照</text><text x="30" y="273" font-size="12">只问开着的</text>
+<rect x="300" y="232" width="620" height="52" rx="6" fill="#efe" stroke="#070"/><text x="310" y="254">只装开着的; 近 35 分钟落定的头一次真要时才扫 (全部群工作状态, 按令牌最近回合)</text><text x="310" y="273" font-size="12">装时按原顺序接上叠层判成落定的与之后写进来的</text>
+<path d="M270 258h30" stroke="#070" stroke-width="2"/>
+<rect x="20" y="300" width="900" height="124" rx="6" fill="#f6f6f6" stroke="#999"/>
+<text x="35" y="324" font-weight="bold">每小时读行 (线上 12-27 00:00 起口径, 改后为估算)</text>
+<rect x="35" y="336" width="560" height="18" fill="#d55"/><text x="605" y="350">改前 约 10,500 行/时 (落定 6,800 + 开着 3,700)</text>
+<rect x="35" y="362" width="176" height="18" fill="#3a3"/><text x="221" y="376">改后 约 3,300 行/时 (估, 约 -68%)</text>
+<text x="35" y="408" font-size="12">单测: 冷唤醒一个群 整表装 663 行 → 按群 51 行; 只问开着的 76 → 27 行</text>
+</svg>
