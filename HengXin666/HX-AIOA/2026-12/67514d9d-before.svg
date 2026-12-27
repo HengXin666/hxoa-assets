@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" font-family="sans-serif" font-size="13">
+<rect width="720" height="300" fill="#fff"/>
+<text x="20" y="24" font-size="15" font-weight="bold">改前: ctx_bridge_settled 整表读 (3 天回执窗口) 每小时读行 / Hub 总读行</text>
+<g transform="translate(60,40)">
+<line x1="0" y1="220" x2="620" y2="220" stroke="#333"/>
+<g><rect x="10" y="38" width="40" height="182" fill="#d9534f"/><rect x="52" y="0" width="40" height="0" fill="#999"/><text x="10" y="236">23 时</text><text x="10" y="32">7,707</text></g>
+<g><rect x="130" y="89" width="40" height="131" fill="#d9534f"/><text x="130" y="236">00 时</text><text x="130" y="83">5,549</text></g>
+<g><rect x="250" y="99" width="40" height="121" fill="#d9534f"/><text x="250" y="236">01 时</text><text x="250" y="93">5,124</text></g>
+<g><rect x="370" y="109" width="40" height="111" fill="#d9534f"/><text x="370" y="236">02 时</text><text x="370" y="103">4,696</text></g>
+<text x="470" y="60">每次冷唤醒 ≈ 427 行</text>
+<text x="470" y="80">(整表 3 天内落定 426 行)</text>
+<text x="470" y="110">02 时占 Hub 总读 29.5%</text>
+<text x="470" y="130">(4,696 / 15,911)</text>
+<text x="470" y="160">拉回叠层 memReset</text>
+<text x="470" y="180">还把内存那份丢掉再读一遍</text>
+</g></svg>
