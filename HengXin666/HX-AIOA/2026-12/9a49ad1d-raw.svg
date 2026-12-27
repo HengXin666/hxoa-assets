@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+  <rect width="1040" height="600" fill="#f7f8fb"/>
+  <text x="24" y="32" font-size="17" font-weight="700" fill="#1f2937">三. 查看云网关原始聊天记录 · 图例 (对齐 ConvoHeader 现有排法)</text>
+
+  <!-- page -->
+  <rect x="24" y="52" width="600" height="520" rx="10" fill="#fff" stroke="#d6dae3"/>
+  <!-- header -->
+  <rect x="24" y="52" width="600" height="58" rx="10" fill="#fff" stroke="#d6dae3"/>
+  <circle cx="52" cy="81" r="14" fill="#c7d2fe"/>
+  <text x="74" y="77" font-weight="600" fill="#1f2937">Hark · 主号</text>
+  <circle cx="78" cy="96" r="4" fill="#22c55e"/><text x="86" y="100" font-size="11" fill="#6b7280">实时 · 今日 剩 72%</text>
+  <!-- actions -->
+  <rect x="368" y="68" width="34" height="26" rx="6" fill="#f3f4f6"/><text x="376" y="86" font-size="11" fill="#6b7280">铃</text>
+  <rect x="408" y="68" width="110" height="26" rx="6" fill="#f3f4f6"/><text x="418" y="86" font-size="12" fill="#374151">项目: 对话跳转 ▾</text>
+  <rect x="524" y="66" width="60" height="30" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/><text x="532" y="86" font-size="12" fill="#4338ca" font-weight="600">{} 原始</text>
+  <rect x="590" y="68" width="26" height="26" rx="6" fill="#f3f4f6"/><text x="599" y="86" font-size="12" fill="#6b7280">i</text>
+  <text x="372" y="128" font-size="11" fill="#4338ca">新键: 账号信息左边, Button icon-sm ghost</text>
+
+  <!-- bubbles -->
+  <rect x="44" y="146" width="300" height="44" rx="12" fill="#f3f4f6"/><text x="58" y="173" fill="#374151">好的, 我先读右键菜单代码…</text>
+  <rect x="300" y="204" width="200" height="36" rx="12" fill="#e0e7ff"/><text x="314" y="227" fill="#3730a3">继续, 先出图例</text>
+  <rect x="44" y="254" width="260" height="36" rx="12" fill="#f3f4f6"/><text x="58" y="277" fill="#9ca3af">(空气泡被隐藏: 对话页不画)</text>
+
+  <!-- drawer -->
+  <rect x="300" y="300" width="324" height="272" rx="10" fill="#fff" stroke="#6366f1" stroke-width="2"/>
+  <text x="316" y="324" font-weight="700" fill="#1f2937">原始记录</text>
+  <text x="590" y="324" fill="#6b7280">✕</text>
+  <rect x="316" y="334" width="140" height="26" rx="13" fill="#f3f4f6"/>
+  <rect x="318" y="336" width="68" height="22" rx="11" fill="#fff" stroke="#c7d2fe"/>
+  <text x="330" y="352" font-size="12" fill="#4338ca">网关原文</text><text x="398" y="352" font-size="12" fill="#6b7280">解析后</text>
+  <rect x="520" y="334" width="88" height="26" rx="6" fill="#f3f4f6"/><text x="530" y="352" font-size="12" fill="#374151">复制全部 JSON</text>
+  <rect x="316" y="368" width="292" height="58" rx="6" fill="#f8fafc" stroke="#e5e7eb"/>
+  <text x="324" y="386" font-size="11" fill="#6b7280">12-27 22:41 · assistant · msg_8f2…</text>
+  <text x="324" y="402" font-size="11" fill="#374151" font-family="monospace">{"role":"assistant","blocks":[{"type":</text>
+  <text x="324" y="417" font-size="11" fill="#374151" font-family="monospace"> "tool_use","name":"read_file",…}]}</text>
+  <rect x="316" y="432" width="292" height="40" rx="6" fill="#f8fafc" stroke="#e5e7eb"/>
+  <text x="324" y="450" font-size="11" fill="#6b7280">12-27 22:41 · assistant · (对话页不画)</text>
+  <text x="324" y="465" font-size="11" fill="#374151" font-family="monospace">{"role":"assistant","blocks":[]}</text>
+  <rect x="316" y="478" width="292" height="40" rx="6" fill="#f8fafc" stroke="#e5e7eb"/>
+  <text x="324" y="496" font-size="11" fill="#6b7280">12-27 22:40 · user · msg_8e9…</text>
+  <text x="324" y="511" font-size="11" fill="#374151" font-family="monospace">{"role":"user","text":"继续, 先出图例"}</text>
+  <text x="316" y="540" font-size="11" fill="#6b7280">往上翻: 加载更早 (同对话页游标 nextBefore)</text>
+  <text x="316" y="558" font-size="11" fill="#6b7280">KitOverlay drawer · 只读 · 等宽字</text>
+
+  <!-- flow -->
+  <text x="650" y="78" font-size="15" font-weight="700" fill="#1f2937">入口与数据流</text>
+  <g font-size="12" fill="#374151">
+    <rect x="650" y="92" width="366" height="64" rx="8" fill="#fff" stroke="#d6dae3"/>
+    <text x="662" y="112">入口 (都开同一个抽屉):</text>
+    <text x="662" y="130">① 云 Agent 页对话头 {} 原始</text>
+    <text x="662" y="147">② 群里 和它对话 窗口底部 / ③ 回合卡 看对话 窗口</text>
+
+    <rect x="650" y="170" width="366" height="48" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="662" y="190">地址进路径 (可分享可刷新):</text>
+    <text x="662" y="208" font-size="9.5" font-family="monospace">#/plugins/hengxin666.cloud-agent/&lt;接入&gt;/&lt;账号&gt;/&lt;会话&gt;/raw</text>
+
+    <rect x="650" y="232" width="366" height="64" rx="8" fill="#fff" stroke="#d6dae3"/>
+    <text x="662" y="252">GET …/accounts/{a}/projects/{p}/messages?raw=1</text>
+    <text x="662" y="270">服务端照旧鉴权 (只接入人), 多回 raw: 上游消息数组</text>
+    <text x="662" y="287">原样 (不经 normalizer), 与 messages 一一对应</text>
+
+    <rect x="650" y="310" width="366" height="48" rx="8" fill="#fff" stroke="#d6dae3"/>
+    <text x="662" y="330">抽屉: 网关原文 = raw[i] 原样; 解析后 = messages[i]</text>
+    <text x="662" y="347">对话页隐藏的条目也列出, 标 (对话页不画)</text>
+
+    <rect x="650" y="372" width="366" height="64" rx="8" fill="#fef2f2" stroke="#f87171"/>
+    <text x="662" y="392">失败: 网关离线 / 账号删了 → KitError + 重试</text>
+    <text x="662" y="410">别人接入的: 不出键 (看不到别人网关账号)</text>
+    <text x="662" y="427">旧云端不给原文: raw 缺省 → 只出 解析后, 一行说明</text>
+  </g>
+  <text x="650" y="466" font-size="13" font-weight="700" fill="#1f2937">切点</text>
+  <g font-size="11" fill="#374151" font-family="monospace">
+    <text x="650" y="486">ui.cloudagent.convo.raw   抽屉渲染 (core: 上图)</text>
+    <text x="650" y="504">cloud-agent.messages.raw  入: 上游 body, 出: raw</text>
+    <text x="650" y="522">                          (core: 原样, 只去掉 secret/token 类键)</text>
+    <text x="650" y="540">ui.cloudagent.header.actions  头部键列表 (加一项)</text>
+  </g>
+</svg>
