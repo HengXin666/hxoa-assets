@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="14">
+<rect width="980" height="300" fill="#fafafa"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#52525b"/></marker></defs>
+<text x="20" y="30" font-size="17" font-weight="700">提示词页 (#2049): 先选厂商, 只看这个厂商的</text>
+<rect x="20" y="60" width="200" height="110" rx="12" fill="#fff" stroke="#18181b" stroke-width="1.5"/>
+<text x="36" y="88" font-weight="700">① 下拉选厂商</text>
+<text x="36" y="112" fill="#52525b">云: Hark / Grok / Muse…</text>
+<text x="36" y="134" fill="#52525b">本地: Codex / Gemini CLI…</text>
+<text x="36" y="156" fill="#52525b">通用 (不分厂商)</text>
+<line x1="220" y1="115" x2="290" y2="115" stroke="#52525b" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="232" y="105" font-size="12" fill="#71717a">scope</text>
+<rect x="290" y="60" width="220" height="110" rx="12" fill="#fff" stroke="#18181b" stroke-width="1.5"/>
+<text x="306" y="88" font-weight="700">② 这个厂商收到哪些</text>
+<text x="306" y="112" fill="#52525b">接法 CONNECT_SPECS</text>
+<text x="306" y="134" fill="#52525b">产品 CTX_PRODUCT_PROMPT</text>
+<text x="306" y="156" fill="#52525b">connect-parts 各节</text>
+<line x1="510" y1="90" x2="590" y2="72" stroke="#52525b" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="510" y1="115" x2="590" y2="152" stroke="#52525b" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="510" y1="140" x2="590" y2="232" stroke="#52525b" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="590" y="46" width="370" height="56" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+<text x="606" y="70" font-weight="700" fill="#b45309">已改 n</text>
+<text x="606" y="92" fill="#52525b" font-size="13">与默认不同的, 带差异; 标「只对 Hark」, 可还原</text>
+<rect x="590" y="124" width="370" height="56" rx="10" fill="#fff" stroke="#18181b" stroke-width="1.5"/>
+<text x="606" y="148" font-weight="700">可改 m</text>
+<text x="606" y="170" fill="#52525b" font-size="13">按 接入时 / 被 @ 时 / 会话里 分组, 改了存这个厂商一份</text>
+<rect x="590" y="204" width="370" height="56" rx="10" fill="#f4f4f5" stroke="#a1a1aa" stroke-dasharray="5 4"/>
+<text x="606" y="228" font-weight="700" fill="#71717a">其余 k 份收成一行隐藏</text>
+<text x="606" y="250" fill="#71717a" font-size="13">别的厂商专用, 专属指令, 探针; 切厂商或选「通用」看</text>
+<text x="20" y="215" fill="#52525b" font-size="13">去掉: 全局「设为生效」/ B 模型继承链 /</text>
+<text x="20" y="235" fill="#52525b" font-size="13">地图 + 全部提示词平铺; Web 改写, 安卓只读同排法</text>
+</svg>
