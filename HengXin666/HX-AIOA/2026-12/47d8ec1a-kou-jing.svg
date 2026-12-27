@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="1100" height="560" fill="#ffffff"/>
+  <text x="550" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#111">数字量化口径: 今昨总量对比作废 → 单一任务细节归一 (#1736 重做)</text>
+
+  <!-- 旧口径 -->
+  <rect x="30" y="60" width="430" height="470" rx="14" fill="#fff5f5" stroke="#e03131" stroke-width="2"/>
+  <text x="245" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#c92a2a">旧口径 (作废)</text>
+  <rect x="60" y="112" width="370" height="64" rx="8" fill="#fff" stroke="#e03131"/>
+  <text x="245" y="138" text-anchor="middle" font-size="15" fill="#222">今天 00–11 时 DO 行写入 10,861 行</text>
+  <text x="245" y="162" text-anchor="middle" font-size="15" fill="#222">昨天同时段 9,059 行</text>
+  <path d="M245 176 v28" stroke="#e03131" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="60" y="208" width="370" height="40" rx="8" fill="#fff" stroke="#e03131"/>
+  <text x="245" y="234" text-anchor="middle" font-size="15" fill="#c92a2a">"多 19.9%, 变差"</text>
+  <text x="60" y="284" font-size="14" fill="#333">同类还有: 近 3 天没接成 226 次 对 62 次;</text>
+  <text x="60" y="306" font-size="14" fill="#333">省下等待 22.2 小时 对 上一期; 超红线小时数</text>
+  <text x="60" y="328" font-size="14" fill="#333">今天 20 个 对 昨天 14 个</text>
+  <rect x="60" y="350" width="370" height="150" rx="8" fill="#ffe3e3"/>
+  <text x="76" y="378" font-size="15" font-weight="700" fill="#c92a2a">为什么不成立</text>
+  <text x="76" y="404" font-size="14" fill="#333">两天的调度量 (派活, 请求, 回合) 不同,</text>
+  <text x="76" y="426" font-size="14" fill="#333">总量涨跌混着 "活多了" 和 "每件活变贵了",</text>
+  <text x="76" y="448" font-size="14" fill="#333">分不开, 不能当优化或变差的结论。</text>
+  <text x="76" y="478" font-size="13" fill="#666">主人原话 #28082: "它的调度量都不是相同的"</text>
+
+  <!-- 新口径 -->
+  <rect x="490" y="60" width="580" height="470" rx="14" fill="#f3faf4" stroke="#2f9e44" stroke-width="2"/>
+  <text x="780" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#2b8a3e">新口径: 每个数 = 一个操作的归一量</text>
+  <rect x="515" y="110" width="530" height="58" rx="8" fill="#fff" stroke="#2f9e44"/>
+  <text x="780" y="134" text-anchor="middle" font-size="15" fill="#222">① 选一个操作当分母: 每次派活 / 每个应回执回合 /</text>
+  <text x="780" y="156" text-anchor="middle" font-size="15" fill="#222">每次 DO 请求 / 每次 D1 查询 / 每次 Worker 请求</text>
+  <path d="M780 168 v22" stroke="#2f9e44" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="515" y="194" width="530" height="58" rx="8" fill="#fff" stroke="#2f9e44"/>
+  <text x="780" y="218" text-anchor="middle" font-size="15" fill="#222">② 分子 / 分母 / 单位同屏: 完成率 74.7%</text>
+  <text x="780" y="240" text-anchor="middle" font-size="15" fill="#222">(1,067 次完成 / 1,429 次派活)</text>
+  <path d="M780 252 v22" stroke="#2f9e44" stroke-width="2" marker-end="url(#g)"/>
+  <polygon points="780,278 1010,318 780,358 550,318" fill="#fff" stroke="#2f9e44"/>
+  <text x="780" y="312" text-anchor="middle" font-size="14" fill="#222">③ 另一期的分母够 20 且</text>
+  <text x="780" y="332" text-anchor="middle" font-size="14" fill="#222">小的 ≥ 大的 80% ?</text>
+  <path d="M640 340 L600 390" stroke="#2f9e44" stroke-width="2" marker-end="url(#g)"/>
+  <path d="M920 340 L960 390" stroke="#e8590c" stroke-width="2" marker-end="url(#o)"/>
+  <text x="590" y="372" font-size="14" fill="#2b8a3e">是</text>
+  <text x="962" y="372" font-size="14" fill="#e8590c">否</text>
+  <rect x="505" y="394" width="250" height="80" rx="8" fill="#fff" stroke="#2f9e44"/>
+  <text x="630" y="420" text-anchor="middle" font-size="14" fill="#222">比归一值, 写差多少</text>
+  <text x="630" y="442" text-anchor="middle" font-size="14" fill="#222">+ 变好 / 变差 / 持平</text>
+  <text x="630" y="464" text-anchor="middle" font-size="12" fill="#666">(固定目标线如 100% 总能比)</text>
+  <rect x="795" y="394" width="260" height="80" rx="8" fill="#fff" stroke="#e8590c"/>
+  <text x="925" y="420" text-anchor="middle" font-size="14" fill="#222">写 "派活量不同</text>
+  <text x="925" y="442" text-anchor="middle" font-size="14" fill="#222">(1,429 对 640 次派活), 不可比"</text>
+  <text x="925" y="464" text-anchor="middle" font-size="12" fill="#666">或 "样本太少, 不下结论", 不着色</text>
+  <text x="780" y="510" text-anchor="middle" font-size="13" fill="#333">总量只当事实陈列, 永远不拿今天对昨天的总量涨跌下结论</text>
+
+  <defs>
+    <marker id="r" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e03131"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f9e44"/></marker>
+    <marker id="o" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker>
+  </defs>
+</svg>
