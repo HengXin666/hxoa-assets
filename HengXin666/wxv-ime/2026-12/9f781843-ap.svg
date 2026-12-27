@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="170" font-family="sans-serif" font-size="14">
+<rect width="760" height="170" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z"/></marker></defs>
+<rect x="10" y="40" width="140" height="50" rx="8" fill="#eef" stroke="#55a"/><text x="22" y="70">F8 说话 + 识别</text>
+<rect x="190" y="40" width="160" height="50" rx="8" fill="#fff4dd" stroke="#c90"/><text x="200" y="62">口令前缀?</text><text x="200" y="82">整理成汇报/邮件/待办/纪要</text>
+<rect x="390" y="40" width="160" height="50" rx="8" fill="#e2f4e4" stroke="#393"/><text x="400" y="62">wxv-ime-ai ask</text><text x="400" y="82">场景提示词</text>
+<rect x="590" y="40" width="160" height="50" rx="8" fill="#eef" stroke="#55a"/><text x="600" y="70">预览后上屏</text>
+<line x1="150" y1="65" x2="188" y2="65" stroke="#333" marker-end="url(#a)"/><line x1="350" y1="65" x2="388" y2="65" stroke="#333" marker-end="url(#a)"/><line x1="550" y1="65" x2="588" y2="65" stroke="#333" marker-end="url(#a)"/>
+<text x="190" y="125">没前缀 / 出错 / 超时 / 编造 → 退回原文上屏</text>
+</svg>
