@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="372" viewBox="0 0 1180 372" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="1180" height="372" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold">改后: 收信先在 VPS 合批 10 s, 一批进一次主 DO (群消息不走 VPS, 正文仍存原处)</text>
+<rect x="20" y="60" width="220" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="130.0" y="82" font-size="13" text-anchor="middle" font-weight="bold">Worker email() 解析</text>
+<text x="130.0" y="99" font-size="11" text-anchor="middle">验证码信标 now</text>
+<rect x="300" y="40" width="250" height="96" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="425.0" y="62" font-size="13" text-anchor="middle" font-weight="bold">hxoad POST mailhold 挂着</text>
+<text x="425.0" y="79" font-size="11" text-anchor="middle">首封开窗 10 s, 验证码当场封批</text>
+<text x="425" y="98" font-size="11" text-anchor="middle">一批交第一个还挂着的 (领头)</text>
+<text x="425" y="115" font-size="11" text-anchor="middle">单批在路上, 上一批回报才放下一批</text>
+<rect x="610" y="40" width="270" height="96" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="745.0" y="62" font-size="13" text-anchor="middle" font-weight="bold">领头 rpc mailBatch 一次</text>
+<text x="745.0" y="79" font-size="11" text-anchor="middle">批内按到达顺序逐封, 一帧预览</text>
+<text x="745" y="98" font-size="11" text-anchor="middle">旧信 / 转发记录整批一次取</text>
+<text x="745" y="115" font-size="11" text-anchor="middle">按 key 去重: 回落重进不重复</text>
+<rect x="940" y="60" width="220" height="56" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="1050.0" y="82" font-size="13" text-anchor="middle" font-weight="bold">领头 done{n} 回 hxoad</text>
+<text x="1050.0" y="99" font-size="11" text-anchor="middle">其余收 ok / 回落</text>
+<rect x="300" y="190" width="250" height="56" rx="8" fill="#fff59d" stroke="#555"/>
+<text x="425.0" y="212" font-size="13" text-anchor="middle" font-weight="bold">连不上 / 3 s 无回头 / 404</text>
+<text x="425.0" y="229" font-size="11" text-anchor="middle">当场照原路 rpc mailIn</text>
+<rect x="610" y="190" width="270" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="745.0" y="212" font-size="13" text-anchor="middle" font-weight="bold">alarm mail-card 不变</text>
+<text x="745.0" y="229" font-size="11" text-anchor="middle">卡落库时刻是可见行为</text>
+<line x1="240" y1="88" x2="300" y2="88" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="88" x2="610" y2="88" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="880" y1="88" x2="940" y2="88" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="240" y1="100" x2="300" y2="210" stroke="#333" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6,4"/>
+<text x="20" y="300" font-size="12" fill="#333">按近 6/12 时收信间隔模拟: 进 DO 次数少 31–37% (44.5→28.0 / 41.9→28.8 次/时), 收信撑醒秒少 8–11%; 3 s 窗口只少 1.6–1.8%。</text>
+<text x="20" y="318" font-size="12" fill="#333">不丢: 每封的 email() 要等到自己那封确认进了 DO 才返回; 任何一步不成就自己照原路进, 再不成抛错让 CF 退回重投。</text>
+<text x="20" y="336" font-size="12" fill="#333">不重: Worker 给每封一个 key, Hub 按 key 记 10 分钟 (进行中的也认), 批里进过的回落再来直接回原结果; 同一 Message-ID 照旧覆盖。</text>
+<text x="20" y="354" font-size="12" fill="#333">保序: hxoad 批内按到达顺序, 一次只放一批在路上; Hub 逐封处理。VPS 连不上 3 s 内回落, 不卡收信。</text>
+</svg>
