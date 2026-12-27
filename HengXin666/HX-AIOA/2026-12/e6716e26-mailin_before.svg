@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="330" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="60" y="22" font-size="14" font-weight="bold">改前: rpc mailIn 每小时 (hxaioa ctx cf --json, 12-26 17 时 ~ 12-27 02 时 UTC)</text>
+<text x="60" y="40" fill="#555">柱: 续命 keep 秒 (浅) / 活跃 act 秒 (深); 顶上数字: 封数 · 每封活跃秒</text>
+<line x1="60" x2="900" y1="270" y2="270" stroke="#ddd" stroke-dasharray="3 3"/><text x="54" y="274" text-anchor="end" fill="#777">0s</text>
+<line x1="60" x2="900" y1="218" y2="218" stroke="#ddd" stroke-dasharray="3 3"/><text x="54" y="222" text-anchor="end" fill="#777">64s</text>
+<line x1="60" x2="900" y1="165" y2="165" stroke="#ddd" stroke-dasharray="3 3"/><text x="54" y="169" text-anchor="end" fill="#777">127s</text>
+<line x1="60" x2="900" y1="112" y2="112" stroke="#ddd" stroke-dasharray="3 3"/><text x="54" y="116" text-anchor="end" fill="#777">191s</text>
+<line x1="60" x2="900" y1="60" y2="60" stroke="#ddd" stroke-dasharray="3 3"/><text x="54" y="64" text-anchor="end" fill="#777">254s</text>
+<rect x="70" y="209" width="52" height="61" fill="#9ecae1"/><rect x="82" y="245" width="28" height="25" fill="#08519c"/>
+<text x="96.0" y="203" text-anchor="middle">25 · 1.22s</text><text x="96.0" y="286" text-anchor="middle" fill="#555">17时</text>
+<rect x="137" y="227" width="52" height="43" fill="#9ecae1"/><rect x="149" y="252" width="28" height="18" fill="#08519c"/>
+<text x="163.0" y="221" text-anchor="middle">19 · 1.14s</text><text x="163.0" y="286" text-anchor="middle" fill="#555">18时</text>
+<rect x="204" y="211" width="52" height="59" fill="#9ecae1"/><rect x="216" y="237" width="28" height="33" fill="#08519c"/>
+<text x="230.0" y="205" text-anchor="middle">38 · 1.05s</text><text x="230.0" y="286" text-anchor="middle" fill="#555">19时</text>
+<rect x="271" y="185" width="52" height="85" fill="#9ecae1"/><rect x="283" y="221" width="28" height="49" fill="#08519c"/>
+<text x="297.0" y="179" text-anchor="middle">58 · 1.03s</text><text x="297.0" y="286" text-anchor="middle" fill="#555">20时</text>
+<rect x="338" y="218" width="52" height="52" fill="#9ecae1"/><rect x="350" y="238" width="28" height="32" fill="#08519c"/>
+<text x="364.0" y="212" text-anchor="middle">36 · 1.06s</text><text x="364.0" y="286" text-anchor="middle" fill="#555">21时</text>
+<rect x="405" y="196" width="52" height="74" fill="#9ecae1"/><rect x="417" y="217" width="28" height="53" fill="#08519c"/>
+<text x="431.0" y="190" text-anchor="middle">58 · 1.11s</text><text x="431.0" y="286" text-anchor="middle" fill="#555">22时</text>
+<rect x="472" y="213" width="52" height="57" fill="#9ecae1"/><rect x="484" y="248" width="28" height="22" fill="#08519c"/>
+<text x="498.0" y="207" text-anchor="middle">25 · 1.07s</text><text x="498.0" y="286" text-anchor="middle" fill="#555">23时</text>
+<rect x="539" y="228" width="52" height="42" fill="#9ecae1"/><rect x="551" y="256" width="28" height="14" fill="#08519c"/>
+<text x="565.0" y="222" text-anchor="middle">14 · 1.25s</text><text x="565.0" y="286" text-anchor="middle" fill="#555">00时</text>
+<rect x="606" y="60" width="52" height="210" fill="#9ecae1"/><rect x="618" y="179" width="28" height="91" fill="#08519c"/>
+<text x="632.0" y="54" text-anchor="middle">91 · 1.22s</text><text x="632.0" y="286" text-anchor="middle" fill="#555">01时</text>
+<rect x="673" y="237" width="52" height="33" fill="#9ecae1"/><rect x="685" y="252" width="28" height="18" fill="#08519c"/>
+<text x="699.0" y="231" text-anchor="middle">23 · 0.97s</text><text x="699.0" y="286" text-anchor="middle" fill="#555">02时</text>
+<text x="60" y="316" fill="#b00">满载 (最忙 01 时 ×24): 2,184 次 DO 请求/天 = 日额度 2.2%; 续命 762 GB-s/天 = 日额度 5.9%; 活跃 332 GB-s/天</text>
+</svg>
