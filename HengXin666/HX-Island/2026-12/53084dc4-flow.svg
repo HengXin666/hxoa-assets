@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="30" y="40" width="150" height="56" rx="10" fill="#eef" stroke="#447"/><text x="105" y="64" text-anchor="middle">Auto</text><text x="105" y="82" text-anchor="middle" font-size="11">按优先级选, 展开时锁定</text>
+<rect x="300" y="40" width="150" height="56" rx="10" fill="#efe" stroke="#474"/><text x="375" y="64" text-anchor="middle">User</text><text x="375" y="82" text-anchor="middle" font-size="11">用户选的页, 一直保持</text>
+<rect x="570" y="40" width="160" height="56" rx="10" fill="#fee" stroke="#744"/><text x="650" y="64" text-anchor="middle">Pinned</text><text x="650" y="82" text-anchor="middle" font-size="11">固定此页 (写入配置)</text>
+<line x1="180" y1="60" x2="298" y2="60" stroke="#333" marker-end="url(#a)"/><text x="240" y="54" text-anchor="middle" font-size="11">点击/滚轮/滑动</text>
+<line x1="450" y1="60" x2="568" y2="60" stroke="#333" marker-end="url(#a)"/><text x="510" y="54" text-anchor="middle" font-size="11">固定此页</text>
+<path d="M650,96 C650,150 120,150 105,98" fill="none" stroke="#333" marker-end="url(#a)"/><text x="380" y="140" text-anchor="middle" font-size="11">取消固定 / 卡片消失超过宽限</text>
+<rect x="240" y="190" width="280" height="70" rx="10" fill="#ffd" stroke="#874"/><text x="380" y="214" text-anchor="middle">Focus 覆盖层 (授权 / urgency 3)</text><text x="380" y="234" text-anchor="middle" font-size="11">不改选择状态, 结束后回到原页</text>
+<text x="380" y="252" text-anchor="middle" font-size="11">PipeWire 电平: 播放且有声 → 30 Hz; 暂停 → 断流</text>
+</svg>
