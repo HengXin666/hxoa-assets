@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="1180" height="720" fill="#ffffff"/>
+  <text x="590" y="32" text-anchor="middle" font-size="19" font-weight="bold">旧接入复用进新议题: 修前 (左) / 修后 (右)</text>
+
+  <text x="290" y="66" text-anchor="middle" font-size="16" font-weight="bold" fill="#b42318">修前 (#2062 之后仍拒接)</text>
+  <rect x="80" y="84" width="420" height="52" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="290" y="106" text-anchor="middle">复用旧接入进新议题</text>
+  <text x="290" y="126" text-anchor="middle" fill="#555">或 @ 跟回 / 回群</text>
+  <rect x="80" y="166" width="420" height="52" rx="8" fill="#fff4e5" stroke="#d98a00"/>
+  <text x="290" y="188" text-anchor="middle">moveBridge 删掉 target.projectId</text>
+  <text x="290" y="208" text-anchor="middle" fill="#555">接入说明送到的对话被丢掉</text>
+  <rect x="80" y="248" width="420" height="52" rx="8" fill="#fff4e5" stroke="#d98a00"/>
+  <text x="290" y="270" text-anchor="middle">群里 @ 它 → 网关新开对话</text>
+  <text x="290" y="290" text-anchor="middle" fill="#555">initLead: 没收过 → 补 agent-init</text>
+  <rect x="80" y="330" width="420" height="52" rx="8" fill="#fff4e5" stroke="#d98a00"/>
+  <text x="290" y="352" text-anchor="middle">新对话 = agent-init + 转述</text>
+  <text x="290" y="372" text-anchor="middle" fill="#555">从没收过接入说明 (主人口吻)</text>
+  <rect x="80" y="412" width="420" height="52" rx="8" fill="#fdecec" stroke="#b42318"/>
+  <text x="290" y="434" text-anchor="middle" font-weight="bold" fill="#b42318">当外部派单拒接</text>
+  <text x="290" y="454" text-anchor="middle" fill="#555">实测: 接入开发-小特 #27878 拒接</text>
+  <line x1="290" y1="136" x2="290" y2="164" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="290" y1="218" x2="290" y2="246" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="290" y1="300" x2="290" y2="328" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="290" y1="382" x2="290" y2="410" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <line x1="560" y1="70" x2="560" y2="690" stroke="#ccc" stroke-dasharray="6 6"/>
+
+  <text x="870" y="66" text-anchor="middle" font-size="16" font-weight="bold" fill="#027a48">修后 (系统封死, 修法 b)</text>
+  <rect x="620" y="84" width="500" height="52" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="870" y="106" text-anchor="middle">直送 / 重置接入说明时记 anchor</text>
+  <text x="870" y="126" text-anchor="middle" fill="#555">老令牌按 inits[0] / target 推, 推不出算失锚</text>
+  <rect x="620" y="166" width="240" height="70" rx="8" fill="#ecfdf3" stroke="#027a48"/>
+  <text x="740" y="190" text-anchor="middle">调度复用 (dispatch-bridge)</text>
+  <text x="740" y="210" text-anchor="middle" fill="#555">同议题 → 原样复用</text>
+  <text x="740" y="228" text-anchor="middle" fill="#555">换议题 → 收回旧接入</text>
+  <rect x="880" y="166" width="240" height="70" rx="8" fill="#ecfdf3" stroke="#027a48"/>
+  <text x="1000" y="190" text-anchor="middle">跟回 / 回群</text>
+  <text x="1000" y="210" text-anchor="middle" fill="#555">改范围, 留在 anchor</text>
+  <text x="1000" y="228" text-anchor="middle" fill="#555">@ 仍进接入说明对话</text>
+  <rect x="620" y="266" width="240" height="70" rx="8" fill="#ecfdf3" stroke="#027a48"/>
+  <text x="740" y="290" text-anchor="middle">照新接走: 新开会话</text>
+  <text x="740" y="310" text-anchor="middle" fill="#555">直送接入说明 (新令牌)</text>
+  <text x="740" y="328" text-anchor="middle" fill="#555">结果带 renewed</text>
+  <rect x="620" y="366" width="500" height="70" rx="8" fill="#fff4e5" stroke="#d98a00"/>
+  <text x="870" y="390" text-anchor="middle" font-weight="bold">唯一闸口 assertAnchored (群 @ 与 ask)</text>
+  <text x="870" y="410" text-anchor="middle" fill="#555">进 anchor 对话 → 发 (#2062 规则不变)</text>
+  <text x="870" y="428" text-anchor="middle" fill="#555">新开 / 别的对话 / 失锚 → 409 不发</text>
+  <rect x="620" y="466" width="240" height="70" rx="8" fill="#ecfdf3" stroke="#027a48"/>
+  <text x="740" y="490" text-anchor="middle">进 anchor 对话真接单</text>
+  <text x="740" y="510" text-anchor="middle" fill="#555">同新接入那条路</text>
+  <rect x="880" y="466" width="240" height="70" rx="8" fill="#fdecec" stroke="#b42318"/>
+  <text x="1000" y="490" text-anchor="middle">拦下: 回合记失败原因</text>
+  <text x="1000" y="510" text-anchor="middle" fill="#555">令牌标 stale</text>
+  <text x="1000" y="528" text-anchor="middle" fill="#555">重派时自动新开会话</text>
+  <rect x="620" y="566" width="500" height="70" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="870" y="590" text-anchor="middle">批量体检 /ctx/agents/stale</text>
+  <text x="870" y="610" text-anchor="middle" fill="#555">失锚 / 非 anchor / 拒接过 → 标 stale</text>
+  <text x="870" y="628" text-anchor="middle" fill="#555">POST revoke 收回, 不靠人记名单</text>
+  <line x1="740" y1="136" x2="740" y2="164" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="1000" y1="136" x2="1000" y2="164" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="740" y1="236" x2="740" y2="264" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="740" y1="336" x2="740" y2="364" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="1000" y1="236" x2="1000" y2="364" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="740" y1="436" x2="740" y2="464" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="1000" y1="436" x2="1000" y2="464" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="870" y1="536" x2="870" y2="564" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
