@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="13">
+<rect width="760" height="230" fill="#fff"/>
+<text x="20" y="28" font-size="15" font-weight="bold" fill="#1f2430">mailhold 回头被 WAF 压住 (#2021)</text>
+<g fill="#eef3fb" stroke="#5b7fbf"><rect x="20" y="60" width="150" height="44" rx="6"/><rect x="300" y="60" width="160" height="44" rx="6"/><rect x="590" y="60" width="150" height="44" rx="6"/></g>
+<text x="40" y="87" fill="#1f2430">AIOA Worker</text><text x="318" y="80" fill="#1f2430">CF + VPS WAF</text><text x="318" y="96" fill="#666">(只随正文转发头)</text><text x="625" y="87" fill="#1f2430">hxoad</text>
+<line x1="170" y1="82" x2="300" y2="82" stroke="#333" marker-end="url(#a)"/><line x1="460" y1="82" x2="590" y2="82" stroke="#333" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="140" fill="#c0392b">改前: hxoad 只回 200 头无正文 → WAF 压着 → Worker 3 s 没回头 → 放弃, 照原路 rpc mailIn, 白晚 3 s</text>
+<text x="20" y="168" fill="#1e8449">改后: 头 + 一个换行 (JSON 空白) + X-Accel-Buffering: no + Flush → WAF 立刻转发 → Worker 挂着等批</text>
+<text x="20" y="196" fill="#555">单测 TestMailHoldHeadersThroughProxy: 前面放一个 "头等第一个正文字节" 的代理, 改前 1.5 s 才回头 (失败), 改后 &lt;500 ms</text>
+</svg>
