@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" font-family="sans-serif" font-size="13">
+  <rect width="980" height="440" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="bold">GET /ctx/workspaces 进主 Hub 的路 (#23241 本刀)</text>
+  <text x="20" y="60" font-weight="bold">改前</text>
+  <rect x="20" y="72" width="150" height="44" rx="6" fill="#eef" stroke="#557"/><text x="34" y="99">hxaioa workspaces</text>
+  <rect x="210" y="72" width="190" height="44" rx="6" fill="#efe" stroke="#575"/><text x="222" y="92">Worker: 本实例内存记着</text><text x="222" y="109">这把令牌的 /state 清单?</text>
+  <rect x="460" y="72" width="230" height="44" rx="6" fill="#fee" stroke="#a55"/><text x="470" y="92">没记着 (约 57%): GET 进主 Hub</text><text x="470" y="109">Hub 里等各台 hxoad /state 约 4.7 s</text>
+  <rect x="460" y="130" width="230" height="44" rx="6" fill="#efe" stroke="#575"/><text x="470" y="150">记着: Worker 等 /state</text><text x="470" y="167">POST fill 进 Hub 约 0.1 s</text>
+  <line x1="170" y1="94" x2="210" y2="94" stroke="#333"/><line x1="400" y1="94" x2="460" y2="94" stroke="#a55"/><line x1="400" y1="104" x2="460" y2="150" stroke="#575"/>
+  <text x="720" y="92" fill="#a55">实例常换 → 内存清单常丢</text>
+  <text x="720" y="109" fill="#a55">15:00 UTC: 70 次 GET, 326 s 活跃</text>
+  <text x="20" y="230" font-weight="bold">改后</text>
+  <rect x="20" y="242" width="150" height="44" rx="6" fill="#eef" stroke="#557"/><text x="34" y="269">hxaioa workspaces</text>
+  <rect x="210" y="242" width="190" height="44" rx="6" fill="#efe" stroke="#575"/><text x="222" y="262">Worker: 内存没有就查</text><text x="222" y="279">同机房边缘缓存 (密文)</text>
+  <rect x="460" y="242" width="230" height="44" rx="6" fill="#efe" stroke="#575"/><text x="470" y="262">记着: Worker 等 /state</text><text x="470" y="279">POST fill 进 Hub 约 0.1 s</text>
+  <rect x="460" y="300" width="230" height="44" rx="6" fill="#fee" stroke="#a55"/><text x="470" y="320">令牌第一次 / 10 分钟没用过:</text><text x="470" y="337">照原路 GET 进 Hub (回落 ws_plan_miss)</text>
+  <line x1="170" y1="264" x2="210" y2="264" stroke="#333"/><line x1="400" y1="264" x2="460" y2="264" stroke="#575"/><line x1="400" y1="274" x2="460" y2="320" stroke="#a55"/>
+  <rect x="720" y="242" width="240" height="102" rx="6" fill="#ffd" stroke="#aa5"/>
+  <text x="730" y="262">权限仍只在 Hub 判: fill 照原路</text><text x="730" y="280">按令牌重算清单, 代取原文只重放;</text><text x="730" y="298">边缘只存清单密文 (服务端密钥封),</text><text x="730" y="316">Hub 回非 200 当场删, 10 分钟过期</text>
+  <text x="20" y="390">预计: Hub 里的长 GET 从每小时 60-70 次降到约 30-35 次 (只剩令牌第一次), 活跃少约 150-180 s/h, 账单最多少约 20 GB-s/h;</text>
+  <text x="20" y="410">主 Hub 高峰整小时醒着 (约 435-465 GB-s/h), 这一刀单独到不了红线 54 GB-s/h</text>
+</svg>
