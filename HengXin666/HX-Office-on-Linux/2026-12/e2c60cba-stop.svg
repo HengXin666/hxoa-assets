@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="170" font-family="sans-serif" font-size="13">
+<rect width="760" height="170" fill="#fff"/>
+<rect x="20" y="20" width="200" height="50" rx="8" fill="#e8f0fe" stroke="#4a76c9"/><text x="120" y="50" text-anchor="middle">dbus-run-session</text>
+<rect x="280" y="20" width="200" height="50" rx="8" fill="#fce8e6" stroke="#c5221f"/><text x="380" y="42" text-anchor="middle">dbus-daemon, 门户</text><text x="380" y="60" text-anchor="middle" font-size="11">环境里没有自己的总线地址</text>
+<rect x="540" y="20" width="200" height="50" rx="8" fill="#e8f0fe" stroke="#4a76c9"/><text x="640" y="50" text-anchor="middle">kwin_wayland --virtual</text>
+<line x1="220" y1="45" x2="278" y2="45" stroke="#555"/><line x1="480" y1="45" x2="538" y2="45" stroke="#555"/>
+<rect x="20" y="100" width="720" height="50" rx="8" fill="#e6f4ea" stroke="#3c8d4f"/><text x="380" y="122" text-anchor="middle">stop: 旧做法按 DBUS_SESSION_BUS_ADDRESS 找进程, 漏掉 dbus-daemon</text><text x="380" y="140" text-anchor="middle">新做法: 也按 start 设的 XDG_CONFIG_HOME=$T/cfg 找</text>
+</svg>
