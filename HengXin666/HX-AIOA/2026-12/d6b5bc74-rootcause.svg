@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="330" font-family="Noto Sans SC, sans-serif" font-size="13">
+<rect width="980" height="330" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#555"/></marker></defs>
+<rect x="20" y="130" width="120" height="56" rx="8" fill="#f2f4f8" stroke="#333"/><text x="80" y="163" text-anchor="middle" font-weight="700">GitHub</text>
+<rect x="230" y="40" width="230" height="64" rx="8" fill="#e7f7ec" stroke="#2f9e55"/><text x="345" y="66" text-anchor="middle" font-weight="700">VPS hxoad 每 30 分钟拉</text><text x="345" y="88" text-anchor="middle" fill="#2f9e55">12-27 17:34 拉到, lastOK, 含 12-26 Issue 173 条</text>
+<rect x="230" y="210" width="230" height="74" rx="8" fill="#fdecec" stroke="#d64545"/><text x="345" y="236" text-anchor="middle" font-weight="700">Hub (CF) 同步 + 走势快照</text><text x="345" y="256" text-anchor="middle" fill="#d64545">halfHourly: hxoad 新鲜就跳过 (#1412)</text><text x="345" y="275" text-anchor="middle" fill="#d64545">12-26 全天 GitHub 插件 0 次同步, 写 5 行</text>
+<rect x="560" y="30" width="400" height="84" rx="8" fill="#e7f7ec" stroke="#2f9e55"/><text x="575" y="54" font-weight="700">直连读 (新鲜)</text><text x="575" y="76">Web: 仓库列表 / 每日动态 / 今日动态</text><text x="575" y="98" fill="#666">ghApi → hxoad /v1/github/*</text>
+<rect x="560" y="190" width="400" height="110" rx="8" fill="#fdecec" stroke="#d64545"/><text x="575" y="214" font-weight="700" fill="#d64545">读 Hub 快照 (停更, 昨天空)</text><text x="575" y="236">Web: 走势卡 (Dev.tsx api trend), 单仓库走势, 足迹</text><text x="575" y="258">安卓: 走势卡, 单仓库走势, 每日 (都走 Hub)</text><text x="575" y="280" fill="#666">插件界面 views (每日动态卡) 也从 Hub 快照算</text>
+<path d="M140,150 L228,80" stroke="#555" marker-end="url(#a)"/><path d="M140,168 L228,240" stroke="#555" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M460,72 L558,72" stroke="#2f9e55" stroke-width="2" marker-end="url(#a)"/>
+<path d="M460,246 L558,246" stroke="#d64545" stroke-width="2" marker-end="url(#a)"/>
+<path d="M345,104 L345,206" stroke="#d64545" stroke-dasharray="4 4" marker-end="url(#a)"/><text x="352" y="160" fill="#d64545">新鲜 → Hub 不再拉</text>
+<text x="20" y="318" fill="#666">断点: 同步被有意跳过 (以为页面都直连), 但走势与安卓仍读 Hub 快照; 页面不显示同步时间, 看不出旧。</text>
+</svg>
