@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" font-family="sans-serif" font-size="14">
+<rect width="880" height="400" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" font-weight="bold">人员池 GET /ctx/agents: Worker 记的下一次清单存同机房边缘 (#23241 第四刀)</text>
+<text x="20" y="70" font-weight="bold" fill="#b42318">改前: 实例 B 内存没有清单 → 两拍进主 Hub</text>
+<rect x="20" y="85" width="150" height="44" rx="6" fill="#f2f4f7" stroke="#667085"/><text x="38" y="112">调用方 (CLI)</text>
+<rect x="220" y="85" width="170" height="44" rx="6" fill="#f2f4f7" stroke="#667085"/><text x="236" y="112">Worker 实例 B</text>
+<rect x="470" y="85" width="170" height="44" rx="6" fill="#fef3f2" stroke="#b42318"/><text x="500" y="105">主 Hub DO</text><text x="484" y="123" font-size="12">GET 问清单 + POST 交回</text>
+<rect x="690" y="85" width="170" height="44" rx="6" fill="#f2f4f7" stroke="#667085"/><text x="726" y="112">网关</text>
+<line x1="170" y1="107" x2="220" y2="107" stroke="#344054" stroke-width="2"/>
+<line x1="390" y1="100" x2="470" y2="100" stroke="#b42318" stroke-width="2"/><text x="398" y="94" font-size="12" fill="#b42318">① GET plan</text>
+<line x1="390" y1="118" x2="470" y2="118" stroke="#b42318" stroke-width="2"/><text x="398" y="140" font-size="12" fill="#b42318">③ POST fill</text>
+<path d="M305 129 Q 530 175 760 129" fill="none" stroke="#344054" stroke-dasharray="5 4"/><text x="470" y="172" font-size="12">② Worker 代取工作区与额度</text>
+<text x="20" y="230" font-weight="bold" fill="#067647">改后: 内存没有查边缘 (服务端密钥封的密文, 10 分钟) → 一拍</text>
+<rect x="20" y="245" width="150" height="44" rx="6" fill="#f2f4f7" stroke="#667085"/><text x="38" y="272">调用方 (CLI)</text>
+<rect x="220" y="245" width="170" height="44" rx="6" fill="#f2f4f7" stroke="#667085"/><text x="236" y="272">Worker 实例 B</text>
+<rect x="220" y="330" width="170" height="44" rx="6" fill="#ecfdf3" stroke="#067647"/><text x="232" y="350" font-size="12">同机房边缘 Cache API</text><text x="232" y="366" font-size="12">gw-next.aioa.internal/&lt;摘要&gt;</text>
+<rect x="470" y="245" width="170" height="44" rx="6" fill="#ecfdf3" stroke="#067647"/><text x="500" y="265">主 Hub DO</text><text x="484" y="283" font-size="12">只收 POST, 按 used 判对不对</text>
+<rect x="690" y="245" width="170" height="44" rx="6" fill="#f2f4f7" stroke="#667085"/><text x="726" y="272">网关</text>
+<line x1="170" y1="267" x2="220" y2="267" stroke="#344054" stroke-width="2"/>
+<line x1="305" y1="289" x2="305" y2="330" stroke="#067647" stroke-width="2"/><text x="312" y="314" font-size="12" fill="#067647">① 取清单 (回填内存)</text>
+<line x1="390" y1="267" x2="470" y2="267" stroke="#067647" stroke-width="2"/><text x="398" y="260" font-size="12" fill="#067647">③ POST fill</text>
+<path d="M390 352 Q 600 340 760 289" fill="none" stroke="#344054" stroke-dasharray="5 4"/><text x="560" y="335" font-size="12">② 代取</text>
+</svg>
