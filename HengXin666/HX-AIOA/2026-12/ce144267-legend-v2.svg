@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1170" viewBox="0 0 1900 1170">
+<rect width="100%" height="100%" fill="#f6f8fa"/>
+<text x="30" y="46" font-family="Noto Sans SC" font-size="26" fill="#1f2328" font-weight="bold" text-anchor="start">议题「落实」tab · 一句原话一行 (真实在途事项, 2026-12-28 02:45 UTC+8)</text>
+<rect x="30" y="66" width="100" height="36" rx="18" fill="#fff" stroke="#d0d7de"/><text x="80.0" y="90" font-family="Noto Sans SC" font-size="16" fill="#1f2328" font-weight="bold" text-anchor="middle">6 句原话</text>
+<rect x="142" y="66" width="228" height="36" rx="18" fill="#fff" stroke="#d0d7de"/><text x="256.0" y="90" font-family="Noto Sans SC" font-size="16" fill="#1f2328" font-weight="bold" text-anchor="middle">16 个 issue · 17 个 PR</text>
+<rect x="382" y="66" width="100" height="36" rx="18" fill="#fde8e8" stroke="#d0d7de"/><text x="432.0" y="90" font-family="Noto Sans SC" font-size="16" fill="#c62828" font-weight="bold" text-anchor="middle">假完成 2</text>
+<rect x="494" y="66" width="148" height="36" rx="18" fill="#fff4d6" stroke="#d0d7de"/><text x="568.0" y="90" font-family="Noto Sans SC" font-size="16" fill="#a86b00" font-weight="bold" text-anchor="middle">已部署未验收 1</text>
+<rect x="654" y="66" width="84" height="36" rx="18" fill="#fff4d6" stroke="#d0d7de"/><text x="696.0" y="90" font-family="Noto Sans SC" font-size="16" fill="#a86b00" font-weight="bold" text-anchor="middle">断链 1</text>
+<rect x="750" y="66" width="116" height="36" rx="18" fill="#e5f5ea" stroke="#d0d7de"/><text x="808.0" y="90" font-family="Noto Sans SC" font-size="16" fill="#1e7b3c" font-weight="bold" text-anchor="middle">在途正常 1</text>
+<rect x="878" y="66" width="116" height="36" rx="18" fill="#eef0f3" stroke="#d0d7de"/><text x="936.0" y="90" font-family="Noto Sans SC" font-size="16" fill="#55606e" font-weight="bold" text-anchor="middle">等你确认 1</text>
+<rect x="20" y="130" width="1860" height="44" rx="8" fill="#e9edf2"/>
+<text x="30" y="158" font-family="Noto Sans SC" font-size="16" fill="#424a53" font-weight="bold" text-anchor="start">原话 (谁 · 何时 · 出处)</text>
+<text x="500" y="158" font-family="Noto Sans SC" font-size="16" fill="#424a53" font-weight="bold" text-anchor="start">绑到 issue</text>
+<text x="720" y="158" font-family="Noto Sans SC" font-size="16" fill="#424a53" font-weight="bold" text-anchor="start">PR</text>
+<text x="940" y="158" font-family="Noto Sans SC" font-size="16" fill="#424a53" font-weight="bold" text-anchor="start">谁在干</text>
+<text x="1170" y="158" font-family="Noto Sans SC" font-size="16" fill="#424a53" font-weight="bold" text-anchor="start">落实到哪</text>
+<text x="1470" y="158" font-family="Noto Sans SC" font-size="16" fill="#424a53" font-weight="bold" text-anchor="start">证据 / 提醒</text>
+<rect x="20" y="190" width="1860" height="136" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="20" y="190" width="8" height="136" rx="4" fill="#c62828"/>
+<rect x="40" y="200" width="208.6" height="24" rx="12" fill="#ddf4ff"/><text x="50" y="217" font-family="Noto Sans SC" font-size="13" fill="#0969da" font-weight="normal" text-anchor="start">主人 · 12-27 · 群消息 #29355</text>
+<text x="40" y="248" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">「GIF 动态头像+裁剪 (列表首帧+动图标识, 资料/更换窗</text>
+<text x="40" y="269" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">动起来)… 验收=PR合入部署+动图实测证据」</text>
+<rect x="500" y="200" width="96" height="28" rx="14" fill="#8250df"/><text x="548" y="219" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2129 关</text>
+<rect x="604" y="200" width="96" height="28" rx="14" fill="#8250df"/><text x="652" y="219" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2190 关</text>
+<rect x="500" y="236" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="548" y="255" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2194 开</text>
+<rect x="720" y="200" width="96" height="28" rx="14" fill="#8250df"/><text x="768" y="219" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2177 合</text>
+<rect x="824" y="200" width="96" height="28" rx="14" fill="#8250df"/><text x="872" y="219" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2201 合</text>
+<rect x="720" y="236" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="768" y="255" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2195 开</text>
+<rect x="824" y="236" width="96" height="28" rx="14" fill="#9aa0a6"/><text x="872" y="255" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2159 弃</text>
+<text x="940" y="218" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">3 个会话:</text>
+<text x="940" y="240" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">gif-4</text>
+<text x="940" y="262" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">3-d3769a</text>
+<text x="940" y="284" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">2-3-a39af717</text>
+<rect x="1170" y="204" width="42" height="42" rx="8" fill="#2da44e"/><text x="1191" y="231" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1191" y="266" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">派活</text>
+<rect x="1218" y="204" width="42" height="42" rx="8" fill="#2da44e"/><text x="1239" y="231" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1239" y="266" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">开工</text>
+<rect x="1266" y="204" width="42" height="42" rx="8" fill="#2da44e"/><text x="1287" y="231" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1287" y="266" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">PR</text>
+<rect x="1314" y="204" width="42" height="42" rx="8" fill="#2da44e"/><text x="1335" y="231" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1335" y="266" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">合入</text>
+<rect x="1362" y="204" width="42" height="42" rx="8" fill="#d4a72c"/><text x="1383" y="231" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">…</text>
+<text x="1383" y="266" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">部署</text>
+<rect x="1410" y="204" width="42" height="42" rx="8" fill="#d0d7de"/><text x="1431" y="231" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle"></text>
+<text x="1431" y="266" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">验收</text>
+<text x="1470" y="216" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">2 个 PR 合入; 无部署记录, 无动图实测</text>
+<rect x="1470" y="228" width="400" height="58" rx="8" fill="#fde8e8"/>
+<text x="1482" y="248" font-family="Noto Sans SC" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">假完成: 两单已关, 原话要部署+实测, 证据为 0;</text>
+<text x="1482" y="270" font-family="Noto Sans SC" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">#2194 等 HX-UI-KT 发版; #2195 重复 PR 未关</text>
+<rect x="20" y="340" width="1860" height="136" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="20" y="340" width="8" height="136" rx="4" fill="#a86b00"/>
+<rect x="40" y="350" width="208.6" height="24" rx="12" fill="#ddf4ff"/><text x="50" y="367" font-family="Noto Sans SC" font-size="13" fill="#0969da" font-weight="normal" text-anchor="start">主人 · 12-27 · 群议题 #23111</text>
+<text x="40" y="398" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">「CF 还在超, 我想继续压… 合入部署后把改前改后数字发这</text>
+<text x="40" y="419" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">里」</text>
+<rect x="500" y="350" width="96" height="28" rx="14" fill="#8250df"/><text x="548" y="369" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2140 关</text>
+<rect x="604" y="350" width="96" height="28" rx="14" fill="#8250df"/><text x="652" y="369" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2145 关</text>
+<rect x="500" y="386" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="548" y="405" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2198 开</text>
+<rect x="720" y="350" width="96" height="28" rx="14" fill="#8250df"/><text x="768" y="369" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2146 合</text>
+<rect x="824" y="350" width="96" height="28" rx="14" fill="#8250df"/><text x="872" y="369" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2148 合</text>
+<rect x="720" y="386" width="96" height="28" rx="14" fill="#8250df"/><text x="768" y="405" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2202 合</text>
+<text x="940" y="368" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">3 个会话:</text>
+<text x="940" y="390" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">cf-c77259ee</text>
+<text x="940" y="412" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">cf-3-2</text>
+<text x="940" y="434" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">cf-4-2</text>
+<rect x="1170" y="354" width="42" height="42" rx="8" fill="#2da44e"/><text x="1191" y="381" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1191" y="416" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">派活</text>
+<rect x="1218" y="354" width="42" height="42" rx="8" fill="#2da44e"/><text x="1239" y="381" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1239" y="416" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">开工</text>
+<rect x="1266" y="354" width="42" height="42" rx="8" fill="#2da44e"/><text x="1287" y="381" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1287" y="416" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">PR</text>
+<rect x="1314" y="354" width="42" height="42" rx="8" fill="#2da44e"/><text x="1335" y="381" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1335" y="416" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">合入</text>
+<rect x="1362" y="354" width="42" height="42" rx="8" fill="#2da44e"/><text x="1383" y="381" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1383" y="416" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">部署</text>
+<rect x="1410" y="354" width="42" height="42" rx="8" fill="#d4a72c"/><text x="1431" y="381" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">…</text>
+<text x="1431" y="416" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">验收</text>
+<text x="1470" y="366" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">#2146 已部署 15:35 UTC; 改后数字未回 (ctx 401)</text>
+<rect x="1470" y="378" width="400" height="58" rx="8" fill="#fff4d6"/>
+<text x="1482" y="398" font-family="Noto Sans SC" font-size="14" fill="#a86b00" font-weight="bold" text-anchor="start">已部署未验收: 原话要改前改后数字, 还没发; #2198 的</text>
+<text x="1482" y="420" font-family="Noto Sans SC" font-size="14" fill="#a86b00" font-weight="bold" text-anchor="start"> PR 合了单还开着</text>
+<rect x="20" y="490" width="1860" height="136" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="20" y="490" width="8" height="136" rx="4" fill="#c62828"/>
+<rect x="40" y="500" width="208.6" height="24" rx="12" fill="#ddf4ff"/><text x="50" y="517" font-family="Noto Sans SC" font-size="13" fill="#0969da" font-weight="normal" text-anchor="start">主人 · 12-27 · 群议题 #25768</text>
+<text x="40" y="548" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">「经验沉淀方案出了很久, 群聊出现文件的地方仍没有沉淀</text>
+<text x="40" y="569" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">解决方案… 不要再只出图例」</text>
+<rect x="500" y="500" width="96" height="28" rx="14" fill="#8250df"/><text x="548" y="519" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2127 关</text>
+<rect x="604" y="500" width="96" height="28" rx="14" fill="#8250df"/><text x="652" y="519" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2172 关</text>
+<rect x="500" y="536" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="548" y="555" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2191 开</text>
+<rect x="720" y="500" width="96" height="28" rx="14" fill="#8250df"/><text x="768" y="519" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2141 合</text>
+<rect x="824" y="500" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="872" y="519" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2156 开</text>
+<rect x="720" y="536" width="96" height="28" rx="14" fill="#8250df"/><text x="768" y="555" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2182 合</text>
+<rect x="824" y="536" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="872" y="555" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2196 开</text>
+<text x="940" y="518" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">3 个会话:</text>
+<text x="940" y="540" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">agent-67db8347</text>
+<text x="940" y="562" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">2-056796</text>
+<text x="940" y="584" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">xiaotu</text>
+<rect x="1170" y="504" width="42" height="42" rx="8" fill="#2da44e"/><text x="1191" y="531" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1191" y="566" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">派活</text>
+<rect x="1218" y="504" width="42" height="42" rx="8" fill="#2da44e"/><text x="1239" y="531" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1239" y="566" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">开工</text>
+<rect x="1266" y="504" width="42" height="42" rx="8" fill="#2da44e"/><text x="1287" y="531" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1287" y="566" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">PR</text>
+<rect x="1314" y="504" width="42" height="42" rx="8" fill="#2da44e"/><text x="1335" y="531" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1335" y="566" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">合入</text>
+<rect x="1362" y="504" width="42" height="42" rx="8" fill="#d4a72c"/><text x="1383" y="531" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">…</text>
+<text x="1383" y="566" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">部署</text>
+<rect x="1410" y="504" width="42" height="42" rx="8" fill="#d0d7de"/><text x="1431" y="531" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle"></text>
+<text x="1431" y="566" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">验收</text>
+<text x="1470" y="516" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">#2141 #2182 合入; 安卓 #2156 未合</text>
+<rect x="1470" y="528" width="400" height="58" rx="8" fill="#fde8e8"/>
+<text x="1482" y="548" font-family="Noto Sans SC" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">假完成: #2127 合入即自动关单, 状态行仍写进行中, 安</text>
+<text x="1482" y="570" font-family="Noto Sans SC" font-size="14" fill="#c62828" font-weight="bold" text-anchor="start">卓 PR 还开着</text>
+<rect x="20" y="640" width="1860" height="136" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="20" y="640" width="8" height="136" rx="4" fill="#a86b00"/>
+<rect x="40" y="650" width="208.6" height="24" rx="12" fill="#ddf4ff"/><text x="50" y="667" font-family="Noto Sans SC" font-size="13" fill="#0969da" font-weight="normal" text-anchor="start">主人 · 12-27 · 群议题 #29353</text>
+<text x="40" y="698" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">「回合卡能跳到真对话, 右键能无损替换别只有删除」</text>
+<rect x="500" y="650" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="548" y="669" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2120 开</text>
+<rect x="604" y="650" width="96" height="28" rx="14" fill="#8250df"/><text x="652" y="669" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2153 关</text>
+<rect x="720" y="650" width="96" height="28" rx="14" fill="#8250df"/><text x="768" y="669" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2154 合</text>
+<rect x="824" y="650" width="96" height="28" rx="14" fill="#8250df"/><text x="872" y="669" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2173 合</text>
+<rect x="720" y="686" width="96" height="28" rx="14" fill="#8250df"/><text x="768" y="705" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2175 合</text>
+<rect x="824" y="686" width="96" height="28" rx="14" fill="#9aa0a6"/><text x="872" y="705" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2135 弃</text>
+<text x="940" y="668" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">3 个会话:</text>
+<text x="940" y="690" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">4-2</text>
+<text x="940" y="712" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">3-b93247</text>
+<text x="940" y="734" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">agent-f75a90</text>
+<rect x="1170" y="654" width="42" height="42" rx="8" fill="#2da44e"/><text x="1191" y="681" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1191" y="716" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">派活</text>
+<rect x="1218" y="654" width="42" height="42" rx="8" fill="#2da44e"/><text x="1239" y="681" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1239" y="716" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">开工</text>
+<rect x="1266" y="654" width="42" height="42" rx="8" fill="#2da44e"/><text x="1287" y="681" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1287" y="716" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">PR</text>
+<rect x="1314" y="654" width="42" height="42" rx="8" fill="#2da44e"/><text x="1335" y="681" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1335" y="716" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">合入</text>
+<rect x="1362" y="654" width="42" height="42" rx="8" fill="#d4a72c"/><text x="1383" y="681" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">…</text>
+<text x="1383" y="716" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">部署</text>
+<rect x="1410" y="654" width="42" height="42" rx="8" fill="#d0d7de"/><text x="1431" y="681" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle"></text>
+<text x="1431" y="716" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">验收</text>
+<text x="1470" y="666" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">3 个 PR 合入; 无线上实测</text>
+<rect x="1470" y="678" width="400" height="58" rx="8" fill="#fff4d6"/>
+<text x="1482" y="698" font-family="Noto Sans SC" font-size="14" fill="#a86b00" font-weight="bold" text-anchor="start">断链: PR 只在标题写 (#2120 一/三), 没写 Closes,</text>
+<text x="1482" y="720" font-family="Noto Sans SC" font-size="14" fill="#a86b00" font-weight="bold" text-anchor="start">#2120 仍开; 合了但没人验</text>
+<rect x="20" y="790" width="1860" height="136" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="20" y="790" width="8" height="136" rx="4" fill="#1e7b3c"/>
+<rect x="40" y="800" width="208.6" height="24" rx="12" fill="#ddf4ff"/><text x="50" y="817" font-family="Noto Sans SC" font-size="13" fill="#0969da" font-weight="normal" text-anchor="start">主人 · 12-27 · 群议题 #28572</text>
+<text x="40" y="848" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">「bgm 番剧插件 UI 和体验对齐我的博客样式和 Animeko</text>
+<text x="40" y="869" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">标注, 先给我一版成品图例」</text>
+<rect x="500" y="800" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="548" y="819" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2204 开</text>
+<rect x="720" y="800" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="768" y="819" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2205 开</text>
+<text x="940" y="818" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">1 个会话:</text>
+<text x="940" y="840" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">bgm-93a77888</text>
+<rect x="1170" y="804" width="42" height="42" rx="8" fill="#2da44e"/><text x="1191" y="831" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1191" y="866" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">派活</text>
+<rect x="1218" y="804" width="42" height="42" rx="8" fill="#2da44e"/><text x="1239" y="831" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1239" y="866" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">开工</text>
+<rect x="1266" y="804" width="42" height="42" rx="8" fill="#2da44e"/><text x="1287" y="831" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1287" y="866" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">PR</text>
+<rect x="1314" y="804" width="42" height="42" rx="8" fill="#d4a72c"/><text x="1335" y="831" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">…</text>
+<text x="1335" y="866" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">合入</text>
+<rect x="1362" y="804" width="42" height="42" rx="8" fill="#d0d7de"/><text x="1383" y="831" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle"></text>
+<text x="1383" y="866" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">部署</text>
+<rect x="1410" y="804" width="42" height="42" rx="8" fill="#d0d7de"/><text x="1431" y="831" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle"></text>
+<text x="1431" y="866" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">验收</text>
+<text x="1470" y="816" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">图例已点头; PR #2205 待合</text>
+<rect x="1470" y="828" width="400" height="36" rx="8" fill="#e5f5ea"/>
+<text x="1482" y="848" font-family="Noto Sans SC" font-size="14" fill="#1e7b3c" font-weight="bold" text-anchor="start">在途正常: 按点头图例实装中</text>
+<rect x="20" y="940" width="1860" height="136" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="20" y="940" width="8" height="136" rx="4" fill="#55606e"/>
+<rect x="40" y="950" width="208.6" height="24" rx="12" fill="#ddf4ff"/><text x="50" y="967" font-family="Noto Sans SC" font-size="13" fill="#0969da" font-weight="normal" text-anchor="start">主人 · 12-26 · 群消息 #23946</text>
+<text x="40" y="998" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">「我知道我派了什么活, 也知道有谁在干活, 但我不知道派</text>
+<text x="40" y="1019" font-family="Noto Sans SC" font-size="15" fill="#1f2328" font-weight="normal" text-anchor="start">的活有没有真正落实下去」</text>
+<rect x="500" y="950" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="548" y="969" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#1691 开</text>
+<rect x="604" y="950" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="652" y="969" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2169 开</text>
+<rect x="500" y="986" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="548" y="1005" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2170 开</text>
+<rect x="604" y="986" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="652" y="1005" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2171 开</text>
+<rect x="720" y="950" width="96" height="28" rx="14" fill="#2e9e6b"/><text x="768" y="969" font-family="Noto Sans SC" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">#2180 开</text>
+<text x="940" y="968" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">1 个会话:</text>
+<text x="940" y="990" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">原话绑定3 (3-06d634)</text>
+<rect x="1170" y="954" width="42" height="42" rx="8" fill="#2da44e"/><text x="1191" y="981" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1191" y="1016" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">派活</text>
+<rect x="1218" y="954" width="42" height="42" rx="8" fill="#2da44e"/><text x="1239" y="981" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1239" y="1016" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">开工</text>
+<rect x="1266" y="954" width="42" height="42" rx="8" fill="#2da44e"/><text x="1287" y="981" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1287" y="1016" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">PR</text>
+<rect x="1314" y="954" width="42" height="42" rx="8" fill="#d4a72c"/><text x="1335" y="981" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">…</text>
+<text x="1335" y="1016" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">合入</text>
+<rect x="1362" y="954" width="42" height="42" rx="8" fill="#d0d7de"/><text x="1383" y="981" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle"></text>
+<text x="1383" y="1016" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">部署</text>
+<rect x="1410" y="954" width="42" height="42" rx="8" fill="#d0d7de"/><text x="1431" y="981" font-family="Noto Sans SC" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle"></text>
+<text x="1431" y="1016" font-family="Noto Sans SC" font-size="13" fill="#57606a" font-weight="normal" text-anchor="middle">验收</text>
+<text x="1470" y="966" font-family="Noto Sans SC" font-size="14" fill="#424a53" font-weight="normal" text-anchor="start">#1691 调研+图例; PR #2180 已暂停</text>
+<rect x="1470" y="978" width="400" height="36" rx="8" fill="#eef0f3"/>
+<text x="1482" y="998" font-family="Noto Sans SC" font-size="14" fill="#55606e" font-weight="bold" text-anchor="start">等你确认: 本图例确认前不改代码, #2180 不合</text>
+<text x="30" y="1140" font-family="Noto Sans SC" font-size="14" fill="#57606a" font-weight="normal" text-anchor="start">颜色: 绿 开 · 紫 关/合 · 灰 弃 | 落实格: 绿=有证据, 黄=下一步待办, 灰=未到 | 点出处 chip 回原消息, 点 issue/PR chip 去 GitHub, 点一行展开证据时间线</text>
+</svg>
