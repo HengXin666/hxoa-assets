@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="170" font-family="sans-serif" font-size="13">
+<rect width="720" height="170" fill="#fff"/>
+<text x="20" y="24" font-size="15" font-weight="bold">HX-UI-Qt 0.6.0</text>
+<rect x="20" y="40" width="320" height="110" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/>
+<text x="30" y="62" font-weight="bold">NoticeHost (桌面通知)</text>
+<text x="30" y="84">活动屏 / 光标屏 / 主屏 -> 角落 (availableGeometry)</text>
+<text x="30" y="104">Wayland: LayerShellQt, 不抢焦点; 堆叠; 屏幕变化重排</text>
+<text x="30" y="124">handoff 钩子: 灵动岛在时交给岛, 300 ms 兜底</text>
+<text x="30" y="142">消费: HX-ArchGuard 审批卡</text>
+<rect x="380" y="40" width="320" height="110" rx="6" fill="#e6f4ea" stroke="#1e7e34"/>
+<text x="390" y="62" font-weight="bold">PlayerBar 系列 (B 站风格)</text>
+<text x="390" y="84">SeekBar 章节间隙 / 悬停变粗 / 视频上配色</text>
+<text x="390" y="104">MediaPopup 选集 倍速 字幕 音量 设置</text>
+<text x="390" y="124">MediaTopBar, MediaScrim, MediaOsd, UpNextChip</text>
+<text x="390" y="142">消费: HX-Miru 播放页</text>
+</svg>
