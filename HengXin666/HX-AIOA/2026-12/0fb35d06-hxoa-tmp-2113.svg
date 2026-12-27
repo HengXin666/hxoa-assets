@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" font-family="sans-serif" font-size="13">
+<rect width="860" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<rect x="20" y="30" width="200" height="60" rx="8" fill="#eef3ff" stroke="#5470c6"/><text x="120" y="55" text-anchor="middle">主 Hub 推事件 (路由 push)</text><text x="120" y="74" text-anchor="middle" fill="#666">Pipeline.deliver</text>
+<rect x="320" y="10" width="230" height="50" rx="8" fill="#eaf7ea" stroke="#67c23a"/><text x="435" y="32" text-anchor="middle">按提醒设置会提醒 → 等 1.5 秒 ack</text><text x="435" y="50" text-anchor="middle" fill="#666">没 ack 才走厂商推送</text>
+<rect x="320" y="72" width="230" height="50" rx="8" fill="#f4f4f5" stroke="#909399"/><text x="435" y="94" text-anchor="middle">不提醒 (群里没 @ 我等) → 不等</text><text x="435" y="112" text-anchor="middle" fill="#666">ack 来了也只记个数</text>
+<line x1="220" y1="52" x2="318" y2="36" stroke="#444" marker-end="url(#a)"/><line x1="220" y1="68" x2="318" y2="96" stroke="#444" marker-end="url(#a)"/>
+<rect x="20" y="170" width="200" height="60" rx="8" fill="#fff4e5" stroke="#e6a23c"/><text x="120" y="195" text-anchor="middle">安卓 :link 收到会响路由</text><text x="120" y="214" text-anchor="middle" fill="#666">改前: 一律 ack (含补拉)</text>
+<rect x="320" y="150" width="230" height="50" rx="8" fill="#fdecec" stroke="#f56c6c"/><text x="435" y="172" text-anchor="middle">改前: ws ack 128–306 次/时</text><text x="435" y="190" text-anchor="middle" fill="#666">每次叫醒主 Hub</text>
+<rect x="600" y="150" width="240" height="90" rx="8" fill="#eaf7ea" stroke="#67c23a"/><text x="720" y="172" text-anchor="middle">改后 LinkPolicy.needsAck:</text><text x="720" y="192" text-anchor="middle">只 ack 实时 + 按设置会提醒的</text><text x="720" y="212" text-anchor="middle" fill="#666">补拉的, 不提醒的不报</text><text x="720" y="230" text-anchor="middle" fill="#666">设置没拿到照旧报</text>
+<line x1="220" y1="200" x2="318" y2="178" stroke="#f56c6c" stroke-dasharray="5,4" marker-end="url(#a)"/><line x1="550" y1="175" x2="598" y2="190" stroke="#67c23a" marker-end="url(#a)"/>
+<text x="20" y="280" fill="#333">服务端不改: 兜底推送照旧按 ack 决定; 厂商推送, 通知, 已读不变。</text>
+</svg>
