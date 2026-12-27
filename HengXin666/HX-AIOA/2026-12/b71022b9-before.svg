@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="sans-serif" font-size="14">
+<rect width="900" height="360" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">图 1 改前: 每次冷唤醒整窗装转发行 (主 Hub)</text>
+<rect x="20" y="60" width="170" height="60" rx="8" fill="#eef" stroke="#447"/><text x="35" y="85">任一入口冷唤醒</text><text x="35" y="105" fill="#555">(约 500 次/天)</text>
+<rect x="240" y="60" width="200" height="60" rx="8" fill="#eef" stroke="#447"/><text x="255" y="85">ctx.warm() / 工作状态</text><text x="255" y="105" fill="#555">bridgeRooms → BridgeOpen.load</text>
+<rect x="500" y="30" width="370" height="60" rx="8" fill="#fee" stroke="#a44"/><text x="515" y="55">SETTLED_SQL: 近 35 分钟落定的整窗</text><text x="515" y="75" fill="#a44">约 427 行/次 · 12-26 共 32,542 行</text>
+<rect x="500" y="110" width="370" height="60" rx="8" fill="#fee" stroke="#a44"/><text x="515" y="135">OPEN_RECENT_SQL: 每群一跳, 近 7 小时开着的</text><text x="515" y="155" fill="#a44">约 300 行/次 · 12-26 共 52,119 行</text>
+<line x1="190" y1="90" x2="240" y2="90" stroke="#333" marker-end="url(#a)"/><line x1="440" y1="90" x2="500" y2="60" stroke="#333" marker-end="url(#a)"/><line x1="440" y1="90" x2="500" y2="140" stroke="#333" marker-end="url(#a)"/>
+<rect x="20" y="210" width="850" height="120" rx="8" fill="#fafafa" stroke="#999"/>
+<text x="35" y="240">2026-12-27 00:00–01:00 UTC: 22 次唤醒, 这两句读 9,407 行 = 该小时 Hub 读 25,619 行的 37%</text>
+<text x="35" y="265">按峰值小时 × 24: 约 225,768 行/天 (免费额度 5,000,000 的 4.5%, 红线 10% = 500,000 行)</text>
+<text x="35" y="290">内存表热着时不读库; 只有换实例 (休眠, 部署) 才整窗重装, 装的东西与上一个实例几乎一样</text>
+<text x="35" y="315" fill="#555">来源: hxaioa ctx cf (--prev 与当天), 语句计量</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#333"/></marker></defs>
+</svg>
