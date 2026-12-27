@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" font-family="sans-serif" font-size="13">
+<rect width="860" height="360" fill="#fff"/>
+<rect x="20" y="140" width="130" height="60" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/><text x="85" y="166" text-anchor="middle">hxoad (vps / hx-arch)</text><text x="85" y="184" text-anchor="middle">心跳 + 令牌事件</text>
+<rect x="230" y="120" width="220" height="100" rx="8" fill="#fef7e0" stroke="#c99a00"/><text x="340" y="146" text-anchor="middle">Worker absorbAll</text><text x="340" y="166" text-anchor="middle">吞掉 200 / 缓一拍 429 / 重放</text><text x="340" y="190" text-anchor="middle">没吞: 带原因 X-Aioa-Relay-Fallback</text><text x="340" y="208" text-anchor="middle">push_nocache|sig|body|unchained|beat|stale|token</text>
+<rect x="540" y="120" width="290" height="100" rx="8" fill="#fde8e8" stroke="#c0392b"/><text x="685" y="146" text-anchor="middle">主 Hub DO handleHxoaPush</text><text x="685" y="168" text-anchor="middle">入口名: POST …/push · 接口 hxoad · 回落 push_原因</text><text x="685" y="190" text-anchor="middle">按令牌/Agent: hxoa:&lt;接入&gt; (机器 host)</text>
+<line x1="150" y1="170" x2="230" y2="170" stroke="#333" marker-end="url(#a)"/><line x1="450" y1="170" x2="540" y2="170" stroke="#c0392b" marker-end="url(#a)"/>
+<text x="340" y="250" text-anchor="middle" fill="#555">ctx cf 按原因 × 按接入 → 定下一刀 (哪台, 哪类没吞)</text>
+<text x="430" y="40" text-anchor="middle" font-size="16" font-weight="bold">#2021 后续: hxoad 推送进主 Hub 的按接入拆原因</text>
+<text x="430" y="64" text-anchor="middle" fill="#555">满载 12-27: push·hxoad 81–128 次/时, 单去省 80–98 s/时 (主 Hub 第一)</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#333"/></marker></defs>
+</svg>
