@@ -1,0 +1,462 @@
+From 27aceb6b9ae987897991368015fd50bf4b08790a Mon Sep 17 00:00:00 2001
+From: xiaojiang <x@x>
+Date: Sun, 27 Dec 2026 01:52:28 +0000
+Subject: [PATCH] =?UTF-8?q?v2.31.32:=20=E4=BA=BA=E5=91=98=E6=B1=A0?=
+ =?UTF-8?q?=E8=AF=BB=E5=89=AF=E6=9C=AC=E5=8F=96=E6=95=B4=E4=BB=BD=E9=A2=9D?=
+ =?UTF-8?q?=E5=BA=A6=E5=B9=B6=E6=8C=89=E9=9C=80=E4=BA=A4=E5=9B=9E=20Hub=20?=
+ =?UTF-8?q?(HX-AIOA=20#1951)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ internal/server/aioa_relay_agents.go      | 282 +++++++++++++++++++++-
+ internal/server/aioa_relay_agents_test.go |  74 ++++++
+ internal/server/aioa_relay_http.go        |   2 +
+ 3 files changed, 349 insertions(+), 9 deletions(-)
+
+diff --git a/internal/server/aioa_relay_agents.go b/internal/server/aioa_relay_agents.go
+index 81d9118..8882f75 100644
+--- a/internal/server/aioa_relay_agents.go
++++ b/internal/server/aioa_relay_agents.go
+@@ -18,6 +18,8 @@ import (
+ //
+ //	GET /v1/aioa/ctx/agents/src                       镜像 + 现取的各网关 /workspace (原样) + 还没交回 Hub 的补读
+ //	GET /v1/aioa/ctx/agents/fill?wait=<ms>&id=<网关>:<账号>  照 Worker 的取法直取单账号额度, 等到 wait 为止回已到的, 晚到的记着
++//	GET /v1/aioa/ctx/agents/src?quota=1               另并发取各网关整份 /quota (HX-AIOA #1951), 按网关缓存 30 秒, 最多等 8 秒, 慢或失败给 quotaError (CLI 当次回落 Hub)
++//	GET /v1/aioa/ctx/agents/report?id=<网关>:<账号>[&now=1][&out=<网关>:<Agent>]  把缓存里的整份读数 (不收 CLI 给的数字) 排进交回 Hub 的批, now=1 立刻交回
+ //
+ // 补读结果攒一批 (最多 relayQuotaDelay) 经 relay 连接上行 ctx_relay_quota 交回 Hub, Hub 照 Worker 代取送回同样读进读数簿; 不新增轮询。
+ // 网关直连令牌只留在内存, 不给 CLI。
+@@ -30,12 +32,17 @@ const (
+ 	relayAgentsConc   = 4                // 同 HX-AIOA FILL_CONCURRENCY
+ 	relayReadKeep     = 15 * time.Minute // 补读结果在副本里留多久 (Hub 镜像早已带上)
+ 	relayQuotaMax     = 200              // 同 HX-AIOA CTX_RELAY_QUOTA_MAX
++	relayWholeTTL     = 30 * time.Second // 同 HX-AIOA AGENTS_WHOLE_TTL_MS / 主 DO QUOTA_TTL_MS
++	relayWholeKeep    = 2 * time.Minute  // report 只交这么新的整份读数
+ 	relayCodeAgents   = "agents_wait"
+ 	relayCodeNoAgents = "agents_none"
+ )
+ 
+ // 测试里调短
+-var relayQuotaDelay = 60 * time.Second
++var (
++	relayQuotaDelay = 60 * time.Second
++	relayWholeWait  = 8 * time.Second // 同 HX-AIOA AGENTS_WHOLE_WAIT_MS / 主 DO QUOTA_WAIT_MS
++)
+ 
+ // 云端接口的错误照原文透传的状态 (同 HX-AIOA cloud-agent/service.ts PASS)
+ var relayAgentsPass = map[int]bool{400: true, 401: true, 403: true, 404: true, 409: true, 402: true, 429: true}
+@@ -54,6 +61,7 @@ type relayRead struct {
+ 	Error     *string         `json:"error,omitempty"`
+ 	Soft      bool            `json:"soft,omitempty"`
+ 	At        int64           `json:"at"`
++	Whole     bool            `json:"whole,omitempty"` // 来自整份 /quota (#1951): Hub 记读数并判越线
+ }
+ 
+ // 网关回这几种是上游慢或出口在切 (同 HX-AIOA quota-known.ts SOFT_STATUS)
+@@ -64,8 +72,9 @@ type relayAgents struct {
+ 	got     bool            // 这条连接收到过镜像帧
+ 	mirror  json.RawMessage // null: 这把令牌不能调度
+ 	gws     []relayAgentsGw
+-	reads   []relayRead // 还在副本里的补读 (给 CLI 合成)
+-	pending []relayRead // 还没交回 Hub 的
++	reads   []relayRead         // 还在副本里的补读 (给 CLI 合成)
++	pending []relayRead         // 还没交回 Hub 的
++	out     map[string][]string // 网关 → 在 额度用完 分组里的 Agent (随整份读数交回, CLI 合成时给)
+ 	timer   *time.Timer
+ }
+ 
+@@ -120,6 +129,7 @@ func (s *Server) relayAgentsSrc(w http.ResponseWriter, r *http.Request, tok stri
+ 		relayFail(w, 409, relayCodeNoAgents, "这把令牌不能调度, 请读 Hub")
+ 		return
+ 	}
++	withQuota := r.URL.Query().Get("quota") == "1"
+ 	out := map[string]any{}
+ 	var mu sync.Mutex
+ 	var wg sync.WaitGroup
+@@ -129,14 +139,29 @@ func (s *Server) relayAgentsSrc(w http.ResponseWriter, r *http.Request, tok stri
+ 			defer wg.Done()
+ 			ctx, cancel := context.WithTimeout(r.Context(), relayAgentsWS)
+ 			defer cancel()
++			var whole <-chan relayWholeGot
++			if withQuota {
++				whole = relayWholeOf(g, time.Now())
++			}
+ 			body, msg, _ := relayGwGet(ctx, g, "/workspace", relayAgentsWS)
+-			mu.Lock()
+-			defer mu.Unlock()
++			one := map[string]any{}
+ 			if msg != nil {
+-				out[g.ID] = map[string]any{"wsError": *msg}
+-				return
++				one["wsError"] = *msg
++			} else {
++				one["ws"] = body
++			}
++			if whole != nil {
++				x := <-whole
++				if x.err != nil {
++					one["quotaError"] = *x.err
++				} else {
++					one["quota"] = x.body
++					one["quotaAt"] = x.at.UnixMilli()
++				}
+ 			}
+-			out[g.ID] = map[string]any{"ws": body}
++			mu.Lock()
++			defer mu.Unlock()
++			out[g.ID] = one
+ 		}(g)
+ 	}
+ 	wg.Wait()
+@@ -300,7 +325,19 @@ func (u *relayUp) flushQuota() {
+ 	batch := append([]relayRead(nil), u.agents.pending[:n]...)
+ 	u.agents.pending = append([]relayRead(nil), u.agents.pending[n:]...)
+ 	u.mu.Unlock()
+-	b, _ := json.Marshal(map[string]any{"t": "ctx_relay_quota", "reads": batch})
++	frame := map[string]any{"t": "ctx_relay_quota", "reads": batch}
++	outs := []map[string]any{}
++	seen := map[string]bool{}
++	for _, x := range batch {
++		if x.Whole && !seen[x.Gateway] {
++			seen[x.Gateway] = true
++			outs = append(outs, map[string]any{"gateway": x.Gateway, "agents": append([]string{}, u.agents.out[x.Gateway]...)})
++		}
++	}
++	if len(outs) > 0 {
++		frame["out"] = outs
++	}
++	b, _ := json.Marshal(frame)
+ 	u.mu.Lock()
+ 	defer u.mu.Unlock()
+ 	if c.WriteText(string(b)) != nil {
+@@ -308,3 +345,230 @@ func (u *relayUp) flushQuota() {
+ 	}
+ 	u.armQuotaLocked()
+ }
++
++// 整份 /quota 的副本缓存 (HX-AIOA #1951): 按网关 (地址 + 直连令牌) 一份, relayWholeTTL 内直接用, 同一网关同时只取一次;
++// 取法按单账号额度同样的超时 (relayAgentsQuota) 在后台跑完进缓存, 调用方最多等 relayWholeWait, 等不到当次给超时 (CLI 回落 Hub, 主 DO 照原路取并记熔断)。
++type relayWhole struct {
++	at     time.Time
++	body   json.RawMessage
++	err    *string
++	flight chan struct{}
++}
++
++type relayWholeGot struct {
++	body json.RawMessage
++	at   time.Time
++	err  *string
++}
++
++var (
++	relayWholeMu sync.Mutex
++	relayWholes  = map[string]*relayWhole{}
++)
++
++func relayWholeKey(g relayAgentsGw) string { return g.Base + "\x00" + g.Token }
++
++// relayWholeOf 给这个网关的整份读数 (缓存或现取), 最多等 relayWholeWait。
++func relayWholeOf(g relayAgentsGw, now time.Time) <-chan relayWholeGot {
++	ch := make(chan relayWholeGot, 1)
++	k := relayWholeKey(g)
++	relayWholeMu.Lock()
++	e := relayWholes[k]
++	if e != nil && e.flight == nil && e.err == nil && now.Sub(e.at) < relayWholeTTL {
++		got := relayWholeGot{body: e.body, at: e.at}
++		relayWholeMu.Unlock()
++		ch <- got
++		return ch
++	}
++	if e == nil || e.flight == nil {
++		if e == nil {
++			e = &relayWhole{}
++			relayWholes[k] = e
++		}
++		done := make(chan struct{})
++		e.flight = done
++		go func() {
++			ctx, cancel := context.WithTimeout(context.Background(), relayAgentsQuota)
++			defer cancel()
++			body, msg, _ := relayGwGet(ctx, g, "/quota", relayAgentsQuota)
++			relayWholeMu.Lock()
++			e.at, e.body, e.err, e.flight = time.Now(), body, msg, nil
++			relayWholeMu.Unlock()
++			close(done)
++		}()
++	}
++	flight := e.flight
++	relayWholeMu.Unlock()
++	go func() {
++		t := time.NewTimer(relayWholeWait)
++		defer t.Stop()
++		select {
++		case <-flight:
++			relayWholeMu.Lock()
++			got := relayWholeGot{body: e.body, at: e.at, err: e.err}
++			relayWholeMu.Unlock()
++			ch <- got
++		case <-t.C:
++			m := "云端 GET /quota " + strconv.Itoa(int(relayWholeWait/time.Second)) + " 秒没回, 这次回落 Hub"
++			ch <- relayWholeGot{err: &m}
++		}
++	}()
++	return ch
++}
++
++// relayWholeRows 照 HX-AIOA quotaReportRows 拆整份回包: quotas 数组的每一项, 单个账号 (带 accountId) 的整包, 或只有用量的整包当 default 账号; 账号 → 原样一项。
++func relayWholeRows(body json.RawMessage) map[string]json.RawMessage {
++	out := map[string]json.RawMessage{}
++	var root map[string]json.RawMessage
++	if json.Unmarshal(body, &root) != nil || root == nil {
++		return out
++	}
++	idOf := func(raw json.RawMessage) string {
++		var x struct {
++			AccountID any `json:"accountId"`
++		}
++		if json.Unmarshal(raw, &x) != nil {
++			return ""
++		}
++		if s, ok := x.AccountID.(string); ok {
++			return strings.TrimSpace(s)
++		}
++		return ""
++	}
++	var list []json.RawMessage
++	if q, ok := root["quotas"]; ok && json.Unmarshal(q, &list) == nil {
++		for _, item := range list {
++			if id := idOf(item); id != "" {
++				out[id] = item
++			}
++		}
++		return out
++	}
++	if id := idOf(body); id != "" {
++		out[id] = body
++		return out
++	}
++	usage := false
++	for k := range root {
++		lk := strings.ToLower(k)
++		if strings.Contains(lk, "used") || strings.Contains(lk, "limit") {
++			usage = true
++		}
++	}
++	q, hasQ := root["quota"]
++	_, hasM := root["meters"]
++	if !hasQ && !hasM && !usage {
++		return out
++	}
++	if !hasQ {
++		q = body
++	}
++	row, _ := json.Marshal(map[string]any{"accountId": "default", "quota": q})
++	out["default"] = row
++	return out
++}
++
++func (s *Server) relayAgentsReport(w http.ResponseWriter, r *http.Request, tok string) {
++	q := r.URL.Query()
++	ids := q["id"]
++	if len(ids) == 0 || len(ids) > relayQuotaMax {
++		relayFail(w, 400, "bad_request", "id 要给 1 到 200 个 <网关>:<账号>")
++		return
++	}
++	u, err := s.relayEnsure(r.Context(), tok, nil, time.Time{})
++	if err != nil {
++		relayErr(w, err)
++		return
++	}
++	byGw := map[string][]string{}
++	for _, id := range ids {
++		gw, acc, ok := strings.Cut(id, ":")
++		if !ok || gw == "" || acc == "" {
++			relayFail(w, 400, "bad_request", "id 要是 <网关>:<账号>")
++			return
++		}
++		byGw[gw] = append(byGw[gw], acc)
++	}
++	outs := map[string][]string{}
++	for _, o := range q["out"] {
++		if gw, a, ok := strings.Cut(o, ":"); ok && gw != "" && a != "" {
++			outs[gw] = append(outs[gw], a)
++		}
++	}
++	now := time.Now()
++	var reads []relayRead
++	u.mu.Lock()
++	gws := map[string]relayAgentsGw{}
++	for gw := range byGw {
++		if g, known := u.gwOfLocked(gw); known {
++			gws[gw] = g
++		}
++	}
++	u.mu.Unlock()
++	for gw, accs := range byGw {
++		g, ok := gws[gw]
++		if !ok {
++			continue
++		}
++		relayWholeMu.Lock()
++		e := relayWholes[relayWholeKey(g)]
++		var body json.RawMessage
++		var at time.Time
++		if e != nil && e.err == nil && len(e.body) > 0 && now.Sub(e.at) < relayWholeKeep {
++			body, at = e.body, e.at
++		}
++		relayWholeMu.Unlock()
++		if body == nil {
++			continue
++		}
++		rows := relayWholeRows(body)
++		for _, acc := range accs {
++			if row, ok := rows[acc]; ok {
++				reads = append(reads, relayRead{Gateway: gw, AccountID: acc, Q: row, At: at.UnixMilli(), Whole: true})
++			}
++		}
++	}
++	u.noteWhole(reads, outs, q.Get("now") == "1")
++	w.Header().Set(relayHeader, "hit")
++	writeJSON(w, 200, map[string]any{"queued": len(reads)})
++}
++
++// noteWhole 把整份读数排进交回 Hub 的批 (同账号的旧一条换掉), now 为真立刻交回 (越线档变了, Hub 判提醒的时机同它自己取到整份时)。
++func (u *relayUp) noteWhole(reads []relayRead, outs map[string][]string, now bool) {
++	u.mu.Lock()
++	if u.state == linkDead || len(reads) == 0 {
++		u.mu.Unlock()
++		return
++	}
++	keep := u.agents.pending[:0]
++	for _, p := range u.agents.pending {
++		dup := false
++		for _, x := range reads {
++			if p.Whole && p.Gateway == x.Gateway && p.AccountID == x.AccountID {
++				dup = true
++				break
++			}
++		}
++		if !dup {
++			keep = append(keep, p)
++		}
++	}
++	u.agents.pending = append(keep, reads...)
++	if u.agents.out == nil {
++		u.agents.out = map[string][]string{}
++	}
++	for _, x := range reads {
++		u.agents.out[x.Gateway] = outs[x.Gateway]
++	}
++	if !now {
++		u.armQuotaLocked()
++		u.mu.Unlock()
++		return
++	}
++	if u.agents.timer != nil {
++		u.agents.timer.Stop()
++		u.agents.timer = nil
++	}
++	u.mu.Unlock()
++	go u.flushQuota()
++}
+diff --git a/internal/server/aioa_relay_agents_test.go b/internal/server/aioa_relay_agents_test.go
+index 88a6ca4..bd15663 100644
+--- a/internal/server/aioa_relay_agents_test.go
++++ b/internal/server/aioa_relay_agents_test.go
+@@ -99,3 +99,77 @@ func TestRelayAgentsSrcFillAndReport(t *testing.T) {
+ 		t.Fatalf("应回 %s: %s", relayCodeNoAgents, w.Body.String())
+ 	}
+ }
++
++// HX-AIOA #1951: src?quota=1 另给网关整份 /quota (按网关缓存 30 秒, 同一网关只取一次); report 只交缓存里的整份读数, now=1 立刻交回, 带 whole 与 out。
++func TestRelayAgentsWholeQuotaAndReport(t *testing.T) {
++	old := relayQuotaDelay
++	relayQuotaDelay = time.Hour
++	t.Cleanup(func() { relayQuotaDelay = old })
++	relayWholeMu.Lock()
++	relayWholes = map[string]*relayWhole{}
++	relayWholeMu.Unlock()
++	var quotaHits atomic.Int32
++	gw := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		switch r.URL.Path {
++		case "/api/v1/workspace":
++			w.Write([]byte(`{"ok":true,"workspace":{"bots":[]}}`))
++		case "/api/v1/quota":
++			quotaHits.Add(1)
++			w.Write([]byte(`{"ok":true,"quotas":[{"accountId":"a1","quota":{"dailyUsed":95,"dailyLimit":100}},{"accountId":"a2","quota":{"dailyUsed":1,"dailyLimit":10}}]}`))
++		default:
++			w.WriteHeader(404)
++		}
++	}))
++	t.Cleanup(gw.Close)
++	k := newRelayKit(t)
++	ch := k.goGet("/v1/aioa/ctx/agents/src?quota=1")
++	ws := k.hub.nextConn(t)
++	ws.send(t, map[string]any{"t": "ctx_relay_agents", "mirror": map[string]any{"gateways": []any{map[string]any{"id": "g1", "name": "VPS"}}}, "gw": []any{map[string]any{"id": "g1", "base": gw.URL + "/api/v1", "token": "gwtok"}}, "ts": 1})
++	w := recv(t, ch)
++	var src struct {
++		Gw map[string]map[string]any `json:"gw"`
++	}
++	if json.Unmarshal(w.Body.Bytes(), &src); w.Code != 200 || src.Gw["g1"]["quota"] == nil || src.Gw["g1"]["quotaAt"] == nil || src.Gw["g1"]["ws"] == nil {
++		t.Fatalf("带额度的副本包应有整份 quota: %d %s", w.Code, w.Body.String())
++	}
++	if w = k.get("/v1/aioa/ctx/agents/src?quota=1"); w.Code != 200 || quotaHits.Load() != 1 {
++		t.Fatalf("30 秒内再问不该再打网关 /quota: hits=%d %s", quotaHits.Load(), w.Body.String())
++	}
++	if w = k.get("/v1/aioa/ctx/agents/src"); !strings.Contains(w.Body.String(), `"ws"`) || strings.Contains(w.Body.String(), `"quota"`) {
++		t.Fatalf("不带额度不给整份: %s", w.Body.String())
++	}
++	// 不在缓存里的账号不交; CLI 给不了读数, 只给账号
++	w = k.get("/v1/aioa/ctx/agents/report?id=g1:a1&id=g1:zz&now=1&out=g1:bot9")
++	if w.Code != 200 || !strings.Contains(w.Body.String(), `"queued":1`) {
++		t.Fatalf("report 应排进 1 个: %d %s", w.Code, w.Body.String())
++	}
++	waitFor(t, "整份读数立刻交回 Hub", func() bool {
++		k.hub.mu.Lock()
++		defer k.hub.mu.Unlock()
++		for _, up := range k.hub.ups {
++			if strings.Contains(up, `"ctx_relay_quota"`) && strings.Contains(up, `"whole":true`) && strings.Contains(up, `"a1"`) && strings.Contains(up, `"bot9"`) && !strings.Contains(up, `"zz"`) {
++				return true
++			}
++		}
++		return false
++	})
++	if k.hub.getCount() != 0 {
++		t.Fatalf("不该打 Hub 的 GET, 实际 %d", k.hub.getCount())
++	}
++}
++
++// 整份回包的几种形状照 HX-AIOA quotaReportRows 拆
++func TestRelayWholeRows(t *testing.T) {
++	if r := relayWholeRows(json.RawMessage(`{"quotas":[{"accountId":"a"},{"x":1}]}`)); len(r) != 1 || r["a"] == nil {
++		t.Fatalf("quotas: %v", r)
++	}
++	if r := relayWholeRows(json.RawMessage(`{"accountId":"b","quota":{}}`)); len(r) != 1 || r["b"] == nil {
++		t.Fatalf("单账号: %v", r)
++	}
++	if r := relayWholeRows(json.RawMessage(`{"dailyUsed":1,"dailyLimit":2}`)); r["default"] == nil {
++		t.Fatalf("default: %v", r)
++	}
++	if r := relayWholeRows(json.RawMessage(`{"ok":true}`)); len(r) != 0 {
++		t.Fatalf("没有用量: %v", r)
++	}
++}
+diff --git a/internal/server/aioa_relay_http.go b/internal/server/aioa_relay_http.go
+index 86b7094..a8188ac 100644
+--- a/internal/server/aioa_relay_http.go
++++ b/internal/server/aioa_relay_http.go
+@@ -108,6 +108,8 @@ func (s *Server) aioaRelayHTTP(w http.ResponseWriter, r *http.Request) {
+ 		s.relayAgentsSrc(w, r, tok)
+ 	case sub == "/ctx/agents/fill":
+ 		s.relayAgentsFill(w, r, tok)
++	case sub == "/ctx/agents/report":
++		s.relayAgentsReport(w, r, tok)
+ 	case relayCachedReads[sub] || sub == relaySearchPath || relayTopicPath.MatchString(sub) || relayItemPath.MatchString(sub):
+ 		s.relayRead(w, r, tok, sub)
+ 	default:
+-- 
+2.47.3
+

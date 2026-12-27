@@ -1,0 +1,253 @@
+diff --git a/protocol/src/v1/agents-mirror.ts b/protocol/src/v1/agents-mirror.ts
+index c4952a59..f0855292 100644
+--- a/protocol/src/v1/agents-mirror.ts
++++ b/protocol/src/v1/agents-mirror.ts
+@@ -2,8 +2,10 @@
+ // CLI 用与主 DO 同一份拼行与读数簿代码合成 GET /ctx/agents 的回应。主 DO 这次要做副本做不了的事 (取整份 /quota, 移出待命池, 有切面) 或取不全时回落 CF 原路。
+ import { dispatchPickCore, type CtxQuotaFill } from "./agent-pick";
+ import { FILL_MAX, PICK_FILL_MS, QUOTA_WHOLE_OFF, backfillRows, bookFillView, dueRows, failUntil, pickFillRows, type QuotaBook } from "./agents-book";
+-import { agentBridgeOf, agentKey, betterBridge, gatewayRowsOf, markRowsOf, recycleFree, runningSet, withBridgesOf, type AgentsBridgeGrant, type AgentsGroup, type AgentsRun } from "./agents-rows";
+-import { normalizeQuotaAccount, normalizeWorkspace } from "./cloud-agent-shape";
++import { agentBridgeOf, agentKey, betterBridge, quotaBand, gatewayRowsOf, markRowsOf, recycleFree, runningSet, withBridgesOf, type AgentsBridgeGrant, type AgentsGroup, type AgentsRun } from "./agents-rows";
++import { normalizeQuotaAccount, normalizeWorkspace, quotaReportRows } from "./cloud-agent-shape";
++import { quotaReading } from "./agent-quota";
++import { CTX_QUOTA_OUT_LEAF } from "./ctx";
+ import type { CtxAgents, CtxGatewayAgent } from "./ctx";
+ import type { CtxAgentBridge } from "./agent-pool";
+ import type { CtxAgentRefused, DispatchFailKind } from "./dispatch-fail";
+@@ -12,6 +14,11 @@ import { cloudQuotaLeft } from "./plugin-cloud-agent-account";
+ 
+ // 补读与单查一次最多等网关这么久 (主 DO 经 Worker 代取同值 QUOTA_WAIT_MS)
+ export const AGENTS_FILL_WAIT_MS = 8_000;
++// 读副本取整份 /quota (#1951): 按网关缓存这么久 (同主 DO QUOTA_TTL_MS), 最多等这么久 (同 QUOTA_WAIT_MS), 慢或取不到当次回落 CF
++export const AGENTS_WHOLE_TTL_MS = 30_000;
++export const AGENTS_WHOLE_WAIT_MS = 8_000;
++// 副本取到的整份读数: 主 DO 读数簿里这个账号的读数旧过这么久才随下一批交回 (越线档变了立刻交回); 同 quota-watch.ts 候选读数的 STALE_MS
++export const AGENTS_WHOLE_REPORT_MS = 10 * 60_000;
+ 
+ /** 一个网关的读数簿镜像: rows [账号, 读的时刻, 读数], fails [账号, 原因, 时刻, 退避到], tried [账号, 排过的时刻]; off 是整份 /quota 熔断到哪一刻; next 是主 DO 排下、Worker 下一次要代取的; total / last 是补读结果累计与最近一批 (quotaFill)。 */
+ export type AgentsBook = { gateway: string; rows: [string, number, CloudQuotaAccount][]; fails: [string, string, number, number][]; tried: [string, number][]; off: number; next: string[]; total: CtxQuotaFill["total"]; last?: CtxQuotaFill["last"] };
+@@ -32,14 +39,63 @@ export type AgentsMirror = {
+ };
+ 
+ /** 读副本这边补读或单查到的一个账号 (hxoad 记着, 攒一批交回主 DO): q 是网关原样回的读数, error 是失败原因, soft 是超时, 连不上或上游慢 (短退避, 同主 DO failKind)。 */
+-export type AgentsRead = { gateway: string; accountId: string; q?: unknown; error?: string; soft?: boolean; at: number };
+-/** hxoad 给 CLI 的副本包: 镜像, 每个网关这次取到的工作区 (原样 JSON), 与还没交回主 DO 的补读结果。 */
+-export type AgentsSrcGw = { ws?: unknown; wsError?: string };
++export type AgentsRead = { gateway: string; accountId: string; q?: unknown; error?: string; soft?: boolean; at: number; whole?: true };
++/** hxoad 给 CLI 的副本包: 镜像, 每个网关这次取到的工作区 (原样 JSON), 与还没交回主 DO 的补读结果。
++ * 带额度问 (src?quota=1, #1951) 时另有整份 /quota: quota 原样, quotaAt 取到的时刻 (hxoad 缓存 AGENTS_WHOLE_TTL_MS), quotaError 慢或取不到。 */
++export type AgentsSrcGw = { ws?: unknown; wsError?: string; quota?: unknown; quotaAt?: number; quotaError?: string };
+ export type AgentsSrc = { mirror: AgentsMirror; gw: Record<string, AgentsSrcGw>; reads?: AgentsRead[] };
+ export type AgentsQuery = { quota: boolean; pick?: boolean; group?: string; full?: boolean; platform?: string };
+ /** 要读副本先补读再合成: 每个网关读哪些账号, 最多等多久; stage 是这一轮 (补读 fill, 选人单查 pick), 读完带上它再合成一次。 */
+ export type AgentsAsk = { stage: "fill" | "pick"; reads: { gateway: string; accountId: string }[]; waitMs: number };
+-export type AgentsComposed = { reply: CtxAgents } | { fallback: string } | { ask: AgentsAsk };
++/** 副本用整份读数答了之后要交回主 DO 的 (#1951): 每个网关的账号 (hxoad 从自己取的整份里拿读数), now 为真立刻交回 (越线档与主 DO 读数簿不同, 或主 DO 没有), 否则随下一批; out 是在 额度用完 分组里的 Agent (主 DO quotaSeen 恢复越线状态用)。 */
++export type AgentsReport = { gateway: string; ids: string[]; now: boolean; out: string[] };
++export type AgentsComposed = { reply: CtxAgents; report?: AgentsReport[] } | { fallback: string } | { ask: AgentsAsk };
++
++type Whole = { map: Map<string, CloudQuotaAccount>; raw: Map<string, unknown>; at: number };
++/** 副本包里这个网关的整份读数, 照主 DO quotaMap 取 (有 accountId 的); 没取, 取不到或一个账号都没有 (主 DO 会逐个扇出) 给 null。 */
++function wholeOf(s: AgentsSrcGw | undefined, now: number): Whole | null {
++  if (!s || s.quotaError !== undefined || s.quota === undefined) return null;
++  const map = new Map<string, CloudQuotaAccount>();
++  const raw = new Map<string, unknown>();
++  for (const row of quotaReportRows(s.quota)) {
++    const a = normalizeQuotaAccount(row);
++    if (!a.accountId) continue;
++    map.set(a.accountId, a);
++    raw.set(a.accountId, row);
++  }
++  return map.size ? { map, raw, at: typeof s.quotaAt === "number" && s.quotaAt <= now ? s.quotaAt : now } : null;
++}
++
++/** 整份读数记进读数簿 (同主 DO rememberQuota: 读得出剩余的才记, 清掉失败记录; 新的盖旧的)。 */
++function rememberWhole(b: Book, w: Whole): void {
++  const rows = b.rows as Map<string, { q: CloudQuotaAccount; at: number }>;
++  const fails = b.fails as Map<string, { error: string; at: number; until: number }>;
++  for (const [id, q] of w.map) {
++    if (cloudQuotaLeft(q) === undefined || (rows.get(id)?.at ?? -1) > w.at) continue;
++    rows.set(id, { q, at: w.at });
++    fails.delete(id);
++  }
++}
++
++/** 要交回的整份读数: 镜像里主 DO 读数簿 (还没算副本补读) 没有这个账号或越线档不同的立刻交回, 旧过 AGENTS_WHOLE_REPORT_MS 的随下一批。 */
++function reportOf(m: AgentsMirror, gw: string, w: Whole, rows: readonly CtxGatewayAgent[]): AgentsReport | null {
++  const hub = new Map((m.books.find((b) => b.gateway === gw)?.rows ?? []).map(([id, at, q]) => [id, { at, q }]));
++  const ids: string[] = [];
++  let now = false;
++  for (const [id, q] of w.map) {
++    const r = quotaReading(q);
++    if (!r) continue;
++    const h = hub.get(id);
++    const was = h ? quotaReading(normalizeQuotaAccount(h.q)) : undefined;
++    const moved = !was || quotaBand(was.percent) !== quotaBand(r.percent);
++    if (!moved && w.at - h!.at < AGENTS_WHOLE_REPORT_MS) continue;
++    ids.push(id);
++    now ||= moved;
++  }
++  if (!ids.length) return null;
++  const out = [...new Set(rows.flatMap((a) => (a.gateway === gw && a.group === CTX_QUOTA_OUT_LEAF ? [a.agentId] : [])))];
++  return { gateway: gw, ids, now, out };
++}
+ 
+ function bridgesOf(m: AgentsMirror, now: number): Map<string, CtxAgentBridge> {
+   const out = new Map<string, CtxAgentBridge>();
+@@ -101,6 +157,18 @@ export function composeAgents(src: AgentsSrc, q: AgentsQuery, now: number, done:
+   const books = booksOf(m, src.reads);
+   const bookOf = (gw: string) => books.get(gw) ?? EMPTY;
+   const withQuota = q.quota || !!q.full;
++  // 整份 /quota 没在熔断里的网关 (#1951): 副本取到了就照主 DO 先记读数再回填, 取不到才回落 (主 DO 照原路取并记熔断)
++  const wholes = new Map<string, Whole>();
++  if (withQuota)
++    for (const gw of m.gateways) {
++      const s = src.gw[gw.id];
++      if (!s || s.wsError !== undefined || s.ws === undefined || bookOf(gw.id).off > now) continue;
++      const w = wholeOf(s, now);
++      if (!w) return { fallback: "whole" };
++      wholes.set(gw.id, w);
++      if (!books.has(gw.id)) books.set(gw.id, { ...EMPTY, rows: new Map(), fails: new Map(), tried: new Map(), next: [], total: { ...EMPTY.total } });
++      rememberWhole(books.get(gw.id)!, w);
++    }
+   const errors: NonNullable<CtxAgents["errors"]> = [];
+   const groups: AgentsGroup[] = [];
+   const lists: CtxGatewayAgent[][] = [];
+@@ -116,10 +184,10 @@ export function composeAgents(src: AgentsSrc, q: AgentsQuery, now: number, done:
+       markRowsOf(r.rows, new Map(), marked, now);
+       continue;
+     }
+-    // 整份 /quota 没在熔断里: 主 DO 这次会取整份 (记读数, 判越线预警), 交回主 DO
+-    if (bookOf(gw.id).off <= now) return { fallback: "whole" };
+-    errors.push({ gateway: gw.id, error: QUOTA_WHOLE_OFF });
+-    const out = markRowsOf(r.rows, backfillRows(r.rows, new Map(), bookOf, now, true), marked, now);
++    // 整份 /quota 没在熔断里: 用副本取到的整份回填 (上面已记进读数簿); 熔断里的行全从读数簿回填, 网关记一条说明
++    const whole = wholes.get(gw.id);
++    if (!whole) errors.push({ gateway: gw.id, error: QUOTA_WHOLE_OFF });
++    const out = markRowsOf(r.rows, backfillRows(r.rows, whole?.map ?? new Map(), bookOf, now, true), marked, now);
+     if (out.length) {
+       const want = new Set(out);
+       const bridged = new Set(m.targets.filter((g) => g.gateway === gw.id && g.expires > now).map((g) => g.agentId));
+@@ -151,5 +219,6 @@ export function composeAgents(src: AgentsSrc, q: AgentsQuery, now: number, done:
+   // 补读概况 (#1808 第三刀): 同主 DO, 每个有行的网关读数簿几条, 退避与刚排过几个, 累计与最近一批
+   const quotaFill: CtxQuotaFill[] = withQuota ? [...new Set(all.map((a) => a.gateway))].map((gateway) => { const b = bookOf(gateway); return { gateway, ...bookFillView(b, now), total: { ...b.total }, ...(b.last ? { last: b.last } : {}) }; }) : [];
+   const reply: CtxAgents = { agents, ...(groups.length ? { groups } : {}), ...(errors.length ? { errors } : {}), ...(quotaFill.length ? { quotaFill } : {}) };
+-  return { reply: q.pick ? { ...reply, ...dispatchPickCore(reply.agents), fails: m.fails } : reply };
++  const report = [...wholes].flatMap(([gw, w]) => reportOf(m, gw, w, all) ?? []);
++  return { reply: q.pick ? { ...reply, ...dispatchPickCore(reply.agents), fails: m.fails } : reply, ...(report.length ? { report } : {}) };
+ }
+diff --git a/protocol/src/v1/cloud-agent-shape.ts b/protocol/src/v1/cloud-agent-shape.ts
+index e5e647a2..72ad9c7d 100644
+--- a/protocol/src/v1/cloud-agent-shape.ts
++++ b/protocol/src/v1/cloud-agent-shape.ts
+@@ -175,15 +175,20 @@ export function normalizeQuotaAccount(raw: unknown): CloudQuotaAccount {
+   return { accountId, ...label, meters: normalizeMeters(root.quota ?? raw) };
+ }
+ 
+-export function normalizeQuotaReport(raw: unknown): CloudQuotaReport {
++/** 整份 /quota 原样回包里每个账号的原始一项 (normalizeQuotaReport 与读副本合成同一份取法, #1951)。 */
++export function quotaReportRows(raw: unknown): unknown[] {
+   const root = obj(raw);
+-  const rows = Array.isArray(root.quotas)
++  return Array.isArray(root.quotas)
+     ? root.quotas
+     : root.accountId
+       ? [root]
+       : root.quota !== undefined || root.meters !== undefined || Object.keys(root).some((key) => /used|limit/i.test(key))
+         ? [{ accountId: "default", quota: root.quota ?? root }]
+         : [];
++}
++
++export function normalizeQuotaReport(raw: unknown): CloudQuotaReport {
++  const rows = quotaReportRows(raw);
+   // 失败的账号即使没有 accountId 也留着, 让界面能看到哪条出错
+   const accounts = rows.map(normalizeQuotaAccount).filter((a) => a.accountId || a.error);
+   const totals = new Map<string, CloudQuotaMeter>();
+diff --git a/protocol/src/v1/ctx-relay.ts b/protocol/src/v1/ctx-relay.ts
+index 62781b02..7e7209fb 100644
+--- a/protocol/src/v1/ctx-relay.ts
++++ b/protocol/src/v1/ctx-relay.ts
+@@ -89,8 +89,12 @@ export type CtxRelayAgents = { t: "ctx_relay_agents"; mirror: AgentsMirror | nul
+ export const CTX_RELAY_AGENTS_SRC = `${CTX_RELAY_PREFIX}/ctx/agents/src`;
+ // CLI 让 hxoad 补读单账号额度: ?wait=<毫秒>&id=<网关>:<账号> (可多个); 回 { reads: AgentsRead[] } (等到的), 晚到的 hxoad 记着
+ export const CTX_RELAY_AGENTS_FILL = `${CTX_RELAY_PREFIX}/ctx/agents/fill`;
++// CLI 用整份读数答了人员池后 (#1951) 让 hxoad 把它自己取到的整份读数交回: ?id=<网关>:<账号> (可多个) [&now=1 立刻交回] [&out=<网关>:<Agent> 在 额度用完 分组里的];
++// 读数一律取自 hxoad 缓存的整份 /quota, CLI 只给账号; 回 { queued: n }
++export const CTX_RELAY_AGENTS_REPORT = `${CTX_RELAY_PREFIX}/ctx/agents/report`;
+ // 读副本攒一批补读结果经 relay 连接交回主 DO (上行帧); 一帧最多这么多条
+-export type CtxRelayQuota = { t: "ctx_relay_quota"; reads: AgentsRead[] };
++// whole 的读数 (AgentsRead.whole) 来自整份 /quota, 主 DO 记读数并按网关判越线 (quotaSeen), out 是各网关在 额度用完 分组里的 Agent
++export type CtxRelayQuota = { t: "ctx_relay_quota"; reads: AgentsRead[]; out?: { gateway: string; agents: string[] }[] };
+ export const CTX_RELAY_QUOTA_MAX = 200;
+ 
+ // 等待挂在副本上 (#1837): CLI 的 ctx sub / dispatch --confirm 等操作状态, ask --wait 等回复到, 先长轮询 hxoad, 不再每次开 CF 的流 WS
+diff --git a/server/src/ctx/quota-watch.ts b/server/src/ctx/quota-watch.ts
+index bd5fe28b..b4e8a43f 100644
+--- a/server/src/ctx/quota-watch.ts
++++ b/server/src/ctx/quota-watch.ts
+@@ -8,6 +8,7 @@ import {
+   quotaHandedNote,
+   quotaErrorLike,
+   quotaLowText,
++  quotaBand,
+   quotaPick,
+   quotaReading,
+   quotaStuckText,
+@@ -68,7 +69,7 @@ async function recover(core: Core, g: CtxGrant, now: number, outGroup: boolean):
+ }
+ 
+ // 读数落在哪一档 (线下, 预警, 用完): 档没变且这把令牌的状态还在内存就不用再判 (#1495)
+-const band = (percent: number) => (percent >= QUOTA_OUT_PERCENT ? 2 : percent >= QUOTA_LOW_PERCENT ? 1 : 0);
++const band = quotaBand;
+ 
+ async function stateOf(core: Core, g: CtxGrant, now: number, outGroup = false): Promise<State> {
+   const s = states.get(g.id) ?? await recover(core, g, now, outGroup);
+diff --git a/server/src/ctx/stream-hub.ts b/server/src/ctx/stream-hub.ts
+index 9adac9c4..4043ce22 100644
+--- a/server/src/ctx/stream-hub.ts
++++ b/server/src/ctx/stream-hub.ts
+@@ -8,7 +8,9 @@ import {
+   CTX_RELAY_READ_ROOMS_MAX,
+   CTX_RELAY_QUOTA_MAX,
+   CAP_AGENT_GATEWAY,
++  normalizeQuotaAccount,
+   type AgentsRead,
++  type CloudQuotaAccount,
+   type CtxRelayQuota,
+   ctxOpSnapWanted,
+   ctxStreamKeyId,
+@@ -32,7 +34,8 @@ import { attOf, sendFrame } from "../sockets";
+ import { AgentsMirrorPush } from "./agents-mirror";
+ import type { CloudAgentHub } from "../cloud-agent/plugin";
+ import { capOn } from "../plugins/caps";
+-import { applyRelayReads } from "./quota-fill";
++import { applyRelayReads, rememberQuota } from "./quota-fill";
++import { quotaSeen } from "./quota-watch";
+ import { groupOf } from "../store";
+ import { ctxRooms } from "./access";
+ import { CTX_REVOKED_CODE, ERR_CTX_TOKEN } from "./constants";
+@@ -413,7 +416,22 @@ export class StreamHub {
+     const mine = new Set((await hub.of(g.uid).list()).map((x) => x.id));
+     const now = Date.now();
+     const reads = f.reads.slice(0, CTX_RELAY_QUOTA_MAX).filter((r): r is AgentsRead => !!r && typeof r.gateway === "string" && mine.has(r.gateway) && typeof r.accountId === "string" && !!r.accountId && typeof r.at === "number" && r.at <= now && (r.error === undefined || typeof r.error === "string"));
+-    applyRelayReads(g.uid, reads);
++    applyRelayReads(g.uid, reads.filter((r) => r.whole !== true));
++    // 副本取的整份读数 (#1951): 同主 DO 自己取到整份时的 seen, 先记读数再按网关判越线; 不计进单账号补读概况
++    const byGw = new Map<string, { list: CloudQuotaAccount[]; at: number }>();
++    for (const r of reads) {
++      if (r.whole !== true || r.q === undefined) continue;
++      const q = normalizeQuotaAccount(r.q);
++      if (!q.accountId) q.accountId = r.accountId;
++      const e = byGw.get(r.gateway) ?? (byGw.set(r.gateway, { list: [], at: 0 }), byGw.get(r.gateway)!);
++      e.list.push(q);
++      e.at = Math.max(e.at, r.at);
++    }
++    const outOf = (gw: string) => new Set((Array.isArray(f.out) ? f.out : []).flatMap((o) => (o && o.gateway === gw && Array.isArray(o.agents) ? o.agents.filter((a): a is string => typeof a === "string") : [])));
++    for (const [gw, e] of byGw) {
++      rememberQuota(g.uid, gw, e.list, e.at);
++      await quotaSeen(core, g.uid, gw, e.list, now, outOf(gw)).catch((err: unknown) => console.warn("额度预警失败:", err));
++    }
+   }
+ }
+ 
