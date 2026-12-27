@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="24" font-size="15" font-weight="bold">Which screen has an island (ScreenManager)</text>
+<text x="20" y="52" fill="#555">Before: a surface and a QML scene per screen; the unfocused one maps full size at start and on focus switches</text>
+<rect x="40" y="66" width="300" height="60" fill="#f3f3f3" stroke="#999"/><text x="52" y="86">eDP-1</text><rect x="160" y="70" width="60" height="14" rx="7" fill="#000"/>
+<rect x="380" y="66" width="340" height="60" fill="#f3f3f3" stroke="#999"/><text x="392" y="86">HDMI-A-3 (focused)</text><rect x="600" y="70" width="60" height="14" rx="7" fill="#000"/>
+<text x="20" y="160" fill="#555">After: one surface, moved by KWin SetActiveOutput (same scene and state); nothing elsewhere</text>
+<rect x="40" y="174" width="300" height="60" fill="#f3f3f3" stroke="#999"/><text x="52" y="194">eDP-1</text>
+<rect x="380" y="174" width="340" height="60" fill="#f3f3f3" stroke="#999"/><text x="392" y="194">HDMI-A-3 (focused)</text><rect x="600" y="178" width="60" height="14" rx="7" fill="#000"/>
+<path d="M 300 205 C 400 235, 520 235, 595 190" fill="none" stroke="#d63384" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d63384"/></marker></defs>
+<text x="250" y="244" fill="#d63384">focus moves: moveTo(screen)</text>
+</svg>
