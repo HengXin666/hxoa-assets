@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" font-family="sans-serif" font-size="11"><rect width="100%" height="100%" fill="#fff"/>
+<text x="450.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">改前: ctx/search 与 thread/turn 每小时读行 (12-26 00:00 – 12-27 01:00 UTC, ctx cf)</text>
+<line x1="70" x2="880" y1="330.0" y2="330.0" stroke="#eee"/><text x="64" y="334.0" text-anchor="end">0</text>
+<line x1="70" x2="880" y1="286.9230769230769" y2="286.9230769230769" stroke="#eee"/><text x="64" y="290.9230769230769" text-anchor="end">2000</text>
+<line x1="70" x2="880" y1="243.84615384615384" y2="243.84615384615384" stroke="#eee"/><text x="64" y="247.84615384615384" text-anchor="end">4000</text>
+<line x1="70" x2="880" y1="200.76923076923077" y2="200.76923076923077" stroke="#eee"/><text x="64" y="204.76923076923077" text-anchor="end">6000</text>
+<line x1="70" x2="880" y1="157.69230769230768" y2="157.69230769230768" stroke="#eee"/><text x="64" y="161.69230769230768" text-anchor="end">8000</text>
+<line x1="70" x2="880" y1="114.61538461538461" y2="114.61538461538461" stroke="#eee"/><text x="64" y="118.61538461538461" text-anchor="end">10000</text>
+<line x1="70" x2="880" y1="71.53846153846155" y2="71.53846153846155" stroke="#eee"/><text x="64" y="75.53846153846155" text-anchor="end">12000</text>
+<rect x="75.0" y="280.8" width="13.8" height="49.2" fill="#d9534f"/>
+<rect x="88.8" y="321.3" width="13.8" height="8.7" fill="#f0ad4e"/>
+<text x="88.8" y="344" text-anchor="middle" font-size="9">00</text>
+<rect x="105.8" y="228.0" width="13.8" height="102.0" fill="#d9534f"/>
+<rect x="119.6" y="302.0" width="13.8" height="28.0" fill="#f0ad4e"/>
+<rect x="136.5" y="216.8" width="13.8" height="113.2" fill="#d9534f"/>
+<rect x="150.4" y="315.5" width="13.8" height="14.5" fill="#f0ad4e"/>
+<text x="150.4" y="344" text-anchor="middle" font-size="9">02</text>
+<rect x="167.3" y="253.6" width="13.8" height="76.4" fill="#d9534f"/>
+<rect x="181.2" y="298.9" width="13.8" height="31.1" fill="#f0ad4e"/>
+<rect x="198.1" y="198.3" width="13.8" height="131.7" fill="#d9534f"/>
+<rect x="211.9" y="307.0" width="13.8" height="23.0" fill="#f0ad4e"/>
+<text x="211.9" y="344" text-anchor="middle" font-size="9">04</text>
+<rect x="228.8" y="182.0" width="13.8" height="148.0" fill="#d9534f"/>
+<rect x="242.7" y="281.2" width="13.8" height="48.8" fill="#f0ad4e"/>
+<rect x="259.6" y="175.2" width="13.8" height="154.8" fill="#d9534f"/>
+<rect x="273.5" y="309.3" width="13.8" height="20.7" fill="#f0ad4e"/>
+<text x="273.5" y="344" text-anchor="middle" font-size="9">06</text>
+<rect x="290.4" y="125.7" width="13.8" height="204.3" fill="#d9534f"/>
+<rect x="304.2" y="309.8" width="13.8" height="20.2" fill="#f0ad4e"/>
+<rect x="321.2" y="121.5" width="13.8" height="208.5" fill="#d9534f"/>
+<rect x="335.0" y="322.3" width="13.8" height="7.7" fill="#f0ad4e"/>
+<text x="335.0" y="344" text-anchor="middle" font-size="9">08</text>
+<rect x="351.9" y="101.5" width="13.8" height="228.5" fill="#d9534f"/>
+<rect x="365.8" y="323.6" width="13.8" height="6.4" fill="#f0ad4e"/>
+<rect x="382.7" y="322.3" width="13.8" height="7.7" fill="#d9534f"/>
+<rect x="396.5" y="298.0" width="13.8" height="32.0" fill="#f0ad4e"/>
+<text x="396.5" y="344" text-anchor="middle" font-size="9">10</text>
+<rect x="413.5" y="238.6" width="13.8" height="91.4" fill="#d9534f"/>
+<rect x="427.3" y="314.1" width="13.8" height="15.9" fill="#f0ad4e"/>
+<rect x="444.2" y="309.8" width="13.8" height="20.2" fill="#d9534f"/>
+<rect x="458.1" y="305.9" width="13.8" height="24.1" fill="#f0ad4e"/>
+<text x="458.1" y="344" text-anchor="middle" font-size="9">12</text>
+<rect x="475.0" y="186.0" width="13.8" height="144.0" fill="#d9534f"/>
+<rect x="488.8" y="311.1" width="13.8" height="18.9" fill="#f0ad4e"/>
+<rect x="505.8" y="315.4" width="13.8" height="14.6" fill="#d9534f"/>
+<rect x="519.6" y="320.6" width="13.8" height="9.4" fill="#f0ad4e"/>
+<text x="519.6" y="344" text-anchor="middle" font-size="9">14</text>
+<rect x="536.5" y="301.5" width="13.8" height="28.5" fill="#d9534f"/>
+<rect x="550.4" y="330.0" width="13.8" height="0.0" fill="#f0ad4e"/>
+<rect x="567.3" y="270.7" width="13.8" height="59.3" fill="#d9534f"/>
+<rect x="581.2" y="307.2" width="13.8" height="22.8" fill="#f0ad4e"/>
+<text x="581.2" y="344" text-anchor="middle" font-size="9">16</text>
+<rect x="598.1" y="229.2" width="13.8" height="100.8" fill="#d9534f"/>
+<rect x="611.9" y="284.3" width="13.8" height="45.7" fill="#f0ad4e"/>
+<rect x="628.8" y="281.7" width="13.8" height="48.3" fill="#d9534f"/>
+<rect x="642.7" y="311.2" width="13.8" height="18.8" fill="#f0ad4e"/>
+<text x="642.7" y="344" text-anchor="middle" font-size="9">18</text>
+<rect x="659.6" y="208.3" width="13.8" height="121.7" fill="#d9534f"/>
+<rect x="673.5" y="309.8" width="13.8" height="20.2" fill="#f0ad4e"/>
+<rect x="690.4" y="281.0" width="13.8" height="49.0" fill="#d9534f"/>
+<rect x="704.2" y="275.3" width="13.8" height="54.7" fill="#f0ad4e"/>
+<text x="704.2" y="344" text-anchor="middle" font-size="9">20</text>
+<rect x="721.2" y="330.0" width="13.8" height="0.0" fill="#d9534f"/>
+<rect x="735.0" y="70.8" width="13.8" height="259.2" fill="#f0ad4e"/>
+<rect x="751.9" y="321.8" width="13.8" height="8.2" fill="#d9534f"/>
+<rect x="765.8" y="248.7" width="13.8" height="81.3" fill="#f0ad4e"/>
+<text x="765.8" y="344" text-anchor="middle" font-size="9">22</text>
+<rect x="782.7" y="330.0" width="13.8" height="0.0" fill="#d9534f"/>
+<rect x="796.5" y="287.6" width="13.8" height="42.4" fill="#f0ad4e"/>
+<rect x="813.5" y="322.7" width="13.8" height="7.3" fill="#d9534f"/>
+<rect x="827.3" y="299.4" width="13.8" height="30.6" fill="#f0ad4e"/>
+<text x="827.3" y="344" text-anchor="middle" font-size="9">00</text>
+<rect x="844.2" y="232.5" width="13.8" height="97.5" fill="#d9534f"/>
+<rect x="858.1" y="250.5" width="13.8" height="79.5" fill="#f0ad4e"/>
+<text x="70" y="358" font-size="10">时 (UTC), 左段 12-26, 末两根 12-27 00/01</text>
+<rect x="70" y="380" width="12" height="12" fill="#d9534f"/><text x="88" y="390">ctx/search (多为读副本回落 miss_new/miss_dirty): 26 小时 11.5 万行, 峰值 10,607/h; 新代码 01:00 4,525 (议题范围整读 687, 首次加深 3,838)</text>
+<rect x="70" y="402" width="12" height="12" fill="#f0ad4e"/><text x="88" y="412">ctx/thread · ctx/turn 回复段 (某条之后 2,000 行): 26 小时 4.4 万行, 峰值 12,032/h; 冷唤醒内存丢了就整段重读</text>
+</svg>
