@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" font-family="sans-serif" font-size="14">
+<style>.b{fill:#fff;stroke:#334155;stroke-width:1.5;rx:8}.t{fill:#0f172a}.s{fill:#64748b;font-size:12px}.a{stroke:#334155;stroke-width:1.5;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#334155"/></marker></defs>
+<rect class="b" x="20" y="20" width="220" height="56"/><text class="t" x="34" y="44">ctx topics 群</text><text class="s" x="34" y="64">进行中议题, 卡片 现在/下一步</text>
+<rect class="b" x="20" y="100" width="220" height="56"/><text class="t" x="34" y="124">ctx bridges</text><text class="s" x="34" y="144">最新负责人, 进行中 / 空闲</text>
+<rect class="b" x="20" y="180" width="220" height="56"/><text class="t" x="34" y="204">GitHub issue / PR</text><text class="s" x="34" y="224">开 / 合 / 部署 / CI</text>
+<rect class="b" x="340" y="80" width="220" height="96" style="fill:#f0fdf4"/><text class="t" x="356" y="110">全局进展 (一处看全盘)</text><text class="s" x="356" y="132">议题一行: 负责人, 六格阶段,</text><text class="s" x="356" y="150">卡点, 下一步, 效果怎么验</text>
+<rect class="b" x="660" y="20" width="220" height="56" style="fill:#fffbeb"/><text class="t" x="676" y="44">卡在你</text><text class="s" x="676" y="64">等 Heng_Xin 点头 / 口径</text>
+<rect class="b" x="660" y="100" width="220" height="56"/><text class="t" x="676" y="124">四道: 在干/空闲/待实测/暂停</text><text class="s" x="676" y="144">并行 N/20, 差几路</text>
+<rect class="b" x="660" y="180" width="220" height="56"/><text class="t" x="676" y="204">效果徽章</text><text class="s" x="676" y="224">有数字 / 待实测 / 未验</text>
+<line class="a" x1="240" y1="48" x2="338" y2="110"/><line class="a" x1="240" y1="128" x2="338" y2="128"/><line class="a" x1="240" y1="208" x2="338" y2="150"/>
+<line class="a" x1="560" y1="110" x2="658" y2="48"/><line class="a" x1="560" y1="128" x2="658" y2="128"/><line class="a" x1="560" y1="150" x2="658" y2="208"/>
+</svg>
