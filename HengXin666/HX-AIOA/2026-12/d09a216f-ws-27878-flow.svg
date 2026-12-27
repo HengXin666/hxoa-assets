@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+<style>
+.t{font-size:22px;font-weight:700;fill:#111}
+.h{font-size:17px;font-weight:700}
+.s{font-size:13px;fill:#222}
+.m{font-size:13px;fill:#555}
+.bad{fill:#fdecec;stroke:#d64545;stroke-width:1.5}
+.ok{fill:#e8f6ec;stroke:#2f9e57;stroke-width:1.5}
+.n{fill:#f4f6fa;stroke:#8a94a6;stroke-width:1.2}
+.a{stroke:#555;stroke-width:1.6;fill:none;marker-end:url(#ar)}
+.ar{stroke:#d64545}
+</style>
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="1200" height="760" fill="#fff"/>
+<text x="30" y="40" class="t">#27878 工作区反复开不了: 根因链 (修前) 与唯一判据 (修后)</text>
+<text x="30" y="66" class="m">定论: 系统里从没有一处真查 "这个接入现在能不能连上工作区并拉到代码", 各处从令牌勾选 / 回复字眼各推一份, 每多一条入口就再出一次</text>
+
+<text x="30" y="104" class="h" fill="#d64545">修前 (12-22 ~ 12-27, 15 个 issue 逐条补入口)</text>
+<rect x="30" y="118" width="200" height="74" rx="8" class="n"/><text x="44" y="146" class="s">接入 / 复用 / 换人 /</text><text x="44" y="168" class="s">取消重开 / w: 范围 / 补授</text>
+<rect x="290" y="118" width="230" height="74" rx="8" class="bad"/><text x="304" y="146" class="s">令牌字段 workspace=勾选</text><text x="304" y="168" class="s">noWorkspace = "接入时没勾"</text>
+<rect x="580" y="118" width="250" height="74" rx="8" class="bad"/><text x="594" y="146" class="s">回复字眼 declineOf 正则</text><text x="594" y="168" class="s">提到 "工作区没开" 就判拒接</text>
+<rect x="890" y="118" width="280" height="74" rx="8" class="bad"/><text x="904" y="146" class="s">"已拒接 · 不再派", 永不解除</text><text x="904" y="168" class="s">27 人里 12 个靠字眼, 含进度报告</text>
+<path class="a" d="M230,155 L288,155"/><path class="a" d="M520,155 L578,155"/><path class="a" d="M830,155 L888,155"/>
+<rect x="290" y="214" width="540" height="62" rx="8" class="bad"/><text x="304" y="240" class="s">可用 / 空闲 / 在干 / 可派 / 换人候选 / 两端右栏 各算各的, 都不看真连通</text><text x="304" y="262" class="s">换人把 409 一律报 "无额度", 换到仅本地使用 403 整条停</text>
+<path class="a" d="M405,192 L405,212"/>
+<rect x="890" y="214" width="280" height="62" rx="8" class="bad"/><text x="904" y="240" class="s">界面显示可用, 派过去开不了</text><text x="904" y="262" class="s">→ 主人再提一次 (第 16 次)</text>
+<path class="a" d="M830,245 L888,245"/>
+
+<line x1="30" y1="306" x2="1170" y2="306" stroke="#ccc" stroke-dasharray="6 5"/>
+<text x="30" y="340" class="h" fill="#2f9e57">修后 (PR #2039 #2042 已合入部署, 本次补齐残留入口与门禁)</text>
+<rect x="30" y="356" width="200" height="86" rx="8" class="n"/><text x="44" y="384" class="s">任何入口接进来</text><text x="44" y="406" class="s">(不再逐条补 "挂工作区")</text><text x="44" y="428" class="m">接入默认带工作区</text>
+<rect x="290" y="356" width="230" height="86" rx="8" class="ok"/><text x="304" y="384" class="s">报到: ctx login 后自动</text><text x="304" y="406" class="s">workspaces selfcheck</text><text x="304" y="428" class="m">真登录 + 读一行 + ls-remote</text>
+<rect x="580" y="356" width="250" height="86" rx="8" class="ok"/><text x="594" y="384" class="s">POST /ctx/workspaces/check</text><text x="594" y="406" class="s">记进令牌 wsCheck</text><text x="594" y="428" class="m">过了清掉字眼记的工作区没开</text>
+<rect x="890" y="356" width="280" height="86" rx="8" class="ok"/><text x="904" y="384" class="s" font-weight="700">唯一判据 wsBlockOf</text><text x="904" y="406" class="s">有自检按自检; 没自检时</text><text x="904" y="428" class="s">没带工作区算不通</text>
+<path class="a" d="M230,399 L288,399"/><path class="a" d="M520,399 L578,399"/><path class="a" d="M830,399 L888,399"/>
+
+<rect x="30" y="476" width="260" height="96" rx="8" class="ok"/><text x="44" y="502" class="s">给活前: pickBlock / 选人闸门</text><text x="44" y="524" class="s">不通不可派, 422 / 403 换下一个</text><text x="44" y="546" class="m">议题内转活 topicHeldAll 也看 wsBlock</text><text x="44" y="566" class="m">(本次补)</text>
+<rect x="320" y="476" width="260" height="96" rx="8" class="ok"/><text x="334" y="502" class="s">在干活: bridgeWorking</text><text x="334" y="524" class="s">不通不算在干, 自检没过的</text><text x="334" y="546" class="s">报到后转 "异常" 带一键修复</text>
+<rect x="610" y="476" width="260" height="96" rx="8" class="ok"/><text x="624" y="502" class="s">Web 右栏 / 安卓 GatewayOnline</text><text x="624" y="524" class="s">同读服务端 ws, 离线带原因</text><text x="624" y="546" class="m">取消重开后两端都不说成 "能用了"</text><text x="624" y="566" class="m">(本次补)</text>
+<rect x="900" y="476" width="270" height="96" rx="8" class="ok"/><text x="914" y="502" class="s">回复字眼只记统计</text><text x="914" y="524" class="s">不进 "不再派", 不当连通证据</text><text x="914" y="546" class="m">不再派现 18 人全是策略拒接</text>
+<path class="a" d="M1030,442 L160,474"/><path class="a" d="M1030,442 L450,474"/><path class="a" d="M1030,442 L740,474"/><path class="a" d="M1030,442 L1035,474"/>
+
+<rect x="30" y="596" width="1140" height="150" rx="8" class="n"/>
+<text x="44" y="622" class="h">固化: 不靠人记</text>
+<text x="44" y="646" class="s">1. 门禁测试 server/test/ws-held-27878.test.ts 扫服务端, 协议, Web, CLI, 安卓: noWorkspace 不许回来, wsCheck 只许在登记处读,</text>
+<text x="62" y="666" class="s">人员池 / 选人 / 桥接状态 / 右栏不许拿令牌勾选判能用</text>
+<text x="44" y="688" class="s">2. docs/features/workspace-ready.md: 接入 5 道关, 同类入口扫描表, 新增入口检查清单, 排障 runbook</text>
+<text x="44" y="710" class="s">3. 根 AGENTS.md 硬规则: 工作区部分只调 wsBlockOf; 回复字眼只能当统计</text>
+<text x="44" y="732" class="m">实证: 被字眼误判本人的那位真取消重开; 新接入 (本人) 自检过 → 拉代码 → 推分支 → 开 PR</text>
+</svg>
