@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="372" viewBox="0 0 1180 372" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="1180" height="372" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold">改后: 心跳只推变化 + 几秒内的推送合成一次 POST 进主 DO</text>
+<rect x="20" y="60" width="240" height="56" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="140.0" y="82" font-size="13" text-anchor="middle" font-weight="bold">Hub 补登记 保活600 合批3s</text>
+<text x="140.0" y="99" font-size="11" text-anchor="middle">心跳缺字段时, 每时最多一次</text>
+<rect x="20" y="170" width="240" height="56" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="140.0" y="192" font-size="13" text-anchor="middle" font-weight="bold">hxoad 发送端合批 (&lt;=3 s)</text>
+<text x="140.0" y="209" font-size="11" text-anchor="middle">心跳不等; 令牌事件最多等 3 s</text>
+<rect x="330" y="60" width="250" height="56" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="455.0" y="82" font-size="13" text-anchor="middle" font-weight="bold">心跳只推变化</text>
+<text x="455.0" y="99" font-size="11" text-anchor="middle">不变 600 s 保活一次</text>
+<rect x="330" y="170" width="250" height="56" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="455.0" y="192" font-size="13" text-anchor="middle" font-weight="bold">一批一个 POST, 整体签名</text>
+<text x="455.0" y="209" font-size="11" text-anchor="middle">队列顺序, 发送单协程</text>
+<rect x="650" y="60" width="240" height="76" rx="8" fill="#fff59d" stroke="#555"/>
+<text x="770.0" y="82" font-size="13" text-anchor="middle" font-weight="bold">Worker 逐条 absorb</text>
+<text x="770.0" y="99" font-size="11" text-anchor="middle">全吞 200 / 有要进的整批进</text>
+<rect x="650" y="190" width="240" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="770.0" y="212" font-size="13" text-anchor="middle" font-weight="bold">批被拒 (400/404)</text>
+<text x="770.0" y="229" font-size="11" text-anchor="middle">hxoad 照原路逐条再发</text>
+<rect x="960" y="60" width="200" height="76" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="1060.0" y="82" font-size="13" text-anchor="middle" font-weight="bold">主 DO 唤醒</text>
+<text x="1060.0" y="99" font-size="11" text-anchor="middle">只剩 变了的心跳+名单+保活</text>
+<line x1="260" y1="88" x2="330" y2="88" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="198" x2="330" y2="198" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="580" y1="88" x2="650" y2="95" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="580" y1="198" x2="650" y2="120" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="890" y1="98" x2="960" y2="98" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="770" y1="190" x2="770" y2="136" stroke="#333" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6,4"/>
+<text x="20" y="300" font-size="12" fill="#333">预计 push·hxoad 74 → 约 40–50 次/时: 不变心跳 15–28 拍不进 DO (保活最多 6 次/时), 同批令牌事件合并。</text>
+<text x="20" y="318" font-size="12" fill="#333">变了的心跳每 60 秒最多一拍, 本来就不会在几秒内撞上两条, 照旧当拍进 DO (不延迟)。</text>
+<text x="20" y="336" font-size="12" fill="#333">保序: hxoad 一个发送协程按队列发批, 上一批答完才发下一批; Worker 与 Hub 都按批内顺序处理。</text>
+<text x="20" y="354" font-size="12" fill="#333">不重: 心跳 at 单调 (旧的当重放), 令牌事件按 (接入, at, 事件, 令牌) 去重; 失败重发一次是幂等的。</text>
+</svg>
