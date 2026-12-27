@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="360" viewBox="0 0 1180 360" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="34" font-size="20" font-weight="bold" fill="#222">原话绑定 Binding: 一句原话一行, 事件驱动写入</text>
+<rect x="20" y="70" width="150" height="56" rx="10" fill="#4f7cff"/><text x="95" y="104" font-size="14" fill="#fff" text-anchor="middle">原话 (群消息 seq)</text>
+<line x1="170" y1="98" x2="186" y2="98" stroke="#333" stroke-width="2"/><polygon points="186,93 186,103 190,98" fill="#333"/>
+<rect x="188" y="70" width="150" height="56" rx="10" fill="#6b5bd6"/><text x="263" y="104" font-size="14" fill="#fff" text-anchor="middle">议题 topic</text>
+<line x1="338" y1="98" x2="354" y2="98" stroke="#333" stroke-width="2"/><polygon points="354,93 354,103 358,98" fill="#333"/>
+<rect x="356" y="70" width="150" height="56" rx="10" fill="#2e9e6b"/><text x="431" y="104" font-size="14" fill="#fff" text-anchor="middle">issue</text>
+<line x1="506" y1="98" x2="522" y2="98" stroke="#333" stroke-width="2"/><polygon points="522,93 522,103 526,98" fill="#333"/>
+<rect x="524" y="70" width="150" height="56" rx="10" fill="#c98a1b"/><text x="599" y="104" font-size="14" fill="#fff" text-anchor="middle">PR</text>
+<line x1="674" y1="98" x2="690" y2="98" stroke="#333" stroke-width="2"/><polygon points="690,93 690,103 694,98" fill="#333"/>
+<rect x="692" y="70" width="150" height="56" rx="10" fill="#b5487a"/><text x="767" y="104" font-size="14" fill="#fff" text-anchor="middle">谁在干 (Agent)</text>
+<line x1="842" y1="98" x2="858" y2="98" stroke="#333" stroke-width="2"/><polygon points="858,93 858,103 862,98" fill="#333"/>
+<rect x="860" y="70" width="150" height="56" rx="10" fill="#3a8fb0"/><text x="935" y="104" font-size="14" fill="#fff" text-anchor="middle">阶段 stage</text>
+<line x1="1010" y1="98" x2="1026" y2="98" stroke="#333" stroke-width="2"/><polygon points="1026,93 1026,103 1030,98" fill="#333"/>
+<rect x="1028" y="70" width="150" height="56" rx="10" fill="#7a7a7a"/><text x="1103" y="104" font-size="14" fill="#fff" text-anchor="middle">证据 evidence</text>
+<rect x="20" y="200" width="270" height="70" rx="8" fill="#f2f4f8" stroke="#99a"/><text x="155" y="228" font-size="14" fill="#222" text-anchor="middle">开议题收集 / 派活</text><text x="155" y="252" font-size="13" fill="#555" text-anchor="middle">写 seq + topic + agent</text>
+<line x1="155" y1="200" x2="155" y2="132" stroke="#99a" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="300" y="200" width="270" height="70" rx="8" fill="#f2f4f8" stroke="#99a"/><text x="435" y="228" font-size="14" fill="#222" text-anchor="middle">hxoa 开 issue</text><text x="435" y="252" font-size="13" fill="#555" text-anchor="middle">回填 issues[]</text>
+<line x1="435" y1="200" x2="435" y2="132" stroke="#99a" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="560" y="200" width="270" height="70" rx="8" fill="#f2f4f8" stroke="#99a"/><text x="695" y="228" font-size="14" fill="#222" text-anchor="middle">vcs.pr.event (Closes 或分支 -iN)</text><text x="695" y="252" font-size="13" fill="#555" text-anchor="middle">回填 prs[], 推进 stage</text>
+<line x1="695" y1="200" x2="695" y2="132" stroke="#99a" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="880" y="200" width="270" height="70" rx="8" fill="#f2f4f8" stroke="#99a"/><text x="1015" y="228" font-size="14" fill="#222" text-anchor="middle">部署钩子 / Agent 贴证据</text><text x="1015" y="252" font-size="13" fill="#555" text-anchor="middle">写 evidence[]</text>
+<line x1="1015" y1="200" x2="1015" y2="132" stroke="#99a" stroke-dasharray="5,4" stroke-width="1.5"/>
+<text x="20" y="320" font-size="13" fill="#444">读: 议题页「落实」tab 按议题列绑定; 巡检: issue 关了但原话验收缺部署/实测证据 → 标红并提醒负责 Agent。不扫群消息表, 不给 ev 表加列。</text>
+</svg>
