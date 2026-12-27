@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" font-family="sans-serif" font-size="11"><rect width="100%" height="100%" fill="#fff"/>
+<text x="450.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">最新页回落每小时读行: 改前实测 (红, ctx cf) vs 改后估算 (绿, 按单测 1,000 → 127)</text>
+<line x1="60" x2="880" y1="300.0" y2="300.0" stroke="#eee"/><text x="54" y="304.0" text-anchor="end">0</text>
+<line x1="60" x2="880" y1="237.5" y2="237.5" stroke="#eee"/><text x="54" y="241.5" text-anchor="end">400</text>
+<line x1="60" x2="880" y1="175.0" y2="175.0" stroke="#eee"/><text x="54" y="179.0" text-anchor="end">800</text>
+<line x1="60" x2="880" y1="112.5" y2="112.5" stroke="#eee"/><text x="54" y="116.5" text-anchor="end">1200</text>
+<line x1="60" x2="880" y1="50.0" y2="50.0" stroke="#eee"/><text x="54" y="54.0" text-anchor="end">1600</text>
+<rect x="65.0" y="225.0" width="13.1" height="75.0" fill="#d9534f"/>
+<rect x="78.1" y="290.5" width="13.1" height="9.5" fill="#5cb85c"/>
+<text x="78.1" y="314" text-anchor="middle" font-size="9">01</text>
+<rect x="96.2" y="76.4" width="13.1" height="223.6" fill="#d9534f"/>
+<rect x="109.2" y="271.6" width="13.1" height="28.4" fill="#5cb85c"/>
+<rect x="127.3" y="150.6" width="13.1" height="149.4" fill="#d9534f"/>
+<rect x="140.4" y="281.1" width="13.1" height="18.9" fill="#5cb85c"/>
+<text x="140.4" y="314" text-anchor="middle" font-size="9">03</text>
+<rect x="158.5" y="157.8" width="13.1" height="142.2" fill="#d9534f"/>
+<rect x="171.5" y="281.9" width="13.1" height="18.1" fill="#5cb85c"/>
+<rect x="189.6" y="164.1" width="13.1" height="135.9" fill="#d9534f"/>
+<rect x="202.7" y="282.8" width="13.1" height="17.2" fill="#5cb85c"/>
+<text x="202.7" y="314" text-anchor="middle" font-size="9">05</text>
+<rect x="220.8" y="190.6" width="13.1" height="109.4" fill="#d9534f"/>
+<rect x="233.9" y="286.1" width="13.1" height="13.9" fill="#5cb85c"/>
+<rect x="251.9" y="196.9" width="13.1" height="103.1" fill="#d9534f"/>
+<rect x="265.0" y="286.9" width="13.1" height="13.1" fill="#5cb85c"/>
+<text x="265.0" y="314" text-anchor="middle" font-size="9">07</text>
+<rect x="283.1" y="181.2" width="13.1" height="118.8" fill="#d9534f"/>
+<rect x="296.2" y="284.8" width="13.1" height="15.2" fill="#5cb85c"/>
+<rect x="314.2" y="181.2" width="13.1" height="118.8" fill="#d9534f"/>
+<rect x="327.3" y="284.8" width="13.1" height="15.2" fill="#5cb85c"/>
+<text x="327.3" y="314" text-anchor="middle" font-size="9">09</text>
+<rect x="345.4" y="199.2" width="13.1" height="100.8" fill="#d9534f"/>
+<rect x="358.5" y="287.2" width="13.1" height="12.8" fill="#5cb85c"/>
+<rect x="376.5" y="93.8" width="13.1" height="206.2" fill="#d9534f"/>
+<rect x="389.6" y="273.8" width="13.1" height="26.2" fill="#5cb85c"/>
+<text x="389.6" y="314" text-anchor="middle" font-size="9">11</text>
+<rect x="407.7" y="101.6" width="13.1" height="198.4" fill="#d9534f"/>
+<rect x="420.8" y="274.8" width="13.1" height="25.2" fill="#5cb85c"/>
+<rect x="438.8" y="300.0" width="13.1" height="0.0" fill="#d9534f"/>
+<rect x="451.9" y="300.0" width="13.1" height="0.0" fill="#5cb85c"/>
+<text x="451.9" y="314" text-anchor="middle" font-size="9">13</text>
+<rect x="470.0" y="300.0" width="13.1" height="0.0" fill="#d9534f"/>
+<rect x="483.1" y="300.0" width="13.1" height="0.0" fill="#5cb85c"/>
+<rect x="501.2" y="192.3" width="13.1" height="107.7" fill="#d9534f"/>
+<rect x="514.2" y="286.2" width="13.1" height="13.8" fill="#5cb85c"/>
+<text x="514.2" y="314" text-anchor="middle" font-size="9">15</text>
+<rect x="532.3" y="260.9" width="13.1" height="39.1" fill="#d9534f"/>
+<rect x="545.4" y="295.0" width="13.1" height="5.0" fill="#5cb85c"/>
+<rect x="563.5" y="223.4" width="13.1" height="76.6" fill="#d9534f"/>
+<rect x="576.5" y="290.3" width="13.1" height="9.7" fill="#5cb85c"/>
+<text x="576.5" y="314" text-anchor="middle" font-size="9">17</text>
+<rect x="594.6" y="300.0" width="13.1" height="0.0" fill="#d9534f"/>
+<rect x="607.7" y="300.0" width="13.1" height="0.0" fill="#5cb85c"/>
+<rect x="625.8" y="300.0" width="13.1" height="0.0" fill="#d9534f"/>
+<rect x="638.9" y="300.0" width="13.1" height="0.0" fill="#5cb85c"/>
+<text x="638.9" y="314" text-anchor="middle" font-size="9">19</text>
+<rect x="656.9" y="236.1" width="13.1" height="63.9" fill="#d9534f"/>
+<rect x="670.0" y="291.9" width="13.1" height="8.1" fill="#5cb85c"/>
+<rect x="688.1" y="250.8" width="13.1" height="49.2" fill="#d9534f"/>
+<rect x="701.2" y="293.8" width="13.1" height="6.2" fill="#5cb85c"/>
+<text x="701.2" y="314" text-anchor="middle" font-size="9">21</text>
+<rect x="719.2" y="144.5" width="13.1" height="155.5" fill="#d9534f"/>
+<rect x="732.3" y="280.3" width="13.1" height="19.7" fill="#5cb85c"/>
+<rect x="750.4" y="221.7" width="13.1" height="78.3" fill="#d9534f"/>
+<rect x="763.5" y="290.0" width="13.1" height="10.0" fill="#5cb85c"/>
+<text x="763.5" y="314" text-anchor="middle" font-size="9">23</text>
+<rect x="781.5" y="81.6" width="13.1" height="218.4" fill="#d9534f"/>
+<rect x="794.6" y="272.2" width="13.1" height="27.8" fill="#5cb85c"/>
+<rect x="812.7" y="106.2" width="13.1" height="193.8" fill="#d9534f"/>
+<rect x="825.8" y="275.5" width="13.1" height="24.5" fill="#5cb85c"/>
+<text x="825.8" y="314" text-anchor="middle" font-size="9">01</text>
+<rect x="843.8" y="210.5" width="13.1" height="89.5" fill="#d9534f"/>
+<rect x="856.9" y="288.6" width="13.1" height="11.4" fill="#5cb85c"/>
+<text x="60" y="334">时 (UTC), 12-26 01:00 – 12-27 02:00. 26 小时 17,622 → 约 2,240; 峰值 1,431 → 约 182; 满载 (峰值 × 24) 34,344 → 约 4,370 行/天</text>
+<text x="60" y="352">ctx/messages · ctx/topics/:n 的读副本回落与 CLI backoff, 语句 ev WHERE topic = ? AND seq &lt; ? / 群流 ev_stream WHERE grp = ? AND seq &lt; ?</text>
+</svg>
