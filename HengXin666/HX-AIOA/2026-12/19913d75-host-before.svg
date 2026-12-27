@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="24" font-size="15" font-weight="bold">改前: 探针主机卡帧 ws host 叫醒主 Hub (12-27 UTC)</text>
+<text x="20" y="44" fill="#555">柱高 = 撑醒秒, 柱上: 帧数 / 独撑秒。探针每 10 分钟发一帧 (AIOA_SNAPSHOT_MIN), 内容没变也发; 两台探针约 12–14 帧/时</text>
+<rect x="70" y="215" width="70" height="105" fill="#d9534f"/>
+<text x="105.0" y="209" text-anchor="middle">7 帧 / 0s</text><text x="105.0" y="231" text-anchor="middle" fill="#fff">21s</text>
+<text x="105.0" y="336" text-anchor="middle">03:00</text>
+<rect x="155" y="125" width="70" height="195" fill="#d9534f"/>
+<text x="190.0" y="119" text-anchor="middle">6 帧 / 30s</text><text x="190.0" y="141" text-anchor="middle" fill="#fff">39s</text>
+<text x="190.0" y="336" text-anchor="middle">04:00</text>
+<rect x="240" y="195" width="70" height="125" fill="#d9534f"/>
+<text x="275.0" y="189" text-anchor="middle">14 帧 / 16s</text><text x="275.0" y="211" text-anchor="middle" fill="#fff">25s</text>
+<text x="275.0" y="336" text-anchor="middle">05:00</text>
+<rect x="325" y="145" width="70" height="175" fill="#d9534f"/>
+<text x="360.0" y="139" text-anchor="middle">13 帧 / 8s</text><text x="360.0" y="161" text-anchor="middle" fill="#fff">35s</text>
+<text x="360.0" y="336" text-anchor="middle">06:00</text>
+<rect x="410" y="95" width="70" height="225" fill="#d9534f"/>
+<text x="445.0" y="89" text-anchor="middle">13 帧 / 25s</text><text x="445.0" y="111" text-anchor="middle" fill="#fff">45s</text>
+<text x="445.0" y="336" text-anchor="middle">07:00</text>
+<rect x="495" y="165" width="70" height="155" fill="#d9534f"/>
+<text x="530.0" y="159" text-anchor="middle">13 帧 / 45s</text><text x="530.0" y="181" text-anchor="middle" fill="#fff">31s</text>
+<text x="530.0" y="336" text-anchor="middle">08:00</text>
+<rect x="580" y="95" width="70" height="225" fill="#d9534f"/>
+<text x="615.0" y="89" text-anchor="middle">12 帧 / 13s</text><text x="615.0" y="111" text-anchor="middle" fill="#fff">45s</text>
+<text x="615.0" y="336" text-anchor="middle">09:00</text>
+<rect x="665" y="150" width="70" height="170" fill="#d9534f"/>
+<text x="700.0" y="144" text-anchor="middle">11 帧 / 0s</text><text x="700.0" y="166" text-anchor="middle" fill="#fff">34s</text>
+<text x="700.0" y="336" text-anchor="middle">10:00</text>
+<line x1="60" y1="320" x2="800" y2="320" stroke="#333"/>
+<text x="20" y="360" fill="#2e7d32">改后 (探针 v20): 每 10 分钟看一次, 信息/在线率/心跳条没变就不发, 最多隔 24 分钟 (一格心跳) 补发;</text>
+<text x="20" y="380" fill="#2e7d32">有人在看 (demand) 时当场补发一帧, 看到的卡片照旧是最新的</text></svg>
