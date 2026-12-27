@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" font-family="sans-serif" font-size="13">
+<rect width="920" height="420" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="26" font-size="16" font-weight="bold">砍回取放大 + 跨实例 miss: 推送带数据, 端不再回取; 密钥存边缘</text>
+<text x="20" y="56" font-weight="bold" fill="#b00">改前</text>
+<text x="20" y="78">hxoad 心跳变了 → Worker → 主 Hub (进度卡) · Web 每次重画超 60 s 就 GET chats/{群}/ctx 进主 Hub 再拉 "在做的活" → push 与回取几乎 1:1</text>
+<text x="20" y="100">Worker 换实例: 实例内存没密钥/上一拍 → push_miss / push_unchained 照原路进主 Hub 要密钥</text>
+<text x="20" y="136" font-weight="bold" fill="#1d6b2b">改后</text>
+<g fill="#effaf0" stroke="#2a8a3a"><rect x="20" y="150" width="190" height="56" rx="6"/><rect x="270" y="150" width="230" height="56" rx="6"/><rect x="560" y="150" width="340" height="56" rx="6"/></g>
+<text x="32" y="174">变更心跳进主 Hub 一次</text><text x="32" y="194">(本来就要更新进度卡)</text>
+<text x="282" y="174">同一次里推 ctx_bots 帧</text><text x="282" y="194">(该接入关联令牌所在群, 在线端)</text>
+<text x="572" y="174">Web/安卓就地换在读 (#1913 已认这个帧)</text><text x="572" y="194">兜底重读 60 s → 15 分钟, 不加轮询</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="210" y1="178" x2="268" y2="178"/><line x1="500" y1="178" x2="558" y2="178"/></g>
+<g fill="#eef3ff" stroke="#3b6fd8"><rect x="20" y="230" width="300" height="56" rx="6"/><rect x="380" y="230" width="520" height="56" rx="6"/></g>
+<text x="32" y="254">Worker 实例 A 记下密钥+上一拍</text><text x="32" y="274">→ 封存后写边缘缓存 (10 分钟)</text>
+<text x="392" y="254">实例 B 冷启动: 先读边缘, 解开密钥接上上一拍,</text><text x="392" y="274">没变的心跳在 Worker 答, 不再 push_miss 进主 Hub</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="320" y1="258" x2="378" y2="258"/></g>
+<text x="20" y="318" font-weight="bold">满载账 (主 Hub, 0.125 GB; 红线 1,300 GB-s/天 ≈ 每时醒 433 s; 现 ≈ 3,580 s/时, 峰值 447.7 GB-s/时)</text>
+<text x="20" y="340">改前: push 98–156 次/时 + 回取 chats/{群}/ctx 70–100 次/时; push_miss 约 25 次/时 (11:00 前 21 分钟 9 次)</text>
+<text x="20" y="362">改后预计: 回取 → 每个开着的标签页 ≤ 4 次/时; push_miss → 接近 0; 主 Hub 少约 90–130 次/时 (DO 请求约 −2,200 ~ −3,100/天)</text>
+<text x="20" y="384">主 Hub 仍剩 1,000–2,000 次/时: 单这刀回不到 433 s; 剩下按入口排 (ws ack, hook, ctx/send, agents) 一类类搬走/合批, 每刀都按同一满载口径记</text>
+</svg>
