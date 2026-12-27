@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" font-family="sans-serif" font-size="11"><rect width="100%" height="100%" fill="#fff"/>
+<text x="450.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">改前: 列工作区在主 Hub 陪等离线那台 /state (12-26 03 ~ 12-27 02 UTC)</text>
+<line x1="60" y1="250" x2="880" y2="250" stroke="#eee"/><text x="54" y="254" text-anchor="end" fill="#666">0s</text>
+<line x1="60" y1="208" x2="880" y2="208" stroke="#eee"/><text x="54" y="212" text-anchor="end" fill="#666">36s</text>
+<line x1="60" y1="166" x2="880" y2="166" stroke="#eee"/><text x="54" y="170" text-anchor="end" fill="#666">73s</text>
+<line x1="60" y1="124" x2="880" y2="124" stroke="#eee"/><text x="54" y="128" text-anchor="end" fill="#666">109s</text>
+<line x1="60" y1="82" x2="880" y2="82" stroke="#eee"/><text x="54" y="86" text-anchor="end" fill="#666">145s</text>
+<line x1="60" y1="40" x2="880" y2="40" stroke="#eee"/><text x="54" y="44" text-anchor="end" fill="#666">182s</text>
+<rect x="63" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="77" y="264" text-anchor="middle" fill="#444">03</text>
+<rect x="97" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="111" y="264" text-anchor="middle" fill="#444">04</text>
+<rect x="130" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="144" y="264" text-anchor="middle" fill="#444">05</text>
+<rect x="164" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="178" y="264" text-anchor="middle" fill="#444">06</text>
+<rect x="198" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="212" y="264" text-anchor="middle" fill="#444">07</text>
+<rect x="232" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="246" y="264" text-anchor="middle" fill="#444">08</text>
+<rect x="266" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="279" y="264" text-anchor="middle" fill="#444">09</text>
+<rect x="299" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="313" y="264" text-anchor="middle" fill="#444">10</text>
+<rect x="333" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="347" y="264" text-anchor="middle" fill="#444">11</text>
+<rect x="367" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="381" y="264" text-anchor="middle" fill="#444">12</text>
+<rect x="400" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="414" y="264" text-anchor="middle" fill="#444">13</text>
+<rect x="434" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="448" y="264" text-anchor="middle" fill="#444">14</text>
+<rect x="468" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="482" y="264" text-anchor="middle" fill="#444">15</text>
+<rect x="502" y="222" width="28" height="28" fill="#5b8bd6"/>
+<text x="516" y="218" text-anchor="middle" fill="#a33">1.9</text>
+<text x="516" y="264" text-anchor="middle" fill="#444">16</text>
+<rect x="536" y="187" width="28" height="63" fill="#5b8bd6"/>
+<text x="549" y="183" text-anchor="middle" fill="#a33">6.1</text>
+<text x="549" y="264" text-anchor="middle" fill="#444">17</text>
+<rect x="569" y="250" width="28" height="0" fill="#5b8bd6"/>
+<text x="583" y="264" text-anchor="middle" fill="#444">18</text>
+<rect x="603" y="40" width="28" height="210" fill="#5b8bd6"/>
+<text x="617" y="36" text-anchor="middle" fill="#a33">4.7</text>
+<text x="617" y="264" text-anchor="middle" fill="#444">19</text>
+<rect x="637" y="71" width="28" height="179" fill="#5b8bd6"/>
+<text x="651" y="67" text-anchor="middle" fill="#a33">2.9</text>
+<text x="651" y="264" text-anchor="middle" fill="#444">20</text>
+<rect x="670" y="160" width="28" height="90" fill="#5b8bd6"/>
+<text x="684" y="156" text-anchor="middle" fill="#a33">4.1</text>
+<text x="684" y="264" text-anchor="middle" fill="#444">21</text>
+<rect x="704" y="155" width="28" height="95" fill="#5b8bd6"/>
+<text x="718" y="151" text-anchor="middle" fill="#a33">5.5</text>
+<text x="718" y="264" text-anchor="middle" fill="#444">22</text>
+<rect x="738" y="129" width="28" height="121" fill="#5b8bd6"/>
+<text x="752" y="125" text-anchor="middle" fill="#a33">4.5</text>
+<text x="752" y="264" text-anchor="middle" fill="#444">23</text>
+<rect x="772" y="229" width="28" height="21" fill="#5b8bd6"/>
+<text x="786" y="225" text-anchor="middle" fill="#a33">2.3</text>
+<text x="786" y="264" text-anchor="middle" fill="#444">00</text>
+<rect x="806" y="194" width="28" height="56" fill="#5b8bd6"/>
+<text x="819" y="190" text-anchor="middle" fill="#a33">3.2</text>
+<text x="819" y="264" text-anchor="middle" fill="#444">01</text>
+<rect x="839" y="215" width="28" height="35" fill="#5b8bd6"/>
+<text x="853" y="211" text-anchor="middle" fill="#a33">3.3</text>
+<text x="853" y="264" text-anchor="middle" fill="#444">02</text>
+<rect x="60" y="276" width="12" height="12" fill="#5b8bd6"/><text x="78" y="287">GET /ctx/workspaces 在主 Hub 的活跃秒/小时 (红字 = 每次平均秒; 离线机读状态超时 6 秒)</text>
+<text x="60" y="308" fill="#222">满载 (最忙一小时 x24 / 日额度): 12-26 19 时 182 s = 22.7 GB-s/h -&gt; 545 GB-s/天 = 4.19% DO 时长 (13,000 GB-s)</text>
+<text x="60" y="324" fill="#222">口径: hxaioa ctx cf --prev/--json 的 sql.hours[].act[GET /api/v1/ctx/workspaces · cli].ms; 同时段 fill (Worker 代取) 每次 &lt;0.1 s</text>
+</svg>
