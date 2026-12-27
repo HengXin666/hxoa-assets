@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="sans-serif" font-size="13">
+<rect width="900" height="420" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">wxv-ime input stats: counts only, off the hot path</text>
+<rect x="20" y="60" width="250" height="90" rx="8" fill="#E3F7EF" stroke="#21C28E"/>
+<text x="35" y="84" font-weight="bold">fcitx5 wxv-addon (C++)</text>
+<text x="35" y="104">journalCommit(kind=type/ai/bubble)</text>
+<text x="35" y="122">count UTF-8 chars, skip password</text>
+<text x="35" y="140">sendto MSG_DONTWAIT, no text</text>
+<rect x="20" y="190" width="250" height="90" rx="8" fill="#E8F4FF" stroke="#10AEFF"/>
+<text x="35" y="214" font-weight="bold">voice daemon (Python)</text>
+<text x="35" y="234">after screen_commit(target)</text>
+<text x="35" y="252">source voice | agent, chars, hold ms</text>
+<text x="35" y="270">one non-blocking datagram</text>
+<rect x="340" y="120" width="230" height="110" rx="8" fill="#FFF4E5" stroke="#FA9D3B"/>
+<text x="355" y="144" font-weight="bold">wxv-ime-stats (new service)</text>
+<text x="355" y="164">$XDG_RUNTIME_DIR/wxv-stats.sock</text>
+<text x="355" y="182">aggregate per (day, source)</text>
+<text x="355" y="200">typing active time: gap cap</text>
+<text x="355" y="218">flush every 15 s</text>
+<rect x="640" y="60" width="240" height="70" rx="8" fill="#F1F1F3" stroke="#8A8A8E"/>
+<text x="655" y="84" font-weight="bold">stats.sqlite (local only)</text>
+<text x="655" y="104">day, source, chars, commits,</text>
+<text x="655" y="122">active_ms. Never text.</text>
+<rect x="640" y="200" width="240" height="120" rx="8" fill="#EEEFFE" stroke="#6467F0"/>
+<text x="655" y="224" font-weight="bold">settings app: page 统计</text>
+<text x="655" y="244">report.py (pure): totals, cpm,</text>
+<text x="655" y="262">streak, time saved (estimate),</text>
+<text x="655" y="280">week vs last week</text>
+<text x="655" y="298">cards + 7/30 day bars + reset</text>
+<line x1="270" y1="105" x2="338" y2="150" stroke="#555" marker-end="url(#a)"/>
+<line x1="270" y1="235" x2="338" y2="200" stroke="#555" marker-end="url(#a)"/>
+<line x1="570" y1="150" x2="638" y2="100" stroke="#555" marker-end="url(#a)"/>
+<line x1="760" y1="130" x2="760" y2="198" stroke="#555" marker-end="url(#a)"/>
+<text x="768" y="170">read-only</text>
+<line x1="640" y1="300" x2="572" y2="215" stroke="#555" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="560" y="290">reset datagram</text>
+<text x="20" y="350" fill="#555">Setting Stats=False: addon and voice daemon send nothing, daemon drops events.</text>
+<text x="20" y="372" fill="#555">Daemon absent or buffer full: datagram dropped, typing and voice never wait.</text>
+<text x="20" y="394" fill="#555">Nothing uploaded. Only counts, durations, day keys.</text>
+</svg>
