@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="420" font-family="sans-serif" font-size="14">
+<rect width="940" height="420" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">ctx_grant 行写 (12-26 全天 1,248, 另快照 ctx_snap 522): 拆来源与改法</text>
+<g font-size="13">
+<rect x="20" y="50" width="420" height="26" fill="#fde" stroke="#b00"/><text x="30" y="68">dispatch-bridge 新颁 INSERT 413 (104 把, 每把约 4)</text>
+<rect x="20" y="80" width="420" height="26" fill="#fde" stroke="#b00"/><text x="30" y="98">dispatch-bridge 批末 UPDATE 275 (新颁的那把先插后改)</text>
+<rect x="20" y="110" width="420" height="26" fill="#fde" stroke="#b00"/><text x="30" y="128">认证记 used 每 6 小时重写行: ctx/me 134, send/workspaces/cf 等</text>
+<rect x="20" y="140" width="420" height="26" fill="#eee" stroke="#999"/><text x="30" y="158">吊销 DELETE 170 + 首次接入 joinedSave 149 (不动)</text>
+<rect x="460" y="80" width="460" height="26" fill="#efe" stroke="#070"/><text x="470" y="98">批里新颁的末了一次 INSERT, 带上批里改动 (−1 / 把)</text>
+<rect x="460" y="110" width="460" height="26" fill="#efe" stroke="#070"/><text x="470" y="128">只在行里从没记过 used 时写; 之后靠每小时快照 (−约 120 / 天)</text>
+<path d="M440 93h20M440 123h20" stroke="#070" stroke-width="2"/>
+</g>
+<rect x="20" y="200" width="900" height="200" rx="6" fill="#f6f6f6" stroke="#999"/>
+<text x="35" y="224" font-weight="bold">ctx_grant 行写 (满载口径)</text>
+<rect x="35" y="236" width="500" height="18" fill="#d55"/><text x="545" y="250">改前 1,248 / 天, 约 52 / 时</text>
+<rect x="35" y="262" width="410" height="18" fill="#3a3"/><text x="455" y="276">改后 估约 1,020 / 天, 约 43 / 时 (−18%)</text>
+<text x="35" y="306" font-size="12">单测: 一次新接 INSERT 1 + UPDATE 1 → INSERT 1; 5 小时活跃令牌 6 小时后不再重写行</text>
+<text x="35" y="326" font-size="12">同类用量回写盘点: ctx_quota_book 105 (今天, 额度簿, 已按键), agents 用量 / hxoa_links 写 (#1873 已改), 快照 ctx_snap 522 (冷唤醒必须, 不动)</text>
+<text x="35" y="346" font-size="12">不搬 VPS: 令牌行是认证依据, 冷唤醒要同步读到, 搬 VPS 要等网络</text>
+</svg>
