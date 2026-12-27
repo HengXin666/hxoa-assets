@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" font-family="sans-serif" font-size="14">
+<rect width="760" height="230" fill="#1e2029"/>
+<g fill="#2b2f3d" stroke="#6b7390"><rect x="20" y="85" width="150" height="56" rx="8"/><rect x="215" y="85" width="170" height="56" rx="8"/><rect x="440" y="25" width="300" height="56" rx="8"/><rect x="440" y="145" width="300" height="56" rx="8"/></g>
+<g fill="#e8eaf2" text-anchor="middle"><text x="95" y="108">GET /avatars/{id}</text><text x="95" y="128">blob 进程内缓存</text>
+<text x="300" y="108">GIF 且 countFrames&gt;1</text><text x="300" y="128">抽首帧 still (PNG)</text>
+<text x="590" y="48">KitAvatar (列表, 消息, 成员行)</text><text x="590" y="68">画 still + 正下方 GIF 标</text>
+<text x="590" y="168">KitAvatarEdit / 大图 (资料卡, 设置)</text><text x="590" y="188">play: 画原图, 在动</text></g>
+<g stroke="#9aa3c0" stroke-width="2" fill="none"><path d="M170 113 H215"/><path d="M385 105 L440 55"/><path d="M385 121 L440 172"/></g>
+<text x="20" y="220" fill="#9aa3c0">数据不动: 已存头像 id 与 GIF 原样保留, 只在客户端多算一张首帧</text>
+</svg>
