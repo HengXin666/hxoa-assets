@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="502" viewBox="0 0 1180 502" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="1180" height="502" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold">改后: 冷行接回 hxoad, 兜底按最后回音顺延, 近到期合并一次唤醒</text>
+<rect x="20" y="60" width="210" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="125.0" y="82" font-size="13" text-anchor="middle" font-weight="bold">转发 → pre 行等回调</text>
+<text x="125.0" y="99" font-size="11" text-anchor="middle">照旧 (可见截止)</text>
+<rect x="20" y="150" width="210" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="125.0" y="172" font-size="13" text-anchor="middle" font-weight="bold">首条回调 → 盯梢行</text>
+<text x="125.0" y="189" font-size="11" text-anchor="middle">交 hxoad: 31 分兜底</text>
+<rect x="20" y="240" width="210" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="125.0" y="262" font-size="13" text-anchor="middle" font-weight="bold">DO 回收 / 部署</text>
+<text x="125.0" y="279" font-size="11" text-anchor="middle">冷行第一轮照旧重建卡</text>
+<rect x="300" y="240" width="250" height="56" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="425.0" y="262" font-size="13" text-anchor="middle" font-weight="bold">冷行重建后重交 hxoad</text>
+<text x="425.0" y="279" font-size="11" text-anchor="middle">31 分兜底, 不再 5 分取</text>
+<rect x="300" y="150" width="250" height="56" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="425.0" y="172" font-size="13" text-anchor="middle" font-weight="bold">hxoad 每次回音顺延兜底</text>
+<text x="425.0" y="189" font-size="11" text-anchor="middle">兜底 = 最后回音 + 31 分</text>
+<rect x="300" y="330" width="250" height="56" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="425.0" y="352" font-size="13" text-anchor="middle" font-weight="bold">回调到 vps 行当场一步</text>
+<text x="425.0" y="369" font-size="11" text-anchor="middle">不再 next=now 立刻闹钟</text>
+<rect x="640" y="150" width="250" height="76" rx="8" fill="#fff59d" stroke="#555"/>
+<text x="765.0" y="172" font-size="13" text-anchor="middle" font-weight="bold">alarm cloud-agent:bridge</text>
+<text x="765.0" y="189" font-size="11" text-anchor="middle">只剩 pre 截止 / 附件 / 真失联</text>
+<rect x="640" y="280" width="250" height="56" rx="8" fill="#a5d6a7" stroke="#555"/>
+<text x="765.0" y="302" font-size="13" text-anchor="middle" font-weight="bold">同一次唤醒带走 60 s 内软到期</text>
+<text x="765.0" y="319" font-size="11" text-anchor="middle">取会话 / 兜底 / 附件合并</text>
+<rect x="960" y="150" width="200" height="56" rx="8" fill="#e3eaf0" stroke="#555"/>
+<text x="1060.0" y="172" font-size="13" text-anchor="middle" font-weight="bold">hxoad 掉线 / lost</text>
+<text x="1060.0" y="189" font-size="11" text-anchor="middle">照旧回 CF 轮询</text>
+<line x1="230" y1="268" x2="300" y2="268" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="230" y1="178" x2="300" y2="178" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="268" x2="640" y2="200" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="178" x2="640" y2="178" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="765" y1="226" x2="765" y2="280" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="960" y1="178" x2="890" y2="178" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="430" font-size="12" fill="#333">预计 (按 01:00 推算): 冷行轮询与叫醒、31 分兜底大半不再醒, 24 → 约 10–12 次/时, DO 里等网关的取会话随之少。</text>
+<text x="20" y="448" font-size="12" fill="#333">改后按原因打计量后缀实测 (alarm cloud-agent:bridge · 原因)。</text>
+<text x="20" y="466" font-size="12" fill="#333">不变: 90 s 未开始 / 5 分开工确认 / 29.5 分截止前问照旧准时; 附件节奏照旧; hxoad 离线或 lost 照旧回 CF 轮询。</text>
+<text x="20" y="484" font-size="12" fill="#333">不加轮询, 不碰 hook 路由与每回合写, 群消息不走 VPS。</text>
+</svg>
