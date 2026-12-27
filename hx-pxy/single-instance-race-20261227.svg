@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" font-family="sans-serif" font-size="13">
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="26" font-size="15" font-weight="bold">登录时两路同时启动 hx-pxy-client</text>
+<rect x="20" y="45" width="220" height="34" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="30" y="67">XDG 自启 (--hidden)</text>
+<rect x="20" y="95" width="220" height="34" rx="6" fill="#e8f0fe" stroke="#4a6fd1"/><text x="30" y="117">Plasma 会话恢复 (hx-pxy.desktop)</text>
+<line x1="240" y1="62" x2="290" y2="62" stroke="#333" marker-end="url(#a)"/><line x1="240" y1="112" x2="290" y2="112" stroke="#333" marker-end="url(#a)"/>
+<rect x="290" y="45" width="190" height="84" rx="6" fill="#fff4e5" stroke="#d18a1f"/><text x="300" y="70">A, B 都 contact()</text><text x="300" y="92">都得 NoneRunning</text><text x="300" y="114">(谁都还没 listen)</text>
+<line x1="480" y1="87" x2="520" y2="87" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="170" font-weight="bold">修复前</text>
+<rect x="520" y="45" width="220" height="84" rx="6" fill="#fde8e8" stroke="#c0392b"/><text x="530" y="70">A listen 成功</text><text x="530" y="92">B listen: Qt 用 rename 覆盖</text><text x="530" y="114">A 的套接字 → 两个托盘</text>
+<text x="20" y="200" font-weight="bold" fill="#1e7e34">修复后 (listen 内)</text>
+<rect x="20" y="215" width="170" height="60" rx="6" fill="#e6f4ea" stroke="#1e7e34"/><text x="30" y="240">QLockFile 串行化</text><text x="30" y="260">检查 + listen</text>
+<line x1="190" y1="245" x2="230" y2="245" stroke="#333" marker-end="url(#a)"/>
+<rect x="230" y="215" width="200" height="60" rx="6" fill="#e6f4ea" stroke="#1e7e34"/><text x="240" y="240">先连一下: 有人应答</text><text x="240" y="260">→ 返回 false, 不覆盖</text>
+<line x1="430" y1="245" x2="470" y2="245" stroke="#333" marker-end="url(#a)"/>
+<rect x="470" y="215" width="270" height="60" rx="6" fill="#e6f4ea" stroke="#1e7e34"/><text x="480" y="240">main: 再 contact → Show</text><text x="480" y="260">A 弹窗, B 退出 → 一个托盘</text>
+<text x="20" y="310" fill="#555">无人应答 (崩溃留下的旧套接字) 仍照旧接管</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#333"/></marker></defs>
+</svg>
