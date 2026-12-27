@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="420" font-family="sans-serif" font-size="14">
+<rect width="940" height="420" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">冷唤醒: 边缘的底被 memReset 丢掉 → 次次整读已落定回合</text>
+<text x="20" y="62" font-weight="bold" fill="#b00">改前 (线上 #1933 部署后仍这样)</text>
+<rect x="20" y="72" width="200" height="50" rx="6" fill="#fde" stroke="#b00"/><text x="30" y="94">Hub 构造: 装边缘的底</text><text x="30" y="112" font-size="12">seed 到手</text>
+<rect x="245" y="72" width="230" height="50" rx="6" fill="#fde" stroke="#b00"/><text x="255" y="94">拉回 VPS 叠层 → memReset</text><text x="255" y="112" font-size="12">reset(): seed = null, 边缘 drop</text>
+<rect x="500" y="72" width="420" height="50" rx="6" fill="#fde" stroke="#b00"/><text x="510" y="94">头一次读: 没底 → 整读近 35 分钟落定的 + 开着的</text><text x="510" y="112" font-size="12">ctx_bridge_settled 约 213 行 / 次, 每次唤醒都来</text>
+<path d="M220 97h25M475 97h25" stroke="#b00" stroke-width="2"/>
+<text x="20" y="160" font-weight="bold" fill="#070">改后</text>
+<rect x="20" y="170" width="200" height="50" rx="6" fill="#efe" stroke="#070"/><text x="30" y="192">Hub 构造: 装边缘的底</text>
+<rect x="245" y="170" width="230" height="50" rx="6" fill="#efe" stroke="#070"/><text x="255" y="192">拉回叠层 → reset(keep)</text><text x="255" y="210" font-size="12">底与边缘照留; 清理删行才丢</text>
+<rect x="500" y="170" width="420" height="50" rx="6" fill="#efe" stroke="#070"/><text x="510" y="192">头一次读: 从底装, 只补存下之后的变化</text><text x="510" y="210" font-size="12">叠层没拉回补不了时底也不用掉</text>
+<path d="M220 195h25M475 195h25" stroke="#070" stroke-width="2"/>
+<rect x="20" y="240" width="900" height="160" rx="6" fill="#f6f6f6" stroke="#999"/>
+<text x="35" y="264" font-weight="bold">读行</text>
+<rect x="35" y="276" width="500" height="18" fill="#d55"/><text x="545" y="290">单测 底先到再拉回叠层: 落定的 200 行</text>
+<rect x="35" y="300" width="3" height="18" fill="#3a3"/><text x="45" y="314">改后 0 行</text>
+<rect x="35" y="330" width="500" height="18" fill="#d55"/><text x="545" y="344">线上已落定扫描 约 6,800 行/时 (26 次 5,551 行 / 49 分钟)</text>
+<rect x="35" y="354" width="40" height="18" fill="#3a3"/><text x="85" y="368">改后 估约 500 行/时 (每次唤醒只补底之后落定的)</text>
+<text x="35" y="392" font-size="12">#1933 (边缘存底) 已在线 sha 44a4b3e, 但 01:23-01:27 UTC 4 次唤醒仍 4 次整读 854 行: 就是这个洞</text>
+</svg>
