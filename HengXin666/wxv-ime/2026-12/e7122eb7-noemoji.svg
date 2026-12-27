@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" font-family="Noto Sans CJK SC,sans-serif" font-size="14">
+<rect width="900" height="490" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#191919">去掉界面里的表情和符号图标: 改前 → 改后</text>
+<text x="20" y="58" fill="#8a8a8a">位置</text><text x="270" y="58" fill="#8a8a8a">改前</text><text x="580" y="58" fill="#8a8a8a">改后</text>
+<rect x="10" y="70" width="880" height="36" rx="6" fill="#f5f5f5"/>
+<text x="20" y="94" fill="#191919">F8 语音长条</text>
+<text x="270" y="94" fill="#c0392b">绿色话筒圆 / 红色「!」圆 + 文字 + 波形</text>
+<text x="580" y="94" fill="#07c160">只有文字 + 波形 (颜色/粗细照旧)</text>
+<rect x="10" y="110" width="880" height="36" rx="6" fill="#fff"/>
+<text x="20" y="134" fill="#191919">底部浮动条</text>
+<text x="270" y="134" fill="#c0392b">状态点 + 状态行</text>
+<text x="580" y="134" fill="#07c160">只有状态行 (颜色表示状态)</text>
+<rect x="10" y="150" width="880" height="36" rx="6" fill="#f5f5f5"/>
+<text x="20" y="174" fill="#191919">执行模式状态行协议</text>
+<text x="270" y="174" fill="#c0392b">⚡&lt;阶段&gt; &lt;文字&gt;</text>
+<text x="580" y="174" fill="#07c160">WX!&lt;阶段&gt; &lt;文字&gt; (经典面板只显示文字)</text>
+<rect x="10" y="190" width="880" height="36" rx="6" fill="#fff"/>
+<text x="20" y="214" fill="#191919">最近记录 / 调试行前缀</text>
+<text x="270" y="214" fill="#c0392b">WX 📋 / 🛠</text>
+<text x="580" y="214" fill="#07c160">WX hist / WXDBG</text>
+<rect x="10" y="230" width="880" height="36" rx="6" fill="#f5f5f5"/>
+<text x="20" y="254" fill="#191919">AI 卡片 / 边打边译 / 日志按钮</text>
+<text x="270" y="254" fill="#c0392b">✦ 标题</text>
+<text x="580" y="254" fill="#07c160">标题</text>
+<rect x="10" y="270" width="880" height="36" rx="6" fill="#fff"/>
+<text x="20" y="294" fill="#191919">V 快捷栏图标</text>
+<text x="270" y="294" fill="#c0392b">⎘ ❒ ✎ ◷ ● ⌕</text>
+<text x="580" y="294" fill="#07c160">剪 发 润 时 录 搜 (同「译」)</text>
+<rect x="10" y="310" width="880" height="36" rx="6" fill="#f5f5f5"/>
+<text x="20" y="334" fill="#191919">录音笔状态</text>
+<text x="270" y="334" fill="#c0392b">⚠ … / ✗ …</text>
+<text x="580" y="334" fill="#07c160">提醒：… / 失败：…</text>
+<rect x="10" y="350" width="880" height="36" rx="6" fill="#fff"/>
+<text x="20" y="374" fill="#191919">设置页状态</text>
+<text x="270" y="374" fill="#c0392b">● 运行中 / ● 已配对 / ✓ ✗</text>
+<text x="580" y="374" fill="#07c160">运行中 / 已配对 / 完成 失败</text>
+<rect x="10" y="390" width="880" height="36" rx="6" fill="#f5f5f5"/>
+<text x="20" y="414" fill="#191919">安装输出</text>
+<text x="270" y="414" fill="#c0392b">安装完成 🎉 / ✓</text>
+<text x="580" y="414" fill="#07c160">安装完成 / OK</text>
+<rect x="10" y="430" width="880" height="36" rx="6" fill="#fff"/>
+<text x="20" y="454" fill="#191919">守卫</text>
+<text x="270" y="454" fill="#c0392b">无</text>
+<text x="580" y="454" fill="#07c160">tests/test_no_emoji.py 扫 src 和插件</text>
+</svg>
