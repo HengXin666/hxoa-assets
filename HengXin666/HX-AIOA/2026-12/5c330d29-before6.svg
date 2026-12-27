@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" font-family="sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">改前: 副本回落 miss 每小时读行 (UTC, hxaioa ctx cf --json) 与其中桥接冷装</text>
+<rect x="80" y="320.0" width="110" height="0.0" fill="#e07b7b"/>
+<rect x="80" y="305.2" width="110" height="14.8" fill="#f0b27a"/>
+<rect x="80" y="305.2" width="110" height="0.0" fill="#7fb3d5"/>
+<rect x="80" y="295.0" width="110" height="10.2" fill="#82c99b"/>
+<rect x="80" y="229.2" width="110" height="65.8" fill="#cccccc"/>
+<text x="90" y="223.2">3,630 行 / 320 次</text>
+<text x="110" y="338">26 20 时</text>
+<rect x="230" y="309.2" width="110" height="10.8" fill="#e07b7b"/>
+<rect x="230" y="301.4" width="110" height="7.8" fill="#f0b27a"/>
+<rect x="230" y="148.4" width="110" height="153.0" fill="#7fb3d5"/>
+<rect x="230" y="148.4" width="110" height="0.0" fill="#82c99b"/>
+<rect x="230" y="84.6" width="110" height="63.8" fill="#cccccc"/>
+<text x="240" y="78.6">9,416 行 / 248 次</text>
+<text x="260" y="338">26 21 时</text>
+<rect x="380" y="320.0" width="110" height="0.0" fill="#e07b7b"/>
+<rect x="380" y="320.0" width="110" height="0.0" fill="#f0b27a"/>
+<rect x="380" y="262.4" width="110" height="57.6" fill="#7fb3d5"/>
+<rect x="380" y="237.2" width="110" height="25.2" fill="#82c99b"/>
+<rect x="380" y="195.4" width="110" height="41.9" fill="#cccccc"/>
+<text x="390" y="189.4">4,986 行 / 337 次</text>
+<text x="410" y="338">26 22 时</text>
+<rect x="530" y="287.9" width="110" height="32.1" fill="#e07b7b"/>
+<rect x="530" y="262.8" width="110" height="25.1" fill="#f0b27a"/>
+<rect x="530" y="213.6" width="110" height="49.2" fill="#7fb3d5"/>
+<rect x="530" y="201.1" width="110" height="12.5" fill="#82c99b"/>
+<rect x="530" y="161.8" width="110" height="39.4" fill="#cccccc"/>
+<text x="540" y="155.8">6,330 行 / 281 次</text>
+<text x="560" y="338">26 23 时</text>
+<rect x="680" y="266.6" width="110" height="53.4" fill="#e07b7b"/>
+<rect x="680" y="230.1" width="110" height="36.5" fill="#f0b27a"/>
+<rect x="680" y="194.5" width="110" height="35.6" fill="#7fb3d5"/>
+<rect x="680" y="171.4" width="110" height="23.1" fill="#82c99b"/>
+<rect x="680" y="133.1" width="110" height="38.3" fill="#cccccc"/>
+<text x="690" y="127.1">7,478 行 / 254 次</text>
+<text x="710" y="338">27 00 时</text>
+<line x1="70" y1="320" x2="830" y2="320" stroke="#333"/>
+<rect x="20" y="350" width="12" height="12" fill="#e07b7b"/><text x="36" y="361">落定转发行冷装 (ctx_bridge_settled)</text>
+<rect x="180" y="350" width="12" height="12" fill="#f0b27a"/><text x="196" y="361">开着的转发行冷装</text>
+<rect x="340" y="350" width="12" height="12" fill="#7fb3d5"/><text x="356" y="361">回复段尾巴扫描</text>
+<rect x="500" y="350" width="12" height="12" fill="#82c99b"/><text x="516" y="361">议题页</text>
+<rect x="660" y="350" width="12" height="12" fill="#cccccc"/><text x="676" y="361">其他</text>
+</svg>
