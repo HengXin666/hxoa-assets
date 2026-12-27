@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="70" y="22" font-size="14" font-weight="bold">改前: 副本回落 miss 类每小时读行 (hxaioa ctx cf --json, UTC)</text>
+<line x1="70" x2="700" y1="320" y2="320" stroke="#eee"/><text x="62" y="324" text-anchor="end">0</text>
+<line x1="70" x2="700" y1="264" y2="264" stroke="#eee"/><text x="62" y="268" text-anchor="end">2,000</text>
+<line x1="70" x2="700" y1="208" y2="208" stroke="#eee"/><text x="62" y="212" text-anchor="end">4,000</text>
+<line x1="70" x2="700" y1="152" y2="152" stroke="#eee"/><text x="62" y="156" text-anchor="end">6,000</text>
+<line x1="70" x2="700" y1="96" y2="96" stroke="#eee"/><text x="62" y="100" text-anchor="end">8,000</text>
+<line x1="70" x2="700" y1="40" y2="40" stroke="#eee"/><text x="62" y="44" text-anchor="end">10,000</text>
+<rect x="90" y="265" width="60" height="55" fill="#72b7b2"/>
+<rect x="90" y="249" width="60" height="16" fill="#bab0ac"/>
+<text x="120.0" y="244" text-anchor="middle">2,544</text><text x="120.0" y="336" text-anchor="middle">19 时</text>
+<rect x="190" y="303" width="60" height="17" fill="#e4572e"/>
+<rect x="190" y="236" width="60" height="67" fill="#72b7b2"/>
+<rect x="190" y="218" width="60" height="18" fill="#bab0ac"/>
+<text x="220.0" y="213" text-anchor="middle">3,630</text><text x="220.0" y="336" text-anchor="middle">20 时</text>
+<rect x="290" y="299" width="60" height="21" fill="#e4572e"/>
+<rect x="290" y="128" width="60" height="171" fill="#4c78a8"/>
+<rect x="290" y="119" width="60" height="9" fill="#72b7b2"/>
+<rect x="290" y="56" width="60" height="63" fill="#bab0ac"/>
+<text x="320.0" y="51" text-anchor="middle">9,416</text><text x="320.0" y="336" text-anchor="middle">21 时</text>
+<rect x="390" y="256" width="60" height="64" fill="#4c78a8"/>
+<rect x="390" y="227" width="60" height="28" fill="#72b7b2"/>
+<rect x="390" y="180" width="60" height="47" fill="#bab0ac"/>
+<text x="420.0" y="175" text-anchor="middle">4,986</text><text x="420.0" y="336" text-anchor="middle">22 时</text>
+<rect x="490" y="256" width="60" height="64" fill="#e4572e"/>
+<rect x="490" y="201" width="60" height="55" fill="#4c78a8"/>
+<rect x="490" y="187" width="60" height="14" fill="#72b7b2"/>
+<rect x="490" y="143" width="60" height="44" fill="#bab0ac"/>
+<text x="520.0" y="138" text-anchor="middle">6,330</text><text x="520.0" y="336" text-anchor="middle">23 时</text>
+<rect x="590" y="219" width="60" height="101" fill="#e4572e"/>
+<rect x="590" y="179" width="60" height="40" fill="#4c78a8"/>
+<rect x="590" y="135" width="60" height="44" fill="#72b7b2"/>
+<rect x="590" y="111" width="60" height="25" fill="#bab0ac"/>
+<text x="620.0" y="106" text-anchor="middle">7,478</text><text x="620.0" y="336" text-anchor="middle">00 时</text>
+<line x1="70" x2="700" y1="267" y2="267" stroke="#2a9d3f" stroke-dasharray="6 4" stroke-width="2"/><text x="698" y="262" text-anchor="end" fill="#2a9d3f">两成线 1,883 行/h (改前峰值 21 时 9,416 的 20%)</text>
+<rect x="70" y="350" width="10" height="10" fill="#e4572e"/><text x="84" y="359" font-size="10">桥接状态冷装 (ctx_bridge settled+recent)</text>
+<rect x="235" y="350" width="10" height="10" fill="#4c78a8"/><text x="249" y="359" font-size="10">尾巴扫描 (ev_stream seq>?)</text>
+<rect x="400" y="350" width="10" height="10" fill="#72b7b2"/><text x="414" y="359" font-size="10">议题/群页读 ev</text>
+<rect x="565" y="350" width="10" height="10" fill="#bab0ac"/><text x="579" y="359" font-size="10">其他 (含 rest)</text>
+</svg>
