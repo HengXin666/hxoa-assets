@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">改前: 人员池进主 DO 的请求 (UTC 12-26 17时 至 12-27 00时, 计量口径)</text>
+<line x1="60" y1="250" x2="740" y2="250" stroke="#eee"/><text x="54" y="254" text-anchor="end" fill="#666">0</text>
+<line x1="60" y1="208" x2="740" y2="208" stroke="#eee"/><text x="54" y="212" text-anchor="end" fill="#666">56</text>
+<line x1="60" y1="166" x2="740" y2="166" stroke="#eee"/><text x="54" y="170" text-anchor="end" fill="#666">111</text>
+<line x1="60" y1="124" x2="740" y2="124" stroke="#eee"/><text x="54" y="128" text-anchor="end" fill="#666">167</text>
+<line x1="60" y1="82" x2="740" y2="82" stroke="#eee"/><text x="54" y="86" text-anchor="end" fill="#666">222</text>
+<line x1="60" y1="40" x2="740" y2="40" stroke="#eee"/><text x="54" y="44" text-anchor="end" fill="#666">278</text>
+<rect x="66" y="123" width="72" height="127" fill="#9db7e0"/>
+<rect x="66" y="250" width="72" height="0" fill="#e0785a"/>
+<text x="102" y="119" text-anchor="middle">168</text><text x="102" y="266" text-anchor="middle" fill="#444">17时</text>
+<rect x="150" y="119" width="72" height="131" fill="#9db7e0"/>
+<rect x="150" y="250" width="72" height="0" fill="#e0785a"/>
+<text x="186" y="115" text-anchor="middle">173</text><text x="186" y="266" text-anchor="middle" fill="#444">18时</text>
+<rect x="234" y="57" width="72" height="193" fill="#9db7e0"/>
+<rect x="234" y="249" width="72" height="1" fill="#e0785a"/>
+<text x="269" y="53" text-anchor="middle">256</text><text x="269" y="266" text-anchor="middle" fill="#444">19时</text>
+<rect x="317" y="40" width="72" height="210" fill="#9db7e0"/>
+<rect x="317" y="224" width="72" height="26" fill="#e0785a"/>
+<text x="353" y="36" text-anchor="middle">278</text><text x="353" y="266" text-anchor="middle" fill="#444">20时</text>
+<rect x="401" y="55" width="72" height="195" fill="#9db7e0"/>
+<rect x="401" y="248" width="72" height="2" fill="#e0785a"/>
+<text x="437" y="51" text-anchor="middle">258</text><text x="437" y="266" text-anchor="middle" fill="#444">21时</text>
+<rect x="485" y="41" width="72" height="209" fill="#9db7e0"/>
+<rect x="485" y="164" width="72" height="86" fill="#e0785a"/>
+<text x="521" y="37" text-anchor="middle">277</text><text x="521" y="266" text-anchor="middle" fill="#444">22时</text>
+<rect x="568" y="99" width="72" height="151" fill="#9db7e0"/>
+<rect x="568" y="190" width="72" height="60" fill="#e0785a"/>
+<text x="604" y="95" text-anchor="middle">200</text><text x="604" y="266" text-anchor="middle" fill="#444">23时</text>
+<rect x="652" y="115" width="72" height="135" fill="#9db7e0"/>
+<rect x="652" y="157" width="72" height="93" fill="#e0785a"/>
+<text x="688" y="111" text-anchor="middle">179</text><text x="688" y="266" text-anchor="middle" fill="#444">00时</text>
+<rect x="60" y="280" width="12" height="12" fill="#9db7e0"/><text x="78" y="291">进主 DO 的人员池请求 (GET+POST /ctx/agents, 每小时)</text>
+<rect x="420" y="280" width="12" height="12" fill="#e0785a"/><text x="438" y="291">其中读副本回落 agents_whole</text>
+<text x="60" y="312" fill="#222">满载 (最忙一小时 20时 278 次 x 24) = 6,672 DO 请求/天 = 全账号日额度 6.7%; 目标 两成内 = 1,334/天 (1.3%)</text>
+<text x="60" y="328" fill="#222">19:30 起 (#1827) 不带额度的已由 VPS 读副本答; 带额度 (pick/quota) 的整份 /quota 没熔断时全部回落主 DO</text>
+</svg>
