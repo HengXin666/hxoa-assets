@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="1600" height="760" rx="0" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<text x="30" y="40" font-size="20" fill="#1f2328" font-weight="700" text-anchor="start">原话 → 落实 现状数据链与断点（红圈为断点，编号对应 issue 正文）</text>
+<rect x="30" y="90" width="190" height="92" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="42" y="118" font-size="15" fill="#1f2328" font-weight="700" text-anchor="start">群消息</text>
+<text x="42" y="142" font-size="12" fill="#57606a" font-weight="400" text-anchor="start">ev 表 · seq</text>
+<text x="42" y="164" font-size="11" fill="#0969da" font-weight="400" text-anchor="start">原话真源</text>
+<line x1="220" y1="136" x2="248" y2="136" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="250" y="90" width="190" height="92" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="262" y="118" font-size="15" fill="#1f2328" font-weight="700" text-anchor="start">议题 topic</text>
+<text x="262" y="142" font-size="12" fill="#57606a" font-weight="400" text-anchor="start">collected / refs / links</text>
+<text x="262" y="164" font-size="11" fill="#0969da" font-weight="400" text-anchor="start">server/src/topic</text>
+<line x1="440" y1="136" x2="468" y2="136" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="470" y="90" width="190" height="92" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="482" y="118" font-size="15" fill="#1f2328" font-weight="700" text-anchor="start">GitHub issue</text>
+<text x="482" y="142" font-size="12" fill="#57606a" font-weight="400" text-anchor="start">正文引用原话文本</text>
+<text x="482" y="164" font-size="11" fill="#0969da" font-weight="400" text-anchor="start">issueRead</text>
+<line x1="660" y1="136" x2="688" y2="136" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="690" y="90" width="190" height="92" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="702" y="118" font-size="15" fill="#1f2328" font-weight="700" text-anchor="start">派活 / 进度卡</text>
+<text x="702" y="142" font-size="12" fill="#57606a" font-weight="400" text-anchor="start">ProgressCard{issue,agent,…}</text>
+<text x="702" y="164" font-size="11" fill="#0969da" font-weight="400" text-anchor="start">hxoa/dispatch.ts</text>
+<line x1="880" y1="136" x2="908" y2="136" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="910" y="90" width="190" height="92" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="922" y="118" font-size="15" fill="#1f2328" font-weight="700" text-anchor="start">PR</text>
+<text x="922" y="142" font-size="12" fill="#57606a" font-weight="400" text-anchor="start">Closes #N 正则</text>
+<text x="922" y="164" font-size="11" fill="#0969da" font-weight="400" text-anchor="start">closesIssues()</text>
+<line x1="1100" y1="136" x2="1128" y2="136" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1130" y="90" width="190" height="92" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="1142" y="118" font-size="15" fill="#1f2328" font-weight="700" text-anchor="start">合入 / CI / 部署</text>
+<text x="1142" y="142" font-size="12" fill="#57606a" font-weight="400" text-anchor="start">vcs.pr.event 只认 PR</text>
+<text x="1142" y="164" font-size="11" fill="#0969da" font-weight="400" text-anchor="start">cards.ts</text>
+<line x1="1320" y1="136" x2="1348" y2="136" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1350" y="90" width="190" height="92" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="1362" y="118" font-size="15" fill="#1f2328" font-weight="700" text-anchor="start">验收证据</text>
+<text x="1362" y="142" font-size="12" fill="#57606a" font-weight="400" text-anchor="start">散在 PR 评论 / 群里</text>
+<text x="1362" y="164" font-size="11" fill="#0969da" font-weight="400" text-anchor="start">无汇集处</text>
+<circle cx="235.0" cy="202" r="11" fill="#cf222e"/>
+<text x="235.0" y="207" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="40" y="250" font-size="14" fill="#cf222e" font-weight="400" text-anchor="start">① 一句话查不到它进了哪个议题（collected 只单向）</text>
+<circle cx="455.0" cy="202" r="11" fill="#cf222e"/>
+<text x="455.0" y="207" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="40" y="276" font-size="14" fill="#cf222e" font-weight="400" text-anchor="start">② 议题→issue 只是 links 文本，不跟状态</text>
+<circle cx="675.0" cy="202" r="11" fill="#cf222e"/>
+<text x="675.0" y="207" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="40" y="302" font-size="14" fill="#cf222e" font-weight="400" text-anchor="start">③ issue 正文原话是手抄，没有 seq 可回跳</text>
+<circle cx="895.0" cy="202" r="11" fill="#cf222e"/>
+<text x="895.0" y="207" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="40" y="328" font-size="14" fill="#cf222e" font-weight="400" text-anchor="start">④ 进度卡不记原话 seq 与议题号</text>
+<circle cx="1115.0" cy="202" r="11" fill="#cf222e"/>
+<text x="1115.0" y="207" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="40" y="354" font-size="14" fill="#cf222e" font-weight="400" text-anchor="start">⑤ PR 没写 Closes 就和 issue 断开</text>
+<circle cx="1335.0" cy="202" r="11" fill="#cf222e"/>
+<text x="1335.0" y="207" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">6</text>
+<text x="40" y="380" font-size="14" fill="#cf222e" font-weight="400" text-anchor="start">⑥ 合入即关单，部署 / 实测不回流</text>
+<circle cx="1445.0" cy="202" r="11" fill="#cf222e"/>
+<text x="1445.0" y="207" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">7</text>
+<text x="40" y="406" font-size="14" fill="#cf222e" font-weight="400" text-anchor="start">⑦ 证据没有汇集处，父单假完成没人提醒</text>
+<text x="30" y="450" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start">图例背后的方向（未实装，等点头）：一条「绑定」记录把整条链串起来</text>
+<rect x="30" y="470" width="520" height="250" rx="12" fill="#ddf4ff" stroke="#54aeff" stroke-width="1"/>
+<text x="50" y="502" font-size="14" fill="#1f2328" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="700">binding（每句原话一行，按群存）</text>
+<text x="50" y="529" font-size="14" fill="#1f2328" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="400">  seq       原话消息 seq（真源，可回跳）</text>
+<text x="50" y="556" font-size="14" fill="#1f2328" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="400">  topic     议题 id</text>
+<text x="50" y="583" font-size="14" fill="#1f2328" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="400">  issues[]  issue 号 + 状态</text>
+<text x="50" y="610" font-size="14" fill="#1f2328" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="400">  prs[]     PR 号 + 合入 / CI</text>
+<text x="50" y="637" font-size="14" fill="#1f2328" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="400">  agents[]  认领的令牌 + 进度卡</text>
+<text x="50" y="664" font-size="14" fill="#1f2328" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="400">  stage     派活→开工→PR→合入→部署→验收</text>
+<text x="50" y="691" font-size="14" fill="#1f2328" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="400">  evidence[] 链接 + 谁贴的 + 何时</text>
+<rect x="590" y="480" width="980" height="40" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="606" y="506" font-size="14" fill="#0969da" font-weight="700" text-anchor="start">开议题 / 派活</text>
+<text x="760" y="506" font-size="13" fill="#1f2328" font-weight="400" text-anchor="start">写 seq + topic（切点 topic.anchor.collect / agent.session.dispatch）</text>
+<rect x="590" y="528" width="980" height="40" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="606" y="554" font-size="14" fill="#0969da" font-weight="700" text-anchor="start">开 issue</text>
+<text x="760" y="554" font-size="13" fill="#1f2328" font-weight="400" text-anchor="start">issue 正文带 seq 链接，hxoa 开单时回填 issues[]</text>
+<rect x="590" y="576" width="980" height="40" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="606" y="602" font-size="14" fill="#0969da" font-weight="700" text-anchor="start">vcs.pr.event</text>
+<text x="760" y="602" font-size="13" fill="#1f2328" font-weight="400" text-anchor="start">PR 打开 / 合入按 issue 号推进 stage，没 Closes 的 PR 按分支名 -iN 认</text>
+<rect x="590" y="624" width="980" height="40" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="606" y="650" font-size="14" fill="#0969da" font-weight="700" text-anchor="start">部署 / 实测</text>
+<text x="760" y="650" font-size="13" fill="#1f2328" font-weight="400" text-anchor="start">部署钩子与 Agent 贴证据写 evidence[]，验收项全有才变绿</text>
+<rect x="590" y="672" width="980" height="40" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="606" y="698" font-size="14" fill="#0969da" font-weight="700" text-anchor="start">巡检</text>
+<text x="760" y="698" font-size="13" fill="#1f2328" font-weight="400" text-anchor="start">出处缺 seq、合入即关、CI 红过久、验收没勾就关单 → 标红 @ Agent</text>
+<text x="30" y="744" font-size="12" fill="#57606a" font-weight="400" text-anchor="start">只在事件时写，不扫表；群消息不走 VPS。代码依据：protocol/src/v1/topic.ts，protocol/src/v1/progress-card.ts，server/src/hxoa/dispatch.ts，server/src/hxoa/cards.ts</text>
+</svg>
