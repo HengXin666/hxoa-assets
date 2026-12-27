@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" font-family="sans-serif" font-size="13">
+<rect width="860" height="360" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">#2021 收信合批: 只认整段答复 (WAF 整段缓冲也能合上)</text>
+<g fill="#eef3ff" stroke="#3b6fd8">
+<rect x="20" y="60" width="150" height="50" rx="6"/><rect x="230" y="60" width="170" height="50" rx="6"/>
+<rect x="460" y="60" width="160" height="50" rx="6"/><rect x="680" y="60" width="160" height="50" rx="6"/>
+</g>
+<text x="40" y="90">CF email() 每封</text><text x="245" y="82">CF → SafeLine WAF</text><text x="245" y="100">(整段缓冲响应)</text>
+<text x="475" y="82">hxoad mailhold</text><text x="475" y="100">10 s 窗口攒一批</text><text x="700" y="82">主 Hub DO</text><text x="700" y="100">rpc mailBatch 一次</text>
+<g stroke="#333" marker-end="url(#a)"><line x1="170" y1="85" x2="228" y2="85"/><line x1="400" y1="85" x2="458" y2="85"/><line x1="620" y1="85" x2="678" y2="85"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="20" y="140" width="400" height="90" fill="#fff0f0" stroke="#d33" rx="6"/>
+<text x="32" y="162" font-weight="bold" fill="#b00">改前 (#2029): 3 s 内要拿到 200 头</text>
+<text x="32" y="184">WAF 压住头, 等 hxoad 整段写完 (≥窗口) 才放</text>
+<text x="32" y="204">→ 每封 3 s 必超时回落 rpc mailIn, 合批 0 批</text>
+<text x="32" y="222">→ #2043 关掉合批 (逐封进 DO, 约 42 次/时)</text>
+<rect x="440" y="140" width="400" height="90" fill="#effaf0" stroke="#2a8a3a" rx="6"/>
+<text x="452" y="162" font-weight="bold" fill="#1d6b2b">改后: 不看头, 只等整段答复</text>
+<text x="452" y="184">总超时 25 s (窗口 10 + 等上批 10 + 余量 5)</text>
+<text x="452" y="204">领头拿整批 → mailBatch 一次; 其余拿 ok</text>
+<text x="452" y="222">实测同一 WAF 放行 32 s 的整段请求</text>
+<rect x="20" y="250" width="820" height="90" fill="#fafafa" stroke="#999" rx="6"/>
+<text x="32" y="272" font-weight="bold">回落不卡收信</text>
+<text x="32" y="294">连不上 / 5xx / fallback / 那批没进: 当场 rpc mailIn (同 key 去重, 不重不丢)</text>
+<text x="32" y="314">25 s 没结果: 这封照原路, 10 分钟内其余信直接走原路 (熔断), 地址留着</text>
+<text x="32" y="334">验证码信 now=true 当场封批, 不等窗口</text>
+</svg>
