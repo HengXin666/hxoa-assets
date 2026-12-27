@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" font-family="sans-serif" font-size="13">
+<rect width="860" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<rect x="20" y="30" width="200" height="60" rx="8" fill="#eef3ff" stroke="#5470c6"/><text x="120" y="55" text-anchor="middle">Web 群聊页 (在读名单)</text><text x="120" y="74" text-anchor="middle" fill="#666">core/ctx.ts chatBots()</text>
+<rect x="600" y="30" width="230" height="60" rx="8" fill="#fdecec" stroke="#f56c6c"/><text x="715" y="55" text-anchor="middle">GET /chats/{channel}/ctx</text><text x="715" y="74" text-anchor="middle" fill="#666">进主 Hub DO</text>
+<line x1="220" y1="50" x2="598" y2="50" stroke="#f56c6c" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="410" y="42" text-anchor="middle" fill="#f56c6c">改前: 读到超过 60 秒, 每次渲染就重读 (≈每分钟一次)</text>
+<line x1="220" y1="78" x2="598" y2="78" stroke="#67c23a" marker-end="url(#a)"/>
+<text x="410" y="100" text-anchor="middle" fill="#67c23a">改后: 只在没读过 / 后台满 1 分钟回前台 / 断线重连后重读一次</text>
+<rect x="600" y="160" width="230" height="80" rx="8" fill="#eaf7ea" stroke="#67c23a"/><text x="715" y="185" text-anchor="middle">服务端推帧 (不变)</text><text x="715" y="205" text-anchor="middle" fill="#666">ctx_bots 派活/报到/收回/工作区</text><text x="715" y="223" text-anchor="middle" fill="#666">ctx_reach 网关连通</text>
+<line x1="598" y1="200" x2="222" y2="80" stroke="#67c23a" marker-end="url(#a)"/>
+<rect x="20" y="160" width="250" height="80" rx="8" fill="#fff4e5" stroke="#e6a23c"/><text x="145" y="185" text-anchor="middle">进度卡 (它在本群做什么)</text><text x="145" y="205" text-anchor="middle" fill="#666">群消息 ev 帧带来, 按 at 盖过</text><text x="145" y="223" text-anchor="middle" fill="#666">在读里的旧卡 (agentWorkOf)</text>
+<text x="20" y="280" fill="#333">数字 (主 Hub 计量 2026-12-27): 前台开着页面的小时 05–10 UTC 每时 56–100 次, 后台 00–04 UTC 为 0, 就是这条 60 秒过期重读。</text>
+</svg>
