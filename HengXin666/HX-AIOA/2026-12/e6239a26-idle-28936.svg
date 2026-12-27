@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+  <rect width="880" height="470" fill="#ffffff"/>
+  <text x="20" y="32" font-size="18" font-weight="bold" fill="#1f2937">调度提醒 (每半小时对账): 认当前负责人, 等点头不报停滞 · 议题#28936</text>
+  <rect x="20" y="60" width="180" height="56" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="110" y="84" text-anchor="middle" fill="#1f2937">进行中的议题</text>
+  <text x="110" y="104" text-anchor="middle" fill="#6b7280" font-size="12">卡 "现在" + 开启人</text>
+  <rect x="250" y="60" width="200" height="56" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="350" y="84" text-anchor="middle" fill="#1f2937">idleWaitOf 等主人?</text>
+  <text x="350" y="104" text-anchor="middle" fill="#6b7280" font-size="12">新认: 待评审 / 等看图点头 / 待验收</text>
+  <line x1="200" y1="88" x2="250" y2="88" stroke="#374151" marker-end="url(#a)"/>
+  <rect x="510" y="40" width="350" height="44" rx="8" fill="#ecfdf5" stroke="#059669"/>
+  <text x="685" y="67" text-anchor="middle" fill="#065f46">是: 单列 "等 Heng_Xin 评审", 不报停滞, 不 @ 人</text>
+  <line x1="450" y1="80" x2="510" y2="62" stroke="#374151" marker-end="url(#a)"/>
+  <rect x="510" y="100" width="350" height="44" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="685" y="127" text-anchor="middle" fill="#991b1b">否, 30 分钟没人干: 真停滞卡点, 要 @ 调度方</text>
+  <line x1="450" y1="96" x2="510" y2="120" stroke="#374151" marker-end="url(#a)"/>
+  <text x="20" y="190" font-size="15" font-weight="bold" fill="#1f2937">选 @ 谁: 按层取第一个有效的 (staleOf 先认身份)</text>
+  <rect x="20" y="205" width="190" height="50" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="115" y="228" text-anchor="middle">1. 议题里最近派活的人</text>
+  <text x="115" y="246" text-anchor="middle" fill="#6b7280" font-size="12">(新: 排到开启人前)</text>
+  <rect x="230" y="205" width="150" height="50" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="305" y="235" text-anchor="middle">2. 议题开启人</text>
+  <rect x="400" y="205" width="170" height="50" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="485" y="235" text-anchor="middle">3. 本群调度令牌</text>
+  <rect x="590" y="205" width="170" height="50" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="675" y="235" text-anchor="middle">4. 本群派过活的人</text>
+  <line x1="210" y1="230" x2="230" y2="230" stroke="#374151" marker-end="url(#a)"/>
+  <line x1="380" y1="230" x2="400" y2="230" stroke="#374151" marker-end="url(#a)"/>
+  <line x1="570" y1="230" x2="590" y2="230" stroke="#374151" marker-end="url(#a)"/>
+  <text x="780" y="235" fill="#6b7280" font-size="12">都失效: 不发,</text>
+  <text x="780" y="251" fill="#6b7280" font-size="12">进送达簿</text>
+  <rect x="20" y="285" width="840" height="160" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="40" y="312" font-weight="bold" fill="#9a3412">失效身份不 @ (原来只看 "令牌没过期")</text>
+  <text x="40" y="340">superseded  同一网关 Agent 后来又颁了新令牌 → 改 @ 最新那把 (NeKo-PM → NekoPM总监)</text>
+  <text x="40" y="366">gone        令牌过期或已收回</text>
+  <text x="40" y="392">deaf        收不到调度提醒的 @: 没报到, 只读, 不收主人的 @</text>
+  <text x="40" y="418">dormant     一天没用过令牌</text>
+  <text x="560" y="418" fill="#6b7280" font-size="12">每轮写进送达簿 stale, hxaioa ctx idle 可查</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#374151"/></marker></defs>
+</svg>
