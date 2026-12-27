@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="sans-serif" font-size="13">
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">#1912 内核不点名插件 + drive/mail/hosts 给 Agent 的动作</text>
+<g>
+<rect x="20" y="50" width="300" height="200" rx="8" fill="#fdecea" stroke="#c0392b"/>
+<text x="34" y="74" font-weight="bold">改前: 内核按插件 id 取服务</text>
+<text x="34" y="98">ctx/access, dispatch, quota-out, quota-watch,</text>
+<text x="34" y="116">agents-mirror-of, stream-hub (云 Agent 6 个)</text>
+<text x="34" y="134">ctx/relay, overview-token, hub.ts (hxoa 3 个)</text>
+<text x="34" y="152">l2a.on(CLOUD_AGENT_PLUGIN) / get(HXOA_PLUGIN)</text>
+<text x="34" y="176">plugins/builtins.ts: 按 id 常量迁移</text>
+<text x="34" y="200">drive / mail / hosts 清单没有 actions</text>
+<text x="34" y="224">kernelPluginIdFiles = 18, Agent 可见 = 5</text>
+</g>
+<g>
+<rect x="360" y="50" width="600" height="200" rx="8" fill="#eaf5ea" stroke="#27ae60"/>
+<text x="374" y="74" font-weight="bold">改后: 按能力名经登记表取 (plugins/caps.ts)</text>
+<text x="374" y="98">插件 defineServerPlugin({ caps: [CAP_AGENT_GATEWAY] }) 自己声明能力</text>
+<text x="374" y="116">内核 capOn(core, CAP_AGENT_GATEWAY, uid) → 有人声明且该账号启用 → 服务实例</text>
+<text x="374" y="134">capPlugin(能力) 只读 registry.ts 的 SERVER_PLUGINS, 不点名插件</text>
+<text x="374" y="158">builtins.ts: id 全取自随部署清单 plugin.json 的 id</text>
+<text x="374" y="182">剩下 (待办自有存储 7 个 + 登记表 registry.ts) 写进 check-aop 棘轮,</text>
+<text x="374" y="200">每个带理由, 只减不增; 新增点名文件 CI 拦下</text>
+<text x="374" y="224">kernelPluginIdFiles 18 → 8</text>
+</g>
+<g>
+<rect x="20" y="280" width="940" height="220" rx="8" fill="#eaf0fb" stroke="#2c6fbb"/>
+<text x="34" y="304" font-weight="bold">Agent 动作链路 (#1170 通用动作, 不另开口子)</text>
+<rect x="40" y="320" width="170" height="60" rx="6" fill="#fff" stroke="#2c6fbb"/>
+<text x="52" y="344">hxaioa plugin ls/run</text><text x="52" y="364">MCP / ctx 只读</text>
+<rect x="250" y="320" width="200" height="60" rx="6" fill="#fff" stroke="#2c6fbb"/>
+<text x="262" y="344">GET/POST /plugin-actions</text><text x="262" y="364">清单 contributes.actions</text>
+<rect x="490" y="320" width="200" height="60" rx="6" fill="#fff" stroke="#2c6fbb"/>
+<text x="502" y="344">切点 plugin.action.run</text><text x="502" y="364">core: 插件代码 actions</text>
+<rect x="730" y="300" width="210" height="190" rx="6" fill="#fff" stroke="#2c6fbb"/>
+<text x="742" y="322" font-weight="bold">插件自己的目录</text>
+<text x="742" y="344">drive/plugin.ts: list, search,</text>
+<text x="742" y="362">stats, mkdir [写]</text>
+<text x="742" y="386">mail/plugin.ts: list, facets,</text>
+<text x="742" y="404">read, remove [写]</text>
+<text x="742" y="428">hosts/plugin.ts: list, metrics</text>
+<text x="742" y="452">权限照界面: 主人; 主人账号的</text>
+<text x="742" y="470">events:read key 只读</text>
+<line x1="210" y1="350" x2="250" y2="350" stroke="#2c6fbb" stroke-width="2"/>
+<line x1="450" y1="350" x2="490" y2="350" stroke="#2c6fbb" stroke-width="2"/>
+<line x1="690" y1="350" x2="730" y2="350" stroke="#2c6fbb" stroke-width="2"/>
+<text x="40" y="420">Agent 可见 (arch-patrol plugins.matrix: 清单有 actions 或 CLI 点名): 5 → 8</text>
+<text x="40" y="444">界面不变: 网盘 / 邮件 / 主机页照旧; 唯一可见差别是插件详情里网盘, 主机标 "带服务端代码"</text>
+</g>
+</svg>
