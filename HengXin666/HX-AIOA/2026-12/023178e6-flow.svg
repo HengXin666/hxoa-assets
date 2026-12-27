@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" font-family="sans-serif" font-size="14">
+<rect width="940" height="400" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">跨群读记录 ctx_read: 每条 3 行写进 CF → 存主人 VPS</text>
+<text x="20" y="62" font-weight="bold" fill="#b00">改前</text>
+<rect x="20" y="72" width="280" height="52" rx="6" fill="#fde" stroke="#b00"/><text x="30" y="94">任务令牌读别的群 / 被拦</text><text x="30" y="113" font-size="12">ctx/topics, messages, search, turn, 副本上行</text>
+<rect x="330" y="72" width="590" height="52" rx="6" fill="#fde" stroke="#b00"/><text x="340" y="94">INSERT INTO ctx_read: 行 + rowid + (gid, task, at) 索引 = 3 行写</text><text x="340" y="113" font-size="12">2026-12-26 全天 559 条 1,677 行写 (CF 写侧未认领的第一名)</text>
+<path d="M300 98h30" stroke="#b00" stroke-width="2"/>
+<text x="20" y="160" font-weight="bold" fill="#070">改后</text>
+<rect x="20" y="170" width="280" height="52" rx="6" fill="#efe" stroke="#070"/><text x="30" y="192">同样的读</text>
+<rect x="330" y="170" width="590" height="52" rx="6" fill="#efe" stroke="#070"/><text x="340" y="192">ReadLog: 一批存主人 VPS pstore (aioa.ctx_read, 按令牌+任务群一键)</text><text x="340" y="211" font-size="12">VPS 不通照写库; 回合执行记录读时库里与 VPS 合起来, 显示不变</text>
+<path d="M300 196h30" stroke="#070" stroke-width="2"/>
+<rect x="20" y="240" width="900" height="140" rx="6" fill="#f6f6f6" stroke="#999"/>
+<text x="35" y="264" font-weight="bold">CF 行写 (ctx_read)</text>
+<rect x="35" y="276" width="500" height="18" fill="#d55"/><text x="545" y="290">改前 1,677 行/天 (满载小时约 70 行)</text>
+<rect x="35" y="300" width="2" height="18" fill="#3a3"/><text x="45" y="314">改后 0 (VPS 不通的时段照旧)</text>
+<text x="35" y="344" font-size="12">写侧其余大头已有人做: ev 群消息 (#1649/#1659), 闹钟 (#1967), ctx_bridge 登记 (#1869), file (#1893)</text>
+<text x="35" y="364" font-size="12">下一名 ctx_grant 用量回写 (1,248/天) 另评</text>
+</svg>
