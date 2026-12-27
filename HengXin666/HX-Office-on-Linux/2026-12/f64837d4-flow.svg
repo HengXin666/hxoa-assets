@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" font-family="sans-serif" font-size="14">
+<rect width="860" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<rect x="20" y="120" width="170" height="60" rx="8" fill="#e8f0fe" stroke="#4a76c9"/>
+<text x="105" y="145" text-anchor="middle">菜单项 / ms-office word</text>
+<text x="105" y="165" text-anchor="middle" font-size="12">StartupWMClass</text>
+<rect x="250" y="120" width="170" height="60" rx="8" fill="#e8f0fe" stroke="#4a76c9"/>
+<text x="335" y="145" text-anchor="middle">bin/ms-office</text>
+<text x="335" y="165" text-anchor="middle" font-size="12">读 ~/.config/ms-office/env</text>
+<rect x="490" y="20" width="340" height="60" rx="8" fill="#fef7e0" stroke="#c99a2e"/>
+<text x="660" y="45" text-anchor="middle">SteamAppId=ms-office-&lt;app&gt;</text>
+<text x="660" y="65" text-anchor="middle" font-size="12">WM_CLASS steam_app_ms-office-&lt;app&gt;: 任务栏分开</text>
+<rect x="490" y="120" width="340" height="60" rx="8" fill="#fef7e0" stroke="#c99a2e"/>
+<text x="660" y="145" text-anchor="middle">office-noshadow.exe (前缀里)</text>
+<text x="660" y="165" text-anchor="middle" font-size="12">关系统阴影 + WM_MSO 关框架光晕: 没有黑线</text>
+<rect x="490" y="220" width="340" height="60" rx="8" fill="#fef7e0" stroke="#c99a2e"/>
+<text x="660" y="245" text-anchor="middle">reg/office-tweaks.reg (install.sh 导入)</text>
+<text x="660" y="265" text-anchor="middle" font-size="12">EnableLogging=0, DisableHardwareAcceleration=1: 更少卡顿</text>
+<line x1="190" y1="150" x2="248" y2="150" stroke="#555" marker-end="url(#a)"/>
+<line x1="420" y1="140" x2="488" y2="55" stroke="#555" marker-end="url(#a)"/>
+<line x1="420" y1="150" x2="488" y2="150" stroke="#555" marker-end="url(#a)"/>
+<line x1="420" y1="165" x2="488" y2="245" stroke="#555" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="335" y="230" text-anchor="middle" font-size="12" fill="#666">tuxoffice run &lt;app&gt; → Wine → Office</text>
+</svg>
