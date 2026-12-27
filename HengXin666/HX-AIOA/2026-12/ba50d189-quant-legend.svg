@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" font-family="Noto Sans CJK SC, sans-serif" font-size="15">
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="20" y="34" font-size="20" font-weight="bold" fill="#111">新口径图例 (#2041 收尾): 只比单一操作的归一量, 分母摆明</text>
+<rect x="20" y="56" width="420" height="160" rx="10" fill="#fdecec" stroke="#d33"/>
+<text x="36" y="84" font-weight="bold" fill="#b00">改前 (作废)</text>
+<text x="36" y="112" fill="#333">周报: 前台时长 本周总 对 上周总 "+18%" (绿/红)</text>
+<text x="36" y="138" fill="#333">周报: 消息 "比上周 -12%"</text>
+<text x="36" y="164" fill="#333">CF 按时段: 今天每次请求 对 昨天同时段 → 变好/变差</text>
+<text x="36" y="190" fill="#333">资源站 CF 卡: 这一小时 (没收完) 对 上一小时 "↑ 37%"</text>
+<rect x="460" y="56" width="420" height="160" rx="10" fill="#e9f7ee" stroke="#2a8"/>
+<text x="476" y="84" font-weight="bold" fill="#176">改后</text>
+<text x="476" y="112" fill="#333">值 = 分子 / 分母 (单位同屏)</text>
+<text x="476" y="138" fill="#333">周报: 平均每天 42 分 (126 分 / 3 天)</text>
+<text x="476" y="164" fill="#333">CF: 1.1 行/次请求 (9,600 行 / 9,000 次 DO 请求)</text>
+<text x="476" y="190" fill="#333">句末写 "调度量每天不同, 不和昨天比"</text>
+<rect x="20" y="236" width="860" height="160" rx="10" fill="#f3f4f8" stroke="#889"/>
+<text x="36" y="264" font-weight="bold" fill="#223">能不能比 (判定)</text>
+<text x="36" y="292" fill="#333">同一操作 + 同一入口 + 两边分母差 ≤ 20% 且 ≥ 20 → 才并列 (周报: 计入天数相同才并列, 也不分好坏)</text>
+<text x="36" y="318" fill="#333">分母不同 → 明写 "计入天数不同 (3 对 7 天), 不可比"; 不着色</text>
+<text x="36" y="344" fill="#333">CF 同一入口按改动点 (部署时刻) 前后比: 现在没有可靠的部署时刻 → 只摆今天的归一值</text>
+<text x="36" y="370" fill="#333">总量只当事实写, 不算涨跌</text>
+</svg>
