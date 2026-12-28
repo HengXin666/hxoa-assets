@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="330" viewBox="0 0 980 330" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="980" height="330" fill="#0f1220"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8aa0ff"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a7a"/></marker></defs>
+<text x="24" y="34" fill="#e8ebff" font-size="20" font-weight="bold">主目录守卫: 写入者退出太快, 卡片没有进程链</text>
+<g fill="#1b2035" stroke="#3a4370">
+<rect x="24" y="64" width="200" height="96" rx="10"/><rect x="270" y="64" width="210" height="96" rx="10"/>
+<rect x="526" y="64" width="200" height="96" rx="10"/><rect x="756" y="64" width="204" height="96" rx="10"/>
+</g>
+<g fill="#e8ebff">
+<text x="40" y="92" font-weight="bold">mkdir ~/x (pid 900)</text><text x="40" y="116" fill="#a9b2d6">LSM 拒绝, EACCES</text><text x="40" y="138" fill="#ff9a9a">立即退出</text>
+<text x="286" y="92" font-weight="bold">homed.bpf.c</text><text x="286" y="116" fill="#a9b2d6">hg_event: pid comm exe</text><text x="286" y="138" fill="#a9b2d6">pad 空着</text>
+<text x="542" y="92" font-weight="bold">homed → D-Bus Event</text><text x="542" y="116" fill="#a9b2d6">tssuussst</text>
+<text x="770" y="92" font-weight="bold">agent HomeGuard</text><text x="770" y="116" fill="#a9b2d6">describeRequester(900)</text><text x="770" y="138" fill="#ff9a9a">/proc/900 已没了</text>
+</g>
+<g stroke="#8aa0ff" stroke-width="2" marker-end="url(#a)"><line x1="224" y1="112" x2="266" y2="112"/><line x1="480" y1="112" x2="522" y2="112"/><line x1="726" y1="112" x2="752" y2="112"/></g>
+<text x="24" y="200" fill="#e8ebff" font-weight="bold">要改</text>
+<text x="24" y="226" fill="#a9b2d6">1. BPF 里填 pad = task->real_parent->tgid (改名 ppid, 结构大小不变)</text>
+<text x="24" y="250" fill="#a9b2d6">2. homed 把 ppid 放进 Event 信号 (签名加一个 u, 版本号跟上; 旧 agent 不认识就照旧)</text>
+<text x="24" y="274" fill="#a9b2d6">3. agent: /proc/pid 没了就从 ppid 往上读链, 首节用事件的 comm / exe, 标「已退出」</text>
+<text x="24" y="298" fill="#a9b2d6">4. 父进程也退出了 (sh -c 包一层) 才只剩程序名; 单测用假 /proc 覆盖三种情况</text>
+</svg>
