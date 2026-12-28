@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="sans-serif" font-size="13">
+<rect width="900" height="420" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#333"/></marker></defs>
+<g stroke="#333" fill="#f4f6fb">
+<rect x="20" y="40" width="200" height="110" rx="8"/>
+<rect x="340" y="40" width="220" height="150" rx="8"/>
+<rect x="680" y="40" width="200" height="110" rx="8"/>
+<rect x="340" y="250" width="220" height="130" rx="8"/>
+<rect x="20" y="250" width="200" height="110" rx="8"/>
+</g>
+<text x="30" y="62" font-weight="bold">fcitx5 插件 (wxv-addon)</text>
+<text x="30" y="84">语音一轮绑定输入框时</text>
+<text x="30" y="104">程序名 + 标题 + 光标前后文</text>
+<text x="30" y="124">密码/敏感框不读文字</text>
+<text x="30" y="142">只在 Context/HostAware 开时发</text>
+<text x="350" y="62" font-weight="bold">voicectx.py (语音守护进程)</text>
+<text x="350" y="84">wxv-voice-ctx.sock 数据报</text>
+<text x="350" y="104">黑名单 + 屏蔽 + 个人信息占位</text>
+<text x="350" y="124">截断: 前 200 字 / 后 100 字</text>
+<text x="350" y="144">屏幕里的标识符 → 额外热词</text>
+<text x="350" y="164">每轮取一次, 用完即弃</text>
+<text x="690" y="62" font-weight="bold">voice4547.py 请求体</text>
+<text x="690" y="84">f10 words (G1)</text>
+<text x="690" y="104">f13 pre / f18 post (G2)</text>
+<text x="690" y="124">f3 scene, f15-17 宿主 (G3)</text>
+<text x="690" y="142">回包 f6/f7/f9/f14 解析 (G1,G4)</text>
+<text x="350" y="272" font-weight="bold">wxv-ime 云端 cmd 4547</text>
+<text x="350" y="294">已有的匿名 HTTPS 通道</text>
+<text x="350" y="314">f9 命中热词 → 调试档案</text>
+<text x="350" y="334">f6 interval → 松手后轮询间隔</text>
+<text x="350" y="354">(VoiceServerPacing)</text>
+<text x="30" y="272" font-weight="bold">journal/hotwords.json</text>
+<text x="30" y="294">工作日志整理的热词</text>
+<text x="30" y="314">减去移除过的</text>
+<text x="30" y="334">最多 50 个进 f10</text>
+<line x1="220" y1="95" x2="338" y2="95" stroke="#333" marker-end="url(#a)"/>
+<line x1="560" y1="95" x2="678" y2="95" stroke="#333" marker-end="url(#a)"/>
+<line x1="780" y1="150" x2="562" y2="300" stroke="#333" marker-end="url(#a)"/>
+<line x1="220" y1="305" x2="678" y2="140" stroke="#333" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="20" y="400" fill="#555">四个开关全部默认关; 关着时请求体与现在逐字节相同, 插件不读周边文字, 守护进程不开 socket</text>
+</svg>
