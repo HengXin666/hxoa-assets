@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" font-family="sans-serif" font-size="14">
+<rect width="900" height="360" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#333"/></marker></defs>
+<rect x="20" y="40" width="160" height="60" rx="8" fill="#eef" stroke="#447"/><text x="100" y="66" text-anchor="middle">派活方 @ 议题</text><text x="100" y="86" text-anchor="middle" font-size="12">HX-AIOA 服务端</text>
+<rect x="260" y="40" width="160" height="60" rx="8" fill="#eef" stroke="#447"/><text x="340" y="66" text-anchor="middle">bridges 登记</text><text x="340" y="86" text-anchor="middle" font-size="12">task.seq / reason</text>
+<rect x="500" y="40" width="160" height="60" rx="8" fill="#efe" stroke="#474"/><text x="580" y="66" text-anchor="middle">网关 6da3323d</text>
+<rect x="720" y="40" width="160" height="60" rx="8" fill="#fee" stroke="#744"/><text x="800" y="66" text-anchor="middle">Hark 云端</text><text x="800" y="86" text-anchor="middle" font-size="12">GET /workspace · POST /accounts</text>
+<line x1="180" y1="70" x2="258" y2="70" stroke="#333" marker-end="url(#a)"/>
+<line x1="420" y1="70" x2="498" y2="70" stroke="#333" marker-end="url(#a)"/>
+<line x1="660" y1="70" x2="718" y2="70" stroke="#c00" stroke-width="2" marker-end="url(#a)"/>
+<text x="690" y="125" text-anchor="middle" fill="#c00" font-size="12">本 issue: 这一跳失败</text>
+<text x="690" y="142" text-anchor="middle" fill="#c00" font-size="12">11 GET 超时 + 5 POST 截断</text>
+<line x1="220" y1="70" x2="220" y2="200" stroke="#888" stroke-dasharray="4"/>
+<text x="230" y="190" fill="#777" font-size="12">PR#2291 hop: 接力过深, @ 在这里被静默丢 (无错误记录, 已修)</text>
+<rect x="20" y="230" width="860" height="110" rx="8" fill="#fafafa" stroke="#999"/>
+<text x="40" y="258">修法 1: bridges reason 保留完整错误 (状态码/响应), 不截断</text>
+<text x="40" y="283">修法 2: 额度用完 (usage limit) 单独归类, 不记成 网关没送到</text>
+<text x="40" y="308">修法 3: 网关→云端这一跳失败可观测 + 先核会话是否已建好再重试 (避免重复开工)</text>
+</svg>
