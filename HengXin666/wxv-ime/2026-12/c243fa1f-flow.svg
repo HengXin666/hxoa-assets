@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" font-family="sans-serif" font-size="13">
+<rect width="900" height="470" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">G5 推送通道: 现在 vs 修复后 (实测, wetype.weixin.qq.com 8074 推送 ws)</text>
+<g transform="translate(20,50)">
+<text x="0" y="14" font-weight="bold">现在: 空闲 50 s 发一次 WS ping</text>
+<line x1="0" y1="40" x2="700" y2="40" stroke="#888"/>
+<rect x="0" y="28" width="8" height="24" fill="#2a7"/><text x="0" y="70">连上 t=0</text>
+<rect x="350" y="28" width="8" height="24" fill="#36c"/><text x="330" y="70">ping t=50</text>
+<rect x="490" y="28" width="8" height="24" fill="#c33"/><text x="460" y="70">服务端关 t=70</text>
+<text x="520" y="40">等 1 s 重连, 周期约 71.4 s (日志实测)</text>
+<text x="0" y="95" fill="#c33">服务端收到第一个 ping 后, 约 20 s 内没有下一个 ping 就断开 (ping20 在 40.2 s 断, ping18/ping15 300 s 不断, 不发 ping 600 s 不断)</text>
+</g>
+<g transform="translate(20,175)">
+<text x="0" y="14" font-weight="bold">修复后: 固定 15 s 一次 ping, 按发出的时间排, 不被收到的推送推迟</text>
+<line x1="0" y1="40" x2="700" y2="40" stroke="#888"/>
+<rect x="0" y="28" width="8" height="24" fill="#2a7"/>
+<rect x="105" y="28" width="8" height="24" fill="#36c"/>
+<rect x="210" y="28" width="8" height="24" fill="#36c"/>
+<rect x="315" y="28" width="8" height="24" fill="#36c"/>
+<rect x="420" y="28" width="8" height="24" fill="#36c"/>
+<rect x="525" y="28" width="8" height="24" fill="#36c"/>
+<text x="0" y="70">recv 超时 = 距下次 ping 的剩余时间 (原来固定 5 s, 会把 ping 拖晚最多 5 s)</text>
+<text x="0" y="92">pong 超过 10 s 没回 = 连接已死, 主动重连 (原来只能等对方 FIN)</text>
+</g>
+<g transform="translate(20,300)">
+<text x="0" y="14" font-weight="bold">重连日志</text>
+<rect x="0" y="26" width="250" height="44" fill="#eef" stroke="#99c"/>
+<text x="10" y="44">每次断开</text><text x="10" y="62">DropLog.note(原因)</text>
+<rect x="320" y="26" width="250" height="44" fill="#efe" stroke="#9c9"/>
+<text x="330" y="44">10 分钟内第一次: 立刻打一行</text><text x="330" y="62">之后只计数</text>
+<rect x="640" y="26" width="220" height="44" fill="#fee" stroke="#c99"/>
+<text x="650" y="44">窗口结束: 一行汇总</text><text x="650" y="62">"10 分钟断 N 次, 最近: ..."</text>
+<line x1="250" y1="48" x2="320" y2="48" stroke="#333" marker-end="url(#a)"/>
+<line x1="570" y1="48" x2="640" y2="48" stroke="#333" marker-end="url(#a)"/>
+</g>
+<g transform="translate(20,395)">
+<text x="0" y="14" font-weight="bold">录音日志保留</text>
+<text x="0" y="36">vlog.prune: 先删超过 RecordingsMaxDays 天的轮次 (默认 0 = 不按天删), 再按 RecordingsMaxMB (默认 200, 不变) 从旧删</text>
+<text x="0" y="58">设置页「排查问题」: 显示当前占用 + 「清理」按钮, 弹确认后才删 vlog 里的 .pcm/.json</text>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
