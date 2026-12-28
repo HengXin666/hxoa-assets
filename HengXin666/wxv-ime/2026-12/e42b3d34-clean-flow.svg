@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="880" height="420" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#444"/></marker></defs>
+<g stroke="#444" fill="none" stroke-width="1.4">
+<rect x="20" y="30" width="150" height="50" rx="8" fill="#eef3ff"/>
+<rect x="220" y="30" width="170" height="50" rx="8" fill="#fff7e6"/>
+<rect x="440" y="20" width="200" height="70" rx="8" fill="#eafbea"/>
+<rect x="690" y="30" width="170" height="50" rx="8" fill="#eef3ff"/>
+<rect x="440" y="170" width="200" height="70" rx="8" fill="#f5f0ff"/>
+<rect x="440" y="300" width="200" height="70" rx="8" fill="#fdecec"/>
+<rect x="690" y="180" width="170" height="50" rx="8" fill="#f2f2f2"/>
+<path d="M170 55 H218" marker-end="url(#a)"/>
+<path d="M390 55 H438" marker-end="url(#a)"/>
+<path d="M640 55 H688" marker-end="url(#a)"/>
+<path d="M540 90 V168" marker-end="url(#a)"/>
+<path d="M540 240 V298" marker-end="url(#a)"/>
+<path d="M640 205 H688" marker-end="url(#a)"/>
+<path d="M640 335 C760 335 775 260 775 232" marker-end="url(#a)"/>
+<path d="M440 205 C380 205 380 80 690 70" stroke-dasharray="5 4" marker-end="url(#a)"/>
+</g>
+<g fill="#222" text-anchor="middle">
+<text x="95" y="52">松手定稿 final</text><text x="95" y="70" font-size="11" fill="#666">pick_final / 4549 之后</text>
+<text x="305" y="52">两个开关都关?</text><text x="305" y="70" font-size="11" fill="#666">是: 原样, 不进 clean</text>
+<text x="540" y="42">第 1 层 规则 (本机 &lt;5ms)</text>
+<text x="540" y="60" font-size="11" fill="#555">先圈出代码/英文标识符 不碰</text>
+<text x="540" y="76" font-size="11" fill="#555">去口头禅 + 有锚点的改口</text>
+<text x="775" y="52">上屏 (punct/hotfix)</text><text x="775" y="70" font-size="11" fill="#666">日志 [clean] changed=…</text>
+<text x="540" y="192">检测到改口标记</text>
+<text x="540" y="210" font-size="11" fill="#555">且 VoiceCleanAI 开</text>
+<text x="540" y="226" font-size="11" fill="#555">且焦点未屏蔽 / 无个人信息</text>
+<text x="540" y="322">第 2 层 AI 整理</text>
+<text x="540" y="340" font-size="11" fill="#555">wxv-ai.sock (cmd 13059)</text>
+<text x="540" y="356" font-size="11" fill="#555">超时 1.5s / 核对不过 → 用第 1 层</text>
+<text x="775" y="202">取通过核对的版本</text><text x="775" y="220" font-size="11" fill="#666">否则第 1 层文字</text>
+<text x="395" y="140" font-size="11" fill="#666">否</text>
+</g>
+<text x="20" y="405" font-size="11" fill="#666">VoiceCleanFillers / VoiceCleanCorrections / VoiceCleanAI 默认都关; 关时上屏文字与现在字节一致 (#277 市场第 1 项)</text>
+</svg>
