@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="14">
+<rect width="760" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6z" fill="#333"/></marker></defs>
+<rect x="20" y="30" width="190" height="50" rx="8" fill="#e8f0fe" stroke="#4a6"/><text x="115" y="60" text-anchor="middle">VPS 存不进 / 叠层不可用</text>
+<rect x="270" y="30" width="200" height="50" rx="8" fill="#fff4e5" stroke="#c80"/><text x="370" y="60" text-anchor="middle">按主键读库里那行 (1 行读)</text>
+<line x1="210" y1="55" x2="268" y2="55" stroke="#333" marker-end="url(#a)"/>
+<rect x="540" y="10" width="200" height="40" rx="8" fill="#eef" stroke="#66a"/><text x="640" y="35" text-anchor="middle">没有: 整行插入 (照旧)</text>
+<rect x="540" y="70" width="200" height="40" rx="8" fill="#eef" stroke="#66a"/><text x="640" y="95" text-anchor="middle">有, 变了: 只写变了的列</text>
+<rect x="540" y="130" width="200" height="40" rx="8" fill="#e6f7e6" stroke="#4a4"/><text x="640" y="155" text-anchor="middle">一样: 不写 (0 行)</text>
+<line x1="470" y1="50" x2="538" y2="30" stroke="#333" marker-end="url(#a)"/>
+<line x1="470" y1="58" x2="538" y2="90" stroke="#333" marker-end="url(#a)"/>
+<line x1="470" y1="70" x2="538" y2="150" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="230" fill="#a33">改前: 不读, 每条都整行 upsert, 重写各索引约 5.7 行</text>
+<text x="20" y="260" fill="#363">换实例从 VPS 拉回的旧登记行库里已一样, 再掉线时走 "一样: 不写"</text>
+</svg>
