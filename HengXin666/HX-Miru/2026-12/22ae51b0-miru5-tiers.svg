@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+  <rect width="860" height="360" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+  <g stroke="#555" fill="none" stroke-width="1.5">
+    <rect x="20" y="30" width="190" height="60" rx="8" fill="#eef4ff"/>
+    <rect x="260" y="30" width="250" height="60" rx="8" fill="#eef4ff"/>
+    <rect x="560" y="30" width="280" height="60" rx="8" fill="#eef4ff"/>
+    <rect x="260" y="150" width="250" height="70" rx="8" fill="#fff6e5"/>
+    <rect x="560" y="150" width="280" height="70" rx="8" fill="#e9f7ee"/>
+    <rect x="20" y="150" width="190" height="70" rx="8" fill="#fdecec"/>
+    <rect x="260" y="270" width="580" height="60" rx="8" fill="#f3f3f3"/>
+    <path d="M210 60 H258" marker-end="url(#a)"/>
+    <path d="M510 60 H558" marker-end="url(#a)"/>
+    <path d="M385 90 V148" marker-end="url(#a)"/>
+    <path d="M510 185 H558" marker-end="url(#a)"/>
+    <path d="M260 185 H212" marker-end="url(#a)"/>
+    <path d="M700 220 V268" marker-end="url(#a)"/>
+  </g>
+  <g fill="#222">
+    <text x="35" y="55">片源尺寸 + 帧率</text><text x="35" y="75">屏幕刷新率, 预设</text>
+    <text x="275" y="55">pick: 番剧 4.6; 其他 4.25 lite,</text><text x="275" y="75">lite 跟不上 2x 而 4.6 能 → 4.6</text>
+    <text x="575" y="55">需求 = fps × (m−1) × 像素</text><text x="575" y="75">实测 4.6 = 50 MP/s, lite = 33 MP/s</text>
+    <text x="275" y="175">2x 需求 &gt; 1.5 × 实测?</text><text x="275" y="200">(1440p, 4K 在本机)</text>
+    <text x="575" y="175">ladder: 满帧倍数里只留跟得上的</text><text x="575" y="200">1080p → [2], 720p → [3, 2]</text>
+    <text x="35" y="175">不开, 显示</text><text x="35" y="200">「此分辨率显卡跟不上」</text>
+    <text x="275" y="295">滤镜同时请求 4 帧 (原 auto = 32; 实测快约 30%, 免显存不足)</text>
+    <text x="275" y="317">运行时降档仍由 Governor 负责 (掉帧 &gt; 一成或音画差 &gt; 0.2 s)</text>
+  </g>
+  <text x="222" y="178" font-size="12" fill="#a33">是</text><text x="520" y="178" font-size="12" fill="#2a7">否</text><text x="20" y="20" font-size="13" fill="#666">HX-Miru 补帧档位 (按 RTX 4080 Laptop 实测)</text>
+</svg>
