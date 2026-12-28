@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="14">
+<rect width="760" height="300" fill="#fff"/>
+<g fill="#eef" stroke="#447">
+<rect x="20" y="30" width="200" height="60" rx="8"/><rect x="280" y="30" width="200" height="60" rx="8"/><rect x="540" y="30" width="200" height="60" rx="8"/>
+<rect x="20" y="190" width="200" height="60" rx="8"/><rect x="280" y="190" width="200" height="60" rx="8"/><rect x="540" y="190" width="200" height="60" rx="8"/></g>
+<g text-anchor="middle"><text x="120" y="58">开机: Clash Verge 自启</text><text x="120" y="78">TUN fake-ip, 不排除 virbr0</text>
+<text x="380" y="58">客户机 DNS 被劫持</text><text x="380" y="78">smartgate -> 198.18.x</text>
+<text x="640" y="58">iOA 连不上网关</text><text x="640" y="78">DNS 指向自己, 卡死</text>
+<text x="120" y="218">s1 移走自启项</text><text x="120" y="238">改名不生效</text>
+<text x="380" y="218">s2 客户机重启 resolved</text><text x="380" y="238">与 iOA</text>
+<text x="640" y="218">s3 hx-pxyd 发现别家</text><text x="640" y="238">TUN 时处理</text></g>
+<g stroke="#447" stroke-width="2" marker-end="url(#a)"><line x1="220" y1="60" x2="278" y2="60"/><line x1="480" y1="60" x2="538" y2="60"/><line x1="220" y1="220" x2="278" y2="220"/><line x1="480" y1="220" x2="538" y2="220"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#447"/></marker></defs>
+</svg>
