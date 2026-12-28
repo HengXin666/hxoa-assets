@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<g stroke="#333" fill="none" marker-end="url(#a)">
+<path d="M150,60 H250"/><path d="M400,60 H500"/><path d="M570,85 V140 H420"/><path d="M270,160 H170 V95"/>
+</g>
+<rect x="20" y="35" width="130" height="50" rx="6" fill="#e8f0fe" stroke="#333"/><text x="30" y="58">派活方 @ 干活方</text><text x="30" y="76">hop = h</text>
+<rect x="250" y="35" width="150" height="50" rx="6" fill="#e8f0fe" stroke="#333"/><text x="260" y="58">firesCore: hop ≤ 4 ?</text><text x="260" y="76">是 → 登记 / 投递 / 回合</text>
+<rect x="500" y="35" width="150" height="50" rx="6" fill="#e8f0fe" stroke="#333"/><text x="510" y="58">回合落定</text><text x="510" y="76">回执 @ 派活方 hop = h</text>
+<rect x="270" y="135" width="150" height="50" rx="6" fill="#fde8e8" stroke="#c00"/><text x="280" y="158">noteCause(派活方)=h</text><text x="280" y="176">下一条续推 hop = h+1</text>
+<text x="20" y="230" fill="#c00">修前: 每轮续推深一层, 1,2,3,4,5 → 第 5 轮 hop&gt;4 被 firesCore 静默丢弃 (不登记 bridge, 网关闲, 状态仍显示"正在转发")</text>
+<text x="20" y="255" fill="#070">修后: 接着回执回帖不加层 (answerHop = hop-1), 续推深度恒定; 机器人互 @ 上限照旧</text>
+<text x="20" y="280" fill="#070">投递状态: hop&gt;4 判送达失败并写原因 MENTION_REASON.depth</text>
+</svg>
