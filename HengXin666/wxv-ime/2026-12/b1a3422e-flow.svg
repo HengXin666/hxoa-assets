@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="800" height="520" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<rect x="20" y="30" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="190.0" y="56" text-anchor="middle" font-size="15" font-weight="600" fill="#222">语音一轮上屏</text>
+<text x="190.0" y="78" text-anchor="middle" font-size="12" fill="#555">voice_daemon _put_on_screen</text>
+<rect x="20" y="130" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="190.0" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#222">开关 VoiceLearnCorrections?</text>
+<text x="190.0" y="178" text-anchor="middle" font-size="12" fill="#555">默认关: 什么也不做, 字节不变</text>
+<rect x="20" y="230" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="190.0" y="256" text-anchor="middle" font-size="15" font-weight="600" fill="#222">读回子进程 (系统 python3)</text>
+<text x="190.0" y="278" text-anchor="middle" font-size="12" fill="#555">AT-SPI 焦点输入框; 密码框/黑名单/屏蔽跳过</text>
+<rect x="20" y="330" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="190.0" y="356" text-anchor="middle" font-size="15" font-weight="600" fill="#222">锚点定位</text>
+<text x="190.0" y="378" text-anchor="middle" font-size="12" fill="#555">上屏后 0.6s 记前后 12 字锚点, 15s 内轮询</text>
+<rect x="20" y="430" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="190.0" y="456" text-anchor="middle" font-size="15" font-weight="600" fill="#222">只交回这一句改后的样子</text>
+<text x="190.0" y="478" text-anchor="middle" font-size="12" fill="#555">全文不出子进程</text>
+<rect x="420" y="430" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="590.0" y="456" text-anchor="middle" font-size="15" font-weight="600" fill="#222">对齐 (learn/diff.py)</text>
+<text x="590.0" y="478" text-anchor="middle" font-size="12" fill="#555">CJK 单字 + 英文词; 只收替换, 单字扩两字</text>
+<rect x="420" y="330" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="590.0" y="356" text-anchor="middle" font-size="15" font-weight="600" fill="#222">计数 (learn/store.py)</text>
+<text x="590.0" y="378" text-anchor="middle" font-size="12" fill="#555">learn-corrections.json 0600, 只存词对</text>
+<rect x="420" y="230" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="590.0" y="256" text-anchor="middle" font-size="15" font-weight="600" fill="#222">≥2 次成词条</text>
+<text x="590.0" y="278" text-anchor="middle" font-size="12" fill="#555">反向改回 = 撤销; 删过的不再学</text>
+<rect x="420" y="130" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="590.0" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#222">上屏前精确替换</text>
+<text x="590.0" y="178" text-anchor="middle" font-size="12" fill="#555">learn.apply 在热词规整之后</text>
+<rect x="420" y="30" width="340" height="64" rx="10" fill="#eef7ee" stroke="#07c160"/>
+<text x="590.0" y="56" text-anchor="middle" font-size="15" font-weight="600" fill="#222">并入热词 tsv</text>
+<text x="590.0" y="78" text-anchor="middle" font-size="12" fill="#555">hotwords.publish → 拼音候选</text>
+<line x1="190" y1="94" x2="190" y2="128" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="190" y1="194" x2="190" y2="228" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="190" y1="294" x2="190" y2="328" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="190" y1="394" x2="190" y2="428" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="360" y1="462" x2="418" y2="462" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="590" y1="430" x2="590" y2="396" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="590" y1="330" x2="590" y2="296" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="590" y1="230" x2="590" y2="196" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="590" y1="130" x2="590" y2="96" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
