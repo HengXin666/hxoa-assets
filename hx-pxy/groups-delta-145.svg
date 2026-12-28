@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="13">
+  <style>
+    .box{fill:#f8fafc;stroke:#334155;stroke-width:1.2;rx:8}
+    .old{fill:#fef2f2;stroke:#b91c1c}
+    .new{fill:#f0fdf4;stroke:#15803d}
+    .t{fill:#0f172a}
+    .s{fill:#475569;font-size:12px}
+    .h{font-size:15px;font-weight:bold;fill:#0f172a}
+    .a{stroke:#334155;stroke-width:1.4;fill:none;marker-end:url(#m)}
+    .ar{stroke:#b91c1c;stroke-width:1.4;fill:none;marker-end:url(#mr);stroke-dasharray:5 3}
+    .ag{stroke:#15803d;stroke-width:1.4;fill:none;marker-end:url(#mg)}
+  </style>
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#334155"/></marker>
+    <marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b91c1c"/></marker>
+    <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#15803d"/></marker>
+  </defs>
+  <text x="20" y="28" class="h">#145 窗口隐藏时客户端在做什么 (之前 → 之后)</text>
+
+  <rect x="20" y="50" width="190" height="300" class="box"/>
+  <text x="115" y="74" text-anchor="middle" class="h">hx-pxyd</text>
+  <rect x="35" y="92" width="160" height="70" class="box new"/>
+  <text x="115" y="114" text-anchor="middle" class="t">每条流记住上次发出的</text>
+  <text x="115" y="132" text-anchor="middle" class="t">列表 (streamGroups)</text>
+  <text x="115" y="150" text-anchor="middle" class="s">groupsdelta.Diff</text>
+  <rect x="35" y="250" width="160" height="56" class="box"/>
+  <text x="115" y="274" text-anchor="middle" class="t">traffic 每秒</text>
+  <text x="115" y="292" text-anchor="middle" class="s">托盘与悬浮窗要用</text>
+
+  <rect x="620" y="50" width="220" height="300" class="box"/>
+  <text x="730" y="74" text-anchor="middle" class="h">Qt 客户端 (隐藏)</text>
+  <rect x="635" y="92" width="190" height="70" class="box new"/>
+  <text x="730" y="114" text-anchor="middle" class="t">GroupsFeed 持有列表</text>
+  <text x="730" y="132" text-anchor="middle" class="t">合并增量, 3 s 交给模型</text>
+  <text x="730" y="150" text-anchor="middle" class="s">from 对不上 → 重连拿快照</text>
+  <rect x="635" y="250" width="190" height="80" class="box new"/>
+  <text x="730" y="272" text-anchor="middle" class="t">TrafficHistory 照记样本</text>
+  <text x="730" y="290" text-anchor="middle" class="t">不被观看时不发 updated</text>
+  <text x="730" y="310" text-anchor="middle" class="s">窗口文字与图不重排</text>
+
+  <path d="M195,112 L635,112" class="ag"/>
+  <text x="415" y="104" text-anchor="middle" class="t">groups.snapshot 一次, 之后 groups.delta</text>
+  <text x="415" y="128" text-anchor="middle" class="s">只带变化的成员 / 选中 / 组顺序; 没变就不推</text>
+
+  <path d="M635,190 L195,190" class="ar"/>
+  <text x="415" y="182" text-anchor="middle" fill="#b91c1c">去掉: 隐藏时每 15 s GET /groups (约 1.9 MB) 并解析</text>
+  <text x="415" y="208" text-anchor="middle" class="s">(只在不认识 groups.delta 的旧守护进程上保留)</text>
+
+  <path d="M195,278 L635,278" class="a"/>
+  <text x="415" y="270" text-anchor="middle" class="t">traffic 照收 (托盘图标自己每秒取数)</text>
+  <text x="415" y="296" text-anchor="middle" fill="#b91c1c">去掉: 隐藏窗口里网速文字与图每秒重新求值和排版</text>
+
+  <text x="20" y="384" class="s">groups / groups.summary 老 topic 不变, 内容与上一份相同不再发; 灵动岛等消费者不用改</text>
+</svg>
