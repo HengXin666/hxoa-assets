@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="900" height="470" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">语音片段 + 听写历史 (两个开关默认关, 关着行为不变)</text>
+<rect x="20" y="50" width="250" height="150" rx="8" fill="#eef6ee" stroke="#4a8"/>
+<text x="32" y="72" font-weight="bold">voice daemon (松手收尾)</text>
+<text x="32" y="96">ASR 定稿 final</text>
+<text x="32" y="118">VoiceSnippets 开 且 归一化后精确命中</text>
+<text x="32" y="138">→ 直接上屏片段文字, 不走 4549 / Agent</text>
+<text x="32" y="162">否则照旧整理 → 上屏</text>
+<text x="32" y="186">VoiceHistory 开: 发 vround 数据报</text>
+<rect x="320" y="50" width="250" height="110" rx="8" fill="#eef2fb" stroke="#58c"/>
+<text x="332" y="72" font-weight="bold">fcitx5 插件 wxv-addon</text>
+<text x="332" y="96">上屏到输入框 (密码框不发)</text>
+<text x="332" y="118">黑名单不发; 发 commit kind=voice</text>
+<text x="332" y="140">(Journal 开 或 VoiceHistory 开)</text>
+<rect x="620" y="50" width="260" height="170" rx="8" fill="#fbf3e8" stroke="#c84"/>
+<text x="632" y="72" font-weight="bold">wxv-ime-journal 守护进程</text>
+<text x="632" y="96">journal/vhist.py Joiner: 按上屏文字配对</text>
+<text x="632" y="118">vround (原文/整理版/时长)</text>
+<text x="632" y="140">+ commit (程序名, 屏蔽/暂停/密码)</text>
+<text x="632" y="162">屏蔽 / 暂停 / 10 秒没配上 → 丢</text>
+<text x="632" y="186">配上 → 写 voice-history.sqlite</text>
+<text x="632" y="208">按保留天数清理</text>
+<line x1="270" y1="110" x2="320" y2="110" stroke="#555" marker-end="url(#a)"/>
+<text x="272" y="104" font-size="11">commit</text>
+<line x1="570" y1="105" x2="620" y2="105" stroke="#555" marker-end="url(#a)"/>
+<path d="M145,200 C145,250 750,250 750,222" fill="none" stroke="#555" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="360" y="258" font-size="11">vround 数据报 (非阻塞, 守护进程不在就丢)</text>
+<rect x="20" y="290" width="400" height="160" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="32" y="312" font-weight="bold">~/.config/wxv-ime/snippets.json (0600)</text>
+<text x="32" y="336">[{"trigger":"我的邮箱","text":"me@example.com"}]</text>
+<text x="32" y="360">设置程序「语音输入」页: 片段卡片 增 / 改 / 删</text>
+<text x="32" y="384">归一化: NFKC, 小写, 去空白和首尾标点</text>
+<rect x="470" y="290" width="410" height="160" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="482" y="312" font-weight="bold">~/.local/share/wxv-ime/voice-history.sqlite (0600)</text>
+<text x="482" y="336">rounds(ts, ms, app, kind, raw, clean)</text>
+<text x="482" y="360">设置程序: 听写历史卡片, 搜索</text>
+<text x="482" y="384">复制 / 重新插入 (设成「上一次」, 回目标窗口短按 F8)</text>
+<text x="482" y="408">删除一条 / 清空</text>
+<line x1="750" y1="222" x2="750" y2="290" stroke="#555" marker-end="url(#a)"/>
+<line x1="145" y1="290" x2="145" y2="200" stroke="#555" marker-end="url(#a)"/>
+</svg>
