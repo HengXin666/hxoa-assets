@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="sans-serif" font-size="13">
+<rect width="900" height="470" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold" fill="#222">hxoa GitHub App 安装令牌: 智能体的 gh / git 走 App 额度, 以 &lt;slug&gt;[bot] 出现</text>
+<rect x="20" y="60" width="200" height="70" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+<text x="120" y="88" text-anchor="middle" fill="#222">远端智能体</text>
+<text x="120" y="108" text-anchor="middle" fill="#555">hxoa exec / git / gh</text>
+<rect x="300" y="60" width="260" height="150" rx="8" fill="#f3fbef" stroke="#4c9a3a"/>
+<text x="430" y="84" text-anchor="middle" font-weight="bold" fill="#222">hxoad (用户本机)</text>
+<text x="315" y="108" fill="#333">1. 读 github-app.json (App ID,</text>
+<text x="315" y="126" fill="#333">   安装 ID, 私钥路径, bot 身份)</text>
+<text x="315" y="148" fill="#333">2. 缓存的令牌剩 &lt; 35 分钟就换新</text>
+<text x="315" y="170" fill="#333">3. 本目录 origin 在安装范围内?</text>
+<text x="315" y="192" fill="#333">4. 子进程环境注入, 输出里遮掉令牌</text>
+<rect x="640" y="60" width="240" height="70" rx="8" fill="#fff6e8" stroke="#c98a1c"/>
+<text x="760" y="88" text-anchor="middle" fill="#222">api.github.com</text>
+<text x="760" y="108" text-anchor="middle" fill="#555">App 自己的额度</text>
+<rect x="640" y="160" width="240" height="70" rx="8" fill="#fbeff3" stroke="#b5476b"/>
+<text x="760" y="186" text-anchor="middle" fill="#222">私钥 .pem</text>
+<text x="760" y="206" text-anchor="middle" fill="#555">只在本机, 不经中继</text>
+<line x1="220" y1="95" x2="298" y2="95" stroke="#444" marker-end="url(#a)"/>
+<text x="228" y="88" fill="#555">隧道</text>
+<line x1="560" y1="90" x2="638" y2="90" stroke="#444" marker-end="url(#a)"/>
+<text x="566" y="82" fill="#555">JWT (RS256)</text>
+<line x1="638" y1="112" x2="560" y2="112" stroke="#444" marker-end="url(#a)"/>
+<text x="566" y="128" fill="#555">1 小时令牌</text>
+<line x1="638" y1="190" x2="560" y2="160" stroke="#444" marker-end="url(#a)"/>
+<text x="572" y="190" fill="#555">签名</text>
+<rect x="20" y="260" width="400" height="190" rx="8" fill="#f7f7f7" stroke="#888"/>
+<text x="35" y="284" font-weight="bold" fill="#222">配置了 App 且仓库在安装范围内</text>
+<text x="35" y="308" fill="#333">GH_TOKEN=&lt;安装令牌&gt;  (gh 优先用它)</text>
+<text x="35" y="330" fill="#333">git 凭据: https://github.com 只用 x-access-token</text>
+<text x="35" y="352" fill="#333">GIT_AUTHOR / COMMITTER = &lt;slug&gt;[bot]</text>
+<text x="35" y="374" fill="#333">  &lt;id&gt;+&lt;slug&gt;[bot]@users.noreply.github.com</text>
+<text x="35" y="402" fill="#333">issue, PR, 评论, 推送都记在 bot 名下</text>
+<text x="35" y="424" fill="#333">用户收到通知; 不占用户自己的 5000 次/小时</text>
+<rect x="480" y="260" width="400" height="190" rx="8" fill="#f7f7f7" stroke="#888"/>
+<text x="495" y="284" font-weight="bold" fill="#222">没配置, 仓库不在范围内, 或换令牌失败</text>
+<text x="495" y="308" fill="#333">环境不变, 照旧用用户自己的 gh 登录</text>
+<text x="495" y="330" fill="#333">换令牌失败时 stderr 多一行 "# GitHub App ..."</text>
+<text x="495" y="360" fill="#333">只一个 App, 不轮换多个 App</text>
+<line x1="430" y1="210" x2="230" y2="258" stroke="#444" marker-end="url(#a)"/>
+<line x1="430" y1="210" x2="670" y2="258" stroke="#444" marker-end="url(#a)"/>
+</svg>
