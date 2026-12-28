@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="980" height="430" fill="#0f1220"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8aa0ff"/></marker></defs>
+<text x="24" y="34" fill="#e8ebff" font-size="20" font-weight="bold">HX-ArchGuard: 审批卡片说清「是谁在要权限」</text>
+<g fill="#1b2035" stroke="#3a4370">
+<rect x="24" y="64" width="210" height="64" rx="10"/><rect x="24" y="148" width="210" height="64" rx="10"/>
+<rect x="290" y="64" width="250" height="148" rx="10"/>
+<rect x="596" y="64" width="360" height="148" rx="10"/>
+<rect x="290" y="250" width="250" height="96" rx="10"/>
+<rect x="596" y="250" width="170" height="96" rx="10"/><rect x="786" y="250" width="170" height="96" rx="10"/>
+</g>
+<g fill="#e8ebff">
+<text x="40" y="92" font-weight="bold">polkit 请求</text><text x="40" y="114" fill="#a9b2d6">polkit.subject-pid (pkexec)</text>
+<text x="40" y="176" font-weight="bold">主目录守卫事件</text><text x="40" y="198" fill="#a9b2d6">写入者 pid + exe + comm</text>
+<text x="306" y="92" font-weight="bold">core/proctree: 读 /proc</text>
+<text x="306" y="116" fill="#a9b2d6">comm, exe, argv, cwd, cgroup,</text>
+<text x="306" y="136" fill="#a9b2d6">$APPIMAGE; 逐级 PPid 往上</text>
+<text x="306" y="156" fill="#a9b2d6">到 systemd --user / plasmashell /</text>
+<text x="306" y="176" fill="#a9b2d6">别的用户为止 (最多 24 层)</text>
+<text x="306" y="198" fill="#a9b2d6">exe 对不上 = pid 被复用, 不读链</text>
+<text x="612" y="92" font-weight="bold">core/requester: 第一个「有主」的祖先</text>
+<text x="612" y="116" fill="#a9b2d6">桌面应用: exe ↔ .desktop Exec, Name[zh_CN]</text>
+<text x="612" y="136" fill="#a9b2d6">终端里的 shell: 「终端 Konsole」</text>
+<text x="612" y="156" fill="#a9b2d6">agent: claude / codex / hxoa (含 node 脚本)</text>
+<text x="612" y="176" fill="#a9b2d6">兜底: systemd --user 单元 Description</text>
+<text x="612" y="198" fill="#ffb840">AppImage, /tmp, 已删除的程序: 未验证</text>
+<text x="306" y="278" font-weight="bold">displayText 清洗</text>
+<text x="306" y="300" fill="#a9b2d6">控制字符 → \xNN, 双向/零宽 → &lt;U+XXXX&gt;</text>
+<text x="306" y="320" fill="#a9b2d6">过长中间省略; QML 只用 PlainText</text>
+<text x="612" y="278" font-weight="bold">侧边卡片 who</text>
+<text x="612" y="300" fill="#a9b2d6">名字+图标, 进程 pid,</text><text x="612" y="320" fill="#a9b2d6">id, 命令, 可展开的链</text>
+<text x="802" y="278" font-weight="bold">灵动岛 requester</text>
+<text x="802" y="300" fill="#a9b2d6">Cards() JSON 新字段;</text><text x="802" y="320" fill="#a9b2d6">旧岛看副标题</text>
+</g>
+<g stroke="#8aa0ff" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M234 96H288"/><path d="M234 180H288"/><path d="M540 138H594"/><path d="M776 212V230H415V248"/><path d="M540 298H594"/><path d="M766 298H784"/>
+</g>
+<rect x="24" y="370" width="932" height="40" rx="10" fill="#2a1820" stroke="#7a3a4a"/>
+<text x="40" y="395" fill="#ffb0b0">只用于显示: trust.toml, 授权记忆, 风险分级都不读 who; 名字由发起者自己控制, 不能作为放行依据</text>
+</svg>
