@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g stroke="#555" fill="none" stroke-width="1.5">
+<rect x="20" y="30" width="200" height="56" rx="8" fill="#fde2e2"/>
+<rect x="280" y="30" width="200" height="56" rx="8" fill="#fde2e2"/>
+<rect x="540" y="30" width="200" height="56" rx="8" fill="#fde2e2"/>
+<rect x="20" y="190" width="200" height="56" rx="8" fill="#e2f4e2"/>
+<rect x="280" y="190" width="200" height="56" rx="8" fill="#e2f4e2"/>
+<rect x="540" y="190" width="200" height="56" rx="8" fill="#e2f4e2"/>
+<path d="M220 58 H278" marker-end="url(#a)"/><path d="M480 58 H538" marker-end="url(#a)"/>
+<path d="M220 218 H278" marker-end="url(#a)"/><path d="M480 218 H538" marker-end="url(#a)"/>
+</g>
+<g fill="#222" text-anchor="middle">
+<text x="380" y="18" font-weight="bold">之前: leaseThrough 每次新分区</text>
+<text x="120" y="54">换出口, 24 并发探测</text><text x="120" y="72">fromPartition(随机名)</text>
+<text x="380" y="54">每个 session 一个</text><text x="380" y="72">KDE 代理监视器 = 1 inotify</text>
+<text x="640" y="54">session 永不释放, 涨到 1024</text><text x="640" y="72">dbus-broker 重载失败, 会话崩</text>
+<text x="380" y="178" font-weight="bold">之后: 固定 24 个名字的池</text>
+<text x="120" y="214">acquire(): 后进先出借名字</text><text x="120" y="232">满了就排队</text>
+<text x="380" y="214">探测完 clearStorageData</text><text x="380" y="232">+ closeAllConnections</text>
+<text x="640" y="214">release(): 归还</text><text x="640" y="232">inotify 封顶 = 峰值并发 (≤24)</text>
+</g></svg>
