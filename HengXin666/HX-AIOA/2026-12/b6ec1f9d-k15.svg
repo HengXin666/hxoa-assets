@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="170" viewBox="0 0 1040 170" font-family="sans-serif">
+<rect width="1040" height="170" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#111">中断能续 vs 真卡死 (research K15)</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="20" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="130.0" y="105.0" font-size="13" text-anchor="middle" fill="#222">回合没动静</text>
+<line x1="240" y1="100.0" x2="278" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="280" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="390.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">有存档? 进程退出</text>
+<text x="390.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">或网关超时?</text>
+<line x1="500" y1="100.0" x2="538" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="540" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="650.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">是: 中断可续</text>
+<text x="650.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">下次 @ 从存档续答</text>
+<line x1="760" y1="100.0" x2="798" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="800" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="910.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">否且无心跳: 卡死</text>
+<text x="910.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">才换人, 交接包随行</text>
+</svg>
