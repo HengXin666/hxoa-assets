@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+  <rect width="1100" height="620" fill="#ffffff"/>
+  <text x="550" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">调研: wxv-ime 与微信输入法 (WeType) 的对齐差距 + 使用日志分析</text>
+
+  <!-- left: WeChat client -->
+  <rect x="30" y="60" width="330" height="330" rx="10" fill="#eaf6ec" stroke="#2e8b57"/>
+  <text x="195" y="85" text-anchor="middle" font-weight="bold" fill="#1d5e3a">微信输入法 App 3.x (对照, 来自 HX-WXim 笔记)</text>
+  <text x="45" y="112" fill="#222">语音 cmd 4547 请求带:</text>
+  <text x="55" y="134" fill="#222">· scene 键盘=2 / APP=1</text>
+  <text x="55" y="154" fill="#222">· f10 words 热词 / 最近用户词</text>
+  <text x="55" y="174" fill="#222">· f12 last_sends 最近消息</text>
+  <text x="55" y="194" fill="#222">· f13 pre_text / f18 post_text 光标前后文</text>
+  <text x="55" y="214" fill="#222">· f15 来源 / f16 app_name / f17 app_scene</text>
+  <text x="55" y="234" fill="#222">· f9 简繁, f19 can_server_push</text>
+  <text x="45" y="260" fill="#222">响应用到:</text>
+  <text x="55" y="282" fill="#222">· f6 interval / f7 max_packet 自适应发包</text>
+  <text x="55" y="302" fill="#222">· f9 used_words → 词库学习</text>
+  <text x="55" y="322" fill="#222">· basic → aggressive 整理, 6 s 看门狗</text>
+  <text x="55" y="342" fill="#222">· 本地 LVCSR 双链路 + 热词纠错</text>
+  <text x="55" y="362" fill="#888">  (本地 ASR 属红线, 不对齐)</text>
+
+  <!-- right: wxv-ime -->
+  <rect x="740" y="60" width="330" height="330" rx="10" fill="#eef3fb" stroke="#3b6fb6"/>
+  <text x="905" y="85" text-anchor="middle" font-weight="bold" fill="#234b85">wxv-ime 现状 (voice4547.py)</text>
+  <text x="755" y="112" fill="#222">请求只发:</text>
+  <text x="765" y="134" fill="#222">· f2 voice_id, f3 scene=0</text>
+  <text x="765" y="154" fill="#222">· f4 SILK, f5, f6 is_end, f7 seq</text>
+  <text x="765" y="174" fill="#222">· f11 累计字节</text>
+  <text x="765" y="194" fill="#222">· f13 pre_text (语音链路里没人赋值)</text>
+  <text x="765" y="214" fill="#222">· f14 allow_aggressive=1</text>
+  <text x="765" y="234" fill="#222">· f16 app_name 恒为 com.tencent.mm</text>
+  <text x="755" y="260" fill="#222">响应只解:</text>
+  <text x="765" y="282" fill="#222">· f4, f5, f13, f15, f16, f19</text>
+  <text x="765" y="302" fill="#222">· 不读 interval / max_packet / used_words</text>
+  <text x="765" y="322" fill="#222">· 格式化整理等 3 s (上游 6 s)</text>
+  <text x="765" y="342" fill="#222">· 只走云端 (红线)</text>
+
+  <!-- middle gap box -->
+  <rect x="390" y="110" width="320" height="230" rx="10" fill="#fff6e5" stroke="#d08a00"/>
+  <text x="550" y="135" text-anchor="middle" font-weight="bold" fill="#8a5a00">p1 差距 (排前 5)</text>
+  <text x="405" y="162" fill="#222">G1 上下文 pre/post_text 实际为空</text>
+  <text x="405" y="186" fill="#222">G2 热词 f10 未发, used_words 未回收</text>
+  <text x="405" y="210" fill="#222">G3 app_name / scene 不随宿主变</text>
+  <text x="405" y="234" fill="#222">G4 服务端流控 interval 被忽略</text>
+  <text x="405" y="258" fill="#222">G5 整理等待 / 回退策略与上游不同</text>
+  <text x="405" y="290" fill="#555" font-size="12">每条: 证据(文件:行) · 用户影响 · 工作量 · 风险</text>
+  <text x="405" y="312" fill="#555" font-size="12">不涉及: 密钥提取 / 绕过保护 / Doubao, Typeless</text>
+  <line x1="360" y1="225" x2="390" y2="225" stroke="#d08a00" stroke-width="2"/>
+  <line x1="710" y1="225" x2="740" y2="225" stroke="#d08a00" stroke-width="2"/>
+
+  <!-- bottom flow -->
+  <text x="40" y="430" font-weight="bold" fill="#111">调研流程 (只读)</text>
+  <g font-size="13">
+    <rect x="40" y="445" width="190" height="70" rx="8" fill="#f4f4f4" stroke="#999"/>
+    <text x="135" y="472" text-anchor="middle">读 AGENTS / HX-WXim</text>
+    <text x="135" y="492" text-anchor="middle">协议笔记 + 源码</text>
+    <rect x="270" y="445" width="190" height="70" rx="8" fill="#fff6e5" stroke="#d08a00"/>
+    <text x="365" y="472" text-anchor="middle">p1 协议/行为差距表</text>
+    <text x="365" y="492" text-anchor="middle">字段逐项对照</text>
+    <rect x="500" y="445" width="190" height="70" rx="8" fill="#eef3fb" stroke="#3b6fb6"/>
+    <text x="595" y="465" text-anchor="middle">p3 本机日志统计</text>
+    <text x="595" y="484" text-anchor="middle">stats.sqlite / journal /</text>
+    <text x="595" y="502" text-anchor="middle">journalctl --user</text>
+    <rect x="730" y="445" width="160" height="70" rx="8" fill="#f0e8f8" stroke="#7a4fb0"/>
+    <text x="810" y="472" text-anchor="middle">p2 市场调研</text>
+    <text x="810" y="492" text-anchor="middle">(另一 Agent 负责)</text>
+    <rect x="920" y="445" width="150" height="70" rx="8" fill="#eaf6ec" stroke="#2e8b57"/>
+    <text x="995" y="472" text-anchor="middle">p4 汇总排序</text>
+    <text x="995" y="492" text-anchor="middle">评论到本 issue</text>
+  </g>
+  <g stroke="#666" stroke-width="2" fill="none">
+    <line x1="230" y1="480" x2="270" y2="480"/><line x1="460" y1="480" x2="500" y2="480"/>
+    <line x1="690" y1="480" x2="730" y2="480"/><line x1="890" y1="480" x2="920" y2="480"/>
+  </g>
+  <text x="40" y="560" fill="#555" font-size="13">隐私: 日志里的正文只做主题和计数汇总, 不贴原文。不改代码, 不重启任何服务。</text>
+  <text x="40" y="582" fill="#555" font-size="13">红线: 语音只走微信云协议 (不引入本地 ASR); 不提取或复用任何私有密钥。</text>
+</svg>
