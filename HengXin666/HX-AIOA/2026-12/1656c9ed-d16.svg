@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="170" viewBox="0 0 1300 170" font-family="sans-serif">
+<rect width="1300" height="170" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#111">每群每日派活上限 (research D16)</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="20" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="130.0" y="105.0" font-size="13" text-anchor="middle" fill="#222">新派活</text>
+<line x1="240" y1="100.0" x2="278" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="280" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="390.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">按群/议题</text>
+<text x="390.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">计当日数 (VPS)</text>
+<line x1="500" y1="100.0" x2="538" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="540" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="650.0" y="105.0" font-size="13" text-anchor="middle" fill="#222">未超: 照常投递</text>
+<line x1="760" y1="100.0" x2="798" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="800" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="910.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">超了: 进队列</text>
+<text x="910.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">群里提示一次</text>
+<line x1="1020" y1="100.0" x2="1058" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1060" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="1170.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">同议题同人</text>
+<text x="1170.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">30 分钟内重复点名合并</text>
+</svg>
