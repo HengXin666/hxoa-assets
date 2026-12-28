@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="880" height="360" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<g stroke="#444" fill="none" stroke-width="1.4">
+<rect x="20" y="30" width="150" height="56" rx="8" fill="#eef5ff"/>
+<rect x="230" y="30" width="190" height="56" rx="8" fill="#eef5ff"/>
+<rect x="480" y="30" width="180" height="56" rx="8" fill="#fff6e5"/>
+<rect x="720" y="30" width="140" height="56" rx="8" fill="#eef5ff"/>
+<rect x="230" y="150" width="190" height="70" rx="8" fill="#f0fff0"/>
+<rect x="480" y="150" width="180" height="70" rx="8" fill="#f0fff0"/>
+<rect x="20" y="150" width="150" height="70" rx="8" fill="#f7f7f7"/>
+<rect x="480" y="270" width="380" height="64" rx="8" fill="#f7f7f7"/>
+<path d="M170 58 H228" marker-end="url(#a)"/>
+<path d="M420 58 H478" marker-end="url(#a)"/>
+<path d="M660 58 H718" marker-end="url(#a)"/>
+<path d="M325 86 V148" marker-end="url(#a)"/>
+<path d="M95 150 V120 H300 V88" marker-end="url(#a)"/>
+<path d="M420 185 H478" marker-end="url(#a)"/>
+<path d="M570 150 V88" marker-end="url(#a)"/>
+<path d="M570 270 V222" marker-end="url(#a)"/>
+</g>
+<g fill="#111">
+<text x="34" y="54">按下 F8</text><text x="34" y="74" fill="#666">VoiceAppProfiles 开?</text>
+<text x="244" y="54">gdbus fcitx5 DebugInfo</text><text x="244" y="74" fill="#666">focus:1 那个 IC 的 program</text>
+<text x="494" y="54">云端识别 (4547)</text><text x="494" y="74" fill="#666">code: 不等 f15 整理结果</text>
+<text x="734" y="54">上屏 (relay)</text><text x="734" y="74" fill="#666">文字已按 profile 格式化</text>
+<text x="244" y="174">appprofile.resolve()</text><text x="244" y="194" fill="#666">程序名 → code / chat / default</text><text x="244" y="212" fill="#666">(表里第一条匹配)</text>
+<text x="494" y="174">appprofile.format()</text><text x="494" y="194" fill="#666">code: 半角, 去句尾句号, 保标识符</text><text x="494" y="212" fill="#666">chat: 去句尾句号; default: 原样</text>
+<text x="34" y="174">app-profiles.tsv</text><text x="34" y="194" fill="#666">~/.config/wxv-ime/</text><text x="34" y="212" fill="#666">设置程序卡片编辑</text>
+<text x="494" y="294">开关关 (默认): 不调 gdbus, 不读表, format() 原样返回</text><text x="494" y="316" fill="#666">→ 与现在逐字节一致</text>
+</g>
+</svg>
