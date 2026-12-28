@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">Clash Verge TUN 开着时 hx-pxy 0.3.15 的问题</text>
+<rect x="20" y="50" width="200" height="60" rx="8" fill="#fde2e2" stroke="#c0392b"/>
+<text x="120" y="75" text-anchor="middle">Clash Verge TUN (Meta)</text>
+<text x="120" y="95" text-anchor="middle">占 12333, fake-ip 198.18/16</text>
+<rect x="280" y="50" width="200" height="60" rx="8" fill="#e8f0fe" stroke="#2c5fb8"/>
+<text x="380" y="75" text-anchor="middle">hx-pxy Mihomo</text>
+<text x="380" y="95" text-anchor="middle">挪到 12334, TUN 让出</text>
+<rect x="540" y="50" width="200" height="60" rx="8" fill="#fff4d6" stroke="#b7860b"/>
+<text x="640" y="75" text-anchor="middle">status / 系统代理 / 看门狗</text>
+<text x="640" y="95" text-anchor="middle">仍按 12333 走 (打到 Clash)</text>
+<line x1="220" y1="80" x2="280" y2="80" stroke="#555" marker-end="url(#a)"/>
+<line x1="480" y1="80" x2="540" y2="80" stroke="#555" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="150" font-weight="bold">症状</text>
+<text x="20" y="172">1. ports.mixed 报设置值 12333, 不是实际在听的 12334</text>
+<text x="20" y="192">2. interface-name: wlo1 绕过外来 TUN, /dns/query 与 DIRECT 测速超时</text>
+<text x="20" y="212">3. hx-pxy fake-ip-range 198.18.0.1/16 与 Clash 重叠</text>
+<text x="20" y="246" font-weight="bold">期望</text>
+<text x="20" y="268">报实际端口; 外来 TUN 接管默认路由时不绑网卡, DNS 用 redir-host, 跟系统路由走, 日志写明原因</text>
+</svg>
