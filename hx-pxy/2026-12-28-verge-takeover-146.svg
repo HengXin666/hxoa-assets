@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="sans-serif" font-size="13">
+  <rect width="860" height="300" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+  <text x="20" y="28" font-size="16" font-weight="bold" fill="#222">hx-pxyd client: Startup takes over from Clash Verge before the first Apply (#146)</text>
+  <g fill="#eef4ff" stroke="#3b6fd6">
+    <rect x="20" y="60" width="150" height="70" rx="8"/>
+    <rect x="200" y="60" width="150" height="70" rx="8"/>
+    <rect x="380" y="60" width="150" height="70" rx="8"/>
+    <rect x="560" y="60" width="150" height="70" rx="8"/>
+  </g>
+  <rect x="740" y="60" width="100" height="70" rx="8" fill="#e9f8ee" stroke="#2f9e57"/>
+  <g fill="#222" text-anchor="middle">
+    <text x="95" y="88">detect Verge</text><text x="95" y="106" font-size="11">unit / process</text>
+    <text x="275" y="84">1. stop GUI</text><text x="275" y="102" font-size="11">same UID, SIGTERM</text><text x="275" y="118" font-size="11">3 s, then SIGKILL</text>
+    <text x="455" y="84">2. stop core</text><text x="455" y="102" font-size="11">DELETE /clash/stop</text><text x="455" y="118" font-size="11">service.sock</text>
+    <text x="635" y="84">3. autostart</text><text x="635" y="102" font-size="11">Hidden=true, also</text><text x="635" y="118" font-size="11">*.disabled-* entries</text>
+    <text x="790" y="90">4. Apply</text><text x="790" y="108" font-size="11">own TUN, ports</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="170" y1="95" x2="198" y2="95"/><line x1="350" y1="95" x2="378" y2="95"/>
+    <line x1="530" y1="95" x2="558" y2="95"/><line x1="710" y1="95" x2="738" y2="95"/>
+  </g>
+  <g fill="#fff6e5" stroke="#d68a1c"><rect x="40" y="170" width="780" height="56" rx="8"/></g>
+  <text x="430" y="194" text-anchor="middle" fill="#222">each step that changed something: one WARN; a failed step (no socket, denied, non-2xx): WARN, continue</text>
+  <text x="430" y="214" text-anchor="middle" fill="#222">HX_PXY_VERGE_TAKEOVER=off keeps the old warn-only behaviour</text>
+  <g stroke="#d68a1c" stroke-dasharray="4 3"><line x1="455" y1="130" x2="455" y2="168"/></g>
+  <text x="20" y="262" fill="#555" font-size="12">Before: 0.3.15 only warned; Verge's TUN (fake-ip 198.18.0.1/16, no virbr0 exclusion) served the KVM guest 21:10:30-21:13:58</text>
+</svg>
