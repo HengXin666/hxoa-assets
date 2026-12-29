@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" font-family="sans-serif" font-size="13">
+<rect width="760" height="260" fill="#fff"/>
+<rect x="20" y="20" width="230" height="110" rx="8" fill="#eef" stroke="#447"/>
+<text x="135" y="45" text-anchor="middle" font-weight="bold">t1 程序名兜底</text>
+<text x="135" y="70" text-anchor="middle" font-size="11">ic->program() 为空</text>
+<text x="135" y="88" text-anchor="middle" font-size="11">→ wxv-addon 导出 KWin 窗口类</text>
+<text x="135" y="106" text-anchor="middle" font-size="11">→ 按程序记忆中英也能命中</text>
+<rect x="265" y="20" width="230" height="110" rx="8" fill="#efe" stroke="#474"/>
+<text x="380" y="45" text-anchor="middle" font-weight="bold">t2 概览页热备状态</text>
+<text x="380" y="70" text-anchor="middle" font-size="11">热备失败后</text>
+<text x="380" y="88" text-anchor="middle" font-size="11">「云端会话已建立」算恢复</text>
+<text x="380" y="106" text-anchor="middle" font-size="11">只改 probe 解析, 不动语音</text>
+<rect x="510" y="20" width="230" height="110" rx="8" fill="#ffe" stroke="#774"/>
+<text x="625" y="45" text-anchor="middle" font-weight="bold">t3 修挂掉的测试</text>
+<text x="625" y="70" text-anchor="middle" font-size="11">test_clean_daemon (main 上就挂)</text>
+<text x="625" y="88" text-anchor="middle" font-size="11">test_netdebug</text>
+<text x="625" y="106" text-anchor="middle" font-size="11">查根因, 修代码或测试</text>
+<rect x="20" y="150" width="720" height="50" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="380" y="172" text-anchor="middle" font-weight="bold">t4 清工作树</text>
+<text x="380" y="190" text-anchor="middle" font-size="11">删旧安装 inst-7ae2268 / inst-e4da174 (只有 uv.lock 差异); 留 inst-b6bbdde (在用) 和 inst-8f0c65e (回滚)</text>
+<text x="20" y="235" font-size="11">不做: 语音功能真机验证, 录音/调试开关, #258, 写日报口令, 有独有提交的分支, #270</text>
+</svg>
