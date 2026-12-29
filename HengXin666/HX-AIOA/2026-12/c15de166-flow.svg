@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="170" viewBox="0 0 900 170" font-family="sans-serif">
+<rect width="900" height="170" fill="#14141a"/>
+<g font-size="15" fill="#fff">
+<rect x="20" y="50" width="190" height="70" rx="12" fill="#2b2b3a"/><text x="40" y="80">r1 开 issue</text><text x="40" y="104" fill="#9a9aae" font-size="13">痛点与确认点</text>
+<rect x="240" y="50" width="190" height="70" rx="12" fill="#2b2b3a"/><text x="260" y="80">r2 真组件做新卡</text><text x="260" y="104" fill="#9a9aae" font-size="13">开关默认关 + mock</text>
+<rect x="460" y="50" width="190" height="70" rx="12" fill="#2b2b3a"/><text x="480" y="80">r3 真实截图</text><text x="480" y="104" fill="#9a9aae" font-size="13">亮暗 / 宽窄 / 改前后</text>
+<rect x="680" y="50" width="200" height="70" rx="12" fill="#3a2a16"/><text x="700" y="80">r4 主人定版后实装</text><text x="700" y="104" fill="#ffcf8a" font-size="13">确认前不合入</text>
+</g>
+<g stroke="#6b6b80" stroke-width="3"><line x1="212" y1="85" x2="236" y2="85"/><line x1="432" y1="85" x2="456" y2="85"/><line x1="652" y1="85" x2="676" y2="85"/></g>
+<text x="20" y="30" fill="#fff" font-size="17" font-weight="700">回合卡改版: 一件事一张卡</text>
+</svg>
