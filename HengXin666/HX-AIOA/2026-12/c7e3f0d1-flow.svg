@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" font-family="sans-serif" font-size="14">
+<rect width="900" height="380" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">#34479 推送有, App 里找不到同一条: 断在 "点开去哪"</text>
+<g fill="#eef5ff" stroke="#3b7bd6">
+<rect x="20" y="50" width="170" height="60" rx="8"/><rect x="230" y="50" width="190" height="60" rx="8"/><rect x="460" y="50" width="200" height="60" rx="8"/>
+</g>
+<text x="35" y="75">消息落库 seq=N</text><text x="35" y="97" font-size="12">可能在议题 topic=T 里</text>
+<text x="245" y="75">推送 push.deliver</text><text x="245" y="97" font-size="12">Web Push / 小米 / 安卓本机通知</text>
+<text x="475" y="75">用户点开通知</text><text x="475" y="97" font-size="12">正文就是 seq=N 那条</text>
+<g stroke="#555" marker-end="url(#a)"><line x1="190" y1="80" x2="228" y2="80"/><line x1="420" y1="80" x2="458" y2="80"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#555"/></marker></defs>
+<rect x="20" y="140" width="420" height="215" rx="8" fill="#fff1f0" stroke="#d63b3b"/>
+<text x="35" y="165" font-weight="bold" fill="#b22">改前: 所有入口只带群</text>
+<text x="35" y="190" font-size="13">Web Push sw.js → /#/c/&lt;群&gt;</text>
+<text x="35" y="212" font-size="13">页面系统通知 / 应用内横幅 → 进群</text>
+<text x="35" y="234" font-size="13">小米推送 payload 纯文本 → 只打开 App</text>
+<text x="35" y="256" font-size="13">安卓本机消息通知 / 横幅 → openGroup(群)</text>
+<text x="35" y="285" font-size="13" fill="#b22">群流不显示议题里的消息, 也不翻旧页</text>
+<text x="35" y="307" font-size="13" fill="#b22">→ 推送看到结论, App 里找不到</text>
+<rect x="460" y="140" width="420" height="215" rx="8" fill="#effaf0" stroke="#2f9e44"/>
+<text x="475" y="165" font-weight="bold" fill="#1d7a33">改后: 一律带 群 + seq</text>
+<text x="475" y="190" font-size="13">服务端 messageNote: open 默认 {chat, 群, seq}</text>
+<text x="475" y="212" font-size="13">sw.js / page-alert → /#/c/&lt;群&gt;/&lt;seq&gt;</text>
+<text x="475" y="234" font-size="13">安卓 Notifier / 横幅 → openAt(群, seq)</text>
+<text x="475" y="263" font-size="13">两端已有定位切点 ui.chat.message.reveal:</text>
+<text x="475" y="285" font-size="13">问 /events/seq 得知在议题 T → 进议题高亮,</text>
+<text x="475" y="307" font-size="13">在群流就往前翻到它; 换号的按新号</text>
+<text x="475" y="335" font-size="13" fill="#1d7a33">→ 点开就是推送里那一条</text>
+</svg>
