@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="620" font-family="sans-serif" font-size="15">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="24" font-size="17" font-weight="bold">bgm 写回队列: 待写回 → 已同步 / 写回失败 / 需重新授权</text>
+<rect x="20" y="50" width="260" height="60" rx="8" fill="#ffe6ff" stroke="#c05cc0"/><text x="32" y="85">点击 (看完/改状态/评价/单集)</text>
+<line x1="280" y1="80" x2="330" y2="80" stroke="#555" marker-end="url(#a)"/>
+<rect x="330" y="50" width="510" height="60" rx="8" fill="#f3f3f3" stroke="#888"/><text x="342" y="85">先写本地待写表 (按 subject 合并)</text>
+<line x1="150" y1="110" x2="150" y2="150" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="150" width="260" height="60" rx="8" fill="#ffe6ff" stroke="#c05cc0"/><text x="32" y="185">后台写回 bgm.tv (超时 25s)</text>
+<line x1="280" y1="180" x2="330" y2="180" stroke="#555" marker-end="url(#a)"/>
+<rect x="330" y="150" width="510" height="60" rx="8" fill="#f3f3f3" stroke="#888"/><text x="342" y="185">成功: 清待写, 记已同步</text>
+<line x1="150" y1="210" x2="150" y2="250" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="250" width="260" height="60" rx="8" fill="#ffe6ff" stroke="#c05cc0"/><text x="32" y="285">失败分类</text>
+<line x1="280" y1="280" x2="330" y2="280" stroke="#555" marker-end="url(#a)"/>
+<rect x="330" y="250" width="510" height="60" rx="8" fill="#f3f3f3" stroke="#888"/><text x="342" y="285">5xx/超时/网络: 指数退避 15s..6h; 429: 按 Retry-After</text>
+<line x1="150" y1="310" x2="150" y2="350" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="350" width="260" height="60" rx="8" fill="#ffe6ff" stroke="#c05cc0"/><text x="32" y="385">401</text>
+<line x1="280" y1="380" x2="330" y2="380" stroke="#555" marker-end="url(#a)"/>
+<rect x="330" y="350" width="510" height="60" rx="8" fill="#f3f3f3" stroke="#888"/><text x="342" y="385">停自动重试, 标需重新授权; 重连后自动续写</text>
+<line x1="150" y1="410" x2="150" y2="450" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="450" width="260" height="60" rx="8" fill="#ffe6ff" stroke="#c05cc0"/><text x="32" y="485">其它 4xx 或 12 次用尽</text>
+<line x1="280" y1="480" x2="330" y2="480" stroke="#555" marker-end="url(#a)"/>
+<rect x="330" y="450" width="510" height="60" rx="8" fill="#f3f3f3" stroke="#888"/><text x="342" y="485">标写回失败(原因), 手动重试</text>
+<line x1="150" y1="510" x2="150" y2="550" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="550" width="260" height="60" rx="8" fill="#ffe6ff" stroke="#c05cc0"/><text x="32" y="585">兜底</text>
+<line x1="280" y1="580" x2="330" y2="580" stroke="#555" marker-end="url(#a)"/>
+<rect x="330" y="550" width="510" height="60" rx="8" fill="#f3f3f3" stroke="#888"/><text x="342" y="585">软闹钟到点 + 每 30 分钟 cron 扫到期项; 重启后表还在</text>
+</svg>
