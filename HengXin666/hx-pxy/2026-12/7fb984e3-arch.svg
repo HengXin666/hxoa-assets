@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#64748b"/></marker>
+    <style>.b{fill:#f8fafc;stroke:#94a3b8;stroke-width:1.2;rx:10}.h{font-weight:700;font-size:14px;fill:#0f172a}.t{fill:#334155}.m{fill:#64748b;font-size:12px}.l{stroke:#64748b;stroke-width:1.4;fill:none;marker-end:url(#a)}.n{fill:#ecfdf5;stroke:#10b981}.q{fill:#eff6ff;stroke:#3b82f6}.w{fill:#fff7ed;stroke:#f97316}</style>
+  </defs>
+  <rect width="1100" height="560" fill="#ffffff"/>
+  <text x="20" y="30" class="h" font-size="17">hx-pxy 节点 / 使用者可视化: 数据流与身份模型</text>
+
+  <!-- consumers -->
+  <text x="20" y="66" class="h">谁在用 (Consumer)</text>
+  <rect x="20" y="78" width="230" height="64" class="b"/>
+  <text x="32" y="100" class="t">桌面应用 (TUN / 系统代理)</text>
+  <text x="32" y="120" class="m">processPath → .desktop Name</text>
+  <text x="32" y="136" class="m">显示名 &gt; 进程名 &gt; 路径</text>
+  <rect x="20" y="152" width="230" height="64" class="b"/>
+  <text x="32" y="174" class="t">代理服务 / 租户 (Listener)</text>
+  <text x="32" y="194" class="m">inboundName hx-in-* → 服务名</text>
+  <text x="32" y="210" class="m">inboundUser → 槽位 / Agent</text>
+  <rect x="20" y="226" width="230" height="56" class="b"/>
+  <text x="32" y="248" class="t">局域网 / 容器设备</text>
+  <text x="32" y="268" class="m">sourceIP (非本机)</text>
+  <rect x="20" y="292" width="230" height="56" class="b w"/>
+  <text x="32" y="314" class="t">Agent (MCP / client API)</text>
+  <text x="32" y="334" class="m">提议: 记 clientInfo.name + 对端进程</text>
+
+  <!-- mihomo -->
+  <rect x="300" y="150" width="170" height="90" class="b"/>
+  <text x="315" y="175" class="h">Mihomo</text>
+  <text x="315" y="197" class="m">GET /connections</text>
+  <text x="315" y="215" class="m">GET /proxies (delay)</text>
+  <path class="l" d="M250,110 C275,110 280,180 300,180"/>
+  <path class="l" d="M250,184 L300,190"/>
+  <path class="l" d="M250,254 C275,254 280,210 300,210"/>
+
+  <!-- daemon -->
+  <rect x="520" y="60" width="300" height="420" class="b n"/>
+  <text x="535" y="84" class="h">hx-pxyd (client profile)</text>
+  <rect x="535" y="98" width="270" height="74" class="b"/>
+  <text x="547" y="120" class="t">trafficCache.sample (已有, ≤1 次/秒)</text>
+  <text x="547" y="140" class="m">两次快照差 → 每条连接速率与增量字节</text>
+  <text x="547" y="158" class="m">不新增 goroutine / 不新增控制器调用</text>
+  <rect x="535" y="186" width="270" height="74" class="b"/>
+  <text x="547" y="208" class="t">usage.Identify (纯函数)</text>
+  <text x="547" y="228" class="m">连接 → Consumer 键 + 调用链</text>
+  <text x="547" y="246" class="m">consumer → 规则 → 组… → 节点</text>
+  <rect x="535" y="274" width="270" height="86" class="b"/>
+  <text x="547" y="296" class="t">usage.Ledger (内存, 有界)</text>
+  <text x="547" y="316" class="m">60 × 1 分钟 + 24 × 1 小时 桶</text>
+  <text x="547" y="334" class="m">每桶每维 ≤128 键, 溢出并入「其他」</text>
+  <text x="547" y="350" class="m">不写 SQLite (AGENTS.md §8)</text>
+  <rect x="535" y="374" width="270" height="90" class="b"/>
+  <text x="547" y="396" class="t">GroupHealth (按请求)</text>
+  <text x="547" y="416" class="m">存活率, 延迟分布桶, p50/p90</text>
+  <text x="547" y="434" class="m">当前选中节点, 组内流量</text>
+  <text x="547" y="452" class="m">订阅: 上次更新, 错误, 节点增减</text>
+  <path class="l" d="M470,180 L535,135"/>
+  <path class="l" d="M470,215 C500,215 500,410 535,410"/>
+  <path class="l" d="M670,172 L670,186"/>
+  <path class="l" d="M670,260 L670,274"/>
+
+  <!-- api -->
+  <rect x="860" y="150" width="220" height="90" class="b q"/>
+  <text x="872" y="174" class="h">GET /api/v1/client/usage</text>
+  <text x="872" y="196" class="m">?window=15m|1h|24h</text>
+  <text x="872" y="214" class="m">consumers / groups / nodes</text>
+  <text x="872" y="230" class="m">series (≤60 点)</text>
+  <path class="l" d="M805,317 C835,317 835,200 860,200"/>
+  <path class="l" d="M805,419 C840,419 840,225 860,225"/>
+
+  <rect x="860" y="270" width="220" height="150" class="b q"/>
+  <text x="872" y="294" class="h">Qt「用量」页</text>
+  <text x="872" y="316" class="m">使用者: 图标 + 显示名 + 调用链</text>
+  <text x="872" y="336" class="m">代理组: 存活环, 延迟分布条</text>
+  <text x="872" y="356" class="m">节点: 谁在用, 速率, 累计</text>
+  <text x="872" y="376" class="m">只在可见时每 3 秒拉取</text>
+  <text x="872" y="396" class="m">批量: 按地区 / 延迟 / 标签</text>
+  <text x="872" y="412" class="m">筛选, 测速, 停用, 去重</text>
+  <path class="l" d="M970,240 L970,270"/>
+
+  <text x="20" y="520" class="m">绿: 守护进程内; 蓝: 公开 API 与界面; 橙: 本 issue 只提议, 后续 PR 实现</text>
+</svg>
