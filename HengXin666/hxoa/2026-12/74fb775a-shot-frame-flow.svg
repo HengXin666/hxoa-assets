@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" font-family="sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="900" height="250" fill="#fafafa"/>
+<g stroke="#555" fill="#fff" stroke-width="1.5">
+<rect x="20" y="40" width="160" height="60" rx="8"/>
+<rect x="220" y="40" width="190" height="60" rx="8"/>
+<rect x="450" y="40" width="190" height="60" rx="8"/>
+<rect x="680" y="40" width="200" height="60" rx="8"/>
+<rect x="450" y="150" width="190" height="70" rx="8"/>
+<rect x="680" y="150" width="200" height="70" rx="8" stroke="#2d7ff9"/>
+</g>
+<g fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+<path d="M180,70 H218"/><path d="M410,70 H448"/><path d="M640,70 H678"/>
+<path d="M545,100 V148"/><path d="M640,185 H678"/>
+</g>
+<g fill="#222" text-anchor="middle">
+<text x="100" y="66">hxoa desk shot</text><text x="100" y="86" font-size="12">[--region] [--no-frame]</text>
+<text x="315" y="66">hxoad shotCrop</text><text x="315" y="86" font-size="12">逻辑坐标的区域</text>
+<text x="545" y="66">Capture (spectacle)</text><text x="545" y="86" font-size="12">光标/标注/方框先藏起</text>
+<text x="780" y="66">回 JPEG 给 Agent</text><text x="780" y="86" font-size="12">截图里没有方框</text>
+<text x="545" y="178">Frame(crop, layout)</text><text x="545" y="198" font-size="12">按屏切块, 去掉屏间接缝</text>
+<text x="780" y="178" fill="#2d7ff9">遮罩画柔和方框 + 扫光</text><text x="780" y="198" font-size="12">穿透, 不抢焦点, 约 1 秒淡出</text>
+</g>
+<text x="20" y="24" font-size="15" font-weight="bold" fill="#222">desk shot 之后在用户屏幕上标出看到的范围</text>
+</svg>
