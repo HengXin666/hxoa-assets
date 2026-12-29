@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" font-family="sans-serif" font-size="14">
+<rect width="900" height="400" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<g stroke="#333" fill="none" stroke-width="1.5">
+<rect x="20" y="40" width="200" height="60" rx="8" fill="#eef"/>
+<rect x="20" y="170" width="200" height="60" rx="8" fill="#eef"/>
+<rect x="320" y="40" width="240" height="80" rx="8" fill="#efe"/>
+<rect x="320" y="170" width="240" height="80" rx="8" fill="#efe"/>
+<rect x="320" y="300" width="240" height="70" rx="8" fill="#ffe"/>
+<rect x="660" y="40" width="220" height="80" rx="8" fill="#fee"/>
+<rect x="660" y="170" width="220" height="80" rx="8" fill="#fee"/>
+<path d="M220 70H320" marker-end="url(#a)"/><path d="M220 200H320" marker-end="url(#a)"/>
+<path d="M560 80H660" marker-end="url(#a)"/><path d="M560 210H660" marker-end="url(#a)"/>
+<path d="M440 300V250" marker-end="url(#a)"/><path d="M440 300C440 140 440 140 440 120" marker-end="url(#a)"/>
+</g>
+<g fill="#111">
+<text x="30" y="65">hxoa exec / hxoa git</text><text x="30" y="85" font-size="12">git commit 任意写法</text>
+<text x="30" y="195">hxoa exec</text><text x="30" y="215" font-size="12">gh pr merge --squash</text>
+<text x="330" y="65">core.hooksPath = 数据目录 kit/hooks</text><text x="330" y="85" font-size="12">prepare-commit-msg 加 trailer</text><text x="330" y="105" font-size="12">再转调仓库自己的 hook</text>
+<text x="330" y="195">PATH 前置 kit/bin/gh</text><text x="330" y="215" font-size="12">没给 --body 时补 commit 列表</text><text x="330" y="235" font-size="12">+ Co-authored-by, 不含 bot</text>
+<text x="330" y="325">github-app.json coauthors</text><text x="330" y="345" font-size="12">缺省=机主 gh 登录 (noreply); [] = 关</text><text x="330" y="362" font-size="12">hxoad gh-app coauthor / 面板可改</text>
+<text x="670" y="65">分支提交</text><text x="670" y="85" font-size="12">作者 bot, Co-authored-by 机主</text>
+<text x="670" y="195">main 上 squash 提交</text><text x="670" y="215" font-size="12">Co-authored-by 机主</text><text x="670" y="235" font-size="12">计入机主贡献图</text>
+</g></svg>
