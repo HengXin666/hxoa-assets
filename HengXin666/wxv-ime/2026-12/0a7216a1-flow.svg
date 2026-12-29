@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" font-family="sans-serif" font-size="13">
+<rect width="760" height="330" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="20" y="30" width="170" height="50" rx="8" fill="#eef" stroke="#447"/><text x="105" y="60" text-anchor="middle">焦点进入输入框 (activate)</text>
+<rect x="240" y="30" width="200" height="50" rx="8" fill="#efe" stroke="#474"/><text x="340" y="52" text-anchor="middle">按程序记忆查表</text><text x="340" y="70" text-anchor="middle" font-size="11">program → 中/英 (上次的状态)</text>
+<rect x="240" y="120" width="200" height="50" rx="8" fill="#ffe" stroke="#774"/><text x="340" y="142" text-anchor="middle">没记过: 按程序默认</text><text x="340" y="160" text-anchor="middle" font-size="11">终端 / IDE → 英, 其余 → 中</text>
+<rect x="510" y="30" width="220" height="50" rx="8" fill="#fee" stroke="#744"/><text x="620" y="52" text-anchor="middle">设 english_ 并翻牌提示</text><text x="620" y="70" text-anchor="middle" font-size="11">状态和上次不同才翻</text>
+<rect x="510" y="120" width="220" height="50" rx="8" fill="#eee" stroke="#777"/><text x="620" y="142" text-anchor="middle">Shift 手动切换</text><text x="620" y="160" text-anchor="middle" font-size="11">写回该程序的记忆 (落盘)</text>
+<line x1="190" y1="55" x2="238" y2="55" stroke="#333" marker-end="url(#a)"/>
+<line x1="440" y1="55" x2="508" y2="55" stroke="#333" marker-end="url(#a)"/>
+<line x1="340" y1="80" x2="340" y2="118" stroke="#333" marker-end="url(#a)"/>
+<line x1="440" y1="145" x2="508" y2="70" stroke="#333" marker-end="url(#a)"/>
+<line x1="620" y1="120" x2="400" y2="80" stroke="#333" stroke-dasharray="4" marker-end="url(#a)"/>
+<text x="20" y="215" font-weight="bold">现状: english_ 是全局一个布尔, 每次 activate 都重置为中文, 所以终端/IDE 里每次都得按 Shift</text>
+<text x="20" y="240">设置: PinyinRememberMode (按程序记忆), PinyinEnApps (默认英文的程序名单, 可编辑)</text>
+<text x="20" y="265">二期 (另议, 默认关): 按光标前文字猜中英; 编辑器插件 (nvim 普通模式 / VSCode 注释) 联动</text>
+<text x="20" y="290">参照: fcitx5 ShareInputState=Program, Rime app_options ascii_mode, macOS Input Source Pro</text>
+</svg>
