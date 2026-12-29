@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="sans-serif" font-size="13">
+<rect width="860" height="360" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">#23241 cli 批: 读副本超时时每条读多唤醒主 Hub 一次</text>
+<text x="20" y="58" font-weight="bold" fill="#b00">改前</text>
+<rect x="20" y="70" width="150" height="40" rx="6" fill="#eef"/><text x="30" y="95">CLI 新进程读</text>
+<rect x="200" y="70" width="170" height="40" rx="6" fill="#fdd"/><text x="210" y="88">本档 at=0 / ttl 600</text><text x="210" y="104">GET /ctx/relay 唤醒 Hub</text>
+<rect x="400" y="70" width="170" height="40" rx="6" fill="#ffd"/><text x="410" y="88">读 VPS 副本</text><text x="410" y="104">白等 15 秒超时</text>
+<rect x="600" y="70" width="230" height="40" rx="6" fill="#fdd"/><text x="610" y="88">expire(): 本档 at=0</text><text x="610" y="104">回落 CF 再唤醒 Hub</text>
+<path d="M170 90h28M370 90h28M570 90h28" stroke="#333" marker-end="url(#a)"/>
+<path d="M715 112v20H95v-20" fill="none" stroke="#b00" stroke-dasharray="4" marker-end="url(#a)"/><text x="300" y="148" fill="#b00">下一个进程从头再来 (22:00 UTC 整时 186 次重问)</text>
+<text x="20" y="190" font-weight="bold" fill="#070">改后</text>
+<rect x="20" y="202" width="150" height="40" rx="6" fill="#eef"/><text x="30" y="227">CLI 新进程读</text>
+<rect x="200" y="202" width="170" height="40" rx="6" fill="#dfd"/><text x="210" y="220">本档有效 (不再作废)</text><text x="210" y="236">不问 /ctx/relay</text>
+<rect x="400" y="202" width="170" height="40" rx="6" fill="#ffd"/><text x="410" y="220">超时一次: skip 60 秒</text><text x="410" y="236">跨进程生效</text>
+<rect x="600" y="202" width="230" height="40" rx="6" fill="#eef"/><text x="610" y="220">60 秒内直接回落 CF</text><text x="610" y="236">(backoff, 不白等)</text>
+<path d="M170 222h28M370 222h28M570 222h28" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="285" font-weight="bold">服务端</text>
+<text x="20" y="305">直连谁缓存期只因 "读副本 WS 开着却没心跳" 缩到 600 秒; 离线机器 (WS 没开) 不再让每把令牌 10 分钟重问。</text>
+<text x="20" y="330" fill="#555">不做: 不改副本鉴权 (权限仍由 CF 判), 不加轮询; 副本卡住本身在 hxoad 侧另报。</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+</svg>
