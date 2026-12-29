@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" font-family="sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="10" y="20" font-size="14" font-weight="bold">v2.37.0 实测: PR 合入 23:01:38 到本机换上新版 201s (红色 = 本 issue 的四项)</text>
+<line x1="190.0" y1="32" x2="190.0" y2="480" stroke="#e5e5e5"/><text x="180.0" y="498" fill="#666">+0s</text>
+<line x1="289.0" y1="32" x2="289.0" y2="480" stroke="#e5e5e5"/><text x="279.0" y="498" fill="#666">+30s</text>
+<line x1="388.0" y1="32" x2="388.0" y2="480" stroke="#e5e5e5"/><text x="378.0" y="498" fill="#666">+60s</text>
+<line x1="487.0" y1="32" x2="487.0" y2="480" stroke="#e5e5e5"/><text x="477.0" y="498" fill="#666">+90s</text>
+<line x1="586.0" y1="32" x2="586.0" y2="480" stroke="#e5e5e5"/><text x="576.0" y="498" fill="#666">+120s</text>
+<line x1="685.0" y1="32" x2="685.0" y2="480" stroke="#e5e5e5"/><text x="675.0" y="498" fill="#666">+150s</text>
+<line x1="784.0" y1="32" x2="784.0" y2="480" stroke="#e5e5e5"/><text x="774.0" y="498" fill="#666">+180s</text>
+<line x1="883.0" y1="32" x2="883.0" y2="480" stroke="#e5e5e5"/><text x="873.0" y="498" fill="#666">+210s</text>
+<text x="10" y="55">合入 PR #212</text><rect x="190" y="43" width="10" height="15" fill="#888" rx="2"/>
+<text x="190" y="72" fill="#555" font-size="11">run 建立 +3s</text>
+<text x="10" y="95">排队: 等上一个 main run</text><rect x="200" y="83" width="175" height="15" fill="#d9534f" rx="2"/>
+<text x="200" y="112" fill="#555" font-size="11">① 工作流级 concurrency, 上一 run 的 release-rest 到 +56s 才结束</text>
+<text x="10" y="135">分配 runner</text><rect x="375" y="123" width="26" height="15" fill="#f0ad4e" rx="2"/>
+<text x="375" y="152" fill="#555" font-size="11">GitHub 分配机器约 7s</text>
+<text x="10" y="175">test</text><rect x="401" y="163" width="155" height="15" fill="#5bc0de" rx="2"/>
+<text x="401" y="192" fill="#555" font-size="11">go vet + 分片 go test 47s</text>
+<text x="10" y="215">build-main: prepare</text><rect x="408" y="203" width="112" height="15" fill="#d9534f" rx="2"/>
+<text x="408" y="232" fill="#555" font-size="11">② 面板缓存冷: PR 上存的缓存 main 读不到, npm ci + build 34s</text>
+<text x="10" y="255">build-main: 编译+上传</text><rect x="520" y="243" width="56" height="15" fill="#5cb85c" rx="2"/>
+<text x="520" y="272" fill="#555" font-size="11">17s</text>
+<text x="10" y="295">release 排队+起 job</text><rect x="576" y="283" width="46" height="15" fill="#f0ad4e" rx="2"/>
+<text x="576" y="312" fill="#555" font-size="11">needs test 汇合后约 14s</text>
+<text x="10" y="335">release: 建草稿传资产</text><rect x="622" y="323" width="76" height="15" fill="#d9534f" rx="2"/>
+<text x="586" y="352" fill="#555" font-size="11">③a 5 个资产传完才发布, hxoad-linux-arm64 一个就 20s</text>
+<text x="10" y="375">本机 --wait 等资产</text><rect x="698" y="363" width="139" height="15" fill="#d9534f" rx="2"/>
+<text x="526" y="392" fill="#555" font-size="11">③b 发布后 42s 下载链接才回 200 (轮询间隔 3s, 其余在 GitHub 侧)</text>
+<text x="10" y="415">本机下载+切换</text><rect x="837" y="403" width="16" height="15" fill="#5cb85c" rx="2"/>
+<text x="814" y="432" fill="#555" font-size="11">本机 OK +201s</text>
+<text x="10" y="455">VPS --also</text><rect x="401" y="443" width="198" height="15" fill="#d9534f" rx="2"/>
+<text x="401" y="472" fill="#555" font-size="11">④ hxoa exec 60s 转后台退出码 5, 被当失败, VPS 手动升</text>
+</svg>
