@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="170" viewBox="0 0 1300 170" font-family="sans-serif">
+<rect width="1300" height="170" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#111">无人干活对账: 没变不叫醒, 6 小时保底 (research D26, #2299)</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="20" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="130.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">cron 每半小时</text>
+<text x="130.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">判出卡点 (键=卡点+原因)</text>
+<line x1="240" y1="100.0" x2="278" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="280" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="390.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">键还在且没过 6 小时</text>
+<text x="390.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">不 @ 调度方, 不起回合</text>
+<line x1="500" y1="100.0" x2="538" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="540" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="650.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">过了 6 小时</text>
+<text x="650.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">保底再送一次</text>
+<line x1="760" y1="100.0" x2="798" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="800" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="910.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">键这一轮没了</text>
+<text x="910.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">当场清记录并落盘</text>
+<line x1="1020" y1="100.0" x2="1058" y2="100.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1060" y="55" width="220" height="90" rx="10" fill="#f4f6fb" stroke="#4a6cf7"/>
+<text x="1170.0" y="97.0" font-size="13" text-anchor="middle" fill="#222">再出现=变了</text>
+<text x="1170.0" y="113.0" font-size="13" text-anchor="middle" fill="#222">下一轮马上送</text>
+</svg>
