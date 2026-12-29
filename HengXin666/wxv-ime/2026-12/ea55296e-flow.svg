@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" font-family="sans-serif" font-size="13">
+<rect width="760" height="280" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="20" y="30" width="200" height="70" rx="8" fill="#eef" stroke="#447"/><text x="120" y="58" text-anchor="middle">协议文档逐字段对照</text><text x="120" y="78" text-anchor="middle" font-size="11">protocol-voice.md vs voice4547.py</text>
+<rect x="280" y="30" width="200" height="70" rx="8" fill="#efe" stroke="#474"/><text x="380" y="58" text-anchor="middle">缺字段清单</text><text x="380" y="78" text-anchor="middle" font-size="11">scene=2 / f10 的配套字段</text>
+<rect x="540" y="30" width="200" height="70" rx="8" fill="#ffe" stroke="#774"/><text x="640" y="58" text-anchor="middle">离线回放 A/B</text><text x="640" y="78" text-anchor="middle" font-size="11">dev/voice_ab.py, 已存录音</text>
+<line x1="220" y1="65" x2="278" y2="65" stroke="#333" marker-end="url(#a)"/>
+<line x1="480" y1="65" x2="538" y2="65" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="140" font-weight="bold">现状 (#277 / #293)</text>
+<text x="20" y="162">f10 热词: 发了 0 命中, 无 f9 used_words | scene 1/2: HTTP 400 | 节奏 interval: 更慢 | pre_text: 有退化</text>
+<text x="20" y="190" font-weight="bold">判定</text>
+<text x="20" y="212">只有 A/B 指标变好 (命中/延迟/不退化) 的改动才进默认; 其余保持开关默认关</text>
+<text x="20" y="240" font-size="11">不需要用户说话; 不重启服务; 不碰任何第三方私有协议之外的东西</text>
+</svg>
