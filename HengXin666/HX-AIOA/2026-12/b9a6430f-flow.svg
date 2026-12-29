@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="960" height="420" fill="#0f1115"/>
+<text x="24" y="34" fill="#e6e8ec" font-size="18" font-weight="600">探针样式 #34257: 数据不变, 只换画法</text>
+<g fill="#1b1f27" stroke="#3a4150">
+<rect x="24" y="64" width="230" height="150" rx="10"/>
+<rect x="300" y="64" width="250" height="150" rx="10"/>
+<rect x="600" y="52" width="336" height="56" rx="10"/>
+<rect x="600" y="118" width="336" height="56" rx="10"/>
+<rect x="600" y="184" width="336" height="56" rx="10"/>
+<rect x="600" y="270" width="336" height="56" rx="10"/>
+<rect x="300" y="270" width="250" height="56" rx="10"/>
+<rect x="24" y="270" width="230" height="122" rx="10"/>
+</g>
+<text x="40" y="90" fill="#e6e8ec" font-weight="600">HostCard (现有, 不改协议)</text>
+<text x="40" y="114" fill="#9aa3b2">subject · online · seen</text>
+<text x="40" y="134" fill="#9aa3b2">info: os arch cores pv</text>
+<text x="40" y="154" fill="#9aa3b2">memTotal diskTotal bootAt</text>
+<text x="40" y="174" fill="#9aa3b2">last: cpu mem disk rx tx load temp</text>
+<text x="40" y="194" fill="#9aa3b2">beats · avail (24h 心跳)</text>
+<text x="316" y="90" fill="#e6e8ec" font-weight="600">host-model (纯函数, 自测)</text>
+<text x="316" y="114" fill="#9aa3b2">hostFace: 在线 / 离线 / 等首推</text>
+<text x="316" y="134" fill="#9aa3b2">探针: v18 / v13 可更新 / 旧版探针</text>
+<text x="316" y="154" fill="#9aa3b2">告警: ≥80 留意 · ≥90 严重</text>
+<text x="316" y="174" fill="#9aa3b2">hostSummary: 在线 离线 告警 网速</text>
+<text x="316" y="194" fill="#9aa3b2">安卓 ProbeHost / usageColor 同口径</text>
+<text x="616" y="78" fill="#4ade80" font-weight="600">行 (推荐默认) · 方案 A 学哪吒</text>
+<text x="616" y="98" fill="#9aa3b2">一台一行 64 高, 两列, 指标横排 + 细条</text>
+<text x="616" y="144" fill="#e6e8ec" font-weight="600">表格 · 方案 B 学 Beszel</text>
+<text x="616" y="164" fill="#9aa3b2">列可排序, 探针版本列, 负载 / 心跳列</text>
+<text x="616" y="210" fill="#e6e8ec" font-weight="600">卡片 · 现状保留</text>
+<text x="616" y="230" fill="#9aa3b2">加探针版本小标与严重左边线</text>
+<text x="616" y="296" fill="#e6e8ec" font-weight="600">安卓主机砖 (手机宽度只用砖)</text>
+<text x="616" y="316" fill="#9aa3b2">同版本小标 · 同阈值配色 · 同小结行</text>
+<text x="316" y="296" fill="#e6e8ec" font-weight="600">我 → 外观 → 主机墙样式</text>
+<text x="316" y="316" fill="#9aa3b2">三格实时预览, 存本机 hosts</text>
+<text x="40" y="296" fill="#e6e8ec" font-weight="600">不变的</text>
+<text x="40" y="320" fill="#9aa3b2">不加轮询 / 上报频率</text>
+<text x="40" y="340" fill="#9aa3b2">不改探针协议与 PROBE_VERSION</text>
+<text x="40" y="360" fill="#9aa3b2">watch 仍只在看得见时</text>
+<text x="40" y="380" fill="#9aa3b2">一键更新条 / 菜单照旧</text>
+<g stroke="#6b7a90" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M254 139 H296"/><path d="M550 120 L596 80"/><path d="M550 139 H596"/><path d="M550 160 L596 210"/><path d="M425 214 V266"/><path d="M550 190 L596 296"/><path d="M550 298 L596 160"/>
+</g>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7a90"/></marker></defs>
+</svg>
