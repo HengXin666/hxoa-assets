@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="system-ui,sans-serif" font-size="13">
+  <style>.b{fill:#f6f7fb;stroke:#5b5bd6;stroke-width:1.5;rx:10}.s{fill:#fff4f8;stroke:#fb7299;stroke-width:1.5}.g{fill:#effaf3;stroke:#3fb950;stroke-width:1.5}.t{fill:#1d1d29}.m{fill:#5c5c70;font-size:11.5px}.h{font-weight:700;font-size:14px}.a{stroke:#5c5c70;stroke-width:1.4;fill:none;marker-end:url(#ar)}</style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5c5c70"/></marker></defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text x="24" y="32" class="t h">HX B站首页: 自己拿推荐流, 数据层过滤补位, 真反馈, 全站记录与防沉迷</text>
+  <rect x="24" y="56" width="250" height="150" class="s" rx="10"/>
+  <text x="38" y="80" class="t h">数据源 (B站接口)</text>
+  <text x="38" y="102" class="m">app /x/v2/feed/index</text>
+  <text x="38" y="118" class="m">  access_key + HD 签名, 手机端参数</text>
+  <text x="38" y="136" class="m">web wbi/index/top/feed/rcmd (兜底)</text>
+  <text x="38" y="154" class="m">x/relation/blacks, history/cursor</text>
+  <text x="38" y="172" class="m">tv-login auth_code / confirm / poll</text>
+  <text x="38" y="190" class="m">  (用网页登录态一键授权, 不用扫码)</text>
+  <rect x="340" y="56" width="280" height="150" class="b" rx="10"/>
+  <text x="354" y="80" class="t h">FeedEngine (纯逻辑)</text>
+  <text x="354" y="102" class="m">拉一页 -> 规则表判定 -> 够 minBatch 才交付</text>
+  <text x="354" y="120" class="m">硬规则: 广告 / 拉黑UP / 不感兴趣 / 关键词 / 重复</text>
+  <text x="354" y="138" class="m">软规则: 看过 / 曝光过多 / 时长</text>
+  <text x="354" y="156" class="m">拉满 maxRounds 仍不够: 用软规则淘汰的补位</text>
+  <text x="354" y="174" class="m">=> 不会出现 0 条</text>
+  <rect x="680" y="56" width="256" height="150" class="b" rx="10"/>
+  <text x="694" y="80" class="t h">HX 推荐视图 (shadow DOM)</text>
+  <text x="694" y="102" class="m">HX-UI 令牌, Bewly 主题色与暗色跟随</text>
+  <text x="694" y="120" class="m">无限滚动 sentinel 请求 next()</text>
+  <text x="694" y="138" class="m">卡片: 不感兴趣(带理由) / 拉黑UP</text>
+  <text x="694" y="156" class="m">设置: 源, 授权, 过滤, 防沉迷, 黑名单</text>
+  <text x="694" y="174" class="m">Bewly 的热门 / 排行 DOM 不碰</text>
+  <rect x="340" y="262" width="280" height="130" class="g" rx="10"/>
+  <text x="354" y="286" class="t h">Store (GM storage, 分键)</text>
+  <text x="354" y="308" class="m">settings, auth, blocks, dislikes</text>
+  <text x="354" y="326" class="m">history (本地 + 官方历史同步)</text>
+  <text x="354" y="344" class="m">impressions</text>
+  <text x="354" y="362" class="m">usage.&lt;日期&gt;.&lt;标签页&gt; (每个标签页只写自己的键)</text>
+  <rect x="24" y="262" width="250" height="130" class="g" rx="10"/>
+  <text x="38" y="286" class="t h">Recorder (所有 B 站页面)</text>
+  <text x="38" y="308" class="m">视频页记录 BV, UP, 观看秒数</text>
+  <text x="38" y="326" class="m">每天同步官方黑名单与历史</text>
+  <text x="38" y="344" class="m">关掉 Bewly 或不在首页也照记</text>
+  <text x="38" y="362" class="m">心跳: 可见且聚焦才计时</text>
+  <rect x="680" y="262" width="256" height="130" class="b" rx="10"/>
+  <text x="694" y="286" class="t h">Guard (防沉迷状态机)</text>
+  <text x="694" y="308" class="m">ok -> warn -> break / done</text>
+  <text x="694" y="326" class="m">每日上限, 连续上限, 休息时长</text>
+  <text x="694" y="344" class="m">锁屏遮罩 + 暂停视频, 每天有限次延时</text>
+  <text x="694" y="362" class="m">纯函数 evaluate(usage, cfg, now)</text>
+  <rect x="24" y="440" width="912" height="96" fill="#fafafa" stroke="#c9c9d6" rx="10"/>
+  <text x="38" y="464" class="t h">Route: 每个页面先分类, 再决定开哪些模块</text>
+  <text x="38" y="486" class="m">home (www.bilibili.com/): Recorder + Guard + HX 推荐视图     popular / ranking / v/popular/*: 只 Recorder + Guard, 不过滤</text>
+  <text x="38" y="506" class="m">video (/video/BV*): Recorder 记观看 + Guard     其他 B 站页面: Recorder 心跳 + Guard</text>
+  <text x="38" y="526" class="m">构建: src/*.js (ES 模块, 每个 &lt; 500 行) -&gt; build.mjs 按 import 拼成 scripts/bili-home.user.js; node --test 测纯逻辑</text>
+  <path d="M274 130 H340" class="a"/>
+  <path d="M620 130 H680" class="a"/>
+  <path d="M480 262 V206" class="a"/>
+  <path d="M274 327 H340" class="a"/>
+  <path d="M680 327 H620" class="a"/>
+  <path d="M808 206 V262" class="a"/>
+  <path d="M150 262 V206" class="a"/>
+</svg>
