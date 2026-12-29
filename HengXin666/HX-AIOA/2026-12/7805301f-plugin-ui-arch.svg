@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8a93a8"/></marker></defs>
+<rect width="1200" height="760" fill="#14161c"/>
+<text x="30" y="40" font-size="20" fill="#ffffff" text-anchor="start" font-weight="700">插件自带界面: 三条路怎么接到两端 (草案)</text>
+<text x="30" y="64" font-size="13" fill="#a9b0c0" text-anchor="start" font-weight="normal">实线 = 现在已有;  粉色 = 推荐第一期 (A);  虚线 = 待主人拍板 (B) / 不推荐 (C)</text>
+<text x="30" y="100" font-size="14" fill="#ffffff" text-anchor="start" font-weight="700">插件从哪来 / 信任</text>
+<rect x="30" y="115" width="230" height="62" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="145.0" y="143.0" font-size="15" fill="#e8eaf0" text-anchor="middle" font-weight="600">官方源 plugins/</text>
+<text x="145.0" y="162.0" font-size="12" fill="#a9b0c0" text-anchor="middle">主仓 PR 审, 可带服务端代码</text>
+<rect x="30" y="190" width="230" height="62" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="145.0" y="218.0" font-size="15" fill="#e8eaf0" text-anchor="middle" font-weight="600">主人私有源</text>
+<text x="145.0" y="237.0" font-size="12" fill="#a9b0c0" text-anchor="middle">aioa-private-plugins</text>
+<text x="145.0" y="253.0" font-size="12" fill="#a9b0c0" text-anchor="middle">构建时编进 Worker (#207)</text>
+<rect x="30" y="265" width="230" height="62" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="145.0" y="293.0" font-size="15" fill="#e8eaf0" text-anchor="middle" font-weight="600">第三方源</text>
+<text x="145.0" y="312.0" font-size="12" fill="#a9b0c0" text-anchor="middle">templates/plugin-index</text>
+<text x="145.0" y="328.0" font-size="12" fill="#a9b0c0" text-anchor="middle">不能带服务端代码, 逐个放行</text>
+<text x="330" y="100" font-size="14" fill="#ffffff" text-anchor="start" font-weight="700">服务端 (Cloudflare Worker / Hub DO)</text>
+<rect x="330" y="115" width="300" height="92" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="480.0" y="158.0" font-size="15" fill="#e8eaf0" text-anchor="middle" font-weight="600">插件服务端代码 views()</text>
+<text x="480.0" y="177.0" font-size="12" fill="#a9b0c0" text-anchor="middle">拼 PluginView 组件树 (27 种节点)</text>
+<text x="480.0" y="193.0" font-size="12" fill="#a9b0c0" text-anchor="middle">act 处理动作, 回 view / patch</text>
+<rect x="330" y="225" width="300" height="62" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="480.0" y="253.0" font-size="15" fill="#e8eaf0" text-anchor="middle" font-weight="600">校验 checkPluginView + 插槽子集</text>
+<text x="480.0" y="272.0" font-size="12" fill="#a9b0c0" text-anchor="middle">下发前拦掉不合法的树</text>
+<rect x="330" y="305" width="300" height="58" rx="10" fill="#1f2430" stroke="#e0a458" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="480.0" y="331.0" font-size="15" fill="#e8eaf0" text-anchor="middle" font-weight="600">插件包静态资源 (B)</text>
+<text x="480.0" y="350.0" font-size="12" fill="#a9b0c0" text-anchor="middle">随插件目录发布, 核对 digest</text>
+<line x1="260" y1="146" x2="330" y2="158" stroke="#8a93a8" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="221" x2="330" y2="170" stroke="#8a93a8" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="296" x2="330" y2="334" stroke="#e0a458" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="40" y="350" font-size="12" fill="#e0a458">只有 B 能让第三方有界面</text>
+<line x1="480" y1="207" x2="480" y2="225" stroke="#8a93a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="330" y="385" width="300" height="34" rx="8" fill="#2a2f3d" stroke="#5b6478"/>
+<text x="480" y="407" font-size="12" fill="#e8eaf0" text-anchor="middle" font-weight="normal">GET/POST /api/v1/plugin-view/{插件}/{界面}</text>
+<line x1="480" y1="287" x2="480" y2="385" stroke="#8a93a8" stroke-width="2" marker-end="url(#a)"/>
+<text x="700" y="100" font-size="14" fill="#ffffff" text-anchor="start" font-weight="700">两端 (Web React / 安卓 Compose)</text>
+<rect x="700" y="115" width="470" height="140" rx="10" fill="#2b1f2e" stroke="#ff88ff" stroke-width="1.6"/>
+<text x="935.0" y="182.0" font-size="15" fill="#ffd6ff" text-anchor="middle" font-weight="600">A  通用渲染器 → AIOA Kit 件 (推荐)</text>
+<text x="935.0" y="201.0" font-size="12" fill="#a9b0c0" text-anchor="middle">现有: posters grid tabs list form.sheet menu patch ...</text>
+<text x="935.0" y="217.0" font-size="12" fill="#a9b0c0" text-anchor="middle">第一期补节点: posters rail/rows, hero, rating, sheet,</text>
+<text x="935.0" y="233.0" font-size="12" fill="#a9b0c0" text-anchor="middle">chips 带数, 行封面与星级, actions block</text>
+<text x="935.0" y="249.0" font-size="12" fill="#a9b0c0" text-anchor="middle">第一期补宿主: 缓存秒开, 骨架, 下拉刷新, optimistic 补丁</text>
+<rect x="700" y="272" width="470" height="86" rx="10" fill="#1f2430" stroke="#e0a458" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="935.0" y="312.0" font-size="15" fill="#ffe2b8" text-anchor="middle" font-weight="600">B  沙箱 iframe (Web) / WebView (安卓) + 桥</text>
+<text x="935.0" y="331.0" font-size="12" fill="#a9b0c0" text-anchor="middle">桥只给: 本插件 act / 本插件 pdata / 导航 / 主题令牌 / toast</text>
+<text x="935.0" y="347.0" font-size="12" fill="#a9b0c0" text-anchor="middle">CSP connect-src none; 只在 app.page / space.page; 权限 ui.webview</text>
+<rect x="700" y="374" width="470" height="66" rx="10" fill="#1f2430" stroke="#8a6060" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="935.0" y="404.0" font-size="15" fill="#e9c0c0" text-anchor="middle" font-weight="600">C  宿主原生页 (HOST_PAGES, 如 mail.space)</text>
+<text x="935.0" y="423.0" font-size="12" fill="#a9b0c0" text-anchor="middle">两端主仓手写整页; 番剧不走: 点名插件, 违背 #1912</text>
+<line x1="630" y1="402" x2="700" y2="175" stroke="#ff88ff" stroke-width="2" marker-end="url(#a)"/>
+<line x1="630" y1="402" x2="700" y2="315" stroke="#e0a458" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<line x1="630" y1="334" x2="700" y2="315" stroke="#e0a458" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="700" y="459" width="470" height="56" rx="10" fill="#1c2530" stroke="#4f7a9a" stroke-width="1.6"/>
+<text x="935.0" y="484.0" font-size="15" fill="#e8eaf0" text-anchor="middle" font-weight="600">UI 切点 (皮, aop.md 第 5 节): Kit 件能被插件一层层包住</text>
+<text x="935.0" y="503.0" font-size="12" fill="#a9b0c0" text-anchor="middle">A 每个新件都是切点; B 的 iframe 只能整块包; C 要逐部位手动包</text>
+<text x="30" y="560" font-size="14" fill="#ffffff" text-anchor="start" font-weight="700">第一期 (番剧样板) 计划项与依赖</text>
+<rect x="30" y="580" width="150" height="56" rx="10" fill="#2b1f2e" stroke="#ff88ff" stroke-width="1.6"/>
+<text x="105.0" y="605.0" font-size="15" fill="#ffd6ff" text-anchor="middle" font-weight="600">u0 协议契约</text>
+<text x="105.0" y="624.0" font-size="12" fill="#a9b0c0" text-anchor="middle">节点 字段 校验 样例</text>
+<line x1="180" y1="608" x2="230" y2="608" stroke="#8a93a8" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="205" y1="560" x2="205" y2="580" stroke="none"/>
+<rect x="230" y="580" width="125" height="56" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="292.5" y="613.0" font-size="14" fill="#e8eaf0" text-anchor="middle" font-weight="600">u1 Web 渲染</text>
+<rect x="370" y="580" width="125" height="56" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="432.5" y="613.0" font-size="14" fill="#e8eaf0" text-anchor="middle" font-weight="600">u2 安卓渲染</text>
+<rect x="510" y="580" width="125" height="56" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="572.5" y="605.0" font-size="14" fill="#e8eaf0" text-anchor="middle" font-weight="600">u3 Web 宿主</text>
+<text x="572.5" y="624.0" font-size="12" fill="#a9b0c0" text-anchor="middle">缓存 骨架 乐观</text>
+<rect x="650" y="580" width="125" height="56" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="712.5" y="605.0" font-size="14" fill="#e8eaf0" text-anchor="middle" font-weight="600">u4 安卓宿主</text>
+<text x="712.5" y="624.0" font-size="12" fill="#a9b0c0" text-anchor="middle">缓存 下拉 乐观</text>
+<rect x="790" y="580" width="125" height="56" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="852.5" y="605.0" font-size="14" fill="#e8eaf0" text-anchor="middle" font-weight="600">u5 番剧主页</text>
+<text x="852.5" y="624.0" font-size="12" fill="#a9b0c0" text-anchor="middle">横滑 横卡</text>
+<rect x="930" y="580" width="125" height="56" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="992.5" y="605.0" font-size="14" fill="#e8eaf0" text-anchor="middle" font-weight="600">u6 番剧详情</text>
+<text x="992.5" y="624.0" font-size="12" fill="#a9b0c0" text-anchor="middle">条目头 评分 选集</text>
+<rect x="1070" y="580" width="110" height="56" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="1125.0" y="605.0" font-size="14" fill="#e8eaf0" text-anchor="middle" font-weight="600">u7 对照验收</text>
+<text x="1125.0" y="624.0" font-size="12" fill="#a9b0c0" text-anchor="middle">并排 Animeko</text>
+<line x1="292" y1="636" x2="292" y2="660" stroke="#8a93a8" stroke-width="1.4"/>
+<line x1="432" y1="636" x2="432" y2="660" stroke="#8a93a8" stroke-width="1.4"/>
+<line x1="572" y1="636" x2="572" y2="660" stroke="#8a93a8" stroke-width="1.4"/>
+<line x1="712" y1="636" x2="712" y2="660" stroke="#8a93a8" stroke-width="1.4"/>
+<line x1="852" y1="636" x2="852" y2="660" stroke="#8a93a8" stroke-width="1.4"/>
+<line x1="992" y1="636" x2="992" y2="660" stroke="#8a93a8" stroke-width="1.4"/>
+<line x1="292" y1="660" x2="1125" y2="660" stroke="#8a93a8" stroke-width="1.4"/>
+<line x1="1125" y1="660" x2="1125" y2="636" stroke="#8a93a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="230" y="680" width="265" height="48" rx="10" fill="#1f2430" stroke="#5b6478" stroke-width="1.6"/>
+<text x="362.5" y="709.0" font-size="13" fill="#e8eaf0" text-anchor="middle" font-weight="600">u8 文档 skill 模板 切点登记</text>
+<rect x="530" y="680" width="320" height="48" rx="10" fill="#1f2430" stroke="#e0a458" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="690.0" y="709.0" font-size="13" fill="#ffe2b8" text-anchor="middle" font-weight="600">u9 B 原型 (主人放开后, 不合入)</text>
+<text x="880" y="708" font-size="13" fill="#a9b0c0" text-anchor="start" font-weight="normal">u0 合入后 u1-u6 并行, u7 收口</text>
+</svg>
