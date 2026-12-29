@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="sans-serif" font-size="13">
+<rect width="980" height="520" fill="#0f1420"/>
+<style>.b{fill:#1b2333;stroke:#5b8cff;stroke-width:1.5;rx:10}.g{fill:#16281f;stroke:#3fbf7f;stroke-width:1.5}.r{fill:#2a1a1a;stroke:#e06c6c;stroke-width:1.5}.t{fill:#e6ebf5}.s{fill:#9aa6bf;font-size:11px}.a{stroke:#9aa6bf;stroke-width:1.5;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#9aa6bf"/></marker></defs>
+<text x="20" y="30" class="t" font-size="18">hx-pxy 修复环境 (envfix): 预览 → 选择 → 带备份执行 → 可撤销</text>
+<rect x="20" y="60" width="200" height="60" rx="10" class="b"/><text x="35" y="85" class="t">Qt「修复环境」按钮</text><text x="35" y="105" class="s">设置页, 预览清单 + 勾选</text>
+<rect x="20" y="135" width="200" height="60" rx="10" class="b"/><text x="35" y="160" class="t">hx-pxyd envfix (CLI)</text><text x="35" y="180" class="s">默认只预览; --apply / --undo</text>
+<rect x="20" y="210" width="200" height="60" rx="10" class="b"/><text x="35" y="235" class="t">pxy-diagnose (Track 3)</text><text x="35" y="255" class="s">每条发现带 envfix id, 单条修</text>
+<rect x="290" y="110" width="220" height="110" rx="10" class="b"/><text x="305" y="135" class="t">client API</text><text x="305" y="155" class="s">GET  /client/envfix (dry-run 计划)</text><text x="305" y="173" class="s">POST /client/envfix/apply {ids}</text><text x="305" y="191" class="s">GET  /client/envfix/backups</text><text x="305" y="209" class="s">POST /client/envfix/undo {backup}</text>
+<path d="M220,90 L290,140" class="a"/><path d="M220,165 L290,165" class="a"/><path d="M220,240 L290,190" class="a"/>
+<rect x="580" y="60" width="380" height="200" rx="10" class="b"/><text x="595" y="85" class="t">internal/envrepair</text>
+<text x="595" y="108" class="s">Plan(facts, System) → []Action  (纯函数, 检测器注册表)</text>
+<text x="595" y="128" class="s">Action{id, kind, target, privilege, reversible, undo}</text>
+<text x="595" y="148" class="s">Apply(ids): 重新规划 → 只做仍存在的 → 先写备份再动手</text>
+<text x="595" y="168" class="s">privilege: user | net_admin (hx-pxyd 已有能力) | root</text>
+<text x="595" y="188" class="s">root 项不执行: 只列出手动命令 (没有特权助手前不新增 sudo)</text>
+<text x="595" y="208" class="s">从不结束不属于 hx-pxy 的进程; 外来端口占用只报告</text>
+<text x="595" y="228" class="s">备份 $XDG_STATE_HOME/hx-pxy/envfix/&lt;id&gt;/manifest.json</text>
+<path d="M510,165 L580,165" class="a"/>
+<rect x="580" y="300" width="180" height="200" rx="10" class="g"/><text x="595" y="325" class="t">System 适配器</text>
+<text x="595" y="348" class="s">netlink: ip rule / route / link</text><text x="595" y="366" class="s">/proc: 进程, exe, 监听端口</text><text x="595" y="384" class="s">sysproxy: KDE / GNOME / env</text><text x="595" y="402" class="s">autostart 目录</text><text x="595" y="420" class="s">resolv.conf, resolvectl, nft</text><text x="595" y="445" class="s">测试: 假适配器</text>
+<rect x="780" y="300" width="180" height="200" rx="10" class="r"/><text x="795" y="325" class="t">检测项</text>
+<text x="795" y="348" class="s">陈旧系统代理 / env 文件</text><text x="795" y="366" class="s">残留 TUN 设备 (无主)</text><text x="795" y="384" class="s">ip rule 9100/8990, 表 2468</text><text x="795" y="402" class="s">Clash 9000/2022 (无主时)</text><text x="795" y="420" class="s">nft 残表, DNS 指向假 IP</text><text x="795" y="438" class="s">Verge 自启 (#146)</text><text x="795" y="456" class="s">hx-pxy 自己的陈旧 mihomo</text><text x="795" y="474" class="s">端口冲突</text>
+<path d="M670,260 L670,300" class="a"/><path d="M870,260 L870,300" class="a"/>
+<rect x="20" y="320" width="520" height="170" rx="10" class="b"/><text x="35" y="345" class="t">安全不变量</text>
+<text x="35" y="370" class="s">1. 预览与执行同一份 Plan; 执行时重新检测, 已消失的项报 gone, 不盲删</text>
+<text x="35" y="390" class="s">2. 每个动作先写可回放的备份 (规则, 文件原文, 桌面代理原值), undo 逆序回放</text>
+<text x="35" y="410" class="s">3. Clash 的 2022/9000 只在表空且没有外来 TUN 时才算残留</text>
+<text x="35" y="430" class="s">4. 进程只认 exe 在 hx-pxy 数据目录 bin/ 下, 同一用户, 非 mihomo.pid 非 draining</text>
+<text x="35" y="450" class="s">5. 需要 root 的项不执行, 给出命令; 不碰 dbus/systemd/Clash 进程</text>
+<text x="35" y="470" class="s">6. 不在机主机器上执行修复; 测试全走假适配器</text>
+</svg>
