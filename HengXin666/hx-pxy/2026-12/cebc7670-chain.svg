@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" font-family="sans-serif" font-size="13">
+<rect width="980" height="300" fill="#0f172a"/>
+<text x="20" y="28" fill="#e2e8f0" font-size="16" font-weight="bold">一键诊断: 由近到远逐层检查, 第一个红灯就是根因 (&lt;10 s, 各层并发, 每层独立时限)</text>
+<g fill="#1e293b" stroke="#475569">
+<rect x="20" y="50" width="140" height="60" rx="8"/><rect x="180" y="50" width="140" height="60" rx="8"/><rect x="340" y="50" width="140" height="60" rx="8"/><rect x="500" y="50" width="140" height="60" rx="8"/><rect x="660" y="50" width="140" height="60" rx="8"/><rect x="820" y="50" width="140" height="60" rx="8"/>
+<rect x="20" y="150" width="140" height="60" rx="8"/><rect x="180" y="150" width="140" height="60" rx="8"/><rect x="340" y="150" width="140" height="60" rx="8"/><rect x="500" y="150" width="140" height="60" rx="8"/><rect x="660" y="150" width="140" height="60" rx="8"/><rect x="820" y="150" width="140" height="60" rx="8"/>
+</g>
+<g fill="#e2e8f0" text-anchor="middle">
+<text x="90" y="75">1 守护进程</text><text x="90" y="95" fill="#94a3b8">client 本地判定</text>
+<text x="250" y="75">2 Mihomo 数据面</text><text x="250" y="95" fill="#94a3b8">控制器往返, 降级</text>
+<text x="410" y="75">3 配置</text><text x="410" y="95" fill="#94a3b8">应用错误, 客户端层</text>
+<text x="570" y="75">4 订阅</text><text x="570" y="95" fill="#94a3b8">HTTP 403 → 监听器扣留</text>
+<text x="730" y="75">5 冲突</text><text x="730" y="95" fill="#94a3b8">Verge/外来TUN/端口</text>
+<text x="890" y="75">6 系统代理</text><text x="890" y="95" fill="#94a3b8">开关 vs 回读</text>
+<text x="90" y="175">7 TUN</text><text x="90" y="195" fill="#94a3b8">设备/路由/ip rule</text>
+<text x="250" y="175">8 DNS</text><text x="250" y="195" fill="#94a3b8">fake-ip vs 真实, 劫持</text>
+<text x="410" y="175">9 直连</text><text x="410" y="195" fill="#94a3b8">DIRECT → 204</text>
+<text x="570" y="175">10 代理</text><text x="570" y="195" fill="#94a3b8">规则选中的出口节点</text>
+<text x="730" y="175">11 远程隧道</text><text x="730" y="195" fill="#94a3b8">hxoad / cloudflared</text>
+<text x="890" y="175">结论 + 修复</text><text x="890" y="195" fill="#94a3b8">POST /repair (Track 6)</text>
+</g>
+<g stroke="#38bdf8" stroke-width="2" marker-end="url(#a)"><line x1="160" y1="80" x2="178" y2="80"/><line x1="320" y1="80" x2="338" y2="80"/><line x1="480" y1="80" x2="498" y2="80"/><line x1="640" y1="80" x2="658" y2="80"/><line x1="800" y1="80" x2="818" y2="80"/><line x1="160" y1="180" x2="178" y2="180"/><line x1="320" y1="180" x2="338" y2="180"/><line x1="480" y1="180" x2="498" y2="180"/><line x1="640" y1="180" x2="658" y2="180"/><line x1="800" y1="180" x2="818" y2="180"/><path d="M890 110 L890 130 L90 130 L90 148" fill="none"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#38bdf8"/></marker></defs>
+<text x="20" y="245" fill="#e2e8f0">POST /api/v1/client/checkup → {checks:[{id,status:ok|warn|fail|skip,title,detail,cause,fix,repair,repairable,ms}], verdict, ms}</text>
+<text x="20" y="268" fill="#e2e8f0">Qt: 设置/概览「诊断」→ 绿/红链条, 失败项给原因+建议+「修复」(有修复 API 时), 「导出报告」(已脱敏)   CLI: hx-pxyd diagnose (无参数)</text>
+</svg>
