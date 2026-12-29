@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" font-family="sans-serif" font-size="13">
+  <rect width="860" height="420" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="bold">TestMailHold* 偶发失败: 两个时间假设</text>
+
+  <text x="20" y="60" font-weight="bold" fill="#b00020">A. 服务端先回头部, 后入队 (mailhold.go)</text>
+  <line x1="120" y1="80" x2="120" y2="220" stroke="#333"/>
+  <line x1="420" y1="80" x2="420" y2="220" stroke="#333"/>
+  <line x1="720" y1="80" x2="720" y2="220" stroke="#333"/>
+  <text x="80" y="76">测试客户端</text>
+  <text x="360" y="76">handler a</text>
+  <text x="660" y="76">handler b (urgent)</text>
+  <line x1="120" y1="100" x2="420" y2="100" stroke="#333" marker-end="url(#ar)"/>
+  <text x="200" y="95">POST a</text>
+  <line x1="420" y1="120" x2="120" y2="120" stroke="#333" marker-end="url(#ar)"/>
+  <text x="170" y="115">头部 + "\n" (park 返回)</text>
+  <rect x="425" y="128" width="200" height="22" fill="#fde7e9"/>
+  <text x="430" y="144">被调度让出, 还没 add(a)</text>
+  <line x1="120" y1="160" x2="720" y2="160" stroke="#333" marker-end="url(#ar)"/>
+  <text x="200" y="155">POST b</text>
+  <text x="560" y="180">add(b): b 开新批次并当 leader</text>
+  <text x="430" y="205">add(a): 晚到, 成了跟随者或进了下一批</text>
+
+  <text x="20" y="250" font-weight="bold" fill="#b00020">B. 测试靠 50/150 ms 窗口和断线传播把邮件凑成一批</text>
+  <text x="40" y="272">-race + 分片并行时, 第二次 HTTP 往返或服务端察觉取消可能超过窗口, a 和 b 分进两批</text>
+
+  <text x="20" y="310" font-weight="bold" fill="#1b5e20">修</text>
+  <text x="40" y="332">A: handler 先 add 再写头部; 头部回来 = 已入队, 先到先排</text>
+  <text x="40" y="354">B: 测试用最后一封 now:true 关批 (窗口 5 s 不会先到); 放弃的请求等服务端确认后再关批</text>
+  <text x="40" y="386" fill="#555">失败签名: leader got {Fallback:true} 0.45s / b without a report {Lead:..} 0.36s / Urgent "no reply" 5.03s</text>
+
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
