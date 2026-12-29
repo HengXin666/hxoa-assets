@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" font-family="sans-serif" font-size="13">
+<rect width="880" height="420" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#444"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">兜底推送能否送到这台手机 (link.power.fallback)</text>
+<rect x="20" y="60" width="200" height="70" rx="8" fill="#eef3ff" stroke="#4a6fd1"/>
+<text x="30" y="85">服务端 Hub: 消息 1.5 秒没 ack</text><text x="30" y="105">pipeline.armFallback</text><text x="30" y="122">-&gt; notify.ts 渠道注册表</text>
+<rect x="300" y="50" width="250" height="50" rx="8" fill="#fff4e5" stroke="#d18a1f"/>
+<text x="310" y="72">mipush: 要本机 reg 上报的 regId</text><text x="310" y="90" fill="#b00">安卓从不发 reg -&gt; 永远没就绪</text>
+<rect x="300" y="115" width="250" height="50" rx="8" fill="#fff4e5" stroke="#d18a1f"/>
+<text x="310" y="137">wxpusher: 进用户的微信</text><text x="310" y="155" fill="#b00">不唤醒 :link, 不知道在哪台设备</text>
+<rect x="300" y="180" width="250" height="50" rx="8" fill="#fff4e5" stroke="#d18a1f"/>
+<text x="310" y="202">webpush: 浏览器订阅</text><text x="310" y="220" fill="#b00">安卓 App 没有订阅</text>
+<line x1="220" y1="95" x2="298" y2="75" stroke="#444" marker-end="url(#a)"/>
+<line x1="220" y1="95" x2="298" y2="140" stroke="#444" marker-end="url(#a)"/>
+<line x1="220" y1="95" x2="298" y2="205" stroke="#444" marker-end="url(#a)"/>
+<rect x="20" y="280" width="250" height="90" rx="8" fill="#eefaf0" stroke="#3a9a4f"/>
+<text x="30" y="303">:link LinkPowerSense.state()</text><text x="30" y="323">fallback() = 服务端确认送得到的通道</text><text x="30" y="343">默认 空集 (core:link-fallback)</text><text x="30" y="361">没有新请求, 没有轮询</text>
+<rect x="320" y="280" width="250" height="90" rx="8" fill="#eefaf0" stroke="#3a9a4f"/>
+<text x="330" y="303">LinkPower.fallbackReady(通道集)</text><text x="330" y="323">查表: 只有落到本机本 App 的算</text><text x="330" y="343">mipush=是 wxpusher=否 webpush=否</text><text x="330" y="361">今天恒为 false</text>
+<rect x="620" y="280" width="240" height="90" rx="8" fill="#eefaf0" stroke="#3a9a4f"/>
+<text x="630" y="303">LinkPower.policy (link.power.policy)</text><text x="630" y="323">fallbackReady=true 才用</text><text x="630" y="343">深睡 10 分钟 / 省电 15 分钟</text><text x="630" y="361">否则 5 / 10 分钟看门狗</text>
+<line x1="270" y1="325" x2="318" y2="325" stroke="#444" marker-end="url(#a)"/>
+<line x1="570" y1="325" x2="618" y2="325" stroke="#444" marker-end="url(#a)"/>
+<line x1="425" y1="232" x2="425" y2="278" stroke="#999" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="435" y="258" fill="#666">以后接小米推送: reg 回执填入通道集</text>
+</svg>
