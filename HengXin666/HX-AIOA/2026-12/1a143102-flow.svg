@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" viewBox="0 0 760 150" font-family="sans-serif" font-size="13"><rect width="760" height="150" fill="#1e2028"/>
+<g fill="#2a2d37" stroke="#555"><rect x="20" y="45" width="150" height="56" rx="8"/><rect x="210" y="45" width="150" height="56" rx="8"/><rect x="400" y="45" width="150" height="56" rx="8"/><rect x="590" y="45" width="150" height="56" rx="8"/></g>
+<g fill="#eee" text-anchor="middle"><text x="95" y="70">gen-people</text><text x="95" y="88">kind: human|agent</text><text x="285" y="70">content.json</text><text x="285" y="88">插件 10, 贡献者 4</text><text x="475" y="70">readme-assets</text><text x="475" y="88">按 kind 认 Agent</text><text x="665" y="70">README + people.svg</text><text x="665" y="88">CI 每次跑一遍</text></g>
+<g stroke="#aaa" marker-end="url(#a)"><line x1="170" y1="73" x2="208" y2="73"/><line x1="360" y1="73" x2="398" y2="73"/><line x1="550" y1="73" x2="588" y2="73"/></g>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#aaa"/></marker></defs>
+<text x="20" y="130" fill="#bbb">修前: readme-assets 读 p.agent (#2276 后不存在) → Agent 头像 URL 为空崩掉, README 停在 9 个插件 / 3 位贡献者</text></svg>
