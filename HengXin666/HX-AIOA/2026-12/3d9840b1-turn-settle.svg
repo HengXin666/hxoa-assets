@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" font-family="sans-serif" font-size="14">
+<rect width="860" height="330" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#333"/></marker></defs>
+<g fill="#eef3ff" stroke="#3b5bdb">
+<rect x="20" y="40" width="130" height="44" rx="8"/><rect x="200" y="40" width="150" height="44" rx="8"/><rect x="410" y="40" width="170" height="44" rx="8"/><rect x="660" y="40" width="170" height="44" rx="8"/>
+</g>
+<text x="85" y="67" text-anchor="middle">forwarded</text><text x="275" y="60" text-anchor="middle">watching</text><text x="275" y="77" text-anchor="middle" font-size="12">首条回调后盯梢</text>
+<text x="495" y="60" text-anchor="middle">安静满 2 分钟</text><text x="495" y="77" text-anchor="middle" font-size="12">且消息里无进行中块</text>
+<text x="745" y="67" text-anchor="middle">replied + 回执</text>
+<line x1="150" y1="62" x2="198" y2="62" stroke="#333" marker-end="url(#a)"/><line x1="350" y1="62" x2="408" y2="62" stroke="#333" marker-end="url(#a)"/>
+<rect x="410" y="150" width="170" height="54" rx="8" fill="#fff4e6" stroke="#e8590c"/>
+<text x="495" y="172" text-anchor="middle">新: 问网关会话状态</text><text x="495" y="190" text-anchor="middle" font-size="12">GET /accounts/{acc}/projects</text>
+<line x1="495" y1="84" x2="495" y2="148" stroke="#333" marker-end="url(#a)"/>
+<line x1="580" y1="170" x2="745" y2="86" stroke="#2b8a3e" marker-end="url(#a)"/><text x="680" y="140" fill="#2b8a3e" font-size="12">不是 working → 落定</text>
+<line x1="410" y1="190" x2="275" y2="86" stroke="#c92a2a" marker-end="url(#a)"/><text x="250" y="160" fill="#c92a2a" font-size="12">working → 继续盯, 5 分钟兜底等 final</text>
+<text x="20" y="250" font-size="13">final=true / 下一条用户消息 / 游标丢失: 照旧立即落定 (BotArk 的 final 本身就按 Hark 会话 working 判)</text>
+<text x="20" y="275" font-size="13" fill="#c92a2a">改前: 安静 2 分钟 + 无进行中块直接 replied, Hark 等测试/跑子任务时提前报完成 (#34286 08:08 空已完成)</text>
+</svg>
