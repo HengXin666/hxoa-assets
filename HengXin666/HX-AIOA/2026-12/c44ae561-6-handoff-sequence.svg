@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#dc2626"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#16a34a"/></marker></defs>
+<rect width="1200" height="1000" fill="#ffffff"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#0f172a">图6  双向多轮交接时序：本地 A ⇄ 云 B，经总线，可升级</text>
+<rect x="60" y="80" width="220" height="60" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+<text x="170.0" y="104.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">A 本地 Claude Code</text>
+<text x="170.0" y="124.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">负责人</text>
+<line x1="170" y1="140" x2="170" y2="940" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="340" y="80" width="220" height="60" rx="10" fill="#fef9c3" stroke="#facc15" stroke-width="1.5"/>
+<text x="450.0" y="104.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">协作总线 Hub</text>
+<text x="450.0" y="124.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">线程 t#42</text>
+<line x1="450" y1="140" x2="450" y2="940" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="620" y="80" width="220" height="60" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
+<text x="730.0" y="104.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">B 云 Hark</text>
+<text x="730.0" y="124.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">被请求方</text>
+<line x1="730" y1="140" x2="730" y2="940" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="900" y="80" width="220" height="60" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="1010.0" y="104.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">总调度 / 主人</text>
+<text x="1010.0" y="124.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">升级对象</text>
+<line x1="1010" y1="140" x2="1010" y2="940" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<polyline points="170,180 444,180" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="310.0" y="172" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">request{intent:consult, brief, acceptance, budget:6轮, reply_by:20m}</text>
+<polyline points="450,220 724,220" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="590.0" y="212" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">投递 (云: session send)</text>
+<text x="590.0" y="236" font-size="11.5" fill="#64748b" text-anchor="middle" font-weight="400">B 离线也先进信箱</text>
+<polyline points="730,270 456,270" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="590.0" y="262" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="400">ack + 复述理解 (read-back)</text>
+<polyline points="450,310 176,310" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="310.0" y="302" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="400">A 核对复述，不符当场纠正</text>
+<rect x="470" y="334" width="240" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="590.0" y="352" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">轮 1/6 · 发言权在 B</text>
+<polyline points="730,395 456,395" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="590.0" y="387" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="400">question: 鉴权用 JWT 还是 session?</text>
+<polyline points="450,435 176,435" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="310.0" y="427" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="400">转给 A (A 是负责人，有决定权)</text>
+<polyline points="170,480 444,480" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="310.0" y="472" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="400">answer + decision 记入议题卡「决定」</text>
+<polyline points="450,520 724,520" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="590.0" y="512" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="400">转发 answer 给 B</text>
+<rect x="470" y="544" width="240" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="590.0" y="562" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">轮 3/6 · 每轮必须改变账本</text>
+<polyline points="730,605 456,605" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="590.0" y="597" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">progress{phase, diff 哈希, 测试 12/15}</text>
+<polyline points="730,650 456,650" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="590.0" y="642" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="400">result{evidence: PR #2420, CI 绿, 截图}</text>
+<polyline points="450,690 176,690" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="310.0" y="682" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="400">A 收货: 验收逐条核对 → accept</text>
+<rect x="470" y="714" width="240" height="26" rx="6" fill="#ecfdf5" stroke="#cbd5e1"/>
+<text x="590.0" y="732" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">线程 resolved · 结论卡写回议题</text>
+<rect x="60" y="770" width="1080" height="150" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-dasharray="6 4"/>
+<text x="80" y="795" font-size="14" fill="#9f1239" text-anchor="start" font-weight="700">异常分支 (检测器由 Hub 跑，不靠 Agent 自觉)</text>
+<text x="80" y="822" font-size="13" fill="#334155" text-anchor="start" font-weight="400">• 乒乓: 同一问题来回 2 次 / 连续 2 轮账本无变化 → 冻结线程，升级给总调度</text>
+<text x="80" y="846" font-size="13" fill="#334155" text-anchor="start" font-weight="400">• 等待环: A 等 B 且 B 等 A (wait-for 图有环) → 立即升级，由上级裁决</text>
+<text x="80" y="870" font-size="13" fill="#334155" text-anchor="start" font-weight="400">• 超轮数 / 超 reply_by / 租约过期 → 升级；总调度解决不了才进「需要你」，附双方最后立场与一个推荐选项</text>
+<text x="80" y="894" font-size="13" fill="#9f1239" text-anchor="start" font-weight="400">• 今天的 hop>4 断链只是保险丝：到 4 次就静默停，没有升级、没有结论、没人知道</text>
+<polyline points="450,760 1004,760" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="860" y="752" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="400">escalate{thread, 立场A, 立场B, 推荐}</text>
+</svg>

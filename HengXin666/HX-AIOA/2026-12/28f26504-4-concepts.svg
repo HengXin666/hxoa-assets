@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#dc2626"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#16a34a"/></marker></defs>
+<rect width="1200" height="820" fill="#ffffff"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#0f172a">图4  概念收敛：7 套状态 → 项目 / 议题 / 回合 三层</text>
+<text x="24" y="64" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">今天「这件事做到哪了」同时被 7 个对象回答，靠同步切点对齐；收敛后只有议题一个真源，其余都是它的子项、字段或视图</text>
+<rect x="30" y="100" width="250" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="155.0" y="126.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">议题卡「现在」</text>
+<text x="155.0" y="146.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">自由文本</text>
+<polyline points="282,132 458,330" fill="none" stroke="#cbd5e1" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="182" width="250" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="155.0" y="208.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">待办</text>
+<text x="155.0" y="228.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">open/hold/doing/done</text>
+<polyline points="282,214 458,330" fill="none" stroke="#cbd5e1" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="264" width="250" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="155.0" y="290.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">看板行 #1062</text>
+<text x="155.0" y="310.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">放在 plugin-todo 群</text>
+<polyline points="282,296 458,330" fill="none" stroke="#cbd5e1" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="346" width="250" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="155.0" y="372.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">进度卡 #612</text>
+<text x="155.0" y="392.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">待开工…已完成</text>
+<polyline points="282,378 458,330" fill="none" stroke="#cbd5e1" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="428" width="250" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="155.0" y="454.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">原话绑定 / 落实总账</text>
+<text x="155.0" y="474.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">已派→…→已实测</text>
+<polyline points="282,460 458,330" fill="none" stroke="#cbd5e1" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="510" width="250" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="155.0" y="536.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">评审件 #2025</text>
+<text x="155.0" y="556.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">待出图→已点头</text>
+<polyline points="282,542 458,330" fill="none" stroke="#cbd5e1" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="592" width="250" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="155.0" y="618.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">GitHub issue / PR</text>
+<text x="155.0" y="638.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">open / closed</text>
+<polyline points="282,624 458,330" fill="none" stroke="#cbd5e1" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="460" y="90" width="330" height="150" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
+<text x="625.0" y="129.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">项目 (容器)</text>
+<text x="625.0" y="149.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">群 = 成员 + 闲聊流, 留着</text>
+<text x="625.0" y="169.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">域 → 并入项目</text>
+<text x="625.0" y="189.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">工作区 → 只做权限边界, 不当导航</text>
+<text x="625.0" y="209.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">hxoa 工作区 → 改名「代码位置」字段</text>
+<rect x="460" y="270" width="330" height="250" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+<text x="625.0" y="329.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">议题 (事情, 唯一真源)</text>
+<text x="625.0" y="349.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">source[] 原话 (替代 4 套原话记法)</text>
+<text x="625.0" y="369.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">acceptance[] + passes</text>
+<text x="625.0" y="389.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">owner · state (结构化, 不解析【等主人】)</text>
+<text x="625.0" y="409.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">lastProgressAt · nextStep · stall</text>
+<text x="625.0" y="429.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">delivery[] PR/commit/部署/实测</text>
+<text x="625.0" y="449.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">children[] ← 待办 / 看板行</text>
+<text x="625.0" y="469.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">gate ← 评审件 · links ← issue/PR</text>
+<rect x="460" y="550" width="330" height="120" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="625.0" y="594.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">回合 (执行)</text>
+<text x="625.0" y="614.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">回合卡 / 进度卡 / 任务卡 / 工作流运行</text>
+<text x="625.0" y="634.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">全部归为回合, 每个必须挂一个议题</text>
+<polyline points="625,240 625,268" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="625,520 625,548" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="850" y="270" width="320" height="250" rx="10" fill="#fef9c3" stroke="#facc15" stroke-width="1.5"/>
+<text x="1010.0" y="339.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">视图 (只读, 从议题字段现算)</text>
+<text x="1010.0" y="359.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">「需要你」收件箱 (合并 5 处)</text>
+<text x="1010.0" y="379.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">全局进展四条道</text>
+<text x="1010.0" y="399.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">Agent 看板时间轴</text>
+<text x="1010.0" y="419.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">无人干活对账</text>
+<text x="1010.0" y="439.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">晚报需求对账</text>
+<text x="1010.0" y="459.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">按需求 / 按 Agent / 按状态</text>
+<polyline points="792,395 848,395" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="30" y="720" font-size="13" fill="#0f172a" text-anchor="start" font-weight="400">保留例外：个人生活/周期待办仍是待办插件的个人清单（权限模型不同，按分区共享 #204）；只把开发类待办升级成议题子项。</text>
+<text x="30" y="748" font-size="13" fill="#0f172a" text-anchor="start" font-weight="400">「看板」一词只留一个意思：任务看板；空间看板改叫「面板组」，Agent 看板并入视图。</text>
+</svg>

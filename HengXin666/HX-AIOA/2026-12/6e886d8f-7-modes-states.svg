@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#dc2626"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#16a34a"/></marker></defs>
+<rect width="1200" height="820" fill="#ffffff"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#0f172a">图7  四种交接模式 + 协作线程状态机</text>
+<rect x="30" y="80" width="270" height="130" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+<text x="165.0" y="119.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">委派 delegate</text>
+<text x="165.0" y="139.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">负责权不动 (A)</text>
+<text x="165.0" y="159.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">B 做子任务, 结果回 A</text>
+<text x="165.0" y="179.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">agents-as-tools</text>
+<rect x="320" y="80" width="270" height="130" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
+<text x="455.0" y="119.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">移交 transfer</text>
+<text x="455.0" y="139.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">负责权 A → B</text>
+<text x="455.0" y="159.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">B 必须 accept 才生效</text>
+<text x="455.0" y="179.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">租约转移, 授权随行</text>
+<rect x="610" y="80" width="270" height="130" rx="10" fill="#fef9c3" stroke="#facc15" stroke-width="1.5"/>
+<text x="745.0" y="119.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">会诊 consult</text>
+<text x="745.0" y="139.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">负责权不动 (A)</text>
+<text x="745.0" y="159.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">双向多轮问答, A 拍板</text>
+<text x="745.0" y="179.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">有轮数上限</text>
+<rect x="900" y="80" width="270" height="130" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1035.0" y="119.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">评审 review</text>
+<text x="1035.0" y="139.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">负责权不动 (A)</text>
+<text x="1035.0" y="159.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">B 只读, 只能 pass/打回</text>
+<text x="1035.0" y="179.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">不同厂商, 干净上下文</text>
+<rect x="60" y="300" width="170" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="145.0" y="329.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">proposed</text>
+<text x="145.0" y="349.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">已发请求</text>
+<rect x="250" y="300" width="170" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="335.0" y="329.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">accepted</text>
+<text x="335.0" y="349.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">复述已确认</text>
+<polyline points="230,335 248,335" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="440" y="300" width="170" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="525.0" y="329.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">active</text>
+<text x="525.0" y="349.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">发言权轮转</text>
+<polyline points="420,335 438,335" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="630" y="300" width="170" height="70" rx="10" fill="#ecfdf5" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="715.0" y="329.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">resolved</text>
+<text x="715.0" y="349.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">结论写回议题</text>
+<polyline points="610,335 628,335" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="525,372 525,400 470,400 470,372" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="500" y="416" font-size="12" fill="#475569" text-anchor="middle">每轮 +1</text>
+<rect x="840" y="300" width="170" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="925.0" y="320.55" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">handed_back</text>
+<text x="925.0" y="339.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">移交被退回</text>
+<text x="925.0" y="358.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">→ 回到原负责人</text>
+<polyline points="525,298 525,282 925,282 925,298" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<rect x="60" y="470" width="170" height="70" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+<text x="145.0" y="490.55" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">declined</text>
+<text x="145.0" y="509.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">B 拒绝/能力不符</text>
+<text x="145.0" y="528.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">→ 总调度改派</text>
+<rect x="330" y="470" width="200" height="70" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/>
+<text x="430.0" y="490.55" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">frozen</text>
+<text x="430.0" y="509.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">乒乓 / 账本 2 轮不变</text>
+<text x="430.0" y="528.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">等上级裁决</text>
+<rect x="570" y="470" width="200" height="70" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/>
+<text x="670.0" y="490.55" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">escalated</text>
+<text x="670.0" y="509.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">等待环/超轮/超时/租约</text>
+<text x="670.0" y="528.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">→ 总调度 → 需要你</text>
+<rect x="810" y="470" width="200" height="70" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/>
+<text x="910.0" y="490.55" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">expired</text>
+<text x="910.0" y="509.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">无人响应</text>
+<text x="910.0" y="528.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">负责权回收到上级</text>
+<polyline points="145,372 145,468" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<polyline points="525,440 430,468" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<polyline points="525,440 670,468" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<polyline points="525,440 900,468" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="30" y="600" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">交接包 (每次 request 必带，取议题卡切片，不给群流)：</text>
+<text x="50" y="630" font-size="13" fill="#334155" text-anchor="start" font-weight="400">• goal 目标 · acceptance[] 怎么算完 · budget 轮数/时长/token</text>
+<text x="50" y="656" font-size="13" fill="#334155" text-anchor="start" font-weight="400">• done_so_far 已做 · decisions[] 已定的决定和理由 (防 Cognition 说的隐含决定冲突)</text>
+<text x="50" y="682" font-size="13" fill="#334155" text-anchor="start" font-weight="400">• open_questions[] · artifacts 分支/PR/文件 · constraints 不许碰的路径</text>
+<text x="50" y="708" font-size="13" fill="#334155" text-anchor="start" font-weight="400">• grants 本次授权 (随任务走，不靠消息转述) · reply_by · parent 线程 (算链路深度)</text>
+<text x="30" y="760" font-size="13" fill="#9f1239" text-anchor="start" font-weight="400">和现在的差别：现在 Agent ⇄ Agent 只能在群流里互相 @，hop > 4 就静默断链；ask/reply 只能问云网关，本地 Agent 不能被问；交接包是「自己给下一个自己」的 4000 字备忘，不是给同伴的契约。</text>
+</svg>

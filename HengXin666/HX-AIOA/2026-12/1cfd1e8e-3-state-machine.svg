@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#dc2626"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#16a34a"/></marker></defs>
+<rect width="1200" height="520" fill="#ffffff"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#0f172a">图3  任务状态机：把「回合落定」和「任务完成」拆开</text>
+<rect x="60" y="120" width="130" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="125.0" y="149.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">待派</text>
+<text x="125.0" y="169.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">前置未全 pass</text>
+<rect x="210" y="120" width="130" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="275.0" y="149.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">排队</text>
+<text x="275.0" y="169.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">坑位/额度</text>
+<polyline points="190,155 208,155" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="360" y="120" width="130" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="425.0" y="149.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">送达</text>
+<text x="425.0" y="169.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">网关已收</text>
+<polyline points="340,155 358,155" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="510" y="120" width="130" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="575.0" y="149.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">开工</text>
+<text x="575.0" y="169.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">working 心跳</text>
+<polyline points="490,155 508,155" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="660" y="120" width="130" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="725.0" y="149.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">回合落定</text>
+<text x="725.0" y="169.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">settled</text>
+<polyline points="640,155 658,155" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="810" y="120" width="130" height="70" rx="10" fill="#fef9c3" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="875.0" y="149.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">待验收</text>
+<text x="875.0" y="169.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">needs_verify</text>
+<polyline points="790,155 808,155" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="960" y="120" width="130" height="70" rx="10" fill="#ecfdf5" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="1025.0" y="149.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">完成</text>
+<text x="1025.0" y="169.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">只验收器可写</text>
+<polyline points="940,155 958,155" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="24" y="64" font-size="13" fill="#dc2626" text-anchor="start" font-weight="400">红线 = 验收打回。现在的实现在「回合落定」就直接写「已完成」，中间这一格不存在。</text>
+<polyline points="875,118 875,88 275,88 275,118" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="575" y="82" font-size="12" fill="#dc2626" text-anchor="middle">验收不过 → 打回, 带失败证据重派</text>
+<rect x="160" y="320" width="200" height="80" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+<text x="260.0" y="345.55" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">blocked</text>
+<text x="260.0" y="364.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">auth / quota / need_human / dep</text>
+<text x="260.0" y="383.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">→ 进「需要你」或等额度</text>
+<rect x="400" y="320" width="200" height="80" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/>
+<text x="500.0" y="345.55" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">stuck</text>
+<text x="500.0" y="364.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">停滞指纹 N 轮不变</text>
+<text x="500.0" y="383.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">→ 换人 (≤2) 再升级</text>
+<rect x="640" y="320" width="200" height="80" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/>
+<text x="740.0" y="345.55" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">failed:budget</text>
+<text x="740.0" y="364.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">轮数/token/时长超限</text>
+<text x="740.0" y="383.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">→ 停下, 进「需要你」</text>
+<rect x="880" y="320" width="200" height="80" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="980.0" y="345.55" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">paused</text>
+<text x="980.0" y="364.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">全局急停开关</text>
+<text x="980.0" y="383.55" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">所有 forward 前检查</text>
+<polyline points="575,192 575,215 260,215 260,318" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<polyline points="575,192 575,215 500,215 500,318" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<polyline points="575,192 575,215 740,215 740,318" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="60" y="450" font-size="13" fill="#0f172a" text-anchor="start" font-weight="400">错误分级：网络类临时错误自动重试 3 次 → 限流按 resetAt 等 → 鉴权失效/额度耗尽立即 blocked，不再计为普通失败。</text>
+<text x="60" y="478" font-size="13" fill="#0f172a" text-anchor="start" font-weight="400">停滞判定用客观信号，不用「安静多久」：diff 哈希、测试通过数、账本字段、重复同一工具+参数 K 次。</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#dc2626"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#16a34a"/></marker></defs>
+<rect width="1200" height="760" fill="#ffffff"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#0f172a">图1  HX-AIOA 现在的调度流程 (main b1a9ff372)，红点 = 缺陷</text>
+<text x="24" y="64" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">推进全靠 @ 和消息流；没有一个确定性的循环在推任务往前走</text>
+<rect x="30" y="100" width="170" height="70" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="115.0" y="129.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">主人 / 调度方</text>
+<text x="115.0" y="149.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">在群或议题里 @ Agent</text>
+<rect x="250" y="100" width="190" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="345.0" y="129.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">forward</text>
+<text x="345.0" y="149.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">admit 切点 · 每令牌 3 坑位</text>
+<rect x="490" y="100" width="190" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="585.0" y="129.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">云 Agent 网关</text>
+<text x="585.0" y="149.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">Hark / Mmai / Loai ...</text>
+<rect x="730" y="100" width="200" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="830.0" y="129.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">上游对话</text>
+<text x="830.0" y="149.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">Agent 在自己会话里干活</text>
+<polyline points="200,135 248,135" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="440,135 488,135" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="680,135 728,135" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="730" y="230" width="200" height="80" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="830.0" y="254.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">盯梢 bridge-watch</text>
+<text x="830.0" y="274.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">90s 未确认 → unacked</text>
+<text x="830.0" y="294.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">5min 未开工 → unstarted</text>
+<polyline points="830,170 830,228" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="430" y="230" width="250" height="110" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="555.0" y="259.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">回合落定判定</text>
+<text x="555.0" y="279.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">① 收到 final</text>
+<text x="555.0" y="299.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">② 安静 2 分钟 (含不报状态的网关)</text>
+<text x="555.0" y="319.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">③ 安静 30 分钟 / 6 小时</text>
+<circle cx="672" cy="238" r="12" fill="#dc2626"/>
+<text x="672" y="243" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<polyline points="730,270 682,270" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="130" y="230" width="250" height="110" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="255.0" y="269.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">turnSettled</text>
+<text x="255.0" y="289.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">推进工作流 → 失败分类</text>
+<text x="255.0" y="309.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">→ 发回执, 卡上写「已完成」</text>
+<polyline points="430,285 382,285" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="130" y="400" width="250" height="80" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="255.0" y="434.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">看板行 state=done</text>
+<text x="255.0" y="454.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">Agent 自己写 (只要 send 权限)</text>
+<circle cx="372" cy="408" r="12" fill="#dc2626"/>
+<text x="372" y="413" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<polyline points="255,340 255,398" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="430" y="400" width="250" height="80" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="555.0" y="424.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">没有验收产物</text>
+<text x="555.0" y="444.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">无 CI 绿 / 无 verifier 结论</text>
+<text x="555.0" y="464.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">「安静」就等于「做完」</text>
+<circle cx="672" cy="408" r="12" fill="#dc2626"/>
+<text x="672" y="413" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<polyline points="380,440 428,440" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#r)"/>
+<rect x="30" y="560" width="260" height="110" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="160.0" y="589.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">半小时 cron 对账 idleJudge</text>
+<text x="160.0" y="609.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">只看 lastActive ≥ 30 分钟</text>
+<text x="160.0" y="629.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">→ 静音消息 @ 调度方</text>
+<text x="160.0" y="649.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">列「空闲可点名」, 不自动派</text>
+<circle cx="282" cy="568" r="12" fill="#dc2626"/>
+<text x="282" y="573" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="330" y="560" width="230" height="110" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="445.0" y="599.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">auto-swap 自动换人</text>
+<text x="445.0" y="619.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">没开工 / 没动静</text>
+<text x="445.0" y="639.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">最多换 2 次</text>
+<rect x="600" y="560" width="260" height="110" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="730.0" y="599.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">看板 after / parent</text>
+<text x="730.0" y="619.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">只校验入库</text>
+<text x="730.0" y="639.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">前置完成不会触发下一批</text>
+<circle cx="852" cy="568" r="12" fill="#dc2626"/>
+<text x="852" y="573" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="900" y="560" width="270" height="110" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="1035.0" y="599.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">本地 Agent (ctx listen)</text>
+<text x="1035.0" y="619.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">不进人员池 / 不被换人</text>
+<text x="1035.0" y="639.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">无 blocked 状态 / 无额度声明</text>
+<circle cx="1162" cy="568" r="12" fill="#dc2626"/>
+<text x="1162" y="573" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<rect x="960" y="230" width="210" height="110" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="1065.0" y="259.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">缺失的护栏</text>
+<text x="1065.0" y="279.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">无任务预算 / 轮数熔断</text>
+<text x="1065.0" y="299.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">无全局急停</text>
+<text x="1065.0" y="319.9" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">tests/ 与 .github/ 可被改</text>
+<circle cx="1162" cy="238" r="12" fill="#dc2626"/>
+<text x="1162" y="243" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<polyline points="160,558 160,482" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="30" y="720" font-size="13" fill="#991b1b" text-anchor="start" font-weight="400">① 回合安静就算完成   ② 无机器验收   ③ 状态 worker 自报   ④ 停滞只看时长、提醒不推进   ⑤ 依赖不自动派   ⑥ 本地 Agent 二等公民   ⑦ 无预算/急停/CI 保护</text>
+</svg>
