@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="sans-serif" font-size="13">
+<rect width="980" height="560" fill="#ffffff"/>
+<text x="490" y="28" text-anchor="middle" font-size="17" font-weight="bold">HX-BCP Agent API: /api/v1/agent (B · C · P 分层)</text>
+<g fill="#eef4ff" stroke="#2d7ff9">
+<rect x="20" y="60" width="200" height="44" rx="6"/><rect x="20" y="120" width="200" height="44" rx="6"/><rect x="20" y="180" width="200" height="44" rx="6"/>
+</g>
+<text x="120" y="87" text-anchor="middle">hxb agent ... (CLI)</text>
+<text x="120" y="147" text-anchor="middle">HTTP JSON + OpenAPI</text>
+<text x="120" y="207" text-anchor="middle">MCP /mcp (tools)</text>
+<text x="120" y="250" text-anchor="middle" fill="#555">x-api-key + X-BCP-Project</text>
+<path d="M220 82 L300 140 M220 142 L300 142 M220 202 L300 146" stroke="#555" fill="none"/>
+<rect x="300" y="60" width="200" height="170" rx="8" fill="#fff8e6" stroke="#d99a00"/>
+<text x="400" y="85" text-anchor="middle" font-weight="bold">lane_guard + 门面</text>
+<text x="400" y="110" text-anchor="middle">通道准入 / 归属 (packages/lane)</text>
+<text x="400" y="132" text-anchor="middle">统一信封 code + HTTP 状态</text>
+<text x="400" y="154" text-anchor="middle">幂等: start/stop/delete</text>
+<text x="400" y="176" text-anchor="middle">create 认 Idempotency-Key</text>
+<text x="400" y="198" text-anchor="middle">进程内转调既有 /api/v1 判据</text>
+<path d="M500 145 L560 90 M500 145 L560 220 M500 145 L560 350 M500 145 L560 470" stroke="#555" fill="none"/>
+<rect x="560" y="50" width="400" height="110" rx="8" fill="#e9f8ee" stroke="#1f9d55"/>
+<text x="575" y="72" font-weight="bold">B 浏览器实例 (packages/browser)</text>
+<text x="575" y="94">/browsers CRUD, batch, /groups, /tags</text>
+<text x="575" y="114">start|stop|status -/browsers/{id}/start|stop|status -&gt; cdp.http / cdp.ws / portgt; cdp.http, cdp.ws, port</text>
+<text x="575" y="134">/browsers/{id}/cookies, /storage, /screenshot</text>
+<text x="575" y="154" fill="#555">connectOverCDP(cdp.http) / connect(cdp.ws)</text>
+<rect x="560" y="180" width="400" height="80" rx="8" fill="#f3ecff" stroke="#7b4fd6"/>
+<text x="575" y="202" font-weight="bold">C 缓存代理 (packages/cache-proxy, hxcp)</text>
+<text x="575" y="224">/browsers/{id}/cache  start|stop|status</text>
+<text x="575" y="244">/cache/stats  (8898 只读透传)</text>
+<rect x="560" y="280" width="400" height="110" rx="8" fill="#ffeef0" stroke="#d6336c"/>
+<text x="575" y="302" font-weight="bold">P 出口代理 (packages/proxy, hx-pxy)</text>
+<text x="575" y="324">/proxies  代理池只读 (密码打码)</text>
+<text x="575" y="344">/proxies/check  {proxy_id | link}</text>
+<text x="575" y="364">/browsers/{id}/proxy  绑定 PUT, 检测 POST check</text>
+<text x="575" y="384" fill="#555">链接: http / socks5 / hxpxy://身份 / direct</text>
+<rect x="560" y="410" width="400" height="120" rx="8" fill="#f2f2f2" stroke="#666"/>
+<text x="575" y="432" font-weight="bold">指纹 (横切, 读 B 实例)</text>
+<text x="575" y="454">/browsers/{id}/fingerprint  网页实测值</text>
+<text x="575" y="474">/browsers/{id}/doctor, /site-checks</text>
+<text x="575" y="494">consistency/check|fix, /fingerprint/generate</text>
+<text x="575" y="514" fill="#555">未接入时 501 not_implemented</text>
+<text x="20" y="300" font-weight="bold">链路 (可拆可合)</text>
+<text x="20" y="324">浏览器 B --&gt; 缓存代理 C --&gt; 出口代理 P --&gt; 站点</text>
+<text x="20" y="346" fill="#555">任一段可省略, 接口按段分组, 互不强依赖</text>
+</svg>
