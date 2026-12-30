@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="900" height="560" fill="#0f1115"/>
+<text x="20" y="30" fill="#e5e7eb" font-size="16" font-weight="bold">侧栏信息架构: 现在 (16 行) → 提议 (6 行 + 折叠的 高级)</text>
+<g transform="translate(20,50)">
+<text x="0" y="14" fill="#9ca3af">现在</text>
+<rect x="0" y="22" width="250" height="480" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<g fill="#d1d5db">
+<text x="14" y="46" fill="#6b7280" font-size="11">常用</text>
+<text x="14" y="68">概览</text><text x="14" y="90">代理</text><text x="14" y="112">订阅</text><text x="14" y="134">连接</text><text x="14" y="156">规则</text>
+<text x="14" y="182" fill="#6b7280" font-size="11">高级 ▾</text>
+<text x="14" y="204">网站测试</text><text x="14" y="226">流量拓扑</text><text x="14" y="248">日志</text>
+<text x="14" y="270" fill="#fca5a5">节点 ⚠ 与 节点看板 / 出口 重叠</text>
+<text x="14" y="292" fill="#fca5a5">出口</text><text x="14" y="314">中转</text><text x="14" y="336">端口映射</text><text x="14" y="358">泄露检测</text>
+<text x="14" y="380" fill="#fca5a5">节点看板</text><text x="14" y="402">远程服务器</text><text x="14" y="424">远程终端 (远程时)</text>
+<text x="14" y="470" fill="#6b7280">设置 (底部)</text>
+</g></g>
+<g transform="translate(300,50)">
+<text x="0" y="14" fill="#9ca3af">提议: 侧栏行 = 一个板块, 板块内多页用顶部标签切换</text>
+<rect x="0" y="22" width="580" height="480" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<g fill="#e5e7eb">
+<rect x="10" y="36" width="560" height="26" rx="6" fill="#1e3a5f"/><text x="20" y="54">◫ 概览</text>
+<text x="20" y="84">◍ 代理</text><text x="200" y="84" fill="#93c5fd">[代理组] [节点看板]</text>
+<text x="20" y="112">≋ 订阅</text>
+<text x="20" y="140">∿ 连接</text><text x="200" y="140" fill="#93c5fd">[连接] [流量拓扑] [日志]</text>
+<text x="20" y="168">⑂ 规则</text>
+<text x="20" y="196">◎ 检测</text><text x="200" y="196" fill="#93c5fd">[网站测试] [泄露检测]</text>
+<text x="20" y="232" fill="#6b7280" font-size="11">高级 ▸ (默认收起; 打开其中的页时自动展开; 管理远程时总是展开)</text>
+<text x="20" y="262">🔗 端口映射</text>
+<text x="20" y="290">▤ 自建服务</text><text x="200" y="290" fill="#93c5fd">[节点池] [出口组] [中转]   (按 feature 显示)</text>
+<text x="20" y="318">⛁ 远程</text><text x="200" y="318" fill="#93c5fd">[服务器] [终端 (远程时)]</text>
+<text x="20" y="470" fill="#6b7280">设置 (底部, 不变)</text>
+</g>
+<text x="20" y="370" fill="#9ca3af" font-size="12">页序号 p 不变: --page n, Ctrl+N, 托盘, 概览跳转, 截图 map 都照旧;</text>
+<text x="20" y="390" fill="#9ca3af" font-size="12">win.page = p → 侧栏高亮所在板块, 标签栏选中该页; 板块记住上次的标签。</text>
+<text x="20" y="410" fill="#9ca3af" font-size="12">各页内部不动 (节点看板, 泄露检测由其它分支在改), 只改 NavTable + Main.qml 外壳。</text>
+</g>
+</svg>
