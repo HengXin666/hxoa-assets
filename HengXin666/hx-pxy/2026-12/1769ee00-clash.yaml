@@ -1,0 +1,11 @@
+mixed-port: 7890
+mode: global
+proxies:
+  - {name: "香港 01 (维护中)", type: ss, server: 127.0.0.1, port: 1, cipher: aes-128-gcm, password: "fixture-pass"}
+  - {name: "日本 02", type: ss, server: 127.0.0.1, port: 17081, cipher: aes-128-gcm, password: "fixture-pass"}
+  - {name: "美国 03", type: socks5, server: 127.0.0.1, port: 17080}
+proxy-groups:
+  - {name: "🚀 节点选择", type: select, proxies: ["香港 01 (维护中)", "日本 02", "美国 03", DIRECT]}
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,🚀 节点选择
