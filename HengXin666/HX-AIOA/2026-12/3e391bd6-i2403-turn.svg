@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker>
+  </defs>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#101828">#2403 盯梢回合落定: 网关忙闲三态 (bridge-watch.ts)</text>
+
+  <!-- 盯梢中 -->
+  <rect x="30" y="200" width="200" height="110" rx="12" fill="#eff8ff" stroke="#1570ef" stroke-width="2"/>
+  <text x="130" y="232" text-anchor="middle" font-weight="bold" fill="#1849a9">盯梢中 (回复中)</text>
+  <text x="130" y="256" text-anchor="middle" fill="#344054" font-size="13">接上新回复: seen = 此刻</text>
+  <text x="130" y="276" text-anchor="middle" fill="#344054" font-size="13">过渡纯文本也算新回复</text>
+  <text x="130" y="296" text-anchor="middle" fill="#344054" font-size="13">2 分钟内不问, 不落定</text>
+
+  <!-- 问网关 -->
+  <rect x="330" y="200" width="220" height="110" rx="12" fill="#f9fafb" stroke="#475467" stroke-width="2"/>
+  <text x="440" y="232" text-anchor="middle" font-weight="bold" fill="#101828">安静满 2 分钟</text>
+  <text x="440" y="256" text-anchor="middle" fill="#344054" font-size="13">没有进行中的块, 没 final</text>
+  <text x="440" y="276" text-anchor="middle" fill="#344054" font-size="13">问一次网关 /projects</text>
+  <text x="440" y="296" text-anchor="middle" fill="#344054" font-size="13">gatewayRunOf 判三态</text>
+
+  <line x1="230" y1="255" x2="326" y2="255" stroke="#475467" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- working -->
+  <rect x="660" y="60" width="290" height="100" rx="12" fill="#fffaeb" stroke="#dc6803" stroke-width="2"/>
+  <text x="805" y="92" text-anchor="middle" font-weight="bold" fill="#93370d">working</text>
+  <text x="805" y="116" text-anchor="middle" fill="#344054" font-size="13">会话还在跑: 不落定</text>
+  <text x="805" y="138" text-anchor="middle" fill="#344054" font-size="13">按 5 分钟兜底再取, 等 final</text>
+
+  <!-- unknown -->
+  <rect x="660" y="205" width="290" height="120" rx="12" fill="#fef3f2" stroke="#d92d20" stroke-width="2"/>
+  <text x="805" y="235" text-anchor="middle" font-weight="bold" fill="#912018">unknown (问不清)</text>
+  <text x="805" y="259" text-anchor="middle" fill="#344054" font-size="13">请求出错, 超时, 缺 accountId/projectId,</text>
+  <text x="805" y="279" text-anchor="middle" fill="#344054" font-size="13">列表里缺这个会话或没给状态</text>
+  <text x="805" y="303" text-anchor="middle" fill="#344054" font-size="13">不落定, 退避 1, 2, 5 分钟重查</text>
+
+  <!-- idle -->
+  <rect x="660" y="370" width="290" height="80" rx="12" fill="#ecfdf3" stroke="#039855" stroke-width="2"/>
+  <text x="805" y="402" text-anchor="middle" font-weight="bold" fill="#05603a">idle</text>
+  <text x="805" y="426" text-anchor="middle" fill="#344054" font-size="13">网关明确说停了</text>
+
+  <!-- done -->
+  <rect x="330" y="420" width="220" height="80" rx="12" fill="#067647" stroke="#05603a" stroke-width="2"/>
+  <text x="440" y="452" text-anchor="middle" font-weight="bold" fill="#ffffff">done 落定</text>
+  <text x="440" y="476" text-anchor="middle" fill="#ffffff" font-size="13">回合卡定稿, 发回执</text>
+
+  <!-- 边 -->
+  <line x1="550" y1="230" x2="656" y2="120" stroke="#475467" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="550" y1="262" x2="656" y2="262" stroke="#475467" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="550" y1="295" x2="656" y2="400" stroke="#475467" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="660" y1="425" x2="554" y2="455" stroke="#039855" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M700,325 C700,380 600,470 554,478" fill="none" stroke="#d92d20" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="590" y="520" fill="#912018" font-size="13">安静满 31 分钟 (与掉线同一时限) 才兜底落定</text>
+  <path d="M660,90 C420,70 170,100 135,196" fill="none" stroke="#475467" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#a)"/>
+  <text x="250" y="180" fill="#475467" font-size="13">再取时有新回复: 回到盯梢中, 安静窗口重算</text>
+  <path d="M130,310 L130,460 L326,460" fill="none" stroke="#475467" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="142" y="350" fill="#475467" font-size="13">final 到了 /</text>
+  <text x="142" y="368" fill="#475467" font-size="13">下一条用户消息:</text>
+  <text x="142" y="386" fill="#475467" font-size="13">照旧直接落定</text>
+
+  <text x="30" y="548" fill="#667085" font-size="12">派单防重 (agent.bridge.admit): 回合在忙或疑似掉线 (问不清) 时 Agent 再 @ 拦下, 落定后合成一条转过去</text>
+</svg>
