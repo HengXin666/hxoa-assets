@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+<rect width="980" height="430" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="30" font-size="17" font-weight="bold">hook-prefetch-23241: sayPm 固定等 30ms 时的竞态</text>
+<rect x="20" y="55" width="200" height="56" rx="8" fill="#eef2ff" stroke="#5d67ee"/>
+<text x="34" y="78">sayPm: fromInput(@Hark)</text><text x="34" y="98" fill="#555" font-size="12">转发行写成 forwarded, mid=""</text>
+<rect x="270" y="55" width="210" height="56" rx="8" fill="#eef2ff" stroke="#5d67ee"/>
+<text x="284" y="78">异步: POST 假网关 /messages</text><text x="284" y="98" fill="#555" font-size="12">回 messageId 后才写 mid=m1</text>
+<rect x="530" y="55" width="190" height="56" rx="8" fill="#fff7e6" stroke="#d48806"/>
+<text x="544" y="78">固定 sleep 30ms</text><text x="544" y="98" fill="#555" font-size="12">冷启动 (首个 setup) 不够</text>
+<rect x="770" y="55" width="190" height="56" rx="8" fill="#eef2ff" stroke="#5d67ee"/>
+<text x="784" y="78">mid = openTurns().at(-1).mid</text><text x="784" y="98" fill="#555" font-size="12">取 mid 发回调</text>
+<line x1="220" y1="83" x2="268" y2="83" stroke="#555" marker-end="url(#a)"/>
+<line x1="480" y1="83" x2="528" y2="83" stroke="#555" marker-end="url(#a)"/>
+<line x1="720" y1="83" x2="768" y2="83" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="150" width="440" height="110" rx="8" fill="#e6fffb" stroke="#13a8a8"/>
+<text x="34" y="175" font-weight="bold">快: POST 在 30ms 内回来</text>
+<text x="34" y="200">mid = "m1", 回调 replyTo=m1 对上桥接行</text>
+<text x="34" y="222">首段卡落库 (ev 有 1 行卡)</text>
+<text x="34" y="244" fill="#389e0d">a / b 两边卡一致, 断言过</text>
+<rect x="520" y="150" width="440" height="110" rx="8" fill="#fff1f0" stroke="#cf1322"/>
+<text x="534" y="175" font-weight="bold">慢 (CI 冷启动, a 是文件里第一个 setup)</text>
+<text x="534" y="200">mid = "", 回调 replyTo="" 对不上桥接行</text>
+<text x="534" y="222">走归档路径, 仍取会话 1 次 (doGets 断言照过)</text>
+<text x="534" y="244" fill="#cf1322">a 没有首段卡, b 有: "首段卡同改前" 红</text>
+<line x1="860" y1="111" x2="740" y2="148" stroke="#555" marker-end="url(#a)"/>
+<line x1="860" y1="111" x2="240" y2="148" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="300" width="940" height="105" rx="8" fill="#f6ffed" stroke="#389e0d"/>
+<text x="34" y="325" font-weight="bold">修法 (只改测试)</text>
+<text x="34" y="350">sayPm 按条件等: 轮询到最新开着的回合有 mid (每 5ms, 最多 5 秒), 拿不到就直接断言 "转发拿到网关 mid"</text>
+<text x="34" y="372">再补一条 "改前首段卡落库": a 也必须有 1 行卡, 防两边都空时 deepEqual([], []) 假通过</text>
+<text x="34" y="394" fill="#555" font-size="12">验证: 假网关 POST /messages 人为加 60ms, 改前文件必红, 改后 3/3 绿; 本地重复跑 20+ 次全绿</text>
+</svg>
