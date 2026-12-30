@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#222">HX-BCP 可见窗口性能: 调用链与瓶颈 (2026-12-30 实测)</text>
+
+  <!-- display path today -->
+  <text x="30" y="85" font-size="16" font-weight="700" fill="#c62828">① 显示链路 (现状: 新建环境默认 sandbox + sandbox_x11=nested)</text>
+  <g font-size="13">
+    <rect x="30" y="100" width="190" height="70" rx="8" fill="#fff3e0" stroke="#ef6c00"/>
+    <text x="45" y="125">Chromium (bwrap 沙箱)</text>
+    <text x="45" y="145">--ozone-platform=x11</text>
+    <text x="45" y="162" fill="#666">browser.py:371</text>
+
+    <rect x="270" y="100" width="220" height="70" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+    <text x="285" y="125" font-weight="700">Xephyr :N 嵌套 X server</text>
+    <text x="285" y="145">无 DRI3 -> GL = llvmpipe</text>
+    <text x="285" y="162" fill="#666">display_iso.py:86</text>
+
+    <rect x="540" y="100" width="190" height="70" rx="8" fill="#fff3e0" stroke="#ef6c00"/>
+    <text x="555" y="125">Xephyr 窗口 (XShm 拷贝)</text>
+    <text x="555" y="145">"hx-browser sandbox"</text>
+    <text x="555" y="162" fill="#666">= 那个神秘内嵌窗口</text>
+
+    <rect x="780" y="100" width="160" height="70" rx="8" fill="#eceff1" stroke="#607d8b"/>
+    <text x="795" y="130">Xwayland :1</text>
+    <text x="795" y="150">(有 DRI3, 但用不上)</text>
+
+    <rect x="990" y="100" width="170" height="70" rx="8" fill="#eceff1" stroke="#607d8b"/>
+    <text x="1005" y="130">KWin Wayland</text>
+    <text x="1005" y="150">合成上屏</text>
+  </g>
+  <line x1="220" y1="135" x2="268" y2="135" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+  <line x1="490" y1="135" x2="538" y2="135" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+  <line x1="730" y1="135" x2="778" y2="135" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="940" y1="135" x2="988" y2="135" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="270" y="195" font-size="13" fill="#c62828">瓶颈: 所有栅格化 / 合成 / WebGL 都在 CPU 上跑 (llvmpipe 多线程吃满核)</text>
+
+  <!-- proposed -->
+  <text x="30" y="240" font-size="16" font-weight="700" fill="#2e7d32">建议: 沙箱 + Wayland 原生 (Wayland 协议本身隔离客户端, 不需要 Xephyr)</text>
+  <g font-size="13">
+    <rect x="30" y="255" width="250" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="45" y="280">Chromium (bwrap 沙箱, /dev/dri 已绑)</text>
+    <text x="45" y="300">--ozone-platform=wayland</text>
+    <rect x="330" y="255" width="340" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="345" y="280">只绑 compositor socket (display_iso.py:124)</text>
+    <text x="345" y="300">GPU 合成, 原生窗口, text-input 输入法</text>
+    <rect x="720" y="255" width="160" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="735" y="290">KWin 直接上屏</text>
+  </g>
+  <line x1="280" y1="285" x2="328" y2="285" stroke="#2e7d32" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="670" y1="285" x2="718" y2="285" stroke="#2e7d32" stroke-width="2" marker-end="url(#g)"/>
+  <text x="905" y="280" font-size="13" fill="#444">Xephyr nested 保留为可选隔离档</text>
+  <text x="905" y="298" font-size="13" fill="#444">(X11 会话 / 显式要求时)</text>
+
+  <!-- measurement table -->
+  <text x="30" y="360" font-size="16" font-weight="700" fill="#222">② 实测: 同一内核 (CloakBrowser 146), 同一重负载页 (WebGL 全屏着色器 + 300 个 2D 圆 + 滚动), 5 秒, 2 轮</text>
+  <g font-size="13">
+    <rect x="30" y="372" width="1130" height="28" fill="#f5f5f5"/>
+    <text x="40" y="391" font-weight="700">显示方式</text><text x="330" y="391" font-weight="700">GL 实现</text><text x="760" y="391" font-weight="700">FPS</text><text x="860" y="391" font-weight="700">5 秒内 CPU 秒数 (进程树)</text>
+    <text x="40" y="420" fill="#c62828">Xephyr 嵌套 (现默认)</text><text x="330" y="420">ANGLE -> llvmpipe (软件)</text><text x="760" y="420">30.8 / 31.4</text><text x="860" y="420" fill="#c62828">94.2 / 95.4  (约 19 核)</text>
+    <text x="40" y="446">Xvfb</text><text x="330" y="446">ANGLE -> llvmpipe (软件)</text><text x="760" y="446">30.7 / 30.8</text><text x="860" y="446">93.5 / 93.4</text>
+    <text x="40" y="472">headless 默认</text><text x="330" y="472">SwiftShader (软件)</text><text x="760" y="472">29.3 / 30.4</text><text x="860" y="472">40.1 / 40.9</text>
+    <text x="40" y="498" fill="#2e7d32">GPU (EGL, 宿主显卡)</text><text x="330" y="498">ANGLE -> Mesa Intel RPL-S (硬件)</text><text x="760" y="498" fill="#2e7d32">60.2 / 60.3</text><text x="860" y="498" fill="#2e7d32">0.94 / 1.04</text>
+  </g>
+  <text x="30" y="525" font-size="12" fill="#666">Xephyr 父显示用 Xvfb 离屏跑, 没动用户桌面; 真实桌面上还要多一次 Xephyr -> Xwayland 的整帧拷贝, 只会更慢。</text>
+
+  <!-- network path -->
+  <text x="30" y="570" font-size="16" font-weight="700" fill="#ef6c00">③ 网络链路 (次要: 每个连接多 3 跳用户态转发)</text>
+  <g font-size="12">
+    <rect x="30" y="585" width="120" height="50" rx="6" fill="#fff3e0" stroke="#ef6c00"/><text x="40" y="607">Chromium</text><text x="40" y="624">127.0.0.1:3128</text>
+    <rect x="180" y="585" width="140" height="50" rx="6" fill="#fff3e0" stroke="#ef6c00"/><text x="190" y="607">shim (Py 线程)</text><text x="190" y="624">sandbox_shim.py</text>
+    <rect x="350" y="585" width="170" height="50" rx="6" fill="#fff3e0" stroke="#ef6c00"/><text x="360" y="607">relay (Py asyncio)</text><text x="360" y="624">与 hxb API 同一事件循环</text>
+    <rect x="550" y="585" width="140" height="50" rx="6" fill="#fff3e0" stroke="#ef6c00"/><text x="560" y="607">hx-pxyd :7890</text><text x="560" y="624">统一出口 (Go)</text>
+    <rect x="720" y="585" width="200" height="50" rx="6" fill="#fff3e0" stroke="#ef6c00"/><text x="730" y="607">TUN hx-pxy-tun -> mihomo</text><text x="730" y="624">进程查找 + 851 条规则 -> DIRECT</text>
+    <rect x="950" y="585" width="210" height="50" rx="6" fill="#eceff1" stroke="#607d8b"/><text x="960" y="607">住宅网关 / 订阅节点</text><text x="960" y="624">-> 目标站</text>
+  </g>
+  <line x1="150" y1="610" x2="178" y2="610" stroke="#555" marker-end="url(#a)"/>
+  <line x1="320" y1="610" x2="348" y2="610" stroke="#555" marker-end="url(#a)"/>
+  <line x1="520" y1="610" x2="548" y2="610" stroke="#555" marker-end="url(#a)"/>
+  <line x1="690" y1="610" x2="718" y2="610" stroke="#555" marker-end="url(#a)"/>
+  <line x1="920" y1="610" x2="948" y2="610" stroke="#555" marker-end="url(#a)"/>
+  <text x="30" y="665" font-size="13" fill="#444">shim+relay 实测 (本地回环, 3 轮/100 次): 吞吐 ~900 MB/s (直连 ~2780), 每连接建连 p50 +1.2 ms, p95 +3.3 ms。</text>
+  <text x="30" y="685" font-size="13" fill="#444">对公网带宽不是瓶颈; 问题在 relay 与 API/live-view 共用一个 Python 事件循环, 以及 hx-pxyd 出站仍穿过宿主 TUN。</text>
+  <text x="30" y="725" font-size="13" fill="#888">次要: noise.js 的 getImageData/toDataURL 钩子按像素 JS 循环 (只在页面读像素时), 控制台实时预览是 CDP JPEG screencast (只在开预览时)。</text>
+</svg>
