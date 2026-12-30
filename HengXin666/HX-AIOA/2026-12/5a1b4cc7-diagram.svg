@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1000" viewBox="0 0 1680 1000" font-family="Inter, Noto Sans CJK SC, Noto Sans SC, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa0aa"/></marker><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5ed3c3"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f0a35e"/></marker></defs>
+<rect width="1680" height="1000" fill="#121315"/>
+<text x="32" y="46" font-size="24" fill="#e6e6e3" font-weight="600" text-anchor="start">P3 插件界面件 1.13: 新节点从插件到两端, 旧端自动降级</text>
+<text x="32" y="72" font-size="13" fill="#9aa0aa" font-weight="400" text-anchor="start">协议 PR (第 1 波) · 虚线青框 = 本 PR 新增 · 灰框 = 已有 · 橙框 = 后续 PR (W4 Web / A2 安卓 / T2 官方插件)</text>
+<rect x="32" y="110" width="300" height="150" rx="8" fill="#1a1c20" stroke="#3a3d44"/>
+<text x="46" y="134" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">服务端插件代码</text>
+<text x="46" y="156" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">contributes.views + mounts</text>
+<text x="46" y="175" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">ui.view([...]) 拼节点树</text>
+<text x="46" y="194" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">VIEW_VERSION 仍是 1</text>
+<text x="46" y="213" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">VIEW_SCHEMA = "1.13"</text>
+<rect x="372" y="110" width="360" height="150" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="386" y="134" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">checkPluginView (plugin-view.ts 499 行)</text>
+<text x="386" y="156" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">老节点照旧 + 三处挂钩:</text>
+<text x="386" y="175" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">checkV113Node · checkV113Ext</text>
+<text x="386" y="194" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">rowV113Err · checkActionV113</text>
+<text x="386" y="213" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">坏了直接报给作者 (v113-bad.json 28 条)</text>
+<rect x="772" y="110" width="380" height="150" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="786" y="134" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">downgradeView(view, ?vf=) (compat.ts)</text>
+<text x="786" y="156" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">VIEW_FEATS 并入 23 个 1.13 标记</text>
+<text x="786" y="175" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">default 分支 -&gt; downV113Node</text>
+<text x="786" y="194" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">plain -&gt; downV113Plain (行, 动作)</text>
+<text x="786" y="213" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">downgradeReply -&gt; 去掉 tone / undo</text>
+<line x1="332" y1="185" x2="372" y2="185" stroke="#5ed3c3" stroke-width="1.5" marker-end="url(#arg)"/>
+<line x1="732" y1="185" x2="772" y2="185" stroke="#5ed3c3" stroke-width="1.5" marker-end="url(#arg)"/>
+<rect x="1200" y="92" width="448" height="92" rx="8" fill="#1a1c20" stroke="#f0a35e"/>
+<text x="1214" y="116" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">新端: ?vf=metric,meter,...,head,lead,ask</text>
+<text x="1214" y="138" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">原样下发 -&gt; Kit 件 (ui-kit.ts 14 个 planned)</text>
+<text x="1214" y="157" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">W4 nodes.tsx / A2 PluginViewUi.kt 实现</text>
+<rect x="1200" y="196" width="448" height="92" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="1214" y="220" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">旧端: 没带 1.13 标记 (今天的 Web / 安卓)</text>
+<text x="1214" y="242" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">拿到只含老节点的界面, 朴素但完整</text>
+<text x="1214" y="261" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">服务端 api-view.ts / api-slot.ts 已经在调</text>
+<path d="M1152,185 C1176.0,185 1176.0,138 1200,138" fill="none" stroke="#f0a35e" stroke-width="1.5" marker-end="url(#aro)" stroke-dasharray="6 4"/>
+<path d="M1152,185 C1176.0,185 1176.0,242 1200,242" fill="none" stroke="#5ed3c3" stroke-width="1.5" marker-end="url(#arg)"/>
+<text x="32" y="320" font-size="17" fill="#5ed3c3" font-weight="600" text-anchor="start">新节点 -&gt; 旧端降级成</text>
+<rect x="32" y="336" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="358" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">metric</text>
+<text x="152" y="358" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">标签 值 单位 变化 走势</text>
+<text x="502" y="358" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; stats 一格 (变化进 hint)</text>
+<rect x="32" y="376" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="398" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">meter</text>
+<text x="152" y="398" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">0..max, 可分段</text>
+<text x="502" y="398" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; progress (取整)</text>
+<rect x="32" y="416" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="438" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">status</text>
+<text x="152" y="438" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">语气点 + 字 + live</text>
+<text x="502" y="438" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; text</text>
+<rect x="32" y="456" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="478" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">badges</text>
+<text x="152" y="478" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">一组徽章</text>
+<text x="502" y="478" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; chips</text>
+<rect x="32" y="496" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="518" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">segmented</text>
+<text x="152" y="518" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">2..6 个互斥选项, 选了就提交</text>
+<text x="502" y="518" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; form auto + select (同字段名)</text>
+<rect x="32" y="536" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="558" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">kbd</text>
+<text x="152" y="558" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">键帽 ⌘ K</text>
+<text x="502" y="558" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; text</text>
+<rect x="32" y="576" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="598" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">code</text>
+<text x="152" y="598" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">语言 标题 maxLines 复制</text>
+<text x="502" y="598" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; text (≤500 字, 有标题包一段)</text>
+<rect x="32" y="616" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="638" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">copy</text>
+<text x="152" y="638" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">可复制的值, mask</text>
+<text x="502" y="638" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; kv (mask 打码)</text>
+<rect x="840" y="336" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="358" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">timeline</text>
+<text x="960" y="358" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">时刻 标题 说明 谁</text>
+<text x="1310" y="358" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; rail</text>
+<rect x="840" y="376" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="398" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">steps</text>
+<text x="960" y="398" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">done current todo error</text>
+<text x="1310" y="398" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; list (状态徽章)</text>
+<rect x="840" y="416" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="438" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">avatars</text>
+<text x="960" y="438" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">只认 uid, 不收图片</text>
+<text x="1310" y="438" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; chips (名字)</text>
+<rect x="840" y="456" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="478" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">chart</text>
+<text x="960" y="478" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">line area bar pie donut</text>
+<text x="1310" y="478" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; table</text>
+<rect x="840" y="496" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="518" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">md</text>
+<text x="960" y="518" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">≤ 8000 字, 无 HTML</text>
+<text x="1310" y="518" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; section + 多段 text</text>
+<rect x="840" y="536" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="558" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">toolbar</text>
+<text x="960" y="558" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">搜索 · 分段 · ≤6 动作</text>
+<text x="1310" y="558" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; section (form + form + actions)</text>
+<rect x="840" y="576" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="598" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">columns</text>
+<text x="960" y="598" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">2 / 3 列</text>
+<text x="1310" y="598" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; section</text>
+<text x="32" y="680" font-size="17" fill="#5ed3c3" font-weight="600" text-anchor="start">老节点加字段 -&gt; 旧端</text>
+<rect x="32" y="696" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="718" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start">section</text>
+<text x="152" y="718" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">icon badge count actions(≤3) menu</text>
+<text x="502" y="718" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; 动作挪到段尾一排按钮, menu 成 "更多"</text>
+<rect x="840" y="696" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="718" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start">list 行</text>
+<text x="960" y="718" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">lead {icon|avatar|dot} · meta · kbd</text>
+<text x="1310" y="718" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; meta 顶 value, kbd 并进次行, lead 去掉</text>
+<rect x="32" y="736" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="758" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start">tabs 页签</text>
+<text x="152" y="758" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">icon count</text>
+<text x="502" y="758" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; count 并进 badge</text>
+<rect x="840" y="736" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="758" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start">empty</text>
+<text x="960" y="758" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">title icon action</text>
+<text x="1310" y="758" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; "标题: 说明" + 一排按钮</text>
+<rect x="32" y="776" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="798" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start">kv</text>
+<text x="152" y="798" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">layout grid|inline · 格子 copy</text>
+<text x="502" y="798" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; 去掉</text>
+<rect x="840" y="776" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="852" y="798" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start">动作</text>
+<text x="960" y="798" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">ask {title text yes tone} · pop (只读, ≤20 节点)</text>
+<text x="1310" y="798" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; ask -&gt; 问句 confirm + yes; pop 去掉</text>
+<rect x="32" y="816" width="792" height="34" rx="6" fill="#16181b" stroke="#2c2f35"/>
+<text x="44" y="838" font-size="13.5" fill="#5ed3c3" font-weight="600" text-anchor="start">回包</text>
+<text x="152" y="838" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">tone · undo</text>
+<text x="502" y="838" font-size="12.5" fill="#e6e6e3" font-weight="400" text-anchor="start">-&gt; 只留 toast 一句</text>
+<rect x="32" y="866" width="1616" height="112" rx="8" fill="#1a1c20" stroke="#3a3d44"/>
+<text x="48" y="894" font-size="15" fill="#5ed3c3" font-weight="600" text-anchor="start">样例与门禁</text>
+<text x="48" y="918" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">protocol/fixtures/plugin-view/v113.json (view 用到全部新节点 + legacy 旧端样子 + feats) · v113-bad.json · server/test/plugin-view-v113.test.ts 35 项 · expectView 也核降级后合法</text>
+<text x="48" y="942" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">只加不改: confirm 仍是字符串 (对象形另开 ask, Web 现有 confirmParts 不受影响) · 不给颜色字段, 只有 tone / series · check-kit, gen-ui-docs --check, check-aop, check-lines 通过</text>
+<text x="48" y="966" font-size="12.5" fill="#f0a35e" font-weight="400" text-anchor="start">不在本 PR: 两端 Kit 件与渲染 (W4 / A2) · 官方插件换新件 (T2) · check:plugins 升级提示</text>
+</svg>
