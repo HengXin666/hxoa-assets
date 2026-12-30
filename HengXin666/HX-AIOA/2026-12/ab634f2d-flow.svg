@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" font-family="Noto Sans SC, sans-serif" font-size="14">
+<rect width="980" height="470" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">人 @ 一个接入失效的桥接 Agent: 改前 vs 改后</text>
+<text x="20" y="62" font-weight="bold" fill="#b42318">改前</text>
+<g fill="#fef3f2" stroke="#b42318">
+<rect x="20" y="75" width="170" height="54" rx="8"/><rect x="220" y="75" width="220" height="54" rx="8"/><rect x="470" y="75" width="230" height="54" rx="8"/><rect x="730" y="75" width="230" height="54" rx="8"/></g>
+<text x="32" y="98">人在群/议题里</text><text x="32" y="118">@服务端开发-小享</text>
+<text x="232" y="98">forward: offAnchor =</text><text x="232" y="118">"接入说明送到的对话已不在"</text>
+<text x="482" y="98">一个字不发, 标需重接</text><text x="482" y="118">回合按送达失败落定</text>
+<text x="742" y="98">红字让人去跑 hxaioa ctx</text><text x="742" y="118">dispatch; 右栏仍 "在线·待命"</text>
+<g stroke="#b42318" stroke-width="2" marker-end="url(#a)"><line x1="190" y1="102" x2="218" y2="102"/><line x1="440" y1="102" x2="468" y2="102"/><line x1="700" y1="102" x2="728" y2="102"/></g>
+<text x="20" y="180" font-weight="bold" fill="#067647">改后</text>
+<g fill="#ecfdf3" stroke="#067647">
+<rect x="20" y="195" width="170" height="54" rx="8"/><rect x="220" y="195" width="220" height="54" rx="8"/><rect x="470" y="195" width="230" height="54" rx="8"/><rect x="730" y="195" width="230" height="54" rx="8"/></g>
+<text x="32" y="218">人 @ 小享</text><text x="32" y="238">(右栏已标 "需重接")</text>
+<text x="232" y="218">relinkLost: 照重置接入的路</text><text x="232" y="238">(切点 agent.bridge.reset)</text>
+<text x="482" y="218">收回旧令牌换新令牌, 同账号</text><text x="482" y="238">新开对话直送接入说明</text>
+<text x="742" y="218">这条 @ 送进新对话 (同一令牌)</text><text x="742" y="238">人无感, 投递状态照常</text>
+<g stroke="#067647" stroke-width="2" marker-end="url(#g)"><line x1="190" y1="222" x2="218" y2="222"/><line x1="440" y1="222" x2="468" y2="222"/><line x1="700" y1="222" x2="728" y2="222"/></g>
+<line x1="585" y1="249" x2="585" y2="300" stroke="#b54708" stroke-width="2" marker-end="url(#o)"/>
+<text x="595" y="280" fill="#b54708">重接本身没成</text>
+<g fill="#fffaeb" stroke="#b54708"><rect x="380" y="305" width="420" height="74" rx="8"/></g>
+<text x="392" y="328">投递状态: "小享 的接入失效了, 自动重接没成: &lt;原因&gt;"</text>
+<text x="392" y="348">旁边 [重接] 按钮 = POST /ctx-grants/{id}/relink</text>
+<text x="392" y="368">成了自动重投这条; 右栏/成员页标 "需重接"</text>
+<text x="20" y="420" fill="#475467">同一令牌 id 不变: 这条 @ 的投递状态, 成员行, 回合卡都跟着走; 只注一次: 新对话收接入说明后, 第一句带一次增量, 之后只转一行 (#2350)。</text>
+<text x="20" y="445" fill="#475467">Web / 安卓给人看的提示里不再出现 hxaioa 命令; 调度方 (Agent) 经 ctx dispatch 的 409 仍给命令。</text>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#b42318"/></marker>
+<marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#067647"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#b54708"/></marker>
+</defs></svg>
