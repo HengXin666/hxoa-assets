@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="980" viewBox="0 0 1680 980" font-family="Inter, Noto Sans CJK SC, Noto Sans SC, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa0aa"/></marker><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5ed3c3"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f0a35e"/></marker></defs>
+<rect width="1680" height="980" fill="#121315"/>
+<text x="32" y="46" font-size="24" fill="#e6e6e3" font-weight="600" text-anchor="start">P1 主题插件契约 hxTheme 1: 一份主题文件怎么被校验, 用到哪里</text>
+<text x="32" y="72" font-size="13" fill="#9aa0aa" font-weight="400" text-anchor="start">协议 PR (第 1 波) · 虚线青框 = 本 PR 新增 · 灰框 = 已有 · 橙框 = 后续 PR 接上</text>
+<text x="32" y="112" font-size="17" fill="#5ed3c3" font-weight="600" text-anchor="start">1. 插件包</text>
+<rect x="32" y="126" width="420" height="150" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="46" y="150" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">plugin.json</text>
+<text x="46" y="172" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">contributes.themes[]: { id: &lt;插件id&gt;.nord,</text>
+<text x="46" y="191" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">             file: themes/nord.json }</text>
+<text x="46" y="210" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">kind: "theme" 纯主题插件 (只贡献 themes)</text>
+<text x="46" y="229" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">不要 core.replace · 每个插件 ≤ 16 个</text>
+<rect x="32" y="292" width="420" height="190" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="46" y="316" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">themes/nord.json (hxTheme 1)</text>
+<text x="46" y="338" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">dark 必填, light 可选; 每个模式 14 个 seed:</text>
+<text x="46" y="357" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">canvas sidebar sheet card border text textMuted</text>
+<text x="46" y="376" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">accent accentText link success warning danger codeBg</text>
+<text x="46" y="395" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">material: flat | paper | glass | relief | solid</text>
+<text x="46" y="414" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">tokens / overrides / syntax: 白名单, 越界钳制</text>
+<text x="46" y="433" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">wallpaper: assets/ 下 png / webp / jpeg ≤ 600KB</text>
+<rect x="32" y="498" width="420" height="96" rx="8" fill="#1a1c20" stroke="#3a3d44"/>
+<text x="46" y="522" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">assets/</text>
+<text x="46" y="544" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">nord-dark.webp (预览) · wall.webp (壁纸)</text>
+<text x="46" y="563" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">建索引时算 sha256, 走现有资源代理</text>
+<text x="500" y="112" font-size="17" fill="#5ed3c3" font-weight="600" text-anchor="start">2. 协议 (protocol/src/v1)</text>
+<rect x="500" y="126" width="520" height="118" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="514" y="150" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">plugin-v2.ts checkExtras</text>
+<text x="514" y="172" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">EXT_POINTS.themes: multiple / client</text>
+<text x="514" y="191" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">id 与文件名对应 · kind 规则 · base 插件也校验</text>
+<text x="514" y="210" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">core.theme.base 保留, checkManifest 提示改写</text>
+<rect x="500" y="260" width="520" height="206" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="514" y="284" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">plugin-theme.ts  parseThemeFile(raw)</text>
+<text x="514" y="306" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">-&gt; { theme, ignored } | { error }</text>
+<text x="514" y="325" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">结构, id (不含 --), 14 seed 齐, 只收 hex</text>
+<text x="514" y="344" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">材质 / 字体枚举, 数值令牌钳制, 文案去控制字符</text>
+<text x="514" y="363" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">不认识的键, 越界, 窗口材质 -&gt; ignored</text>
+<text x="514" y="382" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">语义色锁定: 色相离标准 &gt;25 度或对比度 &lt;3</text>
+<text x="514" y="401" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">  -&gt; 该模式 locked, 用宿主标准色</text>
+<text x="514" y="420" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">文件 ≤ 128KB</text>
+<rect x="500" y="482" width="520" height="112" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="514" y="506" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">plugin-theme-color.ts</text>
+<text x="514" y="528" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">OKLCH 换算 · 半透明叠色 · lockedSemantic</text>
+<text x="514" y="547" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">seedsFrom3(背景, 前景, 强调色) -&gt; 14 seed</text>
+<text x="514" y="566" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">modeContrast: 4.5 正文 / 3 强调色</text>
+<line x1="452" y1="200" x2="500" y2="186" stroke="#5ed3c3" stroke-width="1.5" marker-end="url(#arg)"/>
+<line x1="452" y1="386" x2="500" y2="362" stroke="#5ed3c3" stroke-width="1.5" marker-end="url(#arg)"/>
+<line x1="960" y1="482" x2="960" y2="468" stroke="#7d828c" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1068" y="112" font-size="17" fill="#5ed3c3" font-weight="600" text-anchor="start">3. 用到哪里</text>
+<rect x="1068" y="126" width="580" height="86" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="1082" y="150" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">themeContrast(theme, mode)</text>
+<text x="1082" y="172" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">text 在 canvas/sidebar/sheet/card/selected ≥ 4.5</text>
+<text x="1082" y="191" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">官方源 CI 拦, 第三方提示</text>
+<path d="M1020,362 C1044.0,362 1044.0,156 1068,156" fill="none" stroke="#5ed3c3" stroke-width="1.5" marker-end="url(#arg)"/>
+<rect x="1068" y="226" width="580" height="86" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="1082" y="250" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">themePreview(pluginId, theme)</text>
+<text x="1082" y="272" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">运行时 id &lt;插件id&gt;--nord · 14 seed · 部件标签</text>
+<text x="1082" y="291" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">市场卡片画迷你窗口 (S1 / W3 接)</text>
+<path d="M1020,362 C1044.0,362 1044.0,256 1068,256" fill="none" stroke="#5ed3c3" stroke-width="1.5" marker-end="url(#arg)"/>
+<rect x="1068" y="326" width="580" height="86" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="1082" y="350" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">resolveThemeAssets / wallAssetError</text>
+<text x="1082" y="372" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">assets 路径 + sha256 -&gt; /api/v1/plugin-asset/...</text>
+<text x="1082" y="391" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">缺 sha 的进 missing</text>
+<path d="M1020,362 C1044.0,362 1044.0,356 1068,356" fill="none" stroke="#5ed3c3" stroke-width="1.5" marker-end="url(#arg)"/>
+<rect x="1068" y="426" width="580" height="70" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="1082" y="450" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">tools/check-plugins.ts (市场 CI)</text>
+<text x="1082" y="472" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">每个 themes 项: 解析, id 对文件名, 图片, 对比度</text>
+<path d="M1020,362 C1044.0,362 1044.0,456 1068,456" fill="none" stroke="#5ed3c3" stroke-width="1.5" marker-end="url(#arg)"/>
+<rect x="1068" y="510" width="580" height="86" rx="8" fill="#1a1c20" stroke="#f0a35e"/>
+<text x="1082" y="534" font-size="15" fill="#e6e6e3" font-weight="600" text-anchor="start">ui.theme.resolve / ui.theme.apply</text>
+<text x="1082" y="556" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">catalog = 已启用主题 · tweak · a11y 保护</text>
+<text x="1082" y="575" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">P2 登记切点, W1 / A1 渲染</text>
+<path d="M1020,362 C1044.0,362 1044.0,540 1068,540" fill="none" stroke="#f0a35e" stroke-width="1.5" marker-end="url(#aro)" stroke-dasharray="6 4"/>
+<text x="32" y="650" font-size="17" fill="#5ed3c3" font-weight="600" text-anchor="start">4. 样例与单测 (两端共读)</text>
+<rect x="32" y="664" width="1616" height="150" rx="8" fill="#16181b" stroke="#5ed3c3" stroke-dasharray="6 4"/>
+<text x="48" y="692" font-size="14" fill="#e6e6e3" font-weight="600" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">protocol/fixtures/theme/</text>
+<rect x="48" y="706" width="106.80000000000001" height="22" rx="11" fill="none" stroke="#5ed3c3"/>
+<text x="101.4" y="721" font-size="12" fill="#5ed3c3" font-weight="500" text-anchor="middle">ok-nord.json</text>
+<rect x="162.8" y="706" width="143.8" height="22" rx="11" fill="none" stroke="#5ed3c3"/>
+<text x="234.70000000000002" y="721" font-size="12" fill="#5ed3c3" font-weight="500" text-anchor="middle">ok-dark-only.json</text>
+<rect x="314.6" y="706" width="129.0" height="22" rx="11" fill="none" stroke="#5ed3c3"/>
+<text x="379.1" y="721" font-size="12" fill="#5ed3c3" font-weight="500" text-anchor="middle">ok-ignored.json</text>
+<rect x="451.6" y="706" width="166.0" height="22" rx="11" fill="none" stroke="#5ed3c3"/>
+<text x="534.6" y="721" font-size="12" fill="#5ed3c3" font-weight="500" text-anchor="middle">ok-low-contrast.json</text>
+<rect x="48" y="738" width="136.4" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="116.2" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-missing-seed</text>
+<rect x="190.4" y="738" width="84.60000000000001" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="232.70000000000002" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-color</text>
+<rect x="281.0" y="738" width="114.2" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="338.1" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-css-value</text>
+<rect x="401.2" y="738" width="99.4" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="450.9" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-no-dark</text>
+<rect x="506.6" y="738" width="77.2" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="545.2" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-path</text>
+<rect x="589.8000000000001" y="738" width="143.8" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="661.7" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-svg-wallpaper</text>
+<rect x="739.6000000000001" y="738" width="106.80000000000001" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="793.0000000000001" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-material</text>
+<rect x="852.4000000000001" y="738" width="121.60000000000001" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="913.2" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-token-type</text>
+<rect x="980.0000000000001" y="738" width="62.400000000000006" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="1011.2000000000002" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-id</text>
+<rect x="1048.4" y="738" width="99.4" height="22" rx="11" fill="none" stroke="#e06c75"/>
+<text x="1098.1000000000001" y="753" font-size="12" fill="#e06c75" font-weight="500" text-anchor="middle">bad-version</text>
+<text x="48" y="790" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">expect.json (ignored / locked / 对比度不达标数 / 报错)  ·  seeds-from3.json (三色 -&gt; 14 seed)  ·  server/test/plugin-theme.test.ts 25 项  ·  plugin-ext-contract.test.ts 补 themes</text>
+<rect x="32" y="834" width="1616" height="116" rx="8" fill="#1a1c20" stroke="#3a3d44"/>
+<text x="48" y="862" font-size="15" fill="#f0a35e" font-weight="600" text-anchor="start">不在本 PR</text>
+<text x="48" y="886" font-size="12.5" fill="#c9ccd2" font-weight="400" text-anchor="start">推导公式 14 seed -&gt; 48 个 HX-UI 变量 (H1 data-skin=seed) · 服务端分发与索引预览 (S1) · 7 个官方主题 (T1) · 外观页 / ThemeHost / 安卓 (W1 W2 A1) · 删 core.theme.base (R1)</text>
+<text x="48" y="910" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">安全边界: 主题只有 hex 色, 枚举, 钳制过的数字与 assets/ 位图; 没有 CSS, HTML, 脚本, 外链; 不收 SVG / 视频壁纸</text>
+<text x="48" y="934" font-size="12.5" fill="#9aa0aa" font-weight="400" text-anchor="start">门禁: check-aop 登记 2 个新文件 (写死: 纯函数) · check-lines 新文件 306 / 183 行 · 关联面规则 plugin-theme</text>
+</svg>
