@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" font-family="sans-serif" font-size="14">
+<rect width="900" height="260" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="20" y="40" width="190" height="80" rx="8" fill="#eef4ff" stroke="#4a7bd0"/><text x="35" y="68">hxoad 总览流 rows</text><text x="35" y="92" font-size="12">branch · step · step_title</text><text x="35" y="108" font-size="12">current · attention · segs</text>
+<rect x="20" y="150" width="190" height="70" rx="8" fill="#fff6e6" stroke="#d09a2a"/><text x="35" y="178">需要我 (等确认轨)</text><text x="35" y="200" font-size="12">本机忽略 / 放回</text>
+<rect x="290" y="70" width="230" height="120" rx="8" fill="#f2f2f2" stroke="#777"/><text x="305" y="98">bot-list.ts (纯函数)</text><text x="305" y="122" font-size="12">laneOf: 卡住/等你确认/在干/空转</text><text x="305" y="142" font-size="12">listRows 排序, 收起无计划会话</text><text x="305" y="162" font-size="12">tally 四块数字 · cellsOf 3h 格</text>
+<rect x="600" y="30" width="270" height="90" rx="8" fill="#eaf7ee" stroke="#3a9a5a"/><text x="615" y="58">BotList 一览 (默认)</text><text x="615" y="82" font-size="12">ui.overview.bots.tally / .wait</text><text x="615" y="100" font-size="12">ui.overview.bots.list</text>
+<rect x="600" y="150" width="270" height="70" rx="8" fill="#f5f5f5" stroke="#999"/><text x="615" y="178">BotChart 时间轴 (可切)</text><text x="615" y="200" font-size="12">ui.overview.bots.timeline</text>
+<path d="M210,80 L288,110" stroke="#555" marker-end="url(#a)"/><path d="M210,185 L288,160" stroke="#555" marker-end="url(#a)"/>
+<path d="M520,110 L598,80" stroke="#555" marker-end="url(#a)"/><path d="M520,150 L598,180" stroke="#555" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="20" y="22" font-weight="bold">#2215 Agent 看板一览: 数据流</text>
+</svg>
