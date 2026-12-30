@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600" font-family="sans-serif" font-size="13">
+<rect width="1040" height="600" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#111">HX-BCP 前端信息架构 (HX-UI 2.31.0)</text>
+<text x="20" y="50" fill="#555">B 控制台 apps/console-web (8325 托管) 为主; C 控制台 apps/hxcp-web; P 的界面在 hx-pxy, 本次不动</text>
+<g>
+<rect x="20" y="70" width="190" height="510" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+<text x="35" y="95" font-weight="bold" fill="#3730a3">外壳</text>
+<text x="35" y="120">侧栏: 工作台 / 资源 / 系统</text>
+<text x="35" y="140">顶栏: B C P 三段健康灯</text>
+<text x="35" y="160">命令面板 Ctrl+K</text>
+<text x="35" y="180">主题 亮/暗, 快捷键 ?</text>
+<text x="35" y="200">人类通道门 (令牌解锁)</text>
+<text x="35" y="230" fill="#555">路由: #/页/子页?筛选</text>
+<text x="35" y="250" fill="#555">深链接, 刷新不丢</text>
+</g>
+<g>
+<rect x="230" y="70" width="380" height="330" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+<text x="245" y="95" font-weight="bold" fill="#065f46">工作台 (B 层, 主战场)</text>
+<rect x="245" y="108" width="350" height="150" rx="6" fill="#fff" stroke="#10b981"/>
+<text x="258" y="128" font-weight="bold">浏览器 #/browsers</text>
+<text x="258" y="148">分组栏 | 工具条 | 列表 (表格/卡片)</text>
+<text x="258" y="166">行内: 启动/停止 一键, 状态机 启动中-运行中-出错</text>
+<text x="258" y="184">行内: 出口 IP 地区, 自检分, 换代理 弹层</text>
+<text x="258" y="202">勾选 -> 批量条: 启停 移动 标签 换代理 删除</text>
+<text x="258" y="220">快速新建: 名称 + 代理 (即时校验) + 随机指纹</text>
+<text x="258" y="238">详情抽屉: 概览 指纹 Cookies 缓存 账号包 运维</text>
+<text x="245" y="285">总览 #/overview: 在跑数, 待处理, 最近</text>
+<text x="245" y="305">实时预览 #/live: 画面墙, 聚焦/重启/停止</text>
+<text x="245" y="325">最近删除 #/trash: 恢复 / 彻底删除</text>
+<rect x="245" y="340" width="350" height="48" rx="6" fill="#fff7ed" stroke="#f97316"/>
+<text x="258" y="360" font-weight="bold" fill="#9a3412">指纹自洽面板 (新建/编辑/随机时实时)</text>
+<text x="258" y="378">/api/v1/consistency/check -> 问题列表 -> 一键修正 fix</text>
+</g>
+<g>
+<rect x="630" y="70" width="190" height="200" rx="10" fill="#fefce8" stroke="#ca8a04"/>
+<text x="645" y="95" font-weight="bold" fill="#854d0e">资源</text>
+<text x="645" y="120">代理 (P 层入口): 库, 粘贴</text>
+<text x="645" y="138">导入, 检测出口, 绑定</text>
+<text x="645" y="163">扩展: 目录与绑定</text>
+<text x="645" y="188">模板: 套用 / 批量新建</text>
+</g>
+<g>
+<rect x="840" y="70" width="180" height="200" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+<text x="855" y="95" font-weight="bold" fill="#334155">系统</text>
+<text x="855" y="120">服务状态 (B C P 链路)</text>
+<text x="855" y="140">内核</text>
+<text x="855" y="160">外部接入 (Agent/MCP)</text>
+<text x="855" y="180">操作日志</text>
+<text x="855" y="200">孤儿进程</text>
+<text x="855" y="220">设置</text>
+</g>
+<g>
+<rect x="630" y="290" width="390" height="110" rx="10" fill="#fdf2f8" stroke="#db2777"/>
+<text x="645" y="315" font-weight="bold" fill="#9d174d">C 控制台 apps/hxcp-web (8898)</text>
+<text x="645" y="338">总览 | 抓包 | 缓存 | 主机与 TLS | 接入</text>
+<text x="645" y="360">同一套 HX-UI 2 外壳与令牌; B 控制台链路段</text>
+<text x="645" y="380">只显示 C 的状态与统计, 点开跳到这里</text>
+</g>
+<g>
+<rect x="230" y="420" width="790" height="160" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/>
+<text x="245" y="445" font-weight="bold" fill="#334155">主流程 (新用户不看文档): 新建 -> 绑代理 -> 启动 -> 停止</text>
+<rect x="245" y="460" width="170" height="50" rx="8" fill="#fff" stroke="#10b981"/><text x="258" y="482">1 新建浏览器</text><text x="258" y="500" fill="#555">名称必填, 其余默认</text>
+<rect x="440" y="460" width="170" height="50" rx="8" fill="#fff" stroke="#ca8a04"/><text x="453" y="482">2 绑代理</text><text x="453" y="500" fill="#555">粘贴即校验, 可检测</text>
+<rect x="635" y="460" width="170" height="50" rx="8" fill="#fff" stroke="#10b981"/><text x="648" y="482">3 启动</text><text x="648" y="500" fill="#555">行内按钮, 状态实时</text>
+<rect x="830" y="460" width="170" height="50" rx="8" fill="#fff" stroke="#64748b"/><text x="843" y="482">4 停止</text><text x="843" y="500" fill="#555">同一按钮切换</text>
+<path d="M415 485 L440 485 M610 485 L635 485 M805 485 L830 485" stroke="#334155" stroke-width="2"/>
+<text x="245" y="540" fill="#555">每个按钮带 data-testid 与 aria-label; 每个操作对应一个 /api/v1 接口 (对照表在 console README)</text>
+<text x="245" y="560" fill="#555">状态轮询: 有启动中/停止中的行时 1 秒, 否则 5 秒; 页面不可见时暂停</text>
+</g>
+</svg>
