@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="sans-serif" font-size="13">
+<rect width="980" height="520" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="490" y="28" text-anchor="middle" font-size="17" font-weight="bold">经 HX-WebX 打开 HX-BCP 控制台: 人类通道认证流程</text>
+<rect x="20" y="70" width="170" height="60" rx="8" fill="#e8f1ff" stroke="#3b6fd8"/>
+<text x="105" y="95" text-anchor="middle">浏览器 (人)</text><text x="105" y="115" text-anchor="middle" font-size="11">口令登录 → hxwebx_session</text>
+<rect x="20" y="170" width="170" height="60" rx="8" fill="#fff1e6" stroke="#d8813b"/>
+<text x="105" y="195" text-anchor="middle">Agent / 脚本</text><text x="105" y="215" text-anchor="middle" font-size="11">Bearer / x-api-key</text>
+<rect x="270" y="60" width="300" height="250" rx="10" fill="#f6f6f6" stroke="#666"/>
+<text x="420" y="85" text-anchor="middle" font-weight="bold">HX-WebX /proxy/hx-browser/</text>
+<rect x="290" y="100" width="260" height="62" rx="6" fill="#fff" stroke="#999"/>
+<text x="420" y="122" text-anchor="middle">isPasswordSession?</text>
+<text x="420" y="142" text-anchor="middle" font-size="11">会话有效, 不带 Bearer / api key</text>
+<rect x="290" y="190" width="120" height="50" rx="6" fill="#e6f7e9" stroke="#2f9a4a"/>
+<text x="350" y="211" text-anchor="middle" font-size="12">是: 注入</text><text x="350" y="229" text-anchor="middle" font-size="11">x-bcp-webx-human</text>
+<rect x="430" y="190" width="120" height="50" rx="6" fill="#fdeaea" stroke="#c93b3b"/>
+<text x="490" y="211" text-anchor="middle" font-size="12">否: 剥掉</text><text x="490" y="229" text-anchor="middle" font-size="11">客户端自带同名头</text>
+<text x="420" y="270" text-anchor="middle" font-size="11">密钥只在 credentials.json (0600)</text>
+<text x="420" y="288" text-anchor="middle" font-size="11">面板 /api/credentials 只回掩码</text>
+<line x1="350" y1="162" x2="350" y2="188" stroke="#333" marker-end="url(#a)"/>
+<line x1="490" y1="162" x2="490" y2="188" stroke="#333" marker-end="url(#a)"/>
+<line x1="190" y1="100" x2="288" y2="125" stroke="#3b6fd8" stroke-width="2" marker-end="url(#a)"/>
+<line x1="190" y1="200" x2="288" y2="145" stroke="#d8813b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="650" y="60" width="310" height="250" rx="10" fill="#f6f6f6" stroke="#666"/>
+<text x="805" y="85" text-anchor="middle" font-weight="bold">HX-BCP 8325 lane.decide</text>
+<text x="670" y="115" font-size="12">0. 带 x-api-key 声明 human → 403</text>
+<text x="670" y="140" font-size="12">1. loopback (human_loopback 开时)</text>
+<text x="670" y="165" font-size="12">2. 控制台会话 cookie (同源)</text>
+<text x="670" y="190" font-size="12" font-weight="bold" fill="#2f9a4a">3. x-bcp-webx-human == webx.secret</text>
+<text x="690" y="208" font-size="11" fill="#2f9a4a">→ human, audit.by = webx</text>
+<text x="670" y="233" font-size="12">4. x-bcp-human-token == human.token</text>
+<text x="670" y="258" font-size="12">都不中 / 错头 → 401 human_token_required</text>
+<text x="670" y="290" font-size="11">直接开 8325: 仍走会话 / 解锁码 / 令牌</text>
+<line x1="570" y1="185" x2="648" y2="185" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="270" y="360" width="690" height="130" rx="10" fill="#fffbe6" stroke="#b39b2a"/>
+<text x="290" y="385" font-weight="bold">共享密钥 (不进 git, 不进 Agent 通道)</text>
+<text x="290" y="410" font-size="12">bcp-lane webx-issue → ~/.bcp/webx.secret (0600, 命令不回显)</text>
+<text x="290" y="432" font-size="12">登记: PUT /api/credentials/hx-browser {type: header, name: x-bcp-webx-human, sessionOnly: true}</text>
+<text x="290" y="454" font-size="12">撤销: 删凭据条目或重跑 webx-issue; 与 human.token 互不影响</text>
+<text x="290" y="476" font-size="12">威胁模型: 不防完全控制本机的进程, 只保证不把凭据主动交给 Agent</text>
+</svg>
