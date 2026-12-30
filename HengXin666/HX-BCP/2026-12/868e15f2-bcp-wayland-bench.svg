@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="32" font-size="18" font-weight="bold" fill="#1f2328">#32 沙箱副本显示路径: 修前 (Xephyr 嵌套) vs 修后 (原生 Wayland)</text>
+<text x="24" y="54" fill="#57606a">经产品代码 BrowserManager 启动, bwrap 沙箱, 离屏 (Xvfb 代桌面 X, weston headless 代合成器), 无 GPU, 2 核, 每档 2 轮均值</text>
+<text x="24" y="96" font-size="15" font-weight="bold" fill="#1f2328">帧率 FPS (越高越好)</text>
+<line x1="24" y1="360" x2="404" y2="360" stroke="#8c959f"/>
+<rect x="54" y="204.8" width="56" height="155.2" fill="#d1242f" rx="3"/>
+<text x="82" y="198.8" text-anchor="middle" fill="#1f2328">12.1</text>
+<rect x="124" y="163.9" width="56" height="196.1" fill="#1a7f37" rx="3"/>
+<text x="152" y="157.9" text-anchor="middle" fill="#1f2328">15.3</text>
+<text x="117" y="380" text-anchor="middle" fill="#57606a">轻载 (8 次着色迭代 + 60 圆)</text>
+<rect x="244" y="309.5" width="56" height="50.5" fill="#d1242f" rx="3"/>
+<text x="272" y="303.5" text-anchor="middle" fill="#1f2328">3.9</text>
+<rect x="314" y="306.3" width="56" height="53.7" fill="#1a7f37" rx="3"/>
+<text x="342" y="300.3" text-anchor="middle" fill="#1f2328">4.2</text>
+<text x="307" y="380" text-anchor="middle" fill="#57606a">重载 (64 次 + 300 圆)</text>
+<text x="470" y="96" font-size="15" font-weight="bold" fill="#1f2328">5 秒内浏览器进程树 CPU 秒 (越低越好)</text>
+<line x1="470" y1="360" x2="850" y2="360" stroke="#8c959f"/>
+<rect x="500" y="160.2" width="56" height="199.8" fill="#d1242f" rx="3"/>
+<text x="528" y="154.2" text-anchor="middle" fill="#1f2328">8.7s</text>
+<rect x="570" y="178.2" width="56" height="181.8" fill="#1a7f37" rx="3"/>
+<text x="598" y="172.2" text-anchor="middle" fill="#1f2328">7.9s</text>
+<text x="563" y="380" text-anchor="middle" fill="#57606a">轻载 (8 次着色迭代 + 60 圆)</text>
+<rect x="690" y="150.1" width="56" height="209.9" fill="#d1242f" rx="3"/>
+<text x="718" y="144.1" text-anchor="middle" fill="#1f2328">9.1s</text>
+<rect x="760" y="163.6" width="56" height="196.4" fill="#1a7f37" rx="3"/>
+<text x="788" y="157.6" text-anchor="middle" fill="#1f2328">8.5s</text>
+<text x="753" y="380" text-anchor="middle" fill="#57606a">重载 (64 次 + 300 圆)</text>
+<rect x="24" y="392" width="14" height="14" fill="#d1242f"/><text x="44" y="404" fill="#1f2328">修前: auto -> Xephyr 嵌套 (llvmpipe, 另有 Xephyr 进程 CPU 未计入)</text>
+<rect x="470" y="392" width="14" height="14" fill="#1a7f37"/><text x="490" y="404" fill="#1f2328">修后: auto -> 原生 Wayland (只绑 compositor socket)</text>
+<text x="24" y="434" fill="#57606a">局限: 沙箱无 GPU, 两条路都落 llvmpipe, 这里只看得到去掉 Xephyr 拷贝的收益. 修后路径在真机上绑 /dev/dri 可走显卡;</text>
+<text x="24" y="454" fill="#57606a">#32 真机实测同负载: Xephyr 嵌套 31 fps / 94 CPU 秒, 宿主 GPU 60 fps / 1 CPU 秒 (那次用 headless EGL 代 GPU 路径, 修后路径未在真机复测).</text>
+</svg>
