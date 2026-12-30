@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="900" height="420" fill="#0b0d12"/>
+<text x="24" y="32" fill="#e6e8ee" font-size="17" font-weight="600">节点看板可视化: 使用者 → 组 → 节点</text>
+<g fill="#9aa3b2"><text x="60" y="64">使用者</text><text x="390" y="64">代理组 (17)</text><text x="720" y="64">节点 (7000+)</text></g>
+<g>
+ <rect x="30" y="80" width="170" height="44" rx="8" fill="#1a1f2b" stroke="#ff7139"/><text x="46" y="107" fill="#e6e8ee">🦊 Firefox</text>
+ <rect x="30" y="140" width="170" height="44" rx="8" fill="#1a1f2b" stroke="#4285f4"/><text x="46" y="167" fill="#e6e8ee">Chrome</text>
+ <rect x="30" y="200" width="170" height="44" rx="8" fill="#1a1f2b" stroke="#8b7cf6"/><text x="46" y="227" fill="#e6e8ee">✦ Agent · Claude Code (MCP)</text>
+ <rect x="30" y="260" width="170" height="44" rx="8" fill="#1a1f2b" stroke="#38bdf8"/><text x="46" y="287" fill="#e6e8ee">➤ 外部服务 (监听器)</text>
+ <rect x="30" y="320" width="170" height="44" rx="8" fill="#1a1f2b" stroke="#64748b"/><text x="46" y="347" fill="#e6e8ee">hxoad</text>
+</g>
+<g fill="none" stroke-opacity=".45" stroke-width="10">
+ <path d="M200 102 C 300 102, 300 110, 360 110" stroke="#ff7139"/>
+ <path d="M200 162 C 300 162, 300 170, 360 170" stroke="#4285f4"/>
+ <path d="M200 222 C 300 222, 300 115, 360 115" stroke="#8b7cf6"/>
+ <path d="M200 282 C 300 282, 300 240, 360 240" stroke="#38bdf8"/>
+ <path d="M200 342 C 300 342, 300 300, 360 300" stroke="#64748b"/>
+</g>
+<g>
+ <rect x="360" y="86" width="200" height="56" rx="8" fill="#1a1f2b" stroke="#2e3646"/><text x="374" y="108" fill="#e6e8ee">CLAUDE</text>
+ <rect x="374" y="122" width="120" height="6" rx="3" fill="#22c55e"/><rect x="494" y="122" width="30" height="6" rx="3" fill="#ef4444"/><rect x="524" y="122" width="22" height="6" rx="3" fill="#475569"/>
+ <rect x="360" y="152" width="200" height="56" rx="8" fill="#1a1f2b" stroke="#2e3646"/><text x="374" y="174" fill="#e6e8ee">自动选择</text>
+ <polyline points="374,198 394,190 414,194 434,182 454,186 474,176 494,180 514,170 546,174" fill="none" stroke="#8b7cf6" stroke-width="2"/>
+ <rect x="360" y="218" width="200" height="56" rx="8" fill="#1a1f2b" stroke="#2e3646"/><text x="374" y="240" fill="#e6e8ee">家宽出口</text>
+ <rect x="360" y="284" width="200" height="56" rx="8" fill="#1a1f2b" stroke="#2e3646"/><text x="374" y="306" fill="#e6e8ee">其他 13 组</text>
+</g>
+<g fill="none" stroke="#8b7cf6" stroke-opacity=".35" stroke-width="8">
+ <path d="M560 112 C 640 112, 640 100, 690 100"/><path d="M560 180 C 640 180, 640 160, 690 160"/>
+ <path d="M560 246 C 640 246, 640 220, 690 220"/><path d="M560 312 C 640 312, 640 300, 690 300"/>
+</g>
+<g>
+ <rect x="690" y="80" width="180" height="40" rx="8" fill="#1a1f2b" stroke="#22c55e"/><text x="704" y="105" fill="#e6e8ee">🇺🇸 洛杉矶01 · 82ms</text>
+ <rect x="690" y="140" width="180" height="40" rx="8" fill="#1a1f2b" stroke="#22c55e"/><text x="704" y="165" fill="#e6e8ee">🇭🇰 香港02 · 41ms</text>
+ <rect x="690" y="200" width="180" height="40" rx="8" fill="#1a1f2b" stroke="#f59e0b"/><text x="704" y="225" fill="#e6e8ee">WB-广州电信</text>
+ <rect x="690" y="280" width="180" height="40" rx="8" fill="#1a1f2b" stroke="#475569"/><text x="704" y="305" fill="#e6e8ee">其他 6997 个</text>
+</g>
+<text x="24" y="398" fill="#9aa3b2">节点页: 批量 (加标签/停用/加入组) · 组页: 健康分段条 + 流量火花线 + 订阅上次更新/新增/移除 · 关系页: TopologyGraph</text>
+</svg>
