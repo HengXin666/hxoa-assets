@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
+<rect width="980" height="560" fill="#fff"/>
+<text x="490" y="26" text-anchor="middle" font-size="17" font-weight="bold">HX-BCP 指纹自洽引擎: 规则依赖图 (B 层 packages/browser)</text>
+<g>
+<rect x="20" y="60" width="200" height="70" rx="8" fill="#e8f0fe" stroke="#4a76c9"/>
+<text x="120" y="85" text-anchor="middle" font-weight="bold">B 内核</text><text x="120" y="105" text-anchor="middle">族 blink/gecko/webkit</text><text x="120" y="122" text-anchor="middle">真实主版本 (exe --version)</text>
+<rect x="20" y="150" width="200" height="70" rx="8" fill="#e8f0fe" stroke="#4a76c9"/>
+<text x="120" y="175" text-anchor="middle" font-weight="bold">设备预置库 devices</text><text x="120" y="195" text-anchor="middle">os+屏幕+DPR+GPU+核+内存</text><text x="120" y="212" text-anchor="middle">真实机型整组取值</text>
+<rect x="20" y="240" width="200" height="60" rx="8" fill="#e8f0fe" stroke="#4a76c9"/>
+<text x="120" y="265" text-anchor="middle" font-weight="bold">宿主 os</text><text x="120" y="285" text-anchor="middle">字体与 GPU 的真实来源</text>
+<rect x="20" y="320" width="200" height="90" rx="8" fill="#fdecea" stroke="#c94a4a"/>
+<text x="120" y="345" text-anchor="middle" font-weight="bold">P 层出口 egress</text><text x="120" y="365" text-anchor="middle">netcheck.lookup_region</text><text x="120" y="382" text-anchor="middle">走副本自己的代理路径</text><text x="120" y="399" text-anchor="middle">-&gt; env.last_region</text>
+<rect x="20" y="430" width="200" height="50" rx="8" fill="#eef7ee" stroke="#4a9a4a"/>
+<text x="120" y="452" text-anchor="middle" font-weight="bold">C 层缓存代理</text><text x="120" y="470" text-anchor="middle">不参与 (不改指纹)</text>
+</g>
+<g>
+<rect x="300" y="55" width="300" height="55" rx="8" fill="#fff8e1" stroke="#c9a24a"/><text x="450" y="78" text-anchor="middle" font-weight="bold">UA 组</text><text x="450" y="97" text-anchor="middle">UA-族 / UA-版本 / UA-os / UA-CH 品牌与平台</text>
+<rect x="300" y="125" width="300" height="55" rx="8" fill="#fff8e1" stroke="#c9a24a"/><text x="450" y="148" text-anchor="middle" font-weight="bold">GPU 组</text><text x="450" y="167" text-anchor="middle">后端-os (D3D11/Metal/OpenGL) / vendor-renderer</text>
+<rect x="300" y="195" width="300" height="55" rx="8" fill="#fff8e1" stroke="#c9a24a"/><text x="450" y="218" text-anchor="middle" font-weight="bold">屏幕与硬件组</text><text x="450" y="237" text-anchor="middle">分辨率 / DPR / 色深 / 核数 / 内存档位</text>
+<rect x="300" y="265" width="300" height="55" rx="8" fill="#fff8e1" stroke="#c9a24a"/><text x="450" y="288" text-anchor="middle" font-weight="bold">宿主组</text><text x="450" y="307" text-anchor="middle">os 与宿主不同 -&gt; 字体/GPU 真值会露底</text>
+<rect x="300" y="335" width="300" height="55" rx="8" fill="#fff8e1" stroke="#c9a24a"/><text x="450" y="358" text-anchor="middle" font-weight="bold">地区组</text><text x="450" y="377" text-anchor="middle">时区 / 语言 / 国家 与出口一致</text>
+<rect x="300" y="405" width="300" height="55" rx="8" fill="#fff8e1" stroke="#c9a24a"/><text x="450" y="428" text-anchor="middle" font-weight="bold">泄露组</text><text x="450" y="447" text-anchor="middle">WebRTC 受限 / 公网 IP = 出口 IP</text>
+</g>
+<g stroke="#555" fill="none" marker-end="url(#a)">
+<path d="M220,95 L300,82"/><path d="M220,185 L300,152"/><path d="M220,185 L300,222"/><path d="M220,95 L300,222"/>
+<path d="M220,270 L300,292"/><path d="M220,365 L300,362"/><path d="M220,380 L300,432"/>
+</g>
+<g>
+<rect x="680" y="110" width="270" height="150" rx="8" fill="#f3e8fd" stroke="#8a4ac9"/>
+<text x="815" y="135" text-anchor="middle" font-weight="bold">consistency 纯函数</text>
+<text x="815" y="160" text-anchor="middle">check(profile, ctx) -&gt; issues</text>
+<text x="815" y="182" text-anchor="middle">fix(profile, ctx) -&gt; profile</text>
+<text x="815" y="204" text-anchor="middle">generate(constraints) -&gt; profile</text>
+<text x="815" y="230" text-anchor="middle" font-size="12">fix 先整组换真实机型, 再逐项修</text>
+<rect x="680" y="300" width="270" height="70" rx="8" fill="#f3e8fd" stroke="#8a4ac9"/>
+<text x="815" y="325" text-anchor="middle" font-weight="bold">接口</text><text x="815" y="345" text-anchor="middle">/api/v1/consistency/* + hxb consistency</text>
+<rect x="680" y="410" width="125" height="50" rx="8" fill="#fff" stroke="#888"/><text x="742" y="440" text-anchor="middle">控制台 UI</text>
+<rect x="825" y="410" width="125" height="50" rx="8" fill="#fff" stroke="#888"/><text x="887" y="440" text-anchor="middle">Agent</text>
+</g>
+<g stroke="#555" fill="none" marker-end="url(#a)">
+<path d="M600,82 L680,150"/><path d="M600,152 L680,165"/><path d="M600,222 L680,185"/><path d="M600,292 L680,205"/><path d="M600,362 L680,225"/><path d="M600,432 L680,245"/>
+<path d="M815,260 L815,300"/><path d="M780,370 L745,410"/><path d="M850,370 L885,410"/>
+</g>
+<text x="490" y="530" text-anchor="middle" fill="#555">判据复用: UA 族/版本 = tlsprobe.ua_conflicts, WebRTC = leakproof.webrtc_guarded, 国家表 = locale, 偏好互斥 = profile_rules.validate_prefs</text>
+</svg>
