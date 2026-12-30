@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="12">
+<rect width="1060" height="560" fill="#fff"/>
+<text x="530" y="28" text-anchor="middle" font-size="17" font-weight="bold">HX-BCP 对标定位 (2026-12, 开源为主, 商业虚线框作参照)</text>
+<rect x="70" y="60" width="530" height="420" fill="#fafafa" stroke="#ccc"/>
+<text x="158.33333333333331" y="498" text-anchor="middle" fill="#444">JS 注入</text>
+<text x="335.0" y="498" text-anchor="middle" fill="#444">种子派生补丁内核</text>
+<line x1="246.66666666666666" y1="60" x2="246.66666666666666" y2="480" stroke="#e5e5e5"/>
+<text x="511.6666666666667" y="498" text-anchor="middle" fill="#444">真实设备档</text>
+<line x1="423.3333333333333" y1="60" x2="423.3333333333333" y2="480" stroke="#e5e5e5"/>
+<text x="335.0" y="518" text-anchor="middle" font-weight="bold">指纹实现深度 →</text>
+<text x="62" y="410.0" text-anchor="end" fill="#444" transform="rotate(-90 40 410.0)" ></text>
+<text x="76" y="356.0" fill="#999" font-size="11">只是内核/库</text>
+<text x="62" y="270.0" text-anchor="end" fill="#444" transform="rotate(-90 40 270.0)" ></text>
+<text x="76" y="216.0" fill="#999" font-size="11">管理器 UI</text>
+<line x1="70" y1="340.0" x2="600" y2="340.0" stroke="#e5e5e5"/>
+<text x="62" y="130.0" text-anchor="end" fill="#444" transform="rotate(-90 40 130.0)" ></text>
+<text x="76" y="76.0" fill="#999" font-size="11">UI + 本地 API + MCP</text>
+<line x1="70" y1="200.0" x2="600" y2="200.0" stroke="#e5e5e5"/>
+<text x="30" y="270.0" text-anchor="middle" font-weight="bold" transform="rotate(-90 30 270.0)">管理与自动化完整度 →</text>
+<circle cx="361.5" cy="429.6" r="6" fill="#059669"/><text x="371.5" y="433.6" fill="#222">CloakBrowser 36.5k</text>
+<circle cx="525.8" cy="417.0" r="6" fill="#059669"/><text x="515.8" y="421.0" fill="#222" text-anchor="end">Camoucat 15.4k</text>
+<circle cx="547.0" cy="328.8" r="6" fill="#059669"/><text x="537.0" y="332.8" fill="#222" text-anchor="end">BotBrowser 2.7k</text>
+<circle cx="308.5" cy="454.8" r="6" fill="#059669"/><text x="318.5" y="458.8" fill="#222">fingerprint-chromium 3.4k</text>
+<circle cx="494.0" cy="110.39999999999998" r="6" fill="#2563eb"/><text x="504.0" y="114.39999999999998" fill="#222">AliasMode 0.7k</text>
+<circle cx="388.0" cy="85.20000000000005" r="6" fill="#2563eb"/><text x="398.0" y="89.20000000000005" fill="#222">Donut 5.2k</text>
+<circle cx="335.0" cy="228.0" r="6" fill="#2563eb"/><text x="345.0" y="232.0" fill="#222">Prism 0.8k</text>
+<rect x="222.60000000000002" y="113.19999999999999" width="140" height="24" rx="4" fill="none" stroke="#6b7280" stroke-dasharray="4,3"/><text x="292.6" y="130.2" text-anchor="middle" fill="#6b7280">AdsPower / 比特 (商业)</text>
+<line x1="149.5" y1="169.2" x2="361.5" y2="169.2" stroke="#db2777" stroke-width="3"/>
+<circle cx="361.5" cy="169.2" r="8" fill="#db2777"/><circle cx="149.5" cy="169.2" r="5" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="149.5" y="155.2" fill="#db2777" font-weight="bold">HX-BCP: cloak 内核 ● / 其它 Chromium 系 ○</text>
+<text x="149.5" y="191.2" fill="#db2777" font-size="11">缺口: 一个派生入口, 启动闸门, MCP 页面操作</text>
+<text x="76" y="534" font-size="11" fill="#666">绿 = 内核项目, 蓝 = 管理器, 星数为 2026-12-30 GitHub 读数. 位置是按 README 能力的定性归类, 不是测分.</text>
+<text x="640" y="70" font-size="14" font-weight="bold">按 B / C / P 分层覆盖</text>
+<text x="640" y="95" fill="#444"></text>
+<text x="730" y="95" font-weight="bold" font-size="11">B 指纹浏览器</text>
+<text x="820" y="95" font-weight="bold" font-size="11">C 缓存/抓包</text>
+<text x="900" y="95" font-weight="bold" font-size="11">P 统一出口</text>
+<rect x="634" y="105" width="400" height="26" fill="#fdf2f8"/>
+<text x="640" y="121" font-weight="bold">HX-BCP</text>
+<text x="730" y="121" font-size="11">●</text>
+<text x="820" y="121" font-size="11">●</text>
+<text x="900" y="121" font-size="11">●</text>
+<rect x="634" y="133" width="400" height="26" fill="#fff"/>
+<text x="640" y="149" font-weight="normal">Donut</text>
+<text x="730" y="149" font-size="11">●</text>
+<text x="820" y="149" font-size="11">◐ 行内流量</text>
+<text x="900" y="149" font-size="11">◐ 每profile代理/VPN</text>
+<rect x="634" y="161" width="400" height="26" fill="#f7f7f7"/>
+<text x="640" y="177" font-weight="normal">AliasMode</text>
+<text x="730" y="177" font-size="11">●</text>
+<text x="820" y="177" font-size="11">—</text>
+<text x="900" y="177" font-size="11">◐ 批量代理工具</text>
+<rect x="634" y="189" width="400" height="26" fill="#fff"/>
+<text x="640" y="205" font-weight="normal">Prism</text>
+<text x="730" y="205" font-size="11">●</text>
+<text x="820" y="205" font-size="11">—</text>
+<text x="900" y="205" font-size="11">◐ 代理检测</text>
+<rect x="634" y="217" width="400" height="26" fill="#f7f7f7"/>
+<text x="640" y="233" font-weight="normal">CloakBrowser</text>
+<text x="730" y="233" font-size="11">● 内核</text>
+<text x="820" y="233" font-size="11">—</text>
+<text x="900" y="233" font-size="11">◐ geoip</text>
+<rect x="634" y="245" width="400" height="26" fill="#fff"/>
+<text x="640" y="261" font-weight="normal">Camoucat</text>
+<text x="730" y="261" font-size="11">● 内核</text>
+<text x="820" y="261" font-size="11">—</text>
+<text x="900" y="261" font-size="11">◐ geoip</text>
+<rect x="634" y="273" width="400" height="26" fill="#f7f7f7"/>
+<text x="640" y="289" font-weight="normal">BotBrowser</text>
+<text x="730" y="289" font-size="11">● 内核</text>
+<text x="820" y="289" font-size="11">—</text>
+<text x="900" y="289" font-size="11">◐ UDP over SOCKS5</text>
+<rect x="634" y="301" width="400" height="26" fill="#fff"/>
+<text x="640" y="317" font-weight="normal">AdsPower/比特</text>
+<text x="730" y="317" font-size="11">●</text>
+<text x="820" y="317" font-size="11">—</text>
+<text x="900" y="317" font-size="11">◐ 代理库</text>
+<text x="640" y="355" font-size="11" fill="#666">● 完整  ◐ 只有附属能力  — 没有</text>
+<text x="640" y="379" font-size="12" fill="#111">结论: C 与 P 是 HX-BCP 独有层;</text>
+<text x="640" y="399" font-size="12" fill="#111">差距集中在 B 的操作体验, 身份派生与 Agent 接口.</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13">
+<rect width="980" height="560" fill="#ffffff"/>
+<text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">HX-BCP = Browser · Cache Proxy · Proxy (以 README / docs/architecture/overview.md 与代码为准)</text>
+<!-- callers -->
+<rect x="20" y="60" width="200" height="60" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+<text x="120" y="84" text-anchor="middle" font-weight="bold">人类通道</text>
+<text x="120" y="104" text-anchor="middle" fill="#444">console-web, 人类令牌/cookie</text>
+<rect x="20" y="140" width="200" height="60" rx="8" fill="#fef3c7" stroke="#d97706"/>
+<text x="120" y="164" text-anchor="middle" font-weight="bold">Agent 通道</text>
+<text x="120" y="184" text-anchor="middle" fill="#444">HTTP API / MCP, x-api-key + 项目名</text>
+<rect x="20" y="220" width="200" height="44" rx="8" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="120" y="247" text-anchor="middle">packages/lane: 通道判据唯一处</text>
+<!-- B -->
+<rect x="250" y="60" width="275" height="250" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="387" y="86" text-anchor="middle" font-size="16" font-weight="bold" fill="#065f46">B · Browser  :8325</text>
+<text x="262" y="112">packages/browser (hx_browser, FastAPI)</text>
+<text x="262" y="134">环境 CRUD / 文件夹 / 模板 / 回收站</text>
+<text x="262" y="156">指纹派生 (cloak 原生 --fingerprint-*,</text>
+<text x="262" y="176">   其它 Chromium 系走 JS 注入)</text>
+<text x="262" y="198">多内核: cloak/chrome/edge/brave/</text>
+<text x="262" y="218">   firefox/librewolf/webkit/safarier</text>
+<text x="262" y="240">启动 + CDP + 实时预览 + 体检/修复</text>
+<text x="262" y="262">每环境 relay (127.0.0.1, 注入凭据)</text>
+<text x="262" y="284">托管 console-web 构建产物</text>
+<!-- C -->
+<rect x="550" y="60" width="200" height="190" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="650" y="86" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">C · Cache Proxy</text>
+<text x="650" y="106" text-anchor="middle">hxcp  admin :8898</text>
+<text x="565" y="130">共享静态资源缓存 + 抓包</text>
+<text x="565" y="152">CDP 档: hxcp run --endpoint</text>
+<text x="565" y="172">   (Fetch 层, 原生握手不解密)</text>
+<text x="565" y="194">代理档: hxcp proxy :8899</text>
+<text x="565" y="214">   默认隧道, 按 host 显式解密</text>
+<text x="565" y="236">自带控制台 apps/hxcp-web</text>
+<!-- P -->
+<rect x="550" y="270" width="200" height="170" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="650" y="296" text-anchor="middle" font-size="16" font-weight="bold" fill="#831843">P · Proxy  :7890</text>
+<text x="650" y="316" text-anchor="middle">packages/proxy (Go, hx-pxyd)</text>
+<text x="565" y="340">统一出口: resi / subresi /</text>
+<text x="565" y="360">   sub / direct / 代理组</text>
+<text x="565" y="382">用户名方言分流 (租户-pool-cc-</text>
+<text x="565" y="402">   session-ttl), HTTP+SOCKS5 同口</text>
+<text x="565" y="424">自带 web 管理</text>
+<!-- target -->
+<rect x="800" y="180" width="160" height="70" rx="10" fill="#f9fafb" stroke="#111"/>
+<text x="880" y="210" text-anchor="middle" font-weight="bold">目标站点</text>
+<text x="880" y="232" text-anchor="middle" fill="#444">TLS 由浏览器原生握手</text>
+<!-- arrows -->
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<line x1="220" y1="90" x2="248" y2="110" stroke="#333" marker-end="url(#a)"/>
+<line x1="220" y1="170" x2="248" y2="150" stroke="#333" marker-end="url(#a)"/>
+<line x1="525" y1="150" x2="548" y2="150" stroke="#2563eb" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="527" y="140" font-size="11" fill="#2563eb">可选 CDP</text>
+<line x1="525" y1="290" x2="548" y2="330" stroke="#db2777" marker-end="url(#a)"/>
+<text x="300" y="330" font-size="11" fill="#db2777">relay 上游 (可指向任意 http/socks5)</text>
+<line x1="750" y1="320" x2="798" y2="240" stroke="#333" marker-end="url(#a)"/>
+<line x1="750" y1="160" x2="798" y2="200" stroke="#333" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<path d="M387,310 C 387,525 880,525 880,252" fill="none" stroke="#6b7280" stroke-dasharray="2,4" marker-end="url(#a)"/>
+<text x="760" y="478" font-size="11" fill="#6b7280">直连 (不挂 C/P)</text>
+<!-- legend -->
+<text x="20" y="510" font-size="12" fill="#333">三段正交, 任一段可省: 浏览器直连 / 浏览器 -> 上游 / 浏览器 + 缓存 -> 上游。身份 (B) 与出口 (P) 分离, 缓存 (C) 只省静态流量, 不改指纹与出口。</text>
+<text x="20" y="532" font-size="12" fill="#333">C 不是 Client: 控制台是 apps/console-web (B 的界面) 与 apps/hxcp-web (C 的界面); P 另有 packages/proxy/web。三个服务各一套界面, 目前未统一。</text>
+</svg>
