@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="900" height="470" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="bold">HX-Erabu 右键菜单与文件操作: 模型 / 视图 / 工作线程</text>
+<g stroke="#555" fill="none">
+<rect x="20" y="50" width="250" height="150" rx="8" fill="#eef4ff"/>
+<rect x="320" y="50" width="260" height="150" rx="8" fill="#eefbea"/>
+<rect x="630" y="50" width="250" height="150" rx="8" fill="#fff6e6"/>
+<rect x="20" y="250" width="250" height="190" rx="8" fill="#eefbea"/>
+<rect x="320" y="250" width="260" height="190" rx="8" fill="#eefbea"/>
+<rect x="630" y="250" width="250" height="190" rx="8" fill="#f3eefc"/>
+</g>
+<g font-weight="bold"><text x="32" y="72">QML 视图 (qml/)</text><text x="332" y="72">MenuRegistry (core)</text><text x="642" y="72">扩展动作 (按 MIME/条件)</text>
+<text x="32" y="272">FileOps 任务 (core, 工作线程)</text><text x="332" y="272">Trash / Undo / 冲突 (core)</text><text x="642" y="272">桌面互通 (core)</text></g>
+<g fill="#333">
+<text x="32" y="96">ContextMenu.qml: 条目数组 → HX-UI Menu</text><text x="32" y="116">(0.12.0 发版后只换这一层)</text>
+<text x="32" y="140">原地改名 / 冲突框 / 属性框</text><text x="32" y="160">任务条: 进度 + 取消 + 撤销</text><text x="32" y="184">FileActions (app): 执行动作</text>
+<text x="332" y="96">MenuContext: 空白处/文件/多选/文件夹</text><text x="332" y="116">+ 剪贴板/可写/隐藏/排序/标签</text>
+<text x="332" y="140">MenuAction 表: id, 文字, 图标, 快捷键,</text><text x="332" y="160">分组, 次序, visible/enabled 谓词</text><text x="332" y="184">build(ctx) → MenuEntry 树 (可单测)</text>
+<text x="642" y="96">registry.add({id:"archive.extractHere",</text><text x="642" y="116">  mimes:["application/zip",...],</text><text x="642" y="140">  group: Archive, run: ...})</text><text x="642" y="164">由 feat/archive-ui 注册;</text><text x="642" y="184">菜单只认表, 不认具体功能</text>
+<text x="32" y="296">copy / move / trash / delete</text><text x="32" y="316">rename / mkdir / touch / restore</text><text x="32" y="340">QThread 跑, 原子取消标志</text><text x="32" y="360">进度: 字节/项数, 当前文件</text><text x="32" y="384">同盘 rename(2) 即移动,</text><text x="32" y="404">跨盘 复制+删除; 取消删半截目标</text>
+<text x="332" y="296">freedesktop Trash 规范:</text><text x="332" y="316">~/.local/share/Trash 或 $topdir/.Trash-$uid</text><text x="332" y="340">.trashinfo (O_EXCL) → rename</text><text x="332" y="364">UndoStack: 每任务记逆操作</text><text x="332" y="384">冲突: 保留两者/覆盖(进回收站)/跳过</text><text x="332" y="404">+ 应用到全部; 工作线程等 UI 答复</text>
+<text x="642" y="296">剪贴板: text/uri-list +</text><text x="642" y="316">application/x-kde-cutselection +</text><text x="642" y="336">x-special/gnome-copied-files + 纯文本</text><text x="642" y="360">打开方式: mimeapps.list 层级 +</text><text x="642" y="380">mimeinfo.cache + .desktop Exec</text><text x="642" y="404">终端: kdeglobals TerminalApplication</text>
+</g>
+<g stroke="#555" marker-end="url(#a)"><line x1="270" y1="125" x2="318" y2="125"/><line x1="630" y1="140" x2="582" y2="140"/><line x1="145" y1="200" x2="145" y2="248"/><line x1="270" y1="345" x2="318" y2="345"/><line x1="630" y1="345" x2="582" y2="345"/></g>
+</svg>
