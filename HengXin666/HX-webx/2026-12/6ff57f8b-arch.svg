@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker>
+  </defs>
+  <rect width="1120" height="700" fill="#ffffff"/>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0f172a">HX-webx launcher: webx 只是遥控器, 进程归 systemd --user</text>
+  <text x="24" y="56" fill="#64748b">webx 挂了 / 重启 / 升级, 下面虚线框里的东西一个都不受影响; webx 回来后按 unit 名重新接管</text>
+
+  <!-- webx container -->
+  <rect x="24" y="80" width="430" height="370" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="40" y="104" font-weight="700" fill="#1d4ed8">hx-webx 容器 (可随时崩溃 / 重建)</text>
+
+  <rect x="44" y="118" width="390" height="62" rx="10" fill="#fff" stroke="#93c5fd"/>
+  <text x="58" y="142" font-weight="700" fill="#0f172a">Launcher UI (React + @hx/ui)</text>
+  <text x="58" y="162" fill="#475569">搜索 · 置顶 · 状态点 · 一键打开/启动 · 日志抽屉</text>
+
+  <rect x="44" y="196" width="390" height="62" rx="10" fill="#fff" stroke="#93c5fd"/>
+  <text x="58" y="220" font-weight="700" fill="#0f172a">/api/apps (列表 启停 重启 状态 日志 占用)</text>
+  <text x="58" y="240" fill="#475569">/api/apps/discover: ~/Apps/*.AppImage + .desktop</text>
+
+  <rect x="44" y="274" width="185" height="80" rx="10" fill="#fff" stroke="#93c5fd"/>
+  <text x="58" y="298" font-weight="700" fill="#0f172a">AppRegistry</text>
+  <text x="58" y="318" fill="#475569">data/apps.json</text>
+  <text x="58" y="336" fill="#475569">schemaVersion + 备份</text>
+
+  <rect x="249" y="274" width="185" height="80" rx="10" fill="#fff" stroke="#93c5fd"/>
+  <text x="263" y="298" font-weight="700" fill="#0f172a">AppControl</text>
+  <text x="263" y="318" fill="#475569">reconcile (开机接管)</text>
+  <text x="263" y="336" fill="#475569">健康检查 → restart</text>
+
+  <rect x="44" y="370" width="390" height="62" rx="10" fill="#fff" stroke="#93c5fd"/>
+  <text x="58" y="394" font-weight="700" fill="#0f172a">UnitDriver (唯一碰 systemd 的地方)</text>
+  <text x="58" y="414" fill="#475569">nsenter + setpriv → systemd-run, systemctl, journalctl</text>
+
+  <line x1="239" y1="180" x2="239" y2="196" stroke="#475569" marker-end="url(#a)"/>
+  <line x1="136" y1="258" x2="136" y2="274" stroke="#475569" marker-end="url(#a)"/>
+  <line x1="341" y1="258" x2="341" y2="274" stroke="#475569" marker-end="url(#a)"/>
+  <line x1="341" y1="354" x2="341" y2="370" stroke="#475569" marker-end="url(#a)"/>
+  <line x1="229" y1="314" x2="249" y2="314" stroke="#475569" marker-end="url(#a)"/>
+
+  <!-- systemd user manager -->
+  <rect x="520" y="80" width="576" height="370" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="536" y="104" font-weight="700" fill="#047857">宿主 systemd --user (user@1000.service), 进程的唯一父亲</text>
+
+  <rect x="540" y="118" width="260" height="96" rx="10" fill="#fff" stroke="#6ee7b7"/>
+  <text x="554" y="142" font-weight="700" fill="#0f172a">hx-app-&lt;id&gt;.service (transient)</text>
+  <text x="554" y="162" fill="#475569">systemd-run --user --unit=…</text>
+  <text x="554" y="180" fill="#475569">Restart=on-failure, StartLimit*</text>
+  <text x="554" y="198" fill="#475569">服务 / 无 unit 的桌面 APP</text>
+
+  <rect x="816" y="118" width="260" height="96" rx="10" fill="#fff" stroke="#6ee7b7"/>
+  <text x="830" y="142" font-weight="700" fill="#0f172a">已安装 unit (runner=unit)</text>
+  <text x="830" y="162" fill="#475569">如 hx-island, hx-tokeid</text>
+  <text x="830" y="180" fill="#475569">只 start / stop / restart, 不改 unit 文件</text>
+  <text x="830" y="198" fill="#475569">Restart 由 unit 自己定</text>
+
+  <rect x="540" y="230" width="260" height="80" rx="10" fill="#fff" stroke="#6ee7b7"/>
+  <text x="554" y="254" font-weight="700" fill="#0f172a">app-&lt;desktopId&gt;@*.service / *.scope</text>
+  <text x="554" y="274" fill="#475569">从开始菜单启动的同一个 APP</text>
+  <text x="554" y="292" fill="#475569">只观察 (状态 占用 停止), 不重复启动</text>
+
+  <rect x="816" y="230" width="260" height="80" rx="10" fill="#fff" stroke="#6ee7b7"/>
+  <text x="830" y="254" font-weight="700" fill="#0f172a">hxwebx-&lt;name&gt;-&lt;ts&gt;.scope (旧)</text>
+  <text x="830" y="274" fill="#475569">升级前起的服务: 按 pid 接管观察</text>
+  <text x="830" y="292" fill="#475569">下次用户重启时迁成 hx-app unit</text>
+
+  <rect x="540" y="326" width="536" height="104" rx="10" fill="#fff" stroke="#6ee7b7"/>
+  <text x="554" y="350" font-weight="700" fill="#0f172a">journald + cgroup v2 (观测面, webx 不在也一直记)</text>
+  <text x="554" y="372" fill="#475569">日志: journalctl --user -u &lt;unit&gt;, 输出直进 journal, 无共享管道</text>
+  <text x="554" y="392" fill="#475569">状态与占用: systemctl --user show (ActiveState, MainPID, NRestarts,</text>
+  <text x="554" y="412" fill="#475569">MemoryCurrent, CPUUsageNSec), 一次 show 批量取全部 unit</text>
+
+  <!-- arrows from driver -->
+  <path d="M434 400 C480 400 480 166 540 166" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#g)"/>
+  <text x="458" y="300" fill="#047857" font-size="12" transform="rotate(-90 458 300)">start / stop / show / journal</text>
+
+  <!-- boot flow -->
+  <rect x="24" y="474" width="520" height="200" rx="14" fill="#fefce8" stroke="#ca8a04"/>
+  <text x="40" y="498" font-weight="700" fill="#a16207">webx 启动时的接管 (幂等, 不重启任何东西)</text>
+  <text x="40" y="524" fill="#334155">1. 读 apps.json (按 schemaVersion 迁移, 先写 .bak)</text>
+  <text x="40" y="546" fill="#334155">2. 一次 show 拿全部 hx-app-* 与 runner=unit 的状态</text>
+  <text x="40" y="568" fill="#334155">3. active → 接管, 只记 adoptedAt; 不 stop 不 restart</text>
+  <text x="40" y="590" fill="#334155">4. 没有 unit 且 autostart → 启动; failed → 保持, 等用户</text>
+  <text x="40" y="612" fill="#334155">5. 有 unit 无记录 (孤儿) → 列出, 不杀</text>
+  <text x="40" y="634" fill="#334155">6. 起健康巡检; 连续 3 次不健康 → systemctl restart</text>
+  <text x="40" y="656" fill="#64748b">进程崩溃由 systemd 重启, webx 不在也照样; 健康巡检要 webx 在</text>
+
+  <!-- upgrade flow -->
+  <rect x="568" y="474" width="528" height="200" rx="14" fill="#fdf2f8" stroke="#db2777"/>
+  <text x="584" y="498" font-weight="700" fill="#be185d">无损升级 (scripts/redeploy.sh + 数据迁移)</text>
+  <text x="584" y="524" fill="#334155">1. 构建 hx-webx:&lt;sha&gt;, 旧容器照跑</text>
+  <text x="584" y="546" fill="#334155">2. 切换: 容器重建, hx-app-* 全在 systemd 里不受影响</text>
+  <text x="584" y="568" fill="#334155">3. 新 webx 迁移 apps.json: .bak-v&lt;N&gt; → tmp → rename</text>
+  <text x="584" y="590" fill="#334155">4. 健康闸门: /healthz + /api/apps 读得出全部旧 unit</text>
+  <text x="584" y="612" fill="#334155">5. 不过 → 回到 previous 镜像; 旧版读不懂新 schema 时用 .bak</text>
+  <text x="584" y="634" fill="#334155">6. 被管 APP 升级: 换 AppImage 软链 → 用户点重启</text>
+  <text x="584" y="656" fill="#64748b">整个过程被管服务零停机; 只有 webx 面板自己会断几秒</text>
+</svg>
