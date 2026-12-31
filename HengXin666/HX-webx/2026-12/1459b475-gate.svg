@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="sans-serif" font-size="13">
+  <rect width="900" height="300" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#475569"/></marker></defs>
+  <g fill="#f1f5f9" stroke="#475569">
+    <rect x="15" y="40" width="130" height="60" rx="8"/>
+    <rect x="175" y="40" width="150" height="60" rx="8"/>
+    <rect x="355" y="40" width="130" height="60" rx="8"/>
+    <rect x="515" y="40" width="130" height="60" rx="8"/>
+    <rect x="675" y="40" width="200" height="60" rx="8"/>
+  </g>
+  <rect x="675" y="190" width="200" height="60" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <rect x="355" y="190" width="290" height="60" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+  <g fill="#0f172a" text-anchor="middle">
+    <text x="80" y="66">build hx-webx:&lt;sha&gt;</text><text x="80" y="84">tag :previous</text>
+    <text x="250" y="66">old webx</text><text x="250" y="84">GET /api/apps/claims → pre</text>
+    <text x="420" y="66">compose up</text><text x="420" y="84">--force-recreate</text>
+    <text x="580" y="66">wait /healthz</text><text x="580" y="84">≤ 120s</text>
+    <text x="775" y="62">new claims ⊇ pre ∩ live</text><text x="775" y="80">ready, systemd ok</text><text x="775" y="96">≤ 60s</text>
+    <text x="775" y="216">:latest → new</text><text x="775" y="234">exit 0</text>
+    <text x="500" y="216">rollback to :previous, :latest → previous</text><text x="500" y="234">exit 1, log names missing units</text>
+  </g>
+  <g stroke="#475569" fill="none" marker-end="url(#a)">
+    <path d="M145,70 L173,70"/><path d="M325,70 L353,70"/><path d="M485,70 L513,70"/><path d="M645,70 L673,70"/>
+    <path d="M775,100 L775,188"/><path d="M580,100 L580,188"/><path d="M700,100 L620,188"/>
+  </g>
+  <g fill="#334155" font-size="12">
+    <text x="782" y="150">yes</text><text x="532" y="150">unhealthy</text><text x="660" y="150">missing unit</text>
+  </g>
+  <text x="15" y="285" fill="#475569" font-size="12">apps (hx-app-*.service), installed units and services (hx-app-svc-*.service or legacy hxwebx-*.scope) keep running in systemd --user throughout</text>
+</svg>
