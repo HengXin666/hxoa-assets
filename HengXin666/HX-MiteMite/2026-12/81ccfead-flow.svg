@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+  <rect width="980" height="430" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <text x="20" y="28" font-size="17" font-weight="bold">放大区域局部增强 + 拖动对比: mpv vo_gpu (libmpv render) 着色器链</text>
+  <g stroke="#555" fill="none" stroke-width="1.5">
+    <rect x="20" y="60" width="150" height="56" rx="8" fill="#eef3ff"/>
+    <rect x="200" y="60" width="160" height="56" rx="8" fill="#fff4e0"/>
+    <rect x="390" y="60" width="150" height="56" rx="8" fill="#eef3ff"/>
+    <rect x="570" y="60" width="180" height="56" rx="8" fill="#e8f7ec"/>
+    <rect x="780" y="60" width="180" height="56" rx="8" fill="#fff4e0"/>
+    <line x1="170" y1="88" x2="198" y2="88" marker-end="url(#a)"/>
+    <line x1="360" y1="88" x2="388" y2="88" marker-end="url(#a)"/>
+    <line x1="540" y1="88" x2="568" y2="88" marker-end="url(#a)"/>
+    <line x1="750" y1="88" x2="778" y2="88" marker-end="url(#a)"/>
+    <rect x="20" y="170" width="300" height="110" rx="8" fill="#f6f6f6"/>
+    <rect x="350" y="170" width="300" height="110" rx="8" fill="#f6f6f6"/>
+    <rect x="680" y="170" width="280" height="110" rx="8" fill="#f6f6f6"/>
+    <line x1="170" y1="170" x2="270" y2="118" marker-end="url(#a)"/>
+    <line x1="500" y1="170" x2="470" y2="118" marker-end="url(#a)"/>
+    <line x1="820" y1="170" x2="860" y2="118" marker-end="url(#a)"/>
+  </g>
+  <text x="32" y="84">解码 + 合并平面</text><text x="32" y="104" fill="#666">NATIVE (整帧)</text>
+  <text x="212" y="84">① 裁剪 hook (NATIVE)</text><text x="212" y="104" fill="#666">只留可见源区域 (+边距)</text>
+  <text x="402" y="84">② 存原画 ORIG</text><text x="402" y="104" fill="#666">MAIN, 对比时才有</text>
+  <text x="582" y="84">Anime4K 复原 + x2/x4</text><text x="582" y="104" fill="#666">只跑在裁剪后的小图上</text>
+  <text x="792" y="84">③ 分屏混合 (MAIN)</text><text x="792" y="104" fill="#666">x&lt;分割线 取 ORIG</text>
+  <text x="32" y="194" font-weight="bold">VisibleCrop (纯函数, 单测)</text>
+  <text x="32" y="216">照 mpv aspect.c 由 zoom/pan/窗口</text>
+  <text x="32" y="236">算可见源矩形; 越界即重烘焙(+12%边距),</text>
+  <text x="32" y="256">停手 300ms 后收紧到精确区域</text>
+  <text x="362" y="194" font-weight="bold">MpvCore::applyEnhance</text>
+  <text x="362" y="216">门槛改看实际放大倍数 (含 Ctrl+= 缩放)</text>
+  <text x="362" y="236">生成按内容命名的 glsl (mpv 按路径缓存)</text>
+  <text x="362" y="256">节流 ≤ 1 次/60ms, 只重编小 pass</text>
+  <text x="692" y="194" font-weight="bold">PlayerPane 对比模式</text>
+  <text x="692" y="216">竖线可拖 (暂停也行), 交换左右</text>
+  <text x="692" y="236">按住 X 临时看原画, C 开关对比</text>
+  <text x="692" y="256">底栏状态写清未生效原因</text>
+  <text x="20" y="320" font-weight="bold">为什么不用 video-crop / glsl-shader-opts</text>
+  <text x="20" y="344">· video-crop 和 video-zoom 一样只改 src_rect, 着色器仍处理整帧; OUTPUT 是裁到窗口的 dst, AutoDownscalePre 会把 x2 结果先压回窗口大小</text>
+  <text x="20" y="366">· glsl-shader-opts (运行时参数) 只有 gpu-next 支持, libmpv render API 走 vo_gpu: 分割线位置只能写进着色器文本 (量化 1/256 + 程序缓存)</text>
+  <text x="20" y="388">· 真人档 FSRCNNX 挂在 LUMA (早于 NATIVE), 不能先裁; 只改门槛与对比, 整帧照算</text>
+</svg>
