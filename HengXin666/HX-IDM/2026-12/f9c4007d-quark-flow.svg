@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="700" viewBox="0 0 1080 700" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.2}
+      .step{fill:#eff6ff;stroke:#3b82f6;stroke-width:1.4}
+      .net{fill:#f0fdf4;stroke:#22c55e;stroke-width:1.2}
+      .bad{fill:#fef2f2;stroke:#ef4444;stroke-width:1.2}
+      .act{fill:#fffbeb;stroke:#f59e0b;stroke-width:1.2}
+      .t{fill:#0f172a}
+      .s{fill:#475569;font-size:11.5px}
+      .h{fill:#0f172a;font-size:15px;font-weight:700}
+      .l{stroke:#475569;stroke-width:1.3;fill:none;marker-end:url(#a)}
+      .d{stroke:#ef4444;stroke-width:1.2;fill:none;stroke-dasharray:5 4;marker-end:url(#a)}
+      .o{stroke:#f59e0b;stroke-width:1.2;fill:none;stroke-dasharray:5 4;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1080" height="700" fill="#f8fafc"/>
+  <text x="24" y="34" class="h">HX-IDM 夸克分享插件 (plugins/quark, 引擎 plugin.quark)</text>
+  <text x="24" y="54" class="s">一个任务 = 一个 QuarkJob; 每一步写进任务账本 (ledger), 清理只删账本里本次转存的 fid</text>
+
+  <!-- entry -->
+  <rect x="24" y="76" width="250" height="92" rx="8" class="box"/>
+  <text x="36" y="98" class="t">粘贴 pan.quark.cn/s/… 链接</text>
+  <text x="36" y="118" class="s">新建对话框 · 剪贴板监视</text>
+  <text x="36" y="136" class="s">hxidm add [--passcode] · 浏览器扩展</text>
+  <text x="36" y="154" class="s">「链接：… 提取码：…」自动变成 ?pwd=</text>
+
+  <rect x="312" y="76" width="220" height="92" rx="8" class="box"/>
+  <text x="324" y="98" class="t">TaskManager → Registry</text>
+  <text x="324" y="118" class="s">engineFor: plugin.quark 分 100</text>
+  <text x="324" y="136" class="s">(http 只有 10)</text>
+  <text x="324" y="154" class="s">预览: Engine::inspect 只读</text>
+  <path d="M274 122 H308" class="l"/>
+
+  <rect x="570" y="76" width="290" height="92" rx="8" class="box"/>
+  <text x="582" y="98" class="t">登录态</text>
+  <text x="582" y="118" class="s">Firefox cookies.sqlite (复制到临时目录读)</text>
+  <text x="582" y="136" class="s">→ ~/.config/quark-dl/config.env</text>
+  <text x="582" y="154" class="s">→ 设置里的手动 Cookie; UA 同理</text>
+  <path d="M532 122 H566" class="l"/>
+
+  <!-- steps -->
+  <rect x="24" y="210" width="210" height="96" rx="8" class="step"/>
+  <text x="36" y="232" class="t">① 解析</text>
+  <text x="36" y="252" class="s">POST share/sharepage/token</text>
+  <text x="36" y="268" class="s">→ stoken, 标题</text>
+  <text x="36" y="286" class="s">GET share/sharepage/detail</text>
+
+  <rect x="252" y="210" width="240" height="96" rx="8" class="step"/>
+  <text x="264" y="232" class="t">② 转存到「来自：分享」</text>
+  <text x="264" y="252" class="s">file/sort 找目录, 没有就 POST file</text>
+  <text x="264" y="268" class="s">share/sharepage/save (+轮询 /task)</text>
+  <text x="264" y="286" class="s">save_as_top_fids → 账本 (先记再走)</text>
+
+  <rect x="510" y="210" width="185" height="96" rx="8" class="step"/>
+  <text x="522" y="232" class="t">③ 展开</text>
+  <text x="522" y="252" class="s">file/info 等新文件出现</text>
+  <text x="522" y="268" class="s">目录用 file/sort 递归</text>
+  <text x="522" y="286" class="s">本地目录 = 保存目录/分享名</text>
+
+  <rect x="713" y="210" width="175" height="96" rx="8" class="step"/>
+  <text x="725" y="232" class="t">④ 取直链 (逐个文件)</text>
+  <text x="725" y="252" class="s">POST file/download</text>
+  <text x="725" y="268" class="s">下载前才取, 免得过期</text>
+  <text x="725" y="286" class="s">失败换新直链再试一次</text>
+
+  <rect x="906" y="210" width="160" height="96" rx="8" class="step"/>
+  <text x="918" y="232" class="t">⑤ 下载</text>
+  <text x="918" y="252" class="s">交给 http 引擎子任务</text>
+  <text x="918" y="268" class="s">Cookie + UA + Referer</text>
+  <text x="918" y="286" class="s">Range 分片, 断点续传</text>
+
+  <path d="M120 168 V206" class="l"/>
+  <path d="M234 258 H248" class="l"/>
+  <path d="M492 258 H506" class="l"/>
+  <path d="M695 258 H709" class="l"/>
+  <path d="M888 258 H902" class="l"/>
+  <path d="M940 306 V326 H800 V310" class="l"/>
+  <text x="826" y="322" class="s">下一个文件</text>
+
+  <rect x="700" y="356" width="366" height="84" rx="8" class="step"/>
+  <text x="712" y="378" class="t">⑥ 清理</text>
+  <text x="712" y="398" class="s">POST file/delete, 只删账本里「文件全部下完」的转存根</text>
+  <text x="712" y="416" class="s">别的网盘文件 (包括「来自：分享」里原有的) 一概不碰</text>
+  <text x="712" y="432" class="s">设置可关 (下载后删除本次转存)</text>
+  <path d="M1040 306 V352" class="l"/>
+
+  <rect x="906" y="470" width="160" height="56" rx="8" class="net"/>
+  <text x="918" y="494" class="t">完成</text>
+  <text x="918" y="512" class="s">任务行显示「完成」</text>
+  <path d="M986 440 V466" class="l"/>
+
+  <!-- failures -->
+  <rect x="24" y="356" width="300" height="104" rx="8" class="bad"/>
+  <text x="36" y="378" class="t">报错 (任务行写明)</text>
+  <text x="36" y="398" class="s">未登录夸克: 31001 / 401 / 没有 Cookie</text>
+  <text x="36" y="414" class="s">需要提取码 41008 · 提取码错误 41007/41009</text>
+  <text x="36" y="430" class="s">分享失效: 41004/41006/41010/41011/41012</text>
+  <text x="36" y="446" class="s">容量不足: 32003/23017 (转存时)</text>
+  <path d="M100 306 V352" class="d"/>
+  <path d="M372 306 V330 H240 V352" class="d"/>
+
+  <rect x="350" y="356" width="320" height="104" rx="8" class="bad"/>
+  <text x="362" y="378" class="t">某个文件下载失败</text>
+  <text x="362" y="398" class="s">其他文件照常下载; 它所在的转存根保留在网盘</text>
+  <text x="362" y="414" class="s">下完的根照常清理; 任务 → 失败</text>
+  <text x="362" y="430" class="s">重试: 账本已有转存, 不再转存,</text>
+  <text x="362" y="446" class="s">只下失败的文件, 下完再清理</text>
+  <path d="M990 306 V342 H560 V352" class="d"/>
+
+  <!-- actions -->
+  <rect x="24" y="500" width="300" height="84" rx="8" class="act"/>
+  <text x="36" y="522" class="t">任务操作: 输入提取码</text>
+  <text x="36" y="542" class="s">提取码问题时自动弹出; 记进账本</text>
+  <text x="36" y="558" class="s">然后任务重新开始 (从 ① 走)</text>
+  <path d="M154 460 V496" class="o"/>
+  <path d="M24 542 H12 V258 H20" class="o"/>
+
+  <rect x="350" y="500" width="320" height="84" rx="8" class="act"/>
+  <text x="362" y="522" class="t">任务操作: 清理网盘残留</text>
+  <text x="362" y="542" class="s">删账本里还没删的转存根</text>
+  <text x="362" y="558" class="s">删除任务时 (自动清理开) 也会做</text>
+  <path d="M510 460 V496" class="o"/>
+
+  <rect x="700" y="560" width="366" height="104" rx="8" class="act"/>
+  <text x="712" y="582" class="t">任务操作: 命名并解压 (完成后)</text>
+  <text x="712" y="602" class="s">分享目录改名为项目名</text>
+  <text x="712" y="618" class="s">逐个归档调用 quark-unpack.py (设置里的路径, 否则自带)</text>
+  <text x="712" y="634" class="s">MP4/ZIP 内嵌 7z · 分卷 · 多层 · CRC32; 密码留空用默认</text>
+  <text x="712" y="650" class="s">输出 &lt;名&gt;_out; txt 里的「解压密码」用于下一层</text>
+  <path d="M986 526 V556" class="o"/>
+
+  <text x="24" y="624" class="s">账本: &lt;AppData&gt;/quark-tasks/&lt;任务id&gt;-&lt;链接哈希&gt;.json (权限 600),</text>
+  <text x="24" y="642" class="s">记 save_as_top_fids、每个文件的状态、提取码、本地目录; 不存 Cookie。</text>
+  <text x="24" y="664" class="s">进度: 任务的 progress.stage 显示 解析 / 转存 / 取直链 i/n / 下载 i/n / 清理 / 完成</text>
+</svg>
