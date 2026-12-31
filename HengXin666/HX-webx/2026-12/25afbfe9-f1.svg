@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs><rect width="760" height="300" fill="#fff"/>
+<rect x="20" y="128" width="150" height="44" rx="8" fill="#eef" stroke="#555"/><text x="95" y="155" text-anchor="middle" font-family="sans-serif" font-size="13">读 groups.json</text>
+<line x1="170" y1="150" x2="230" y2="60" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="170" y1="150" x2="230" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="170" y1="150" x2="230" y2="240" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="230" y="38" width="200" height="44" rx="8" fill="#efe" stroke="#555"/><text x="330" y="65" text-anchor="middle" font-family="sans-serif" font-size="13">版本 &lt; 当前: 写 .bak-v&lt;N&gt;</text>
+<line x1="430" y1="60" x2="480" y2="60" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="480" y="38" width="250" height="44" rx="8" fill="#efe" stroke="#555"/><text x="605" y="65" text-anchor="middle" font-family="sans-serif" font-size="13">迁移后写回 (保留陌生字段)</text>
+<rect x="230" y="128" width="200" height="44" rx="8" fill="#efe" stroke="#555"/><text x="330" y="155" text-anchor="middle" font-family="sans-serif" font-size="13">版本 = 当前</text>
+<line x1="430" y1="150" x2="480" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="480" y="128" width="250" height="44" rx="8" fill="#efe" stroke="#555"/><text x="605" y="155" text-anchor="middle" font-family="sans-serif" font-size="13">照常读写</text>
+<rect x="230" y="218" width="200" height="44" rx="8" fill="#fee" stroke="#555"/><text x="330" y="245" text-anchor="middle" font-family="sans-serif" font-size="13">更新的版本 / JSON 坏了</text>
+<line x1="430" y1="240" x2="480" y2="240" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="480" y="218" width="250" height="44" rx="8" fill="#fee" stroke="#555"/><text x="605" y="245" text-anchor="middle" font-family="sans-serif" font-size="13">只读: 拒绝写, 字节不动, 事件告警</text>
+<text x="20" y="22" font-family="sans-serif" font-size="14" font-weight="bold">groups.json / reminders.json 加载 (与 apps.json 同一个加载器)</text></svg>
