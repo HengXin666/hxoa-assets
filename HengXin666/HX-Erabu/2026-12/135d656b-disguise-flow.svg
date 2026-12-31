@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+  <rect width="960" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <text x="20" y="28" font-size="17" font-weight="bold" fill="#222">detect(): 任意名字的文件 → 真正的压缩包 (#29)</text>
+
+  <rect x="20" y="50" width="150" height="56" rx="8" fill="#eef3ff" stroke="#4a6fd1"/>
+  <text x="95" y="74" text-anchor="middle" fill="#222">文件 (任意扩展名)</text>
+  <text x="95" y="94" text-anchor="middle" fill="#666" font-size="11">a.mp4 / x.part2.mp4 / 删除这段</text>
+
+  <rect x="210" y="44" width="330" height="246" rx="8" fill="#f6f9f2" stroke="#5c9a3a"/>
+  <text x="375" y="66" text-anchor="middle" font-weight="bold" fill="#2f5a1a">locate(): 单个文件 (Quick, KiB 级)</text>
+  <text x="226" y="92" fill="#222">1 魔数在头部 (改名) · 分卷首卷长度/卷标志</text>
+  <text x="226" y="116" fill="#222">2 Apate: 原头反转在尾 + int32 (容忍尾部追加字节)</text>
+  <text x="226" y="140" fill="#222">3 zip 尾部中央目录 (图种, 本地头被抹→重建)</text>
+  <text x="226" y="164" fill="#222">4 签名被改: 7z/RAR 头 CRC 认回</text>
+  <text x="226" y="188" fill="#222">5 混淆: 倒序 / 异或 / 取反 / 加常数</text>
+  <text x="240" y="206" fill="#666" font-size="11">整文件 · 前 60 B · 前 1 MiB, 由结构 (CRC/目录) 判定</text>
+  <text x="226" y="230" fill="#222">6 载体结构: mp4 盒 / mdat 媒体之外 (stco) /</text>
+  <text x="240" y="248" fill="#222">mkv 附件 / png 私有块 / jpeg APPn·COM / 之后</text>
+  <text x="226" y="274" fill="#222">7 zip 伪加密: 逐条验证后清加密位 (补丁)</text>
+
+  <rect x="580" y="44" width="360" height="110" rx="8" fill="#fff6ea" stroke="#d18a2a"/>
+  <text x="760" y="66" text-anchor="middle" font-weight="bold" fill="#7a4a10">分卷组套</text>
+  <text x="596" y="90" fill="#222">名字: name.7z.001 / .partN.rar / a.mp4 + a.mp4.002 /</text>
+  <text x="596" y="110" fill="#222">x.part1.mp4 / x.7z.001删 (最后的数字串)</text>
+  <text x="596" y="132" fill="#222">字节: 首卷装不下 (7z 长度, RAR 卷标志); 每卷各自定位</text>
+  <text x="596" y="150" fill="#666" font-size="11">缺卷按名字报出; 末卷缺失由 7z 长度推出下一卷名</text>
+
+  <rect x="580" y="176" width="360" height="114" rx="8" fill="#f3eefc" stroke="#7a52c4"/>
+  <text x="760" y="198" text-anchor="middle" font-weight="bold" fill="#4a2a8a">View: 每卷一个 Payload</text>
+  <text x="596" y="222" fill="#222">offset/length → 去混淆 → head 覆盖 → patches</text>
+  <text x="596" y="246" fill="#222">libarchive / 7z 进程内校验 直接读 View</text>
+  <text x="596" y="270" fill="#222">7zz: 按规范名物化 (软链或拷贝), 用后删除</text>
+
+  <rect x="20" y="320" width="440" height="90" rx="8" fill="#eef7f7" stroke="#2a8a8a"/>
+  <text x="240" y="342" text-anchor="middle" font-weight="bold" fill="#165a5a">Deep / DetectJob (工作线程)</text>
+  <text x="36" y="366" fill="#222">Quick 先跑; 没找到再流式 memchr 全文件扫描 (~磁盘速度)</text>
+  <text x="36" y="390" fill="#222">progress / cancel → scanEnd, scanFrom 续扫; 再 7zz -t#</text>
+
+  <rect x="500" y="320" width="440" height="90" rx="8" fill="#fdf0f0" stroke="#c44a4a"/>
+  <text x="720" y="342" text-anchor="middle" font-weight="bold" fill="#8a2020">ArchiveMarker (文件管理器角标)</text>
+  <text x="516" y="366" fill="#222">一个 IdlePriority 线程, 每文件区域预算 1 MiB, 不找分卷</text>
+  <text x="516" y="390" fill="#222">路径+大小+mtime 缓存, marked() 批量信号, 空闲 0 CPU</text>
+
+  <line x1="170" y1="78" x2="208" y2="78" stroke="#555" marker-end="url(#a)"/>
+  <line x1="540" y1="100" x2="578" y2="100" stroke="#555" marker-end="url(#a)"/>
+  <line x1="760" y1="154" x2="760" y2="174" stroke="#555" marker-end="url(#a)"/>
+  <line x1="375" y1="290" x2="300" y2="318" stroke="#555" marker-end="url(#a)"/>
+  <line x1="420" y1="290" x2="640" y2="318" stroke="#555" marker-end="url(#a)"/>
+</svg>
