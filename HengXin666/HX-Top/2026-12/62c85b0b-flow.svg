@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" font-family="sans-serif" font-size="13">
+<rect width="900" height="400" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<g stroke="#444" fill="#f3f6fb">
+<rect x="20" y="20" width="200" height="54" rx="6"/><rect x="260" y="20" width="220" height="54" rx="6"/>
+<rect x="520" y="20" width="250" height="54" rx="6"/><rect x="520" y="130" width="250" height="54" rx="6"/>
+<rect x="260" y="130" width="220" height="54" rx="6"/><rect x="20" y="130" width="200" height="54" rx="6"/>
+<rect x="260" y="240" width="220" height="60" rx="6" fill="#eef8ee"/><rect x="520" y="240" width="250" height="60" rx="6" fill="#fbeeee"/>
+<rect x="20" y="330" width="750" height="50" rx="6" fill="#fffbe8"/>
+</g>
+<g fill="#222">
+<text x="30" y="42">CI Release</text><text x="30" y="60">AppImage + SHA256SUMS + .zsync</text>
+<text x="270" y="42">HxUpdater (HX-UI-Qt v0.21.1)</text><text x="270" y="60">下载到同目录, SHA256 校验</text>
+<text x="530" y="42">installAppImage: rename 切换</text><text x="530" y="60">上一版留在 .old/, 写 swap 记录</text>
+<text x="530" y="152">改指向: 软链, .desktop,</text><text x="530" y="170">hx-top-record.service + daemon-reload</text>
+<text x="270" y="152">用户点 立即重启</text><text x="270" y="170">新文件启动 (干净环境)</text>
+<text x="30" y="152">main: guardStartup</text><text x="30" y="170">只在 GUI 路径, 不算 record</text>
+<text x="270" y="265">首帧画出: confirmSwap</text><text x="270" y="285">上一版继续留在 .old/</text>
+<text x="530" y="265">两次没确认: 放回上一版, 改回单元,</text><text x="530" y="285">拒绝该版本; hx-top update --rollback</text>
+<text x="30" y="352">每分钟的 record 定时器: 路径随换版和回滚一起改, 改完 daemon-reload; GUI 启动时发现单元指向不存在的文件就改成自己</text>
+<text x="30" y="370">设置文件 hx-top/update 保留不认识的行, 原子写; 历史 jsonl 带 format 标记, 比本版新就不压缩不重写</text>
+</g>
+<g stroke="#444" marker-end="url(#a)" fill="none">
+<path d="M220,47 H258"/><path d="M480,47 H518"/><path d="M645,74 V128"/><path d="M520,157 H482"/><path d="M260,157 H222"/>
+<path d="M120,184 V220 H370 V238"/><path d="M120,184 V220 H645 V238"/>
+</g>
+</svg>
