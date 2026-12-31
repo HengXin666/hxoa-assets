@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="sans-serif" font-size="13">
+  <rect width="860" height="300" fill="#ffffff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#111">改前: 每 3 秒一次轮询 = 一次整页重渲</text>
+  <g fill="#f4f4f5" stroke="#a1a1aa">
+    <rect x="20" y="44" width="150" height="44" rx="8"/><rect x="200" y="44" width="170" height="44" rx="8"/>
+    <rect x="400" y="44" width="200" height="44" rx="8"/><rect x="630" y="44" width="210" height="44" rx="8"/>
+  </g>
+  <g fill="#111">
+    <text x="34" y="71">GET api/state (880 KB)</text><text x="214" y="71">setState(全新对象)</text>
+    <text x="414" y="64">Tree 重渲 1301 行</text><text x="414" y="80">35877 个 DOM 节点</text>
+    <text x="644" y="64">useUnfold 逐行量位置</text><text x="644" y="80">长任务 215 ms, 滚动卡住</text>
+  </g>
+  <g stroke="#71717a" marker-end="url(#a)"><line x1="170" y1="66" x2="198" y2="66"/><line x1="370" y1="66" x2="398" y2="66"/><line x1="600" y1="66" x2="628" y2="66"/></g>
+  <text x="20" y="150" font-size="15" font-weight="bold" fill="#111">改后: 只做变了的, 只画看得见的</text>
+  <g fill="#ecfdf5" stroke="#10b981">
+    <rect x="20" y="166" width="150" height="44" rx="8"/><rect x="200" y="166" width="170" height="44" rx="8"/>
+    <rect x="400" y="166" width="200" height="44" rx="8"/><rect x="630" y="166" width="210" height="44" rx="8"/>
+  </g>
+  <g fill="#111">
+    <text x="34" y="193">GET api/state</text><text x="214" y="186">share(prev, next)</text><text x="214" y="202">没变的沿用旧引用</text>
+    <text x="414" y="186">VirtualList 按项目开窗</text><text x="414" y="202">每个项目一棵 memo 的 Tree</text>
+    <text x="644" y="186">只重渲视口里变了的项目</text><text x="644" y="202">131 行 / 4042 节点, 阻塞 10 ms</text>
+  </g>
+  <g stroke="#71717a" marker-end="url(#a)"><line x1="170" y1="188" x2="198" y2="188"/><line x1="370" y1="188" x2="398" y2="188"/><line x1="600" y1="188" x2="628" y2="188"/></g>
+  <text x="20" y="250" fill="#52525b">左侧工作区树: React.memo, 只比较 id / name / path / online, 会话变动不再重渲</text>
+  <text x="20" y="272" fill="#52525b">CI panel-perf: web/ui/bench/scroll.ts 在 40 项目 x 30 会话的 mock 上边轮询边滚动, 超预算即失败</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#71717a"/></marker></defs>
+</svg>
