@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" font-family="sans-serif" font-size="13">
+  <rect width="760" height="250" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#222">Before: note can't be anchored</text>
+  <rect x="20" y="45" width="230" height="56" rx="8" fill="#fde8e8" stroke="#d33"/>
+  <text x="135" y="68" text-anchor="middle" fill="#222">.agents/notes/.../</text>
+  <text x="135" y="86" text-anchor="middle" fill="#222">single-source-submodule-sync.md</text>
+  <rect x="320" y="45" width="200" height="56" rx="8" fill="#f2f2f2" stroke="#888"/>
+  <text x="420" y="68" text-anchor="middle" fill="#222">## Code: only</text>
+  <text x="420" y="86" text-anchor="middle" fill="#222">sync-consumers.yml (YAML)</text>
+  <rect x="580" y="45" width="160" height="56" rx="8" fill="#fde8e8" stroke="#d33"/>
+  <text x="660" y="68" text-anchor="middle" fill="#222">agent-notes --all</text>
+  <text x="660" y="86" text-anchor="middle" fill="#d33" font-weight="bold">2 errors</text>
+  <line x1="250" y1="73" x2="318" y2="73" stroke="#555" marker-end="url(#a)"/>
+  <line x1="520" y1="73" x2="578" y2="73" stroke="#555" marker-end="url(#a)"/>
+  <text x="20" y="148" font-size="15" font-weight="bold" fill="#222">After: plain doc, no note</text>
+  <rect x="20" y="165" width="230" height="56" rx="8" fill="#e6f4ea" stroke="#2a8a4a"/>
+  <text x="135" y="188" text-anchor="middle" fill="#222">docs/SUBMODULE_SYNC.md</text>
+  <text x="135" y="206" text-anchor="middle" fill="#222">(all decision content kept)</text>
+  <rect x="320" y="165" width="200" height="56" rx="8" fill="#f2f2f2" stroke="#888"/>
+  <text x="420" y="188" text-anchor="middle" fill="#222">sync-consumers.yml</text>
+  <text x="420" y="206" text-anchor="middle" fill="#222">header points to the doc</text>
+  <rect x="580" y="165" width="160" height="56" rx="8" fill="#e6f4ea" stroke="#2a8a4a"/>
+  <text x="660" y="188" text-anchor="middle" fill="#222">agent-notes --all</text>
+  <text x="660" y="206" text-anchor="middle" fill="#2a8a4a" font-weight="bold">0 errors</text>
+  <line x1="320" y1="193" x2="252" y2="193" stroke="#555" marker-end="url(#a)"/>
+  <line x1="520" y1="193" x2="578" y2="193" stroke="#555" marker-end="url(#a)"/>
+</svg>
