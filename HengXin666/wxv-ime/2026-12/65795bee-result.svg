@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" font-family="sans-serif" font-size="13">
+<rect width="720" height="300" fill="#fff"/>
+<text x="20" y="24" font-size="15" font-weight="bold">4547 replay A/B, 25 user recordings (real cloud)</text>
+<text x="20" y="50">Char diff vs SILK run 1 (lower = closer)</text>
+<rect x="200" y="62" width="160" height="22" fill="#9aa"/><text x="366" y="78">SILK run 2 (noise floor): 3.20 %, 7/25 rounds differ</text>
+<rect x="200" y="90" width="270" height="22" fill="#c86"/><text x="476" y="106">PCM16 lossless: 5.41 %, 11/25</text>
+<text x="20" y="80">noise</text><text x="20" y="108">lossless PCM</text>
+<text x="20" y="150">Release to final, median ms</text>
+<rect x="200" y="162" width="104" height="22" fill="#68a"/><text x="310" y="178">SILK 1043 / 1008 ms</text>
+<rect x="200" y="190" width="163" height="22" fill="#c86"/><text x="369" y="206">PCM16 1632 ms (11x upload bytes)</text>
+<text x="20" y="250">OPUS (f5=5, 16k 64kbps 40ms): every framing tried returns HTTP 400 on the 2nd packet;</text>
+<text x="20" y="270">server decodes only SILK (magic #!SILK_V3) and 16 kHz PCM (f5=3). No text, no A/B possible.</text>
+</svg>
