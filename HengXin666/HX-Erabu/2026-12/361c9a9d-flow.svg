@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="sans-serif" font-size="13">
+  <rect width="860" height="300" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+  <text x="20" y="26" font-size="15" font-weight="bold">鼠标侧键 / 多媒体键 → 历史后退前进 (修复后)</text>
+  <rect x="20" y="60" width="170" height="70" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+  <text x="32" y="84">侧键 BTN_SIDE / BTN_EXTRA</text><text x="32" y="104">= Qt::BackButton / ForwardButton</text><text x="32" y="122">Key_Back / Key_Forward</text>
+  <rect x="240" y="60" width="170" height="70" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+  <text x="252" y="88">QQuickWindow::event</text><text x="252" y="110">(Main.qml AppWindow)</text>
+  <rect x="460" y="60" width="180" height="70" rx="8" fill="#e9f8ee" stroke="#3a9a5b"/>
+  <text x="472" y="84">Picker::eventFilter (新)</text><text x="472" y="104">按下即导航, 吞掉</text><text x="472" y="122">press/release/dblclick</text>
+  <rect x="690" y="60" width="150" height="70" rx="8" fill="#e9f8ee" stroke="#3a9a5b"/>
+  <text x="702" y="88">Picker.back()</text><text x="702" y="110">Picker.forward()</text>
+  <line x1="190" y1="95" x2="238" y2="95" stroke="#444" marker-end="url(#a)"/>
+  <line x1="410" y1="95" x2="458" y2="95" stroke="#444" marker-end="url(#a)"/>
+  <line x1="640" y1="95" x2="688" y2="95" stroke="#444" marker-end="url(#a)"/>
+  <rect x="240" y="180" width="400" height="80" rx="8" fill="#fff1f0" stroke="#c94a4a"/>
+  <text x="252" y="204">修复前: 窗口不处理侧键, 事件交给子控件</text>
+  <text x="252" y="226">列表 / 网格 / 侧栏的 MouseArea, TapHandler 不收侧键或吞掉 → 无反应</text>
+  <text x="252" y="248">键盘只有 Alt+Left/Right, 没有 Key_Back / Key_Forward</text>
+  <line x1="325" y1="130" x2="325" y2="178" stroke="#c94a4a" stroke-dasharray="5,4" marker-end="url(#a)"/>
+  <text x="690" y="160">go(history[pos±1])</text><text x="690" y="178">压缩包内路径同栈</text>
+</svg>
