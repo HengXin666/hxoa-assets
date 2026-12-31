@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="900" height="470" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g stroke="#555" fill="none" marker-end="url(#a)">
+<path d="M150,60 L150,95"/><path d="M450,60 L450,95"/><path d="M750,60 L750,95"/>
+<path d="M450,155 L450,185"/>
+<path d="M330,245 L190,285"/><path d="M450,245 L450,285"/><path d="M570,245 L710,285"/>
+<path d="M190,345 L190,385"/><path d="M710,345 L710,385"/>
+</g>
+<g stroke="#333" stroke-width="1.2">
+<rect x="40" y="20" width="220" height="40" rx="6" fill="#e8f0fe"/>
+<rect x="340" y="20" width="220" height="40" rx="6" fill="#e8f0fe"/>
+<rect x="640" y="20" width="220" height="40" rx="6" fill="#e8f0fe"/>
+<rect x="40" y="95" width="820" height="60" rx="6" fill="#fff4e0"/>
+<rect x="290" y="185" width="320" height="60" rx="6" fill="#e6f4ea"/>
+<rect x="60" y="285" width="260" height="60" rx="6" fill="#f3e8fd"/>
+<rect x="330" y="285" width="240" height="60" rx="6" fill="#fce8e6"/>
+<rect x="580" y="285" width="260" height="60" rx="6" fill="#f3e8fd"/>
+<rect x="60" y="385" width="260" height="60" rx="6" fill="#f1f3f4"/>
+<rect x="580" y="385" width="260" height="60" rx="6" fill="#f1f3f4"/>
+</g>
+<g text-anchor="middle">
+<text x="150" y="45">hx-erabu extract (CLI)</text>
+<text x="450" y="45">文件管理器 UI (arc-ui)</text>
+<text x="750" y="45">Dolphin 服务菜单</text>
+<text x="450" y="118" font-weight="bold">ArchiveEngine (erabucore, 仅 Qt Core)</text>
+<text x="450" y="140">detect · list (流式) · extract 任务 (进度/暂停/取消/冲突) · openEntry · 密码回调 · 编码</text>
+<text x="450" y="208">Detector: 魔数 + 内嵌签名扫描 (图种/改扩展名)</text>
+<text x="450" y="230">VolumeSet: .7z.001 / .partN.rar / .r00 / .z01 / .001</text>
+<text x="190" y="308">LibarchiveBackend (进程内)</text>
+<text x="190" y="330">zip/tar/iso/cpio, 无密码 7z/rar 预览</text>
+<text x="450" y="308">安全闸: zip-slip / 符号链接</text>
+<text x="450" y="330">磁盘空间 / 压缩炸弹</text>
+<text x="710" y="308">SevenZipBackend (7zz 子进程)</text>
+<text x="710" y="330">加密 7z/RAR4/RAR5, 分卷, 头加密</text>
+<text x="190" y="408">NameCodec: CP932/GBK/Big5/UTF-8</text>
+<text x="190" y="430">统计判别 + 手动切换</text>
+<text x="710" y="408">PasswordBook: 上次成功 → 文件名/注释</text>
+<text x="710" y="430">→ 密码本 → 问用户 (不穷举)</text>
+</g>
+</svg>
