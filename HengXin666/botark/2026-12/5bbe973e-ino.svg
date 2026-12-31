@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" font-family="sans-serif" font-size="13">
+<rect width="760" height="250" fill="#fff"/>
+<rect x="10" y="20" width="170" height="60" rx="6" fill="#eef" stroke="#447"/><text x="20" y="45">渲染进程启动连接</text><text x="20" y="65">遍历全部账号 (~700)</text>
+<rect x="210" y="20" width="170" height="60" rx="6" fill="#eef" stroke="#447"/><text x="220" y="45">session.fromPartition</text><text x="220" y="65">每账号一个 Session</text>
+<rect x="410" y="20" width="160" height="60" rx="6" fill="#fee" stroke="#a44"/><text x="420" y="45">ProxyConfigServiceLinux</text><text x="420" y="65">XDG_CURRENT_DESKTOP=KDE</text>
+<rect x="600" y="20" width="150" height="60" rx="6" fill="#fee" stroke="#a44"/><text x="610" y="45">SettingGetterImplKDE</text><text x="610" y="65">inotify_init + 3 watch</text>
+<line x1="180" y1="50" x2="210" y2="50" stroke="#333" marker-end="url(#a)"/><line x1="380" y1="50" x2="410" y2="50" stroke="#333" marker-end="url(#a)"/><line x1="570" y1="50" x2="600" y2="50" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="120">Electron 不释放 Session → 实例永久持有: 实测 702 / 上限 1024 (同用户所有程序共用) → HX-Erabu inotify_init1 EMFILE</text>
+<rect x="10" y="145" width="740" height="85" rx="6" fill="#efe" stroke="#484"/>
+<text x="20" y="170">修复 (PR #120): 启动时包一层 session.fromPartition, 只在创建期间把 XDG_CURRENT_DESKTOP 设为 LXQt, 随即恢复</text>
+<text x="20" y="192">→ Chromium 不建 KDE watcher, 系统代理改读 http_proxy/https_proxy/all_proxy (机主机器与 kioslaverc 同为 127.0.0.1:17897)</text>
+<text x="20" y="214">实测 (Electron 45.2.1, KDE 环境, 200 个分区): 修复前 2→127 并 75 次 EMFILE; 修复后 2→2</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
