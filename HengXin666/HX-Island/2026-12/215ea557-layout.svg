@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Noto Sans CJK SC, sans-serif">
+  <rect width="980" height="560" fill="#f6f4fa"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#222">通知 / 验证码: 岛仔 (参考) 对 HX-Island (本轮目标)</text>
+
+  <!-- column titles -->
+  <text x="24" y="70" font-size="14" font-weight="700" fill="#7955b8">岛仔 Daozai</text>
+  <text x="500" y="70" font-size="14" font-weight="700" fill="#c2185b">HX-Island 本轮</text>
+
+  <!-- compact: theirs -->
+  <text x="24" y="98" font-size="12" fill="#555">收起: 每个来源一个图标 + 右上小红点, 不写字; 多了合成一个图标 + 红色数字 (9+)</text>
+  <rect x="24" y="108" width="300" height="40" rx="20" fill="#000"/>
+  <text x="44" y="134" font-size="16" font-weight="700" fill="#fff">09:41</text>
+  <circle cx="230" cy="128" r="11" fill="#46cb7b"/><circle cx="238" cy="119" r="3" fill="#ff3b30"/>
+  <circle cx="262" cy="128" r="11" fill="#3eacf8"/><circle cx="270" cy="119" r="3" fill="#ff3b30"/>
+  <circle cx="294" cy="128" r="11" fill="#888"/><circle cx="302" cy="119" r="3" fill="#ff3b30"/>
+
+  <!-- compact: ours -->
+  <text x="500" y="98" font-size="12" fill="#555">收起: 最新应用图标 + 应用名 (省略) + 其他应用小图标叠放 + 红色总数徽章 (99+)</text>
+  <rect x="500" y="108" width="300" height="40" rx="20" fill="#000"/>
+  <circle cx="524" cy="128" r="11" fill="#46cb7b"/>
+  <text x="544" y="133" font-size="13" font-weight="700" fill="#fff">微信</text>
+  <circle cx="700" cy="128" r="8" fill="#3eacf8" stroke="#000" stroke-width="2"/>
+  <circle cx="712" cy="128" r="8" fill="#2aa1da" stroke="#000" stroke-width="2"/>
+  <circle cx="724" cy="128" r="8" fill="#888" stroke="#000" stroke-width="2"/>
+  <rect x="740" y="118" width="40" height="20" rx="10" fill="#fc5855"/>
+  <text x="760" y="133" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">99+</text>
+
+  <!-- expanded: theirs -->
+  <text x="24" y="180" font-size="12" fill="#555">展开: 面板旁竖胶囊, 每个账号一个图标 + 红点 + 账号号签; 点击直达窗口</text>
+  <rect x="24" y="190" width="300" height="150" rx="26" fill="#000"/>
+  <rect x="334" y="190" width="40" height="150" rx="20" fill="#000"/>
+  <circle cx="354" cy="220" r="11" fill="#46cb7b"/><circle cx="364" cy="211" r="3" fill="#ff3b30"/>
+  <circle cx="354" cy="262" r="11" fill="#46cb7b"/><circle cx="364" cy="253" r="3" fill="#ff3b30"/>
+  <circle cx="354" cy="304" r="11" fill="#3eacf8"/><circle cx="364" cy="295" r="3" fill="#ff3b30"/>
+  <text x="44" y="226" font-size="12" fill="#bbb">(媒体页照常, 不占页面)</text>
+  <text x="44" y="250" font-size="12" fill="#bbb">横幅 334x44: 图标 + 标题 11 半粗</text>
+  <text x="44" y="270" font-size="12" fill="#bbb">+ 正文 10.5 灰 (默认: 内容已隐藏)</text>
+  <text x="44" y="290" font-size="12" fill="#bbb">+ 查看 / 关闭 胶囊按钮</text>
+
+  <!-- expanded: ours -->
+  <text x="500" y="180" font-size="12" fill="#555">展开通知页: 每个应用一张分组卡, 图标带红色未读徽章, 每行 发送者 + 时间, 正文可选</text>
+  <rect x="500" y="190" width="420" height="250" rx="26" fill="#000"/>
+  <text x="522" y="218" font-size="15" font-weight="700" fill="#fff">通知</text>
+  <text x="522" y="236" font-size="11" fill="#999">137 条未读 · 7 个应用 · 正文已隐藏</text>
+  <rect x="516" y="246" width="388" height="96" rx="12" fill="#18181b"/>
+  <circle cx="540" cy="270" r="12" fill="#46cb7b"/>
+  <rect x="546" y="252" width="26" height="15" rx="7.5" fill="#fc5855"/><text x="559" y="263" font-size="10" fill="#fff" text-anchor="middle">99+</text>
+  <text x="562" y="275" font-size="13" font-weight="700" fill="#fff">微信</text>
+  <text x="562" y="296" font-size="12" fill="#ddd">HXLoLi 二次元开发与设计协作群…</text><text x="890" y="296" font-size="11" fill="#888" text-anchor="end">刚刚</text>
+  <text x="562" y="314" font-size="12" fill="#ddd">妈妈</text><text x="890" y="314" font-size="11" fill="#888" text-anchor="end">5 分钟前</text>
+  <text x="562" y="332" font-size="11" fill="#888">还有 97 条</text>
+  <rect x="516" y="350" width="388" height="46" rx="12" fill="#18181b"/>
+  <circle cx="540" cy="373" r="12" fill="#3eacf8"/>
+  <text x="562" y="378" font-size="13" font-weight="700" fill="#fff">QQ</text>
+  <text x="522" y="418" font-size="11" fill="#888">还有 4 个应用 (小图标 + 徽章)</text>
+  <text x="890" y="418" font-size="12" fill="#fff" text-anchor="end">全部已读</text>
+
+  <!-- otp -->
+  <text x="24" y="380" font-size="12" fill="#555">验证码大卡 140x86 r11: 「验证码」+ 来源; 23 粗绿色大码 (放不下就缩); 主题; 点击复制; N 秒后隐藏</text>
+  <rect x="24" y="392" width="300" height="120" rx="11" fill="#161618"/>
+  <text x="40" y="414" font-size="11" fill="#b2b2ba">验证码</text><text x="308" y="414" font-size="11" font-weight="700" fill="#fff" text-anchor="end">GitHub</text>
+  <text x="40" y="452" font-size="30" font-weight="700" fill="#30d158">123456</text>
+  <text x="40" y="474" font-size="11" fill="#bebebe">登录验证码 · 本次登录有效期 10 分钟</text>
+  <text x="40" y="498" font-size="11" fill="#8e8e99">点击复制</text>
+
+  <rect x="500" y="452" width="420" height="96" rx="26" fill="#000"/>
+  <text x="522" y="476" font-size="12" fill="#999">腾讯云 · 验证码</text><text x="900" y="476" font-size="11" fill="#888" text-anchor="end">56 秒后隐藏</text>
+  <text x="522" y="514" font-size="30" font-weight="700" fill="#42c070" font-family="monospace">482910</text>
+  <text x="522" y="536" font-size="11" fill="#999">【腾讯云】验证码：4••••0，5 分钟内有效…</text>
+  <rect x="824" y="496" width="76" height="28" rx="14" fill="#fff"/><text x="862" y="515" font-size="12" font-weight="700" text-anchor="middle">复制</text>
+</svg>
