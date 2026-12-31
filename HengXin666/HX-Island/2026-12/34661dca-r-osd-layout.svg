@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="760" height="470" fill="#14161b"/>
+<text x="20" y="28" fill="#fff" font-size="16" font-weight="700">系统提示胶囊 (OsdPill) 与系统状态页: 照岛仔 HUD 重排</text>
+<text x="20" y="50" fill="#9b9ea6" font-size="12">固定宽 260 (岛仔 HUD_W), 高 36 = kPillHeight; 左 14 | 图标 22 | 间距 10 | 中间 fill (标题 或 电平条) | 右值定宽 "100%" | 右 16</text>
+<rect x="20" y="70" width="260" height="36" rx="18" fill="#000"/>
+<rect x="34" y="77" width="22" height="22" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/>
+<rect x="66" y="85.5" width="150" height="5" rx="2.5" fill="#ffffff38"/>
+<rect x="66" y="85.5" width="68" height="5" rx="2.5" fill="#fff"/>
+<text x="264" y="93" fill="#fff" font-size="12" font-weight="600" text-anchor="end">45%</text>
+<text x="296" y="93" fill="#9b9ea6" font-size="12">音量 / 亮度: 图标 + 电平条 (fill) + 定宽百分比</text>
+<rect x="20" y="120" width="260" height="36" rx="18" fill="#000"/>
+<rect x="34" y="127" width="22" height="22" rx="5" fill="none" stroke="#42c070" stroke-width="1.5"/>
+<text x="66" y="143" fill="#fff" font-size="12" font-weight="600">大写锁定</text>
+<text x="264" y="143" fill="#fff" font-size="12" font-weight="600" text-anchor="end">已开启</text>
+<text x="296" y="143" fill="#9b9ea6" font-size="12">大写/数字锁定: 标题左, 状态右 (开=success 绿)</text>
+<rect x="20" y="170" width="260" height="36" rx="18" fill="#000"/>
+<rect x="34" y="177" width="22" height="22" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/>
+<text x="66" y="193" fill="#fff" font-size="12" font-weight="600">输入法</text>
+<text x="264" y="193" fill="#fff" font-size="12" font-weight="600" text-anchor="end">Rime 中州韵…</text>
+<text x="296" y="193" fill="#9b9ea6" font-size="12">输入法: 中/EN 字标, 名字右侧省略 (≤140)</text>
+<rect x="20" y="220" width="260" height="36" rx="18" fill="#000"/>
+<rect x="34" y="227" width="22" height="22" rx="5" fill="none" stroke="#42c070" stroke-width="1.5"/>
+<text x="66" y="243" fill="#fff" font-size="12" font-weight="600">已接通电源</text>
+<text x="264" y="243" fill="#fff" font-size="12" font-weight="600" text-anchor="end">▭ 76%</text>
+<text x="296" y="243" fill="#9b9ea6" font-size="12">电源/低电量: 电池图 (按电量着色) + 百分比</text>
+<rect x="20" y="270" width="260" height="36" rx="18" fill="#000"/>
+<rect x="34" y="277" width="22" height="22" rx="5" fill="none" stroke="#4ba3f7" stroke-width="1.5"/>
+<text x="66" y="293" fill="#fff" font-size="12" font-weight="600">WH-1000XM4 Wire…</text>
+<text x="264" y="293" fill="#fff" font-size="12" font-weight="600" text-anchor="end">▭ 80%</text>
+<text x="296" y="293" fill="#9b9ea6" font-size="12">蓝牙: 圆形色标+设备图, 长名省略, 电池图+电量</text>
+<text x="20" y="330" fill="#fff" font-size="14" font-weight="700">性能页 (top) / 网络页 (net): 岛仔指标卡</text>
+<rect x="20" y="342" width="420" height="116" rx="34" fill="#000"/>
+<rect x="40" y="358" width="184" height="84" rx="12" fill="#111114" stroke="#ffffff17"/>
+<rect x="236" y="358" width="184" height="84" rx="12" fill="#111114" stroke="#ffffff17"/>
+<circle cx="54" cy="374" r="3" fill="#00b9b2"/><text x="62" y="378" fill="#9b9ea6" font-size="11">CPU</text>
+<text x="52" y="412" fill="#fff" font-size="28" font-weight="700">39</text><text x="88" y="412" fill="#9b9ea6" font-size="12">%</text>
+<rect x="52" y="426" width="160" height="5" rx="2.5" fill="#ffffff22"/><rect x="52" y="426" width="62" height="5" rx="2.5" fill="#00b9b2"/>
+<circle cx="250" cy="374" r="3" fill="#e49e22"/><text x="258" y="378" fill="#9b9ea6" font-size="11">内存</text><text x="408" y="378" fill="#6f727a" font-size="11" text-anchor="end">13.7 / 15.7 GB</text>
+<text x="248" y="412" fill="#fff" font-size="28" font-weight="700">87</text><text x="284" y="412" fill="#9b9ea6" font-size="12">%</text>
+<rect x="248" y="426" width="160" height="5" rx="2.5" fill="#ffffff22"/><rect x="248" y="426" width="139" height="5" rx="2.5" fill="#e49e22"/>
+<text x="460" y="370" fill="#9b9ea6" font-size="12">两张等宽卡 (Layout.preferredWidth 1:1)</text>
+<text x="460" y="390" fill="#9b9ea6" font-size="12">色点+标签 | 大数字 fontDisplay + 小 %</text>
+<text x="460" y="410" fill="#9b9ea6" font-size="12">副行右对齐省略 | 5px 电平条 chart 色</text>
+<text x="460" y="430" fill="#9b9ea6" font-size="12">网络: ↓ 下行 / ↑ 上行 两列 info 蓝</text>
+</svg>
