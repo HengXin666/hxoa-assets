@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ACB1BA"/></marker>
+  </defs>
+  <rect width="980" height="520" fill="#181C22"/>
+  <text x="32" y="44" fill="#EDEEF2" font-size="22" font-weight="700">A1 安卓主题: 主题插件 + seed 合成 + 外观页</text>
+  <text x="32" y="70" fill="#ACB1BA" font-size="13">与 Web 同一个切点, 同一份样例 (resolve.json / seeds-from3.json), 颜色交给 HX-UI-KT 0.5.0 HxTheme</text>
+
+  <g font-size="13">
+    <rect x="32" y="100" width="250" height="78" rx="12" fill="#1D2127" stroke="#363940"/>
+    <text x="48" y="126" fill="#EDEEF2" font-weight="600">主题目录 (扩展点 themes)</text>
+    <text x="48" y="148" fill="#ACB1BA">读 /plugin-contrib/themes</text>
+    <text x="48" y="166" fill="#ACB1BA">服务端已解析 (S1), 本地缓存</text>
+
+    <rect x="32" y="200" width="250" height="78" rx="12" fill="#1D2127" stroke="#363940"/>
+    <text x="48" y="226" fill="#EDEEF2" font-weight="600">外观 AppearancePrefs</text>
+    <text x="48" y="248" fill="#ACB1BA">theme (深浅各选) / tweak (用户层)</text>
+    <text x="48" y="266" fill="#ACB1BA">与 Web 外观同名同形</text>
+
+    <rect x="32" y="300" width="250" height="78" rx="12" fill="#1D2127" stroke="#363940"/>
+    <text x="48" y="326" fill="#EDEEF2" font-weight="600">AioaThemeSeed.kt (生成)</text>
+    <text x="48" y="348" fill="#ACB1BA">gen:theme ← design/theme.json</text>
+    <text x="48" y="366" fill="#ACB1BA">seed.default = core: 默认深色</text>
+
+    <rect x="350" y="150" width="280" height="180" rx="14" fill="#25292F" stroke="#E4E4E7"/>
+    <text x="366" y="178" fill="#E4E4E7" font-weight="700" font-size="15">ui.theme.resolve</text>
+    <text x="366" y="200" fill="#ACB1BA">proto ThemeResolve (照协议移植)</text>
+    <text x="366" y="226" fill="#EDEEF2">1 HX-UI seed 默认</text>
+    <text x="366" y="246" fill="#EDEEF2">2 core: 默认 (AioaThemeSeed)</text>
+    <text x="366" y="266" fill="#EDEEF2">3 选中主题 (extends 在内层)</text>
+    <text x="366" y="286" fill="#EDEEF2">4 用户层: 三色, 对比度, 材质, 字号</text>
+    <text x="366" y="306" fill="#EDEEF2">5 无障碍 (最外层)</text>
+
+    <rect x="690" y="150" width="258" height="80" rx="14" fill="#25292F" stroke="#E4E4E7"/>
+    <text x="706" y="178" fill="#E4E4E7" font-weight="700" font-size="15">ui.theme.apply</text>
+    <text x="706" y="200" fill="#ACB1BA">ThemeResolve.apply → withTheme</text>
+    <text x="706" y="218" fill="#ACB1BA">seed / 对比度 / data-material / 字号</text>
+
+    <rect x="690" y="260" width="258" height="80" rx="14" fill="#1D2127" stroke="#4BA3F7"/>
+    <text x="706" y="288" fill="#4BA3F7" font-weight="700" font-size="15">HX-UI-KT 0.5.0 HxTheme</text>
+    <text x="706" y="310" fill="#ACB1BA">HxSeedTheme + HxShellLook</text>
+    <text x="706" y="328" fill="#ACB1BA">+ HxMaterial + fontSize, 强调色叠上</text>
+
+    <rect x="350" y="380" width="598" height="104" rx="14" fill="#1D2127" stroke="#42C070"/>
+    <text x="366" y="408" fill="#42C070" font-weight="700" font-size="15">外观页 (切点 ui.settings.appearance, pages LookThemeView)</text>
+    <text x="366" y="432" fill="#EDEEF2">主题卡: 内置 + 已启用主题插件, 迷你窗口, 仅深色标签</text>
+    <text x="366" y="452" fill="#EDEEF2">自定义 背景 / 前景 / 强调色 + 对比度五档 · 材质 平面 / 嵌板 / 壁纸 · 字号 12 / 13 / 14</text>
+    <text x="366" y="472" fill="#ACB1BA">改动写回 theme / tweak, 本机保存, 立即重合成</text>
+  </g>
+
+  <g stroke="#ACB1BA" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M282 139 C320 139 320 200 348 200"/>
+    <path d="M282 239 L348 239"/>
+    <path d="M282 339 C320 339 320 280 348 280"/>
+    <path d="M630 190 L688 190"/>
+    <path d="M819 230 L819 258"/>
+    <path d="M490 378 L490 332"/>
+  </g>
+  <text x="500" y="362" fill="#ACB1BA" font-size="12">写回 tweak / theme</text>
+</svg>
