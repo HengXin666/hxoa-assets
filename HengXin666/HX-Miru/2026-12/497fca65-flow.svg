@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="760" height="360" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#555"/></marker></defs>
+<g stroke="#555" fill="none" stroke-width="1.4" marker-end="url(#a)">
+<path d="M150 60 H230"/><path d="M370 60 H450"/><path d="M520 85 V130"/><path d="M450 160 H370"/><path d="M450 180 L370 240"/><path d="M520 190 V280"/>
+
+</g>
+<g stroke="#334" fill="#eef3ff"><rect x="20" y="35" width="130" height="50" rx="8"/><rect x="230" y="35" width="140" height="50" rx="8"/><rect x="450" y="35" width="150" height="50" rx="8"/>
+<rect x="450" y="130" width="150" height="60" rx="8" fill="#fff4e0"/><rect x="230" y="135" width="140" height="50" rx="8"/><rect x="230" y="215" width="140" height="50" rx="8"/><rect x="450" y="280" width="150" height="50" rx="8"/>
+<rect x="20" y="215" width="130" height="50" rx="8" fill="#e9f8ee"/></g>
+<g fill="#111" text-anchor="middle">
+<text x="85" y="58">启动 (无参数)</text><text x="85" y="75">/ 回主页</text>
+<text x="300" y="58">App.homePage</text><text x="300" y="75">设置 → 通用</text>
+<text x="525" y="58">folder (默认)</text><text x="525" y="75">上次的文件夹</text>
+<text x="525" y="155">anime 且</text><text x="525" y="172">番剧已启用+已配置?</text>
+<text x="300" y="158">是: 番剧架</text><text x="300" y="175"> </text>
+<text x="300" y="238">recent: 最近播放</text>
+<text x="525" y="303">否: 退回文件夹浏览</text>
+<text x="85" y="238">设置页 (齿轮/Ctrl+,)</text><text x="85" y="255">分组注册表</text>
+</g>
+<text x="20" y="20" font-size="14" font-weight="bold">HX-MiteMite 主页与设置页</text>
+</svg>
