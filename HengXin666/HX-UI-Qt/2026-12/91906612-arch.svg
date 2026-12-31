@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="sans-serif" font-size="13">
+<rect width="900" height="520" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">HxUpdateCore: one updater core for QML apps and background services</text>
+<rect x="20" y="50" width="250" height="110" rx="8" fill="#eef4ff" stroke="#4a78c8"/>
+<text x="32" y="72" font-weight="bold">HxUi (QML module)</text>
+<text x="32" y="94">HxUpdater registered via QML_FOREIGN</text>
+<text x="32" y="114">UpdateStatus.qml</text>
+<text x="32" y="134">needs Quick / Controls</text>
+<rect x="20" y="190" width="250" height="110" rx="8" fill="#f3f3f3" stroke="#888"/>
+<text x="32" y="212" font-weight="bold">Background services</text>
+<text x="32" y="234">Tokei daemon, IDM core, Island</text>
+<text x="32" y="254">link HxUi::UpdateCore only</text>
+<text x="32" y="274">HXUI_UPDATE_CORE_ONLY=ON: no Quick</text>
+<rect x="320" y="50" width="330" height="300" rx="8" fill="#effaf0" stroke="#3a9a4a"/>
+<text x="332" y="72" font-weight="bold">HxUpdateCore (Qt6::Core + Network)</text>
+<text x="332" y="98">HxUpdater: check, download, SHA256, install</text>
+<text x="332" y="120">installer: atomic rename, previous kept in .old/</text>
+<text x="332" y="142">swap_guard: pending swap record, startup attempts,</text>
+<text x="344" y="160">confirm, rollback, rejected versions</text>
+<text x="332" y="182">health watchdog: before/after regressions</text>
+<text x="344" y="200">(hx-pxy upgrade_guard generalised)</text>
+<text x="332" y="222">StateFile: versioned JSON, atomic save,</text>
+<text x="344" y="240">corrupt/newer backed up and refused,</text>
+<text x="344" y="258">unknown keys kept, pre-vN snapshot</text>
+<text x="332" y="280">SqliteMigrator: user_version chain, one tx per</text>
+<text x="344" y="298">step, VACUUM INTO .pre-vN (3 kept), newer = read-only</text>
+<text x="332" y="320">adapters: QtSql, sqlite3 (header-only)</text>
+<rect x="690" y="50" width="190" height="300" rx="8" fill="#fff6e8" stroke="#d08a2a"/>
+<text x="702" y="72" font-weight="bold">packaging/</text>
+<text x="702" y="92" font-weight="bold">hx-appimage-install.sh</text>
+<text x="702" y="116">download + SHA256SUMS</text>
+<text x="702" y="136">type-2 magic check</text>
+<text x="702" y="156">optional --self-test</text>
+<text x="702" y="176">versioned file + mv -T link</text>
+<text x="702" y="196">.old/ keeps 3 per app</text>
+<text x="702" y="216">same swap record format</text>
+<text x="702" y="236">--unit: restart, wait,</text>
+<text x="702" y="254">roll back on failure</text>
+<text x="702" y="276">rollback subcommand</text>
+<line x1="270" y1="105" x2="320" y2="105" stroke="#333" marker-end="url(#a)"/>
+<line x1="270" y1="245" x2="320" y2="245" stroke="#333" marker-end="url(#a)"/>
+<line x1="690" y1="200" x2="650" y2="200" stroke="#333" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<text x="652" y="370" font-size="12">shared record .old/&lt;app&gt;.swap.json</text>
+<rect x="20" y="390" width="860" height="110" rx="8" fill="#fafafa" stroke="#bbb"/>
+<text x="32" y="412" font-weight="bold">Swap lifecycle</text>
+<text x="32" y="436">install: new file renamed in, previous kept in .old/, record state=pending</text>
+<text x="32" y="458">new process start: guardStartup() counts attempts; over the limit it restores previous, marks the version rejected, restarts the old one</text>
+<text x="32" y="480">healthy: confirmSwap() sets state=confirmed (previous AppImage stays in .old/ for a manual rollback); updater skips rejected versions</text>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker>
+</svg>
