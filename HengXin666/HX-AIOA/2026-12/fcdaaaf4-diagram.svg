@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" font-family="Inter, 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b93a7"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+    <style>
+      .t{fill:#e6e8ee;font-size:15px;font-weight:600}
+      .s{fill:#9aa3b5;font-size:12.5px}
+      .m{fill:#c7cdd9;font-size:12px;font-family:'JetBrains Mono',ui-monospace,monospace}
+      .h{fill:#e6e8ee;font-size:22px;font-weight:700}
+      .lane{fill:#7c8599;font-size:12px;font-weight:600;letter-spacing:1px}
+      .box{fill:#1c212b;stroke:#323a4a;stroke-width:1.2}
+      .new{fill:#13261b;stroke:#2f7a4a;stroke-width:1.4}
+      .shim{fill:#2a2113;stroke:#a8741a;stroke-width:1.4;stroke-dasharray:5 4}
+      .old{fill:#221a1a;stroke:#6b3a3a;stroke-width:1.2}
+      .ln{stroke:#8b93a7;stroke-width:1.6;fill:none}
+      .lg{stroke:#4ade80;stroke-width:1.6;fill:none}
+      .lo{stroke:#f59e0b;stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect width="1400" height="820" fill="#0f1218"/>
+  <text x="40" y="52" class="h">W4 · Web 渲染插件界面件 1.13</text>
+  <text x="40" y="78" class="s">插件给节点树, 宿主按 ?vf= 能力标记决定原样下发还是降级, Web 把每种节点映射成同名 Kit 件</text>
+
+  <!-- lanes -->
+  <text x="40" y="128" class="lane">插件 / 协议</text>
+  <text x="40" y="318" class="lane">服务端 (宿主)</text>
+  <text x="40" y="508" class="lane">Web 客户端</text>
+  <line x1="40" y1="290" x2="1360" y2="290" stroke="#232a36"/>
+  <line x1="40" y1="480" x2="1360" y2="480" stroke="#232a36"/>
+
+  <!-- protocol -->
+  <rect x="40" y="142" width="300" height="120" rx="10" class="box"/>
+  <text x="58" y="170" class="t">插件 views</text>
+  <text x="58" y="194" class="s">返回 PluginView 节点树</text>
+  <text x="58" y="216" class="m">metric meter status badges</text>
+  <text x="58" y="234" class="m">segmented kbd code copy ...</text>
+  <rect x="380" y="142" width="330" height="120" rx="10" class="box"/>
+  <text x="398" y="170" class="t">协议 plugin-view-v113.ts</text>
+  <text x="398" y="194" class="s">15 种节点 + 新字段 (head lead tabx</text>
+  <text x="398" y="214" class="s">emptyx facts pop ask toastx)</text>
+  <text x="398" y="238" class="m">VIEW_FEATS_V113 (23 个标记)</text>
+  <rect x="750" y="142" width="300" height="120" rx="10" class="box"/>
+  <text x="768" y="170" class="t">样例 v113.json</text>
+  <text x="768" y="194" class="s">view: 全部新节点与新字段</text>
+  <text x="768" y="214" class="s">legacy: 旧端降级后的样子</text>
+  <text x="768" y="238" class="s">服务端单测 / Web / 安卓共读</text>
+
+  <!-- server -->
+  <rect x="380" y="332" width="330" height="120" rx="10" class="box"/>
+  <text x="398" y="360" class="t">GET /plugin-view?vf=...</text>
+  <text x="398" y="384" class="s">读客户端声明的能力标记</text>
+  <text x="398" y="406" class="m">has ⊇ VIEW_FEATS_V113 ?</text>
+  <rect x="760" y="332" width="270" height="56" rx="10" class="old"/>
+  <text x="778" y="356" class="t">downgradeView</text>
+  <text x="778" y="376" class="s">旧端: 换成 stats / progress / form ...</text>
+  <rect x="760" y="398" width="270" height="56" rx="10" class="new"/>
+  <text x="778" y="422" class="t">原样下发</text>
+  <text x="778" y="442" class="s">新 Web 声明全部 1.13 标记</text>
+
+  <!-- web -->
+  <rect x="40" y="522" width="300" height="130" rx="10" class="new"/>
+  <text x="58" y="550" class="t">core/pview-fmt.ts</text>
+  <text x="58" y="574" class="m">WEB_VIEW_FEATS</text>
+  <text x="58" y="592" class="m">  += VIEW_FEATS_V113</text>
+  <text x="58" y="614" class="s">toastKind: 回执语气 + 撤销</text>
+  <text x="58" y="634" class="s">(core/pview.ts 接 kitToast)</text>
+  <rect x="380" y="522" width="330" height="130" rx="10" class="new"/>
+  <text x="398" y="550" class="t">pview/nodes.tsx · Node</text>
+  <text x="398" y="574" class="s">老节点照旧; 段头 icon / count / badge /</text>
+  <text x="398" y="594" class="s">动作与菜单, 页签计数, 空态动作, kv grid</text>
+  <text x="398" y="616" class="s">default 分支交给 V113Node</text>
+  <text x="398" y="636" class="s">ViewList: 行首 lead / meta / kbd</text>
+  <rect x="750" y="522" width="300" height="130" rx="10" class="new"/>
+  <text x="768" y="550" class="t">pview/ViewV113.tsx</text>
+  <text x="768" y="574" class="s">V113Node: 节点 → 同名 Kit 件</text>
+  <text x="768" y="594" class="s">Segmented / Toolbar 回交 {id: 值}</text>
+  <text x="768" y="614" class="s">PopAction 只读弹出, HeadActions</text>
+  <text x="768" y="636" class="s">不认识的节点不画 (只加不改)</text>
+  <rect x="1090" y="522" width="270" height="130" rx="10" class="new"/>
+  <text x="1108" y="550" class="t">ui/kit/*</text>
+  <text x="1108" y="574" class="m">metric meter marks code</text>
+  <text x="1108" y="592" class="m">timeline toolbar plot</text>
+  <text x="1108" y="610" class="m">picker data block rows</text>
+  <text x="1108" y="634" class="s">底层只用 HX-UI 2 组件</text>
+
+  <rect x="1090" y="690" width="270" height="96" rx="10" class="shim"/>
+  <text x="1108" y="716" class="t">kit/hx-next.tsx 垫片</text>
+  <text x="1108" y="740" class="s">Metric / Timeline / Toolbar</text>
+  <text x="1108" y="760" class="s">HX-UI 2.32.0 发版后改引并删掉</text>
+  <rect x="750" y="690" width="300" height="96" rx="10" class="box"/>
+  <text x="768" y="716" class="t">@hx/ui 2.29</text>
+  <text x="768" y="740" class="s">Card Sparkline Popover Button</text>
+  <text x="768" y="760" class="s">Empty CodeBlock Chart Input ...</text>
+  <rect x="40" y="690" width="670" height="96" rx="10" class="box"/>
+  <text x="58" y="716" class="t">验证</text>
+  <text x="58" y="740" class="s">v113.check.tsx: 15 种节点各画成同名 Kit 件, 整份样例, legacy 降级后照画, 不认识的节点跳过</text>
+  <text x="58" y="760" class="s">截图 /?pvmock&amp;v113 (分区排法) 与 &amp;asis (样例原样), 暗色 1440</text>
+
+  <!-- arrows -->
+  <path d="M340 202 H372" class="ln" marker-end="url(#a)"/>
+  <path d="M710 202 H742" class="ln" marker-end="url(#a)"/>
+  <path d="M190 262 V300 H545 V324" class="ln" marker-end="url(#a)"/>
+  <path d="M710 360 H752" class="ln" marker-end="url(#a)"/>
+  <path d="M710 426 H752" class="lg" marker-end="url(#ag)"/>
+  <path d="M895 454 V470 H545 V514" class="lg" marker-end="url(#ag)"/>
+  <path d="M190 522 V496 H330 V392 H372" class="lg" marker-end="url(#ag)"/>
+  <text x="200" y="514" class="s">?vf= 带上</text>
+  <path d="M710 587 H742" class="ln" marker-end="url(#a)"/>
+  <path d="M1050 587 H1082" class="ln" marker-end="url(#a)"/>
+  <path d="M1225 652 V682" class="lo" marker-end="url(#ao)"/>
+  <path d="M1090 738 H1058" class="lo" marker-end="url(#ao)"/>
+  <path d="M1030 360 H1062" class="ln" marker-end="url(#a)"/>
+  <text x="1072" y="364" class="s">旧客户端照老节点画</text>
+
+  <!-- legend -->
+  <rect x="1090" y="142" width="16" height="12" rx="3" class="new"/><text x="1114" y="153" class="s">本 PR 新增 / 改</text>
+  <rect x="1090" y="166" width="16" height="12" rx="3" class="box"/><text x="1114" y="177" class="s">已有</text>
+  <rect x="1090" y="190" width="16" height="12" rx="3" class="shim"/><text x="1114" y="201" class="s">临时垫片</text>
+  <rect x="1090" y="214" width="16" height="12" rx="3" class="old"/><text x="1114" y="225" class="s">旧端兜底路径</text>
+</svg>
