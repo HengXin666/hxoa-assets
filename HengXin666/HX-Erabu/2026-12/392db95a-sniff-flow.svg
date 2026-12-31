@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" font-family="sans-serif" font-size="13">
+<rect width="880" height="430" fill="#fff"/>
+<style>.b{fill:#eef4ff;stroke:#3b6fd8;rx:8}.n{fill:#fff4e5;stroke:#d88a1e}.g{fill:#eaf8ee;stroke:#2e9d55}.t{font-weight:bold}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#555"/></marker></defs>
+<text x="20" y="28" class="t" font-size="16">arc-sniff: 7z 嗅探进程内化 + KDF 缓存, 冲突信号, 流式单遍, 套娃嗅探</text>
+<rect x="20" y="50" width="170" height="50" class="b" rx="8"/><text x="35" y="72">候选密码 (Vault)</text><text x="35" y="90">N 个, 低优先级线程池</text>
+<rect x="240" y="50" width="200" height="50" class="g" rx="8"/><text x="252" y="72">KdfCache (pw, salt, cycles)</text><text x="252" y="90">7z / zip AES / RAR5 共用</text>
+<rect x="490" y="40" width="370" height="70" class="g" rx="8"/><text x="502" y="62">7z 进程内: 解析头 → AES-256-CBC 解首块</text><text x="502" y="80">→ LZMA/LZMA2 首字节廉价筛 → 解头/首文件</text><text x="502" y="98">→ CRC 校验 (头加密: 整个头; 只数据: 最小首文件)</text>
+<rect x="490" y="130" width="370" height="50" class="n" rx="8"/><text x="502" y="152">RAR4 / 不支持的编码链 → 7zz 子进程</text><text x="502" y="170">并发上限 (不再每候选一个, 最多 K 个)</text>
+<line x1="190" y1="75" x2="238" y2="75" stroke="#555" marker-end="url(#a)"/>
+<line x1="440" y1="75" x2="488" y2="75" stroke="#555" marker-end="url(#a)"/>
+<line x1="440" y1="90" x2="488" y2="150" stroke="#555" marker-end="url(#a)"/>
+<rect x="20" y="220" width="400" height="80" class="b" rx="8"/><text x="32" y="242" class="t">流式格式 (tar.gz/xz/zst/bz2) 解压</text><text x="32" y="262">之前: 预列表全解压一遍 + 再解一遍 = 读两遍</text><text x="32" y="282">之后: 单遍, 边写边查 (越界/炸弹比例/总量/空间), 进度=已读压缩字节</text>
+<rect x="460" y="220" width="400" height="80" class="b" rx="8"/><text x="472" y="242" class="t">冲突信号</text><text x="472" y="262">conflict(Conflict): target, entryPath,</text><text x="472" y="282">来者 size/mtime, 现有 size/mtime</text>
+<rect x="20" y="330" width="840" height="70" class="b" rx="8"/><text x="32" y="352" class="t">套娃: 内层加密包</text><text x="32" y="372">外层密码 → 内层 Probe → Vault 嗅探 (同 KdfCache) → 才问用户; 列表阶段已找到的密码直接给解压, 不重复嗅探</text><text x="32" y="390">Refs #11, 接口 #20 (src/core/archive)</text>
+</svg>
