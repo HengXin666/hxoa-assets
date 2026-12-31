@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+  <rect width="880" height="300" fill="#18191c"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9b9ea6"/></marker></defs>
+  <g fill="#232428" stroke="#3a3c42" stroke-width="1.5">
+    <rect x="20" y="30" width="200" height="96" rx="10"/>
+    <rect x="20" y="174" width="200" height="96" rx="10"/>
+    <rect x="300" y="30" width="250" height="96" rx="10"/>
+    <rect x="300" y="174" width="250" height="96" rx="10"/>
+    <rect x="630" y="30" width="230" height="96" rx="10"/>
+    <rect x="630" y="174" width="230" height="96" rx="10"/>
+  </g>
+  <g fill="#fafafa" font-weight="600">
+    <text x="36" y="56">设置 · 画质与补帧 / 音效</text>
+    <text x="36" y="200">底栏弹层 (快速切换)</text>
+    <text x="316" y="56">App 设置 (XDG ini)</text>
+    <text x="316" y="200">MpvCore (libmpv)</text>
+    <text x="646" y="56">effects::evaluate</text>
+    <text x="646" y="200">底栏状态按钮</text>
+  </g>
+  <g fill="#9b9ea6" font-size="11.5">
+    <text x="36" y="80">按番剧/其他视频: 补帧 开关+档位</text>
+    <text x="36" y="99">画质增强 开关+预设, 音效, 硬解</text>
+    <text x="36" y="224">每项: 实际状态 + 原因 + 开关</text>
+    <text x="36" y="243">点档位即开启</text>
+    <text x="316" y="80">effectFor / setEffectFor / effectLastOn</text>
+    <text x="316" y="99">hwdec; 变更发 effectChanged</text>
+    <text x="316" y="224">设 vf / glsl-shaders / af / hwdec</text>
+    <text x="316" y="243">回读 vf af glsl-shaders hwdec-current</text>
+    <text x="316" y="262">+ estimated-vf-fps (补帧实测)</text>
+    <text x="646" y="80">请求 × 回读 → 关 / 生效 / 未生效+原因</text>
+    <text x="646" y="99">纯函数, tst_effects 覆盖</text>
+    <text x="646" y="224">● 补帧 ● 增强 ● 硬解 ● 音效</text>
+    <text x="646" y="243">绿=生效 黄=未生效 空=关</text>
+  </g>
+  <g stroke="#9b9ea6" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M220 78 H298"/>
+    <path d="M220 222 C260 222 260 100 298 100"/>
+    <path d="M425 126 V172"/>
+    <path d="M550 238 C590 238 590 80 628 80"/>
+    <path d="M745 126 V172"/>
+    <path d="M630 250 C420 300 260 290 222 250"/>
+  </g>
+</svg>
