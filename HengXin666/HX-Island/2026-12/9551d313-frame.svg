@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="sans-serif" font-size="12">
+<rect width="900" height="470" fill="#14141a"/>
+<text x="20" y="28" fill="#eee" font-size="16">岛框架 (r-frame): 收起胶囊与展开面板的尺寸规则</text>
+<text x="20" y="62" fill="#aaa">收起: 高 36, 宽 120..340</text>
+<rect x="20" y="72" width="340" height="36" rx="18" fill="#000" stroke="#555"/>
+<circle cx="38" cy="90" r="11" fill="#5d67ee"/><text x="56" y="94" fill="#fff">♪ 很长很长的歌名会在这里截断…</text>
+<g fill="#5d67ee"><rect x="300" y="84" width="3" height="12"/><rect x="306" y="80" width="3" height="20"/><rect x="312" y="86" width="3" height="8"/><rect x="318" y="82" width="3" height="16"/><rect x="324" y="85" width="3" height="10"/></g>
+<text x="20" y="128" fill="#888" font-size="11">lead 内缩 7 · label 取剩余宽度 elide · trailing 右内缩 12 · 内容 clip</text>
+<text x="420" y="62" fill="#aaa">展开: 宽 420, 总高 132..380, 圆角 32</text>
+<rect x="420" y="72" width="420" height="380" rx="32" fill="#000" stroke="#555"/>
+<rect x="440" y="82" width="380" height="26" fill="none" stroke="#8c8cff" stroke-dasharray="4 3"/>
+<rect x="444" y="84" width="28" height="22" rx="8" fill="#ffffff" fill-opacity="0.14"/>
+<g fill="#ccc"><circle cx="458" cy="95" r="7"/><circle cx="490" cy="95" r="7" fill-opacity="0.55"/><circle cx="522" cy="95" r="7" fill-opacity="0.55"/><circle cx="554" cy="95" r="7" fill-opacity="0.55"/></g>
+<text x="730" y="99" fill="#999">周四 22:01</text><text x="805" y="99" fill="#999">⚲</text>
+<text x="600" y="99" fill="#8c8cff" font-size="10">页签 (横向裁剪, 跟随当前页)</text>
+<rect x="440" y="118" width="380" height="318" fill="none" stroke="#5fd" stroke-dasharray="4 3"/>
+<text x="452" y="140" fill="#fff" font-size="15">页标题 title 15</text><text x="452" y="158" fill="#999" font-size="11">副标题 meta 11 白 55%</text>
+<rect x="452" y="170" width="356" height="40" rx="10" fill="#161618"/><text x="464" y="194" fill="#fff">IslandTile: #161618, radius 10, 内边距 12</text>
+<rect x="452" y="218" width="356" height="40" rx="10" fill="#161618"/><text x="464" y="242" fill="#fff">长中文正文 maxLines 2 后 elide…</text>
+<rect x="813" y="170" width="2" height="90" rx="1" fill="#fff" fill-opacity="0.3"/>
+<text x="600" y="300" fill="#5fd" font-size="11">正文区: 内容高 > 上限时竖向滚动 + clip</text>
+<text x="600" y="318" fill="#5fd" font-size="11">左右内边距 20, 顶 10, 底 16</text>
+<rect x="680" y="390" width="56" height="26" rx="13" fill="#2a2a2d"/><text x="694" y="407" fill="#fff">稍后</text>
+<rect x="744" y="390" width="64" height="26" rx="13" fill="#fff"/><text x="760" y="407" fill="#000">允许</text>
+<text x="452" y="407" fill="#888" font-size="11">ActionBar: 次操作深灰胶囊, 主操作白胶囊</text>
+</svg>
