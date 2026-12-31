@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="sans-serif" font-size="13">
+<rect width="900" height="330" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="bold">HX-Erabu 无图标: 窗口没有自带图标, 全靠桌面 shell 用 app_id 查主题</text>
+<rect x="20" y="50" width="200" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fd1"/>
+<text x="32" y="75">hx-erabu 窗口</text><text x="32" y="95">app_id = hx-erabu ✓</text><text x="32" y="113">windowIcon = 空 ✗</text>
+<rect x="290" y="50" width="250" height="70" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="302" y="75">KWin / plasmashell</text><text x="302" y="95">hx-erabu.desktop → Icon=hx-erabu</text><text x="302" y="113">KIconLoader 查主题 (进程内缓存)</text>
+<rect x="610" y="50" width="270" height="70" rx="8" fill="#fdecea" stroke="#d14a4a"/>
+<text x="622" y="75">0.2.0 首次装图标 (01:38)</text><text x="622" y="95">shell 19:45 起就在跑, 缓存不刷新</text><text x="622" y="113">→ 任务栏/Alt+Tab 显示空白文档</text>
+<line x1="220" y1="85" x2="288" y2="85" stroke="#555" marker-end="url(#a)"/>
+<line x1="540" y1="85" x2="608" y2="85" stroke="#555" marker-end="url(#a)"/>
+<text x="20" y="160" font-size="15" font-weight="bold">候选修复 (VM 验证后定)</text>
+<rect x="20" y="175" width="400" height="130" rx="8" fill="#e6f4ea" stroke="#3a9a5b"/>
+<text x="32" y="200">1. 每个窗口 setWindowIcon(内置图标)</text><text x="32" y="220">   Qt 经 xdg-toplevel-icon 交给 KWin,</text><text x="32" y="240">   不依赖主题缓存, 没装集成也有图标</text>
+<text x="32" y="265">2. --install-integration 写完后发</text><text x="32" y="285">   org.kde.KIconLoader.iconChanged, 启动器刷新</text>
+<rect x="470" y="175" width="410" height="130" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="482" y="200">验证 (VM, Plasma 6 Wayland)</text><text x="482" y="222">· 先复现: 装图标后不重启 shell → 空白</text><text x="482" y="244">· 修后: 任务栏 / Alt+Tab / 启动器截图</text><text x="482" y="266">· self-test 断言 desktopFileName 与窗口图标</text><text x="482" y="288">· 全量 ctest</text>
+</svg>
