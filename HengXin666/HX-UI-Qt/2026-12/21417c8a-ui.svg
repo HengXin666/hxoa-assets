@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="230" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="640" height="230" fill="#fff"/>
+<text x="20" y="24" font-size="15" font-weight="bold">ThumbnailGrid 0.20.0: 悬停按钮 + 勾选模式</text>
+<g stroke="#334" stroke-width="1.2">
+<rect x="20" y="45" width="180" height="110" rx="10" fill="#eef3ff"/>
+<rect x="230" y="45" width="180" height="110" rx="10" fill="#eef3ff"/>
+<rect x="440" y="45" width="180" height="110" rx="10" fill="#e3ecff"/>
+<circle cx="182" cy="63" r="11" fill="#fff"/><circle cx="248" cy="63" r="10" fill="#fff"/><circle cx="458" cy="63" r="10" fill="#4a6cf7"/>
+<rect x="125" y="54" width="40" height="18" rx="4" fill="#fff"/>
+</g>
+<g fill="#111"><text x="177" y="68">×</text><text x="131" y="68" font-size="11">37%</text><text x="452" y="68" fill="#fff">✓</text>
+<text x="30" y="178">cellActionIcon: 悬停时右上角按钮</text><text x="30" y="196">→ cellActionTriggered(index)</text>
+<text x="240" y="178">checkMode: 每格一个空圈</text><text x="240" y="196">单击=勾选, Shift 连选</text>
+<text x="450" y="178">已勾选: 实心对勾</text><text x="450" y="196">双击不再打开</text></g>
+</svg>
