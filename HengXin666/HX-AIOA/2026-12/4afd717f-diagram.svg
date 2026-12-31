@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<rect width="1200" height="620" fill="#16181d"/>
+<text x="40" y="48" fill="#e6e8ec" font-size="24" font-weight="600" font-family="Noto Sans CJK SC, Inter, sans-serif">W5 群聊回合块与讨论块 (Web)</text>
+<text x="40" y="76" fill="#9aa3b2" font-size="14" font-family="Noto Sans CJK SC, Inter, sans-serif">协议已合的纯函数 → 网页显示模型 → 两种群流 x 两种聊天样式, 默认排法不变</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3b2"/></marker></defs>
+<rect x="40" y="110" width="330" height="150" rx="10" fill="#20242c" stroke="#5b9cff" stroke-width="1.5"/>
+<text x="54" y="138" fill="#e6e8ec" font-size="15" font-weight="600" font-family="Noto Sans CJK SC, Inter, sans-serif">协议 (已合, 不改)</text>
+<text x="54" y="162" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">turnRunView: 状态 / 清单 / 等批准 / 摘要</text>
+<text x="54" y="182" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">runOf: 过程行 + 答案 + tail</text>
+<text x="54" y="202" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">digest: 长答案确定性摘要</text>
+<text x="54" y="222" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">runStreams: discussions (hop ≥ 2)</text>
+<rect x="440" y="110" width="330" height="150" rx="10" fill="#20242c" stroke="#4cc38a" stroke-width="1.5"/>
+<text x="454" y="138" fill="#e6e8ec" font-size="15" font-weight="600" font-family="Noto Sans CJK SC, Inter, sans-serif">run-block.ts (ui.chat.turn.run)</text>
+<text x="454" y="162" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">runBlock(card, {all, me, talk})</text>
+<text x="454" y="182" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">过程行收拢 (连读文件并一行)</text>
+<text x="454" y="202" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">进行中最近 4 行 / 完成收起 / 出错全露</text>
+<text x="454" y="222" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">talk: 中途说的话不收</text>
+<rect x="840" y="110" width="320" height="150" rx="10" fill="#20242c" stroke="#4cc38a" stroke-width="1.5"/>
+<text x="854" y="138" fill="#e6e8ec" font-size="15" font-weight="600" font-family="Noto Sans CJK SC, Inter, sans-serif">BridgeConv.withDiscussions</text>
+<text x="854" y="162" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">讨论盖过同一批的桥接框</text>
+<text x="854" y="182" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">块里除锚以外不在原位</text>
+<text x="854" y="202" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">讨论里的卡不收卡顶 (runAsks)</text>
+<text x="854" y="222" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">开合键 disc<锚>, 跳转先展开</text>
+<line x1="370" y1="170" x2="440" y2="170" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="370" y1="230" x2="840" y2="230" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="440" y="320" width="330" height="130" rx="10" fill="#20242c" stroke="#4cc38a" stroke-width="1.5"/>
+<text x="454" y="348" fill="#e6e8ec" font-size="15" font-weight="600" font-family="Noto Sans CJK SC, Inter, sans-serif">RunBlock.tsx</text>
+<text x="454" y="372" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">名字行 RunStatus + 秒表</text>
+<text x="454" y="392" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">收起行 / 前面 N 条 / 过程 / 清单</text>
+<text x="454" y="412" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">正在… / 需要你在 Hark 里批准 + 看对话</text>
+<text x="454" y="432" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">答案摘要 · 展开全文 / 附件</text>
+<rect x="840" y="320" width="320" height="130" rx="10" fill="#20242c" stroke="#4cc38a" stroke-width="1.5"/>
+<text x="854" y="348" fill="#e6e8ec" font-size="15" font-weight="600" font-family="Noto Sans CJK SC, Inter, sans-serif">DiscussBlock.tsx</text>
+<text x="854" y="372" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">标题 · @你 N · 进行中</text>
+<text x="854" y="392" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">收起: 人话 + @我 + 最新</text>
+<text x="854" y="412" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">其余 "N 条 Agent 往来"</text>
+<text x="854" y="432" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">点一条就地展开成普通消息</text>
+<line x1="605" y1="260" x2="605" y2="320" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="1000" y1="260" x2="1000" y2="320" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="320" width="330" height="130" rx="10" fill="#20242c" stroke="#e0a33a" stroke-width="1.5"/>
+<text x="54" y="348" fill="#e6e8ec" font-size="15" font-weight="600" font-family="Noto Sans CJK SC, Inter, sans-serif">一件事一张卡 (默认群流)</text>
+<text x="54" y="372" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">Convo 气泡里画回合块 (embed)</text>
+<text x="54" y="392" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">答案与中途说的话全文 (#2340)</text>
+<text x="54" y="412" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">步骤不再进 系统 N 条</text>
+<text x="54" y="432" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">讨论由 @ 链收进卡</text>
+<line x1="440" y1="385" x2="370" y2="385" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="440" y="500" width="720" height="90" rx="10" fill="#20242c" stroke="#3a404c" stroke-width="1.5"/>
+<text x="454" y="528" fill="#e6e8ec" font-size="15" font-weight="600" font-family="Noto Sans CJK SC, Inter, sans-serif">逐条群流: MessageItem → MsgCardView → RunBlockView, 讨论锚处画 DiscussBlock</text>
+<text x="454" y="552" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">QQ 气泡 (默认, #803): 块在对方大气泡里, 讨论是叠头像 + 浅底胶囊   ·   时间线: 接在名字行下, 讨论是标题 + 缩进小线程</text>
+<line x1="605" y1="450" x2="605" y2="500" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="1000" y1="450" x2="1000" y2="500" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="500" width="330" height="90" rx="10" fill="#20242c" stroke="#3a404c" stroke-width="1.5"/>
+<text x="54" y="528" fill="#e6e8ec" font-size="15" font-weight="600" font-family="Noto Sans CJK SC, Inter, sans-serif">自测与截图</text>
+<text x="54" y="552" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">run-block.check.tsx 369 项 (两种排法)</text>
+<text x="54" y="572" fill="#9aa3b2" font-size="13" font-family="Noto Sans CJK SC, Inter, sans-serif">?chatmock&run=all[&flow=event][&look=multica]</text>
+</svg>
