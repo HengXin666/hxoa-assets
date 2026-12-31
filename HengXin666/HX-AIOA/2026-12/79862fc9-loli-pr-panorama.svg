@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="960" viewBox="0 0 1680 960" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#80868b"/></marker></defs>
+<rect width="1680" height="960" fill="#fafafa"/>
+<text x="30" y="46" font-size="26" fill="#202124" font-weight="700" text-anchor="start">LoLi-PR 全景: Agent 12h+ 无人值守, 做完有证据</text>
+<text x="30" y="74" font-size="15" fill="#5f6368" font-weight="400" text-anchor="start">2027-01-01 03:15 · 8 个子项代码已合入并部署 · 第二批 8 路补缺口进行中 (g1-g8) · 父 issue #2417</text>
+<rect x="1060" y="56" width="18" height="18" rx="4" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<text x="1086" y="70" font-size="14" fill="#202124" font-weight="400" text-anchor="start">已上线</text>
+<rect x="1210" y="56" width="18" height="18" rx="4" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+<text x="1236" y="70" font-size="14" fill="#202124" font-weight="400" text-anchor="start">有缺口, 正在补</text>
+<rect x="1360" y="56" width="18" height="18" rx="4" fill="#fde8e8" stroke="#d93025" stroke-width="2"/>
+<text x="1386" y="70" font-size="14" fill="#202124" font-weight="400" text-anchor="start">等你拍板</text>
+<rect x="1510" y="56" width="18" height="18" rx="4" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+<text x="1536" y="70" font-size="14" fill="#202124" font-weight="400" text-anchor="start">等数据/时间</text>
+<rect x="30" y="110" width="250" height="120" rx="12" fill="#fde8e8" stroke="#d93025" stroke-width="2.5"/>
+<text x="44" y="138" font-size="17" fill="#202124" font-weight="700" text-anchor="start">主人</text>
+<text x="44" y="164" font-size="13" fill="#d93025" font-weight="700" text-anchor="start">[等]</text>
+<text x="110" y="164" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">5 件拍板 (右栏)</text>
+<text x="44" y="186" font-size="13" fill="#5f6368" font-weight="700" text-anchor="start">[时]</text>
+<text x="110" y="186" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">只在&quot;需要我&quot;出现时介入</text>
+<rect x="350" y="110" width="410" height="150" rx="12" fill="#fde8e8" stroke="#d93025" stroke-width="2.5"/>
+<text x="364" y="138" font-size="17" fill="#202124" font-weight="700" text-anchor="start">L6 推进器与护栏 #2424</text>
+<text x="364" y="164" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="430" y="164" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">按 after 自动派, 默认影子</text>
+<text x="364" y="186" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="430" y="186" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">预算熔断 / 全局急停 / 停滞指纹</text>
+<text x="364" y="208" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补 g6]</text>
+<text x="430" y="208" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">两端&quot;暂停所有派活&quot;开关</text>
+<text x="364" y="230" font-size="13" fill="#d93025" font-weight="700" text-anchor="start">[等 ③]</text>
+<text x="430" y="230" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">ruleset 未生效, Agent 可无审批合入</text>
+<rect x="860" y="110" width="410" height="150" rx="12" fill="#fff4e5" stroke="#e37400" stroke-width="2.5"/>
+<text x="874" y="138" font-size="17" fill="#202124" font-weight="700" text-anchor="start">L2 议题卡 (唯一真源) #2423</text>
+<text x="874" y="164" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="940" y="164" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">owner 租约/state/验收/交付/原话</text>
+<text x="874" y="186" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="940" y="186" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">停用【等主人】文本解析</text>
+<text x="874" y="208" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补]</text>
+<text x="940" y="208" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">老议题 state 回填 (写线上, 待你点头)</text>
+<text x="874" y="230" font-size="13" fill="#5f6368" font-weight="700" text-anchor="start">[时]</text>
+<text x="940" y="230" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">影子事件满一天: 1/2 01:20</text>
+<rect x="30" y="320" width="250" height="120" rx="12" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2.5"/>
+<text x="44" y="348" font-size="17" fill="#202124" font-weight="700" text-anchor="start">云 Agent (网关)</text>
+<text x="44" y="374" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="110" y="374" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">回合经 bridge 回执</text>
+<text x="44" y="396" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="110" y="396" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">ask/reply 并入线程</text>
+<rect x="30" y="470" width="250" height="150" rx="12" fill="#fff4e5" stroke="#e37400" stroke-width="2.5"/>
+<text x="44" y="498" font-size="17" fill="#202124" font-weight="700" text-anchor="start">L4 本地 Agent #2419</text>
+<text x="44" y="524" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="110" y="524" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">上报 working / blocked</text>
+<text x="44" y="546" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="110" y="546" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">cancel / resume 帧</text>
+<text x="44" y="568" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补 g3]</text>
+<text x="110" y="568" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">进自动派活 + 保护路径</text>
+<text x="44" y="590" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补 g4]</text>
+<text x="110" y="590" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">两端人员池显示本地行</text>
+<rect x="350" y="330" width="410" height="170" rx="12" fill="#fff4e5" stroke="#e37400" stroke-width="2.5"/>
+<text x="364" y="358" font-size="17" fill="#202124" font-weight="700" text-anchor="start">L3 协作线程 #2425</text>
+<text x="364" y="384" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="430" y="384" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">类型化消息, 四种模式, 持久信箱</text>
+<text x="364" y="406" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="430" y="406" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">hop 超限产生升级, 不再静默</text>
+<text x="364" y="428" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补 g2]</text>
+<text x="430" y="428" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">结论写回 交付/验收, 评审写 passes</text>
+<text x="364" y="450" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补 g2]</text>
+<text x="430" y="450" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">移交换 owner; 登记 ui 切点</text>
+<text x="364" y="472" font-size="13" fill="#d93025" font-weight="700" text-anchor="start">[等 ②]</text>
+<text x="430" y="472" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">升级走线程 escalate 还是群消息</text>
+<rect x="860" y="320" width="410" height="180" rx="12" fill="#fde8e8" stroke="#d93025" stroke-width="2.5"/>
+<text x="874" y="348" font-size="17" fill="#202124" font-weight="700" text-anchor="start">L1 回合落定 ≠ 完成 #2422</text>
+<text x="874" y="374" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="940" y="374" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">落定只进 needs_verify</text>
+<text x="874" y="396" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="940" y="396" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">Agent 写 done → 403</text>
+<text x="874" y="418" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="940" y="418" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">评审通过 + CI 绿 → 自动 done</text>
+<text x="874" y="440" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补 g1]</text>
+<text x="940" y="440" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">Web 运行块显示落定原因</text>
+<text x="874" y="462" font-size="13" fill="#d93025" font-weight="700" text-anchor="start">[等 ①]</text>
+<text x="940" y="462" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">卡上写&quot;已停下&quot;还是&quot;待验收&quot;</text>
+<text x="874" y="484" font-size="13" fill="#d93025" font-weight="700" text-anchor="start">[等]</text>
+<text x="940" y="484" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">webhook 是否订了 workflow_run</text>
+<rect x="350" y="560" width="410" height="150" rx="12" fill="#fff4e5" stroke="#e37400" stroke-width="2.5"/>
+<text x="364" y="588" font-size="17" fill="#202124" font-weight="700" text-anchor="start">L5 Hub 检测与升级 #2421</text>
+<text x="364" y="614" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="430" y="614" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">乒乓/等待环/超轮/超时/租约 5 种</text>
+<text x="364" y="636" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补 g5]</text>
+<text x="430" y="636" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">接上线程/账本/本地快照</text>
+<text x="364" y="658" font-size="13" fill="#5f6368" font-weight="700" text-anchor="start">[时]</text>
+<text x="430" y="658" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">现在线上只有 hop 会命中</text>
+<text x="364" y="680" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="430" y="680" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">影子期只记不拦</text>
+<rect x="860" y="560" width="410" height="150" rx="12" fill="#fde8e8" stroke="#d93025" stroke-width="2.5"/>
+<text x="874" y="588" font-size="17" fill="#202124" font-weight="700" text-anchor="start">L7 概念收敛 #2426</text>
+<text x="874" y="614" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="940" y="614" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">项目/议题/回合 三层, 文案收敛</text>
+<text x="874" y="636" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补 g7]</text>
+<text x="940" y="636" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">议题页看全进度 (子项/关卡/回合)</text>
+<text x="874" y="658" font-size="13" fill="#e37400" font-weight="700" text-anchor="start">[补 g8]</text>
+<text x="940" y="658" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">需要我两端同源 + 残留文案</text>
+<text x="874" y="680" font-size="13" fill="#d93025" font-weight="700" text-anchor="start">[等 ④]</text>
+<text x="940" y="680" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">域迁移选 A/B/C 后回填</text>
+<rect x="30" y="760" width="1240" height="110" rx="12" fill="#f1f3f4" stroke="#5f6368" stroke-width="2.5"/>
+<text x="44" y="788" font-size="17" fill="#202124" font-weight="700" text-anchor="start">L0 量化底座 #2420</text>
+<text x="44" y="814" font-size="13" fill="#1e8e3e" font-weight="700" text-anchor="start">[上]</text>
+<text x="110" y="814" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">每次派活/交接记: 转手, 乒乓, 链路深度, 假完成代理, 空转; 影子检测只记</text>
+<text x="44" y="836" font-size="13" fill="#5f6368" font-weight="700" text-anchor="start">[时]</text>
+<text x="110" y="836" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">跑满 14 天出分布报告 (最早 1/14) → 阈值写进协议常量, L5/L6 才从影子切到生效</text>
+<line x1="280" y1="170" x2="348" y2="170" stroke="#80868b" stroke-width="2" marker-end="url(#a)"/>
+<text x="314.0" y="162" font-size="12.5" fill="#5f6368" font-weight="400" text-anchor="middle">放权</text>
+<line x1="760" y1="170" x2="858" y2="170" stroke="#80868b" stroke-width="2" marker-end="url(#a)"/>
+<text x="809.0" y="162" font-size="12.5" fill="#5f6368" font-weight="400" text-anchor="middle">派活挂议题</text>
+<line x1="280" y1="380" x2="348" y2="400" stroke="#80868b" stroke-width="2" marker-end="url(#a)"/>
+<text x="314.0" y="372" font-size="12.5" fill="#5f6368" font-weight="400" text-anchor="middle">交接</text>
+<line x1="280" y1="540" x2="348" y2="450" stroke="#80868b" stroke-width="2" marker-end="url(#a)"/>
+<text x="314.0" y="442" font-size="12.5" fill="#5f6368" font-weight="400" text-anchor="middle">交接</text>
+<line x1="760" y1="410" x2="858" y2="410" stroke="#80868b" stroke-width="2" marker-end="url(#a)"/>
+<text x="809.0" y="402" font-size="12.5" fill="#5f6368" font-weight="400" text-anchor="middle">结论写回</text>
+<line x1="1065" y1="260" x2="1065" y2="318" stroke="#80868b" stroke-width="2" marker-end="url(#a)"/>
+<text x="1075" y="295" font-size="12.5" fill="#5f6368" font-weight="400" text-anchor="start">回合</text>
+<line x1="555" y1="500" x2="555" y2="558" stroke="#80868b" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="565" y="535" font-size="12.5" fill="#5f6368" font-weight="400" text-anchor="start">线程快照</text>
+<line x1="1065" y1="500" x2="1065" y2="558" stroke="#80868b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="760" y1="630" x2="858" y2="630" stroke="#80868b" stroke-width="2" marker-end="url(#a)"/>
+<text x="809.0" y="622" font-size="12.5" fill="#5f6368" font-weight="400" text-anchor="middle">升级→需要我</text>
+<line x1="640" y1="758" x2="640" y2="712" stroke="#80868b" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="650" y="742" font-size="12.5" fill="#5f6368" font-weight="400" text-anchor="start">阈值</text>
+<line x1="155" y1="618" x2="155" y2="758" stroke="#80868b" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<rect x="1300" y="110" width="350" height="760" rx="12" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
+<text x="1318" y="142" font-size="18" fill="#d93025" font-weight="700" text-anchor="start">等你拍板 (回序号+选择即可)</text>
+<text x="1318" y="176" font-size="16" fill="#d93025" font-weight="700" text-anchor="start">①</text>
+<text x="1344" y="176" font-size="15" fill="#202124" font-weight="700" text-anchor="start">L1 卡上文案</text>
+<text x="1344" y="198" font-size="13.5" fill="#5f6368" font-weight="400" text-anchor="start">建议保留&quot;已停下 · 原因&quot;</text>
+<text x="1318" y="228" font-size="16" fill="#d93025" font-weight="700" text-anchor="start">②</text>
+<text x="1344" y="228" font-size="15" fill="#202124" font-weight="700" text-anchor="start">L5 升级通道</text>
+<text x="1344" y="250" font-size="13.5" fill="#5f6368" font-weight="400" text-anchor="start">建议走线程 escalate</text>
+<text x="1318" y="280" font-size="16" fill="#d93025" font-weight="700" text-anchor="start">③</text>
+<text x="1344" y="280" font-size="15" fill="#202124" font-weight="700" text-anchor="start">导入 ruleset</text>
+<text x="1344" y="302" font-size="13.5" fill="#5f6368" font-weight="400" text-anchor="start">建议我替你导入, 并把服务端</text>
+<text x="1344" y="332" font-size="13.5" fill="#5f6368" font-weight="400" text-anchor="start">全量单测设为必需检查</text>
+<text x="1318" y="362" font-size="16" fill="#d93025" font-weight="700" text-anchor="start">④</text>
+<text x="1344" y="362" font-size="15" fill="#202124" font-weight="700" text-anchor="start">L7 域迁移</text>
+<text x="1344" y="384" font-size="13.5" fill="#5f6368" font-weight="400" text-anchor="start">在 #2426 选 A / B / C</text>
+<text x="1318" y="414" font-size="16" fill="#d93025" font-weight="700" text-anchor="start">⑤</text>
+<text x="1344" y="414" font-size="15" fill="#202124" font-weight="700" text-anchor="start">补缺口 PR</text>
+<text x="1344" y="436" font-size="13.5" fill="#5f6368" font-weight="400" text-anchor="start">绿了我直接合, 还是改界面的等你看</text>
+<text x="1318" y="476" font-size="18" fill="#202124" font-weight="700" text-anchor="start">时间点</text>
+<text x="1318" y="508" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">1/2 01:20  L2 影子事件满一天</text>
+<text x="1318" y="534" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">1/14 起  L0 报告 → 阈值 → 影子切生效</text>
+<text x="1318" y="560" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">第二批 g1-g8: PR 绿后逐个汇报</text>
+<text x="1318" y="600" font-size="18" fill="#202124" font-weight="700" text-anchor="start">你要验收的 (线上)</text>
+<text x="1318" y="632" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">· 只回&quot;好的&quot;的回合不再显示已完成</text>
+<text x="1318" y="658" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">· 带看板行的 PR 评审+CI 绿 → 自动已完成</text>
+<text x="1318" y="684" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">· 本地 Agent 离线时线程消息上线后补投</text>
+<text x="1318" y="710" font-size="13.5" fill="#202124" font-weight="400" text-anchor="start">· 急停打开后四个出口都不投递</text>
+<text x="30" y="910" font-size="13.5" fill="#5f6368" font-weight="400" text-anchor="start">图例: [上]=已在 main 且已部署  [补 gN]=第二批子 Agent 正在补  [等 ①]=等你拍板  [时]=等数据或时间。实线=数据/控制流, 虚线=只读快照或阈值来源。</text>
+<text x="30" y="936" font-size="13.5" fill="#5f6368" font-weight="400" text-anchor="start">审计详表: Hark 项目 work/audit-L*.md · 交接文档第 12 节</text>
+</svg>
