@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" font-family="sans-serif" font-size="13">
+<rect width="860" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g fill="#eef3ff" stroke="#4a6fd1">
+<rect x="20" y="30" width="150" height="50" rx="6"/><rect x="200" y="30" width="150" height="50" rx="6"/><rect x="380" y="30" width="150" height="50" rx="6"/><rect x="560" y="30" width="130" height="50" rx="6"/><rect x="720" y="30" width="120" height="50" rx="6"/>
+</g>
+<g fill="#222" text-anchor="middle">
+<text x="95" y="52">PR 门禁</text><text x="95" y="70">契约: + MIN_READER</text>
+<text x="275" y="52">记线上版本</text><text x="275" y="70">deployments status</text>
+<text x="455" y="52">wrangler deploy</text><text x="455" y="70">DO deferred 300s</text>
+<text x="625" y="52">冒烟</text><text x="625" y="70">/health + 闸门</text>
+<text x="780" y="52">失败</text><text x="780" y="70">wrangler rollback</text>
+</g>
+<g stroke="#555" marker-end="url(#a)"><line x1="170" y1="55" x2="198" y2="55"/><line x1="350" y1="55" x2="378" y2="55"/><line x1="530" y1="55" x2="558" y2="55"/><line x1="690" y1="55" x2="718" y2="55"/></g>
+<g fill="#fff6e8" stroke="#d1904a">
+<rect x="20" y="150" width="190" height="56" rx="6"/><rect x="250" y="150" width="190" height="56" rx="6"/><rect x="480" y="150" width="170" height="56" rx="6"/><rect x="690" y="150" width="150" height="56" rx="6"/>
+</g>
+<g fill="#222" text-anchor="middle">
+<text x="115" y="173">Hub 换版首唤醒</text><text x="115" y="192">getCurrentBookmark 存 5 份</text>
+<text x="345" y="173">闸门: data.min &gt; 本版?</text><text x="345" y="192">或记录坏了</text>
+<text x="565" y="173">否: 跑一次性迁移</text><text x="565" y="192">抬 {v, min}</text>
+<text x="765" y="173">是: 只读</text><text x="765" y="192">写入口 503 schema_newer</text>
+</g>
+<g stroke="#555" marker-end="url(#a)"><line x1="210" y1="178" x2="248" y2="178"/><line x1="440" y1="178" x2="478" y2="178"/><path d="M345,206 L345,240 L765,240 L765,208" fill="none"/></g>
+<text x="20" y="275" fill="#555">断线: 醒着到 300 秒的 Hub 重置, WS 以 1001 断; Web/安卓/CLI 退避 1 秒起重连, 带 since 补帧 (docs/deploy/upgrade.md)</text>
+<line x1="455" y1="80" x2="115" y2="148" stroke="#999" stroke-dasharray="4 3" marker-end="url(#a)"/>
+</svg>
