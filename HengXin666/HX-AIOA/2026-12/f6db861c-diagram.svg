@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+<rect width="1100" height="600" fill="#14161b"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a8394"/></marker></defs>
+<text x="30" y="40" fill="#e6e8ee" font-size="20" font-weight="bold">P2: 主题合成登记成两个客户端切点 (#230)</text>
+<text x="30" y="64" fill="#9aa3b2" font-size="13">run: client · 主体 viewer · subjectAt uid · reach deploy-owner · core: 是协议纯函数, Web ThemeHost 与安卓 HxTheme 调同一份</text>
+
+<text x="30" y="100" fill="#5ed3c3" font-size="15" font-weight="bold">ui.theme.resolve  (core: resolveTheme)</text>
+<text x="30" y="120" fill="#9aa3b2" font-size="12">入参: mode, catalog (已启用主题, /plugin-contrib/themes), pick (深浅各一), tweak (本机存), a11y</text>
+
+<rect x="30" y="140" width="640" height="300" rx="12" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="164" fill="#9aa3b2" font-size="12">外层盖内层 (从内到外)</text>
+<rect x="46" y="176" width="608" height="38" rx="8" fill="#22262d" stroke="#3a3f4b"/>
+<text x="60" y="200" fill="#e6e8ee" font-size="13">1  hx-ui:seed</text><text x="250" y="200" fill="#9aa3b2" font-size="12">HX-UI 2.32.0 tokens.json seed 段的默认 14 seed (HX_SEED_DEFAULTS)</text>
+<rect x="46" y="220" width="608" height="38" rx="8" fill="#22262d" stroke="#3a3f4b"/>
+<text x="60" y="244" fill="#e6e8ee" font-size="13">2  core:default</text><text x="250" y="244" fill="#9aa3b2" font-size="12">design/theme.json seed.default: 冷调深灰 + 黑白强调, 对比度 0 不达标</text>
+<rect x="46" y="264" width="608" height="38" rx="8" fill="#22262d" stroke="#5ed3c3"/>
+<text x="60" y="288" fill="#e6e8ee" font-size="13">3  theme:&lt;id&gt; ...</text><text x="250" y="288" fill="#9aa3b2" font-size="12">选中主题, extends 父主题在内层 (皮上盖皮); 锁定的语义色不采用</text>
+<rect x="46" y="308" width="608" height="38" rx="8" fill="#22262d" stroke="#3a3f4b"/>
+<text x="60" y="332" fill="#e6e8ee" font-size="13">4  user</text><text x="250" y="332" fill="#9aa3b2" font-size="12">三色 (seedsFrom3, 对比度变差就不采用), 对比度, 材质, 字号, 壁纸开关</text>
+<rect x="46" y="352" width="608" height="38" rx="8" fill="#22262d" stroke="#f5ae39"/>
+<text x="60" y="376" fill="#e6e8ee" font-size="13">5  a11y (永远最外)</text><text x="250" y="376" fill="#9aa3b2" font-size="12">减少透明度: 面不透明, blur 0, 无壁纸 · 减少动效: motionScale 0</text>
+<text x="46" y="420" fill="#9aa3b2" font-size="12">结果: seeds(14) contrast material tokens overrides syntax fonts size wallpaper contrastFails chain ignored</text>
+
+<line x1="670" y1="290" x2="730" y2="290" stroke="#7a8394" stroke-width="2" marker-end="url(#a)"/>
+
+<text x="740" y="100" fill="#5ed3c3" font-size="15" font-weight="bold">ui.theme.apply  (core: applyTheme)</text>
+<rect x="740" y="140" width="330" height="300" rx="12" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="756" y="168" fill="#e6e8ee" font-size="13" font-weight="bold">vars (16)</text>
+<text x="756" y="192" fill="#c8ccd6" font-size="12" font-family="monospace">--hx-seed-canvas ... -code-bg</text>
+<text x="756" y="212" fill="#c8ccd6" font-size="12" font-family="monospace">--hx-contrast: 0.5</text>
+<text x="756" y="232" fill="#c8ccd6" font-size="12" font-family="monospace">--hx-font-size: 14px</text>
+<text x="756" y="268" fill="#e6e8ee" font-size="13" font-weight="bold">attrs</text>
+<text x="756" y="292" fill="#c8ccd6" font-size="12" font-family="monospace">data-skin="seed"</text>
+<text x="756" y="312" fill="#c8ccd6" font-size="12" font-family="monospace">data-material="flat"</text>
+<text x="756" y="332" fill="#c8ccd6" font-size="12" font-family="monospace">data-hx-mode="dark"</text>
+<text x="756" y="372" fill="#9aa3b2" font-size="12">宿主: Web ThemeHost (W1)</text>
+<text x="756" y="392" fill="#9aa3b2" font-size="12">安卓 HxTheme (A1)</text>
+<text x="756" y="420" fill="#9aa3b2" font-size="12">check:theme: 只许 writers 写输入变量</text>
+
+<rect x="30" y="470" width="1040" height="104" rx="12" fill="#101215" stroke="#3a3f4b"/>
+<text x="46" y="496" fill="#e6e8ee" font-size="13" font-weight="bold">唯一真源</text>
+<text x="46" y="520" fill="#9aa3b2" font-size="12">HX-UI tokens.json seed 段 + design/theme.json seed  --gen:theme (tools/theme/seed.mjs)-->  protocol/src/v1/theme-seed.gen.ts  +  protocol/fixtures/theme/derive.json (8 例)</text>
+<text x="46" y="544" fill="#9aa3b2" font-size="12">样例 protocol/fixtures/theme/resolve.json (11 例) 两端同读; 只在客户端的点不进服务端 GrantPoints (AopServerPointId)</text>
+<text x="46" y="564" fill="#9aa3b2" font-size="12">本 PR 不改画面: Web / 安卓接入在 W1 / A1</text>
+</svg>
