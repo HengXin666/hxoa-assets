@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="360" viewBox="0 0 980 360" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="980" height="360" fill="#0f1115"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b93a7"/></marker></defs>
+<text x="24" y="34" fill="#e6e8ee" font-size="17" font-weight="600">被谁使用 · 第 2 步: 连接 → 进程 → systemd 单元 → 使用者</text>
+<g fill="#171a21" stroke="#2c3240">
+<rect x="24" y="64" width="150" height="70" rx="10"/><rect x="204" y="64" width="160" height="70" rx="10"/><rect x="394" y="64" width="150" height="70" rx="10"/><rect x="574" y="64" width="170" height="70" rx="10"/><rect x="774" y="64" width="182" height="70" rx="10"/>
+</g>
+<g fill="#e6e8ee" font-weight="600"><text x="40" y="92">Mihomo 连接</text><text x="220" y="92">/proc/net/tcp,udp</text><text x="410" y="92">/proc/*/fd</text><text x="590" y="92">/proc/pid/cgroup</text><text x="790" y="92">使用者名字</text></g>
+<g fill="#8b93a7" font-size="12"><text x="40" y="114">来源 ip:端口</text><text x="220" y="114">端口 → socket inode</text><text x="410" y="114">inode → pid, 进程名</text><text x="590" y="114">unit / scope / 容器</text><text x="790" y="114">webx 服务 &gt; 桌面名</text><text x="790" y="128">&gt; unit &gt; 进程</text></g>
+<g stroke="#8b93a7" stroke-width="1.6" marker-end="url(#a)"><line x1="176" y1="99" x2="202" y2="99"/><line x1="366" y1="99" x2="392" y2="99"/><line x1="546" y1="99" x2="572" y2="99"/><line x1="746" y1="99" x2="772" y2="99"/></g>
+<rect x="24" y="168" width="440" height="72" rx="10" fill="#14251c" stroke="#2f6b46"/>
+<text x="40" y="194" fill="#7fe0a4" font-weight="600">用量账本 Identity (GET /usage)</text>
+<text x="40" y="216" fill="#b9e8c9" font-size="12">service · unit · container · pid · caller · chain[]</text>
+<text x="40" y="232" fill="#8bb89a" font-size="12">新连接解析一次, 之后跟着连接走; 没找到 8 秒内重试</text>
+<rect x="516" y="168" width="440" height="72" rx="10" fill="#161d2e" stroke="#33508a"/>
+<text x="532" y="194" fill="#9cb8ff" font-weight="600">Qt UsedBy (/usage?window=24h)</text>
+<text x="532" y="216" fill="#c4d3f5" font-size="12">groups[].name → 出口组 · nodes[].name = hx-node-&lt;指纹16&gt; → 节点池</text>
+<text x="532" y="232" fill="#8f9fc4" font-size="12">正在用的在前, 窗口内用过的淡显</text>
+<g stroke="#8b93a7" stroke-width="1.6" marker-end="url(#a)"><path d="M865 136 V150 H244 V166" fill="none"/><line x1="466" y1="204" x2="514" y2="204"/></g>
+<rect x="516" y="272" width="210" height="64" rx="10" fill="#171a21" stroke="#2c3240"/><rect x="746" y="272" width="210" height="64" rx="10" fill="#171a21" stroke="#2c3240"/>
+<text x="532" y="298" fill="#e6e8ee" font-weight="600">出口组页</text><text x="532" y="318" fill="#8b93a7" font-size="12">每组一行「使用者」chip</text>
+<text x="762" y="298" fill="#e6e8ee" font-weight="600">节点池页</text><text x="762" y="318" fill="#8b93a7" font-size="12">节点行末尾使用者 chip</text>
+<g stroke="#8b93a7" stroke-width="1.6" marker-end="url(#a)"><line x1="620" y1="242" x2="620" y2="270"/><line x1="850" y1="242" x2="850" y2="270"/></g>
+<text x="24" y="300" fill="#8b93a7" font-size="12">悬停 chip: 名字 · 类型 · 调用链</text>
+<text x="24" y="318" fill="#8b93a7" font-size="12">例: webx 服务 hark2api → hx-app-svc-hark2api-1a2b3c.service → python3 (pid 4242)</text>
+</svg>
