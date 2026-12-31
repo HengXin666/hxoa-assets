@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="200" viewBox="0 0 860 200" font-family="sans-serif" font-size="13">
+<rect width="860" height="200" fill="#0a0e15"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7cc7ff"/></marker></defs>
+<g fill="#151b26" stroke="#7cc7ff" stroke-width="1.5">
+<rect x="15" y="60" width="150" height="70" rx="10"/><rect x="190" y="60" width="150" height="70" rx="10"/>
+<rect x="365" y="60" width="150" height="70" rx="10"/><rect x="540" y="60" width="140" height="70" rx="10"/>
+<rect x="705" y="60" width="140" height="70" rx="10"/></g>
+<g fill="#e6edf3" text-anchor="middle">
+<text x="90" y="88">chore(release) PR</text><text x="90" y="108" fill="#ffb86b">CMakeLists 0.4.0</text>
+<text x="265" y="88">CI 绿, squash</text><text x="265" y="108" fill="#ffb86b">main</text>
+<text x="440" y="88">手推注解 tag</text><text x="440" y="108" fill="#ffb86b">v0.4.0</text>
+<text x="610" y="88">appimage.yml</text><text x="610" y="108" fill="#ffb86b">发 Release</text>
+<text x="775" y="80">AppImage</text><text x="775" y="98">hx-appimage-install.sh</text><text x="775" y="116">SHA256SUMS (两者)</text></g>
+<g stroke="#7cc7ff" stroke-width="1.5" marker-end="url(#a)"><line x1="165" y1="95" x2="188" y2="95"/><line x1="340" y1="95" x2="363" y2="95"/><line x1="515" y1="95" x2="538" y2="95"/><line x1="680" y1="95" x2="703" y2="95"/></g>
+<text x="430" y="170" fill="#8b949e" text-anchor="middle">之后 packaging/install-appimage.sh 从 Release 校验并换版; 旧 Release (v0.3.0 及以前) 不带安装脚本, 新脚本装不了</text>
+</svg>
