@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+<rect width="1200" height="620" fill="#14161b"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a8394"/></marker></defs>
+<text x="30" y="40" fill="#e6e8ee" font-size="20" font-weight="bold">W6: Web 插件页 左列表 + 右详情</text>
+<text x="30" y="64" fill="#9aa3b2" font-size="13">数据从左到右; 两个切点的 core: 是纯逻辑文件, 自测 list-model.check.ts (27 项)</text>
+
+<rect x="30" y="110" width="250" height="110" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="136" fill="#e6e8ee" font-size="14" font-weight="bold">插件清单 (core/plugins)</text>
+<text x="46" y="158" fill="#9aa3b2" font-size="12">已装 / 市场 / 待放行 / 开发中</text>
+<text x="46" y="178" fill="#9aa3b2" font-size="12">现有接口, 无新增</text>
+<text x="46" y="198" fill="#9aa3b2" font-size="12">mock: plugins-mock.ts 读 plugins/</text>
+
+<rect x="30" y="250" width="250" height="90" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="276" fill="#e6e8ee" font-size="14" font-weight="bold">筛选 filter.ts (原有)</text>
+<text x="46" y="298" fill="#9aa3b2" font-size="12">分类 / 平台 / 特性 / 状态</text>
+<text x="46" y="318" fill="#9aa3b2" font-size="12">收进工具条筛选弹层</text>
+
+<rect x="340" y="110" width="320" height="150" rx="10" fill="#1b2230" stroke="#5b7bd5"/>
+<text x="356" y="136" fill="#e6e8ee" font-size="14" font-weight="bold">切点 ui.plugins.list</text>
+<text x="356" y="156" fill="#8fb0ff" font-size="12">core: list-model.ts</text>
+<text x="356" y="180" fill="#9aa3b2" font-size="12">tabOf / tabCounts: 已安装 · 发现</text>
+<text x="356" y="200" fill="#9aa3b2" font-size="12">groupsOf: 开发中 · 已启用 · 已停用 ·</text>
+<text x="356" y="218" fill="#9aa3b2" font-size="12">  可启用 · 待管理员放行</text>
+<text x="356" y="240" fill="#9aa3b2" font-size="12">canToggle = 右键 "在我的账号启用"</text>
+
+<rect x="340" y="300" width="320" height="130" rx="10" fill="#1b2230" stroke="#5b7bd5"/>
+<text x="356" y="326" fill="#e6e8ee" font-size="14" font-weight="bold">切点 ui.plugins.detail</text>
+<text x="356" y="346" fill="#8fb0ff" font-size="12">core: detail-model.ts</text>
+<text x="356" y="370" fill="#9aa3b2" font-size="12">页签: 概览 · 挂载点 · 权限 · 设置 (带数)</text>
+<text x="356" y="390" fill="#9aa3b2" font-size="12">挂载点 / 权限整理, 高危计数</text>
+<text x="356" y="410" fill="#9aa3b2" font-size="12">外部服务列表</text>
+
+<rect x="720" y="110" width="450" height="150" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="736" y="136" fill="#e6e8ee" font-size="14" font-weight="bold">左栏 Market.tsx / Plugins.tsx</text>
+<text x="736" y="158" fill="#9aa3b2" font-size="12">KitSegment 页签 + KitToolbar (边打边筛, grow)</text>
+<text x="736" y="178" fill="#9aa3b2" font-size="12">分组 KitRow, 行尾开关</text>
+<text x="736" y="198" fill="#9aa3b2" font-size="12">拨完 toast 带 撤销; 本次停用留在 已停用 组</text>
+<text x="736" y="218" fill="#9aa3b2" font-size="12">高危权限启用前确认</text>
+<text x="736" y="238" fill="#9aa3b2" font-size="12">底部 设置: 市场源与导入, 开发模式</text>
+
+<rect x="720" y="300" width="450" height="130" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="736" y="326" fill="#e6e8ee" font-size="14" font-weight="bold">右栏 Detail.tsx / detail-parts / Showcase</text>
+<text x="736" y="348" fill="#9aa3b2" font-size="12">页头: 开关 / 安装 / 放行 + ⋯ (同右键菜单)</text>
+<text x="736" y="368" fill="#9aa3b2" font-size="12">概览: 标签 + 事实格 (KitMetric size=sm) + 介绍</text>
+<text x="736" y="388" fill="#9aa3b2" font-size="12">主题插件: 色板 + 迷你窗口预览</text>
+<text x="736" y="408" fill="#9aa3b2" font-size="12">设置页签: Settings.tsx</text>
+
+<rect x="720" y="470" width="450" height="80" rx="10" fill="#1a1d23" stroke="#3a3f4b" stroke-dasharray="5 4"/>
+<text x="736" y="496" fill="#e6e8ee" font-size="14" font-weight="bold">窄屏 (390)</text>
+<text x="736" y="518" fill="#9aa3b2" font-size="12">先列表, 点一行进详情, 左上 "插件" 返回</text>
+<text x="736" y="538" fill="#9aa3b2" font-size="12">#/me/plugins/&lt;id&gt; 直达详情</text>
+
+<line x1="280" y1="165" x2="336" y2="180" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="280" y1="295" x2="336" y2="210" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="280" y1="190" x2="336" y2="350" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="660" y1="185" x2="716" y2="185" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="660" y1="365" x2="716" y2="365" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="945" y1="260" x2="945" y2="296" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="955" y="284" fill="#9aa3b2" font-size="11">选中一行</text>
+
+<text x="30" y="590" fill="#7a8394" font-size="12">切点登记: tools/aop-ratchet.json (待主人放行) · 不改协议 / 接口 / 能力表 · 安卓另做</text>
+</svg>
