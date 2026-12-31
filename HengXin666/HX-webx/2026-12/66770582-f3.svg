@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs><rect width="760" height="300" fill="#fff"/>
+<text x="20" y="22" font-family="sans-serif" font-size="14" font-weight="bold">镜像只在 CI 构建, 主人机器只拉取, 校验, 切换</text>
+<rect x="20" y="60" width="150" height="44" rx="8" fill="#eef" stroke="#555"/><text x="95" y="87" text-anchor="middle" font-family="sans-serif" font-size="13">push main</text>
+<line x1="170" y1="82" x2="210" y2="82" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="210" y="60" width="150" height="44" rx="8" fill="#efe" stroke="#555"/><text x="285" y="87" text-anchor="middle" font-family="sans-serif" font-size="13">gates 绿</text>
+<line x1="360" y1="82" x2="400" y2="82" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="400" y="60" width="330" height="44" rx="8" fill="#efe" stroke="#555"/><text x="565" y="87" text-anchor="middle" font-family="sans-serif" font-size="13">publish: ghcr.io/hengxin666/hx-webx:&lt;sha&gt;</text>
+<line x1="565" y1="104" x2="565" y2="150" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="400" y="150" width="330" height="44" rx="8" fill="#ffe" stroke="#555"/><text x="565" y="177" text-anchor="middle" font-family="sans-serif" font-size="13">redeploy.sh: docker pull :&lt;sha&gt; + 校验 revision</text>
+<line x1="400" y1="172" x2="360" y2="172" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="140" y="150" width="220" height="44" rx="8" fill="#fee" stroke="#555"/><text x="250" y="177" text-anchor="middle" font-family="sans-serif" font-size="13">拉不到/不符: 什么都不动</text>
+<line x1="565" y1="194" x2="565" y2="230" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="400" y="230" width="330" height="44" rx="8" fill="#ffe" stroke="#555"/><text x="565" y="257" text-anchor="middle" font-family="sans-serif" font-size="13">旧镜像记 :previous, 切换, 闸门, 失败回滚</text>
+</svg>
