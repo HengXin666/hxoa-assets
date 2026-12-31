@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+<rect width="1000" height="540" fill="#14161b"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa3b2"/></marker></defs>
+<text x="30" y="40" fill="#e6e8ee" font-size="20" font-weight="600">R3 服务端产出回合过程: 盯梢每轮一次改卡, 进行中零行写</text>
+<rect x="30" y="70" width="280" height="150" rx="10" fill="#1f2430" stroke="#8b949e" stroke-width="1.5"/>
+<text x="44" y="96" fill="#e6e8ee" font-size="15" font-weight="600">网关会话 (一次唤醒取一次)</text>
+<text x="44" y="120" fill="#9aa3b2" font-size="12.5">60 秒轮询 / 网关回调 / hxoad 带来</text>
+<text x="44" y="140" fill="#9aa3b2" font-size="12.5">r2 还在生成: toolCalls d1 完成,</text>
+<text x="44" y="160" fill="#9aa3b2" font-size="12.5">d2 运行中, TodoWrite 输入</text>
+<text x="44" y="180" fill="#9aa3b2" font-size="12.5">jobStatus waiting_for_input / asks</text>
+<rect x="360" y="70" width="280" height="150" rx="10" fill="#1f2430" stroke="#4c8dff" stroke-width="1.5"/>
+<text x="374" y="96" fill="#e6e8ee" font-size="15" font-weight="600">切点 agent.turn.steps</text>
+<text x="374" y="120" fill="#9aa3b2" font-size="12.5">core turnRunNow (turn-run-map.ts)</text>
+<text x="374" y="140" fill="#9aa3b2" font-size="12.5">带 id 的工具 -> 步骤 (toolStep)</text>
+<text x="374" y="160" fill="#9aa3b2" font-size="12.5">最后一次待办输入 -> 计划 (toolPlan)</text>
+<text x="374" y="180" fill="#9aa3b2" font-size="12.5">等输入 / asks -> 等批准 (cloudAskOf)</text>
+<text x="374" y="200" fill="#9aa3b2" font-size="12.5">插件可改映射, 补 who</text>
+<rect x="690" y="70" width="280" height="150" rx="10" fill="#1f2430" stroke="#d29922" stroke-width="1.5"/>
+<text x="704" y="96" fill="#e6e8ee" font-size="15" font-weight="600">runDelta (盯梢行内存)</text>
+<text x="704" y="120" fill="#9aa3b2" font-size="12.5">指纹没变: 不推</text>
+<text x="704" y="140" fill="#9aa3b2" font-size="12.5">同一回合 2 秒内: 不推 (落定那轮不等)</text>
+<text x="704" y="160" fill="#9aa3b2" font-size="12.5">计划没了不清, 等批准推过才清</text>
+<text x="704" y="180" fill="#9aa3b2" font-size="12.5">不落库, 回合结束就删</text>
+<line x1="310" y1="145" x2="360" y2="145" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="640" y1="145" x2="690" y2="145" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="360" y="270" width="280" height="150" rx="10" fill="#1f2430" stroke="#3fb950" stroke-width="1.5"/>
+<text x="374" y="296" fill="#e6e8ee" font-size="15" font-weight="600">live 步 + run (一次改卡)</text>
+<text x="374" y="320" fill="#9aa3b2" font-size="12.5">bridgeDoing(动态, run)</text>
+<text x="374" y="340" fill="#9aa3b2" font-size="12.5">-> agent.mention.reply</text>
+<text x="374" y="360" fill="#9aa3b2" font-size="12.5">-> postTurn: 读卡约 2 行</text>
+<text x="374" y="380" fill="#9aa3b2" font-size="12.5">turnApply: 步骤按 id 原地改,</text>
+<text x="374" y="400" fill="#9aa3b2" font-size="12.5">计划 / 等批准整份换</text>
+<line x1="830" y1="220" x2="640" y2="320" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="760" y="250" fill="#c9d1d9" font-size="12" text-anchor="middle">有变化才发</text>
+<rect x="690" y="270" width="280" height="150" rx="10" fill="#1f2430" stroke="#3fb950" stroke-width="1.5"/>
+<text x="704" y="296" fill="#e6e8ee" font-size="15" font-weight="600">回合卡 (进行中只发实时帧)</text>
+<text x="704" y="320" fill="#9aa3b2" font-size="12.5">非 durable: 0 行写</text>
+<text x="704" y="340" fill="#9aa3b2" font-size="12.5">接了 VPS: 存插件后端 (已有)</text>
+<text x="704" y="360" fill="#9aa3b2" font-size="12.5">写完的回复整段接: turnParts</text>
+<text x="704" y="380" fill="#9aa3b2" font-size="12.5">带 id, 同 id 合并不重复</text>
+<text x="704" y="400" fill="#9aa3b2" font-size="12.5">落定: runSettle 收尾, 原地写 1 次</text>
+<line x1="640" y1="345" x2="690" y2="345" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="30" y="270" width="280" height="150" rx="10" fill="#1f2430" stroke="#8b949e" stroke-width="1.5"/>
+<text x="44" y="296" fill="#e6e8ee" font-size="15" font-weight="600">两端 (另片)</text>
+<text x="44" y="320" fill="#9aa3b2" font-size="12.5">turnRunView 画回合块</text>
+<text x="44" y="340" fill="#9aa3b2" font-size="12.5">等批准只给 需要你在 Hark 里批准</text>
+<text x="44" y="360" fill="#9aa3b2" font-size="12.5">+ 看对话 (v1 不就地批)</text>
+<text x="44" y="380" fill="#9aa3b2" font-size="12.5">样例 run-bridge.json</text>
+<polyline points="830,420 830,445 170,445 170,422" fill="none" stroke="#9aa3b2" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="500" y="439" fill="#c9d1d9" font-size="12" text-anchor="middle">实时帧 / 落定</text>
+<text x="30" y="490" fill="#9aa3b2" font-size="13">CF 增量 (估): Worker 0, DO 请求 0, 行写 0, 行读约 1100/天 (占 0.02%), DO 时长约 0.5 GB-s/天; 不加唤醒, 闹钟, 表</text>
+<text x="30" y="515" fill="#9aa3b2" font-size="13">协议: TurnStep live 加可选 run (TurnLiveRun), turnApply 把它拆成 steps / plan / ask 逐条走, 老卡照旧</text>
+</svg>
