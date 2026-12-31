@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="980" height="420" fill="#121315"/>
+<text x="24" y="36" fill="#EDEDEB" font-size="20" font-weight="600">数据页: 四套画法收成一套库件 (静 v4)</text>
+<g font-size="13">
+<rect x="24" y="64" width="300" height="300" rx="10" fill="#1B1C1F" stroke="#2A2B2F"/>
+<text x="40" y="90" fill="#9B9CA0">现状 (同屏混用)</text>
+<text x="40" y="122" fill="#EDEDEB">A 库旧件: 分段条 Meter / TickMeter,</text><text x="56" y="142" fill="#9B9CA0">荧光 Neon, 描线 1.1s, 数字 0 滚到值</text>
+<text x="40" y="174" fill="#EDEDEB">B AIOA kit 自画: AreaTrend,</text><text x="56" y="194" fill="#9B9CA0">BotChart 绿黄状态色, MixChart</text>
+<text x="40" y="226" fill="#EDEDEB">C 页面手写 Canvas: 周报 WeekCharts,</text><text x="56" y="246" fill="#9B9CA0">调试时间轴, 主机详情 drawRect</text>
+<text x="40" y="278" fill="#EDEDEB">D 页面自配彩色: teal / amber /</text><text x="56" y="298" fill="#9B9CA0">accent / success 当 "正常"</text>
+<text x="40" y="340" fill="#F2603F">结果: 一屏 4-6 种颜色, 3 种条</text>
+</g>
+<path d="M330 214 L400 214" stroke="#9B9CA0" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#9B9CA0"/></marker></defs>
+<g font-size="13">
+<rect x="408" y="64" width="250" height="300" rx="10" fill="#1B1C1F" stroke="#2A2B2F"/>
+<text x="424" y="90" fill="#9B9CA0">HX-UI-KT 0.5 (唯一来源)</text>
+<text x="424" y="122" fill="#EDEDEB">ChartInk 静的角色</text>
+<text x="440" y="142" fill="#9B9CA0">hist 灰柱 / line 灰线</text>
+<text x="440" y="162" fill="#EDEDEB">now 主字色 (只此一点)</text>
+<text x="440" y="182" fill="#E5A73B">level: &gt;=80% 警告</text>
+<text x="440" y="202" fill="#F2603F">level: &gt;=90% 严重</text>
+<text x="424" y="234" fill="#EDEDEB">原名件改画法</text>
+<text x="440" y="254" fill="#9B9CA0">连续细条 4/6dp 圆头</text>
+<text x="440" y="274" fill="#9B9CA0">线/柱只亮现在, 按住读数</text>
+<text x="440" y="294" fill="#9B9CA0">状态格只给坏格上色</text>
+<text x="424" y="326" fill="#9B9CA0">删: Neon, 分段, 描线, 呼吸</text>
+</g>
+<path d="M664 214 L734 214" stroke="#9B9CA0" stroke-width="2" marker-end="url(#a)"/>
+<g font-size="13">
+<rect x="742" y="64" width="214" height="300" rx="10" fill="#1B1C1F" stroke="#2A2B2F"/>
+<text x="758" y="90" fill="#9B9CA0">HX-AIOA 只调库件</text>
+<text x="758" y="122" fill="#EDEDEB">需要我 · 数据</text>
+<text x="758" y="150" fill="#EDEDEB">主机详情</text>
+<text x="758" y="178" fill="#EDEDEB">CF 额度</text>
+<text x="758" y="206" fill="#EDEDEB">资源站 / 调试 / 统计</text>
+<text x="758" y="234" fill="#EDEDEB">GitHub / 周报 / 总览</text>
+<text x="758" y="262" fill="#EDEDEB">信息流迷你线</text>
+<text x="758" y="300" fill="#9B9CA0">删本地自画副本</text>
+<text x="758" y="320" fill="#9B9CA0">截图测试跟着出图</text>
+</g>
+<text x="24" y="398" fill="#64656A" font-size="12">不碰: 聊天, 回合卡, 工具卡, 会话列表, AioaTheme 默认皮与壁纸默认值 (另一条线)</text>
+</svg>
