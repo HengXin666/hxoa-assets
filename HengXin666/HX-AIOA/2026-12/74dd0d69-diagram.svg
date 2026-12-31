@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+<rect width="1000" height="560" fill="#14161b"/>
+<text x="30" y="40" fill="#e6e8ee" font-size="20" font-weight="bold">T1: 8 个官方主题插件 (kind: theme, hxTheme 1, 深色 14 seed)</text>
+<text x="30" y="64" fill="#9aa3b2" font-size="13">plugins/hengxin666.theme-&lt;id&gt;/themes/&lt;id&gt;.json -&gt; build:index -&gt; 市场 (S1 预览) -&gt; ui.theme.resolve (W1 / A1 渲染)</text>
+<rect x="30" y="86" width="225" height="190" rx="10" fill="#101113" stroke="#3a3f4b"/>
+<rect x="38" y="94" width="52" height="174" rx="6" fill="#101113"/>
+<rect x="96" y="94" width="151" height="174" rx="6" fill="#17181A"/>
+<text x="106" y="118" fill="#E6E6E3" font-size="15" font-weight="bold">默认</text>
+<text x="106" y="138" fill="#8B8C8B" font-size="11">次要文字 textMuted</text>
+<rect x="106" y="148" width="131" height="44" rx="6" fill="#1F2022"/>
+<text x="116" y="168" fill="#E6E6E3" font-size="11">卡片 card</text>
+<text x="116" y="184" fill="#5BCEE6" font-size="11">链接 link</text>
+<rect x="106" y="202" width="70" height="24" rx="5" fill="#5ED3C3"/>
+<text x="120" y="218" fill="#0D0D0D" font-size="11">强调色</text>
+<circle cx="190" cy="214" r="6" fill="#6ECA73"/>
+<circle cx="208" cy="214" r="6" fill="#E2A520"/>
+<circle cx="226" cy="214" r="6" fill="#FF8A83"/>
+<text x="106" y="250" fill="#8B8C8B" font-size="10" font-family="monospace">#17181A #5ED3C3</text>
+<text x="44" y="260" fill="#8B8C8B" font-size="9">default</text>
+<rect x="267" y="86" width="225" height="190" rx="10" fill="#242933" stroke="#3a3f4b"/>
+<rect x="275" y="94" width="52" height="174" rx="6" fill="#2E3440"/>
+<rect x="333" y="94" width="151" height="174" rx="6" fill="#2E3440"/>
+<text x="343" y="118" fill="#D8DEE9" font-size="15" font-weight="bold">Nord</text>
+<text x="343" y="138" fill="#A8AEBA" font-size="11">次要文字 textMuted</text>
+<rect x="343" y="148" width="131" height="44" rx="6" fill="#3B4252"/>
+<text x="353" y="168" fill="#D8DEE9" font-size="11">卡片 card</text>
+<text x="353" y="184" fill="#81A1C1" font-size="11">链接 link</text>
+<rect x="343" y="202" width="70" height="24" rx="5" fill="#88C0D0"/>
+<text x="357" y="218" fill="#2E3440" font-size="11">强调色</text>
+<circle cx="427" cy="214" r="6" fill="#A3BE8C"/>
+<circle cx="445" cy="214" r="6" fill="#EBCB8B"/>
+<circle cx="463" cy="214" r="6" fill="#BF616A"/>
+<text x="343" y="250" fill="#A8AEBA" font-size="10" font-family="monospace">#2E3440 #88C0D0</text>
+<text x="281" y="260" fill="#A8AEBA" font-size="9">nord</text>
+<rect x="504" y="86" width="225" height="190" rx="10" fill="#0C0E14" stroke="#3a3f4b"/>
+<rect x="512" y="94" width="52" height="174" rx="6" fill="#16161E"/>
+<rect x="570" y="94" width="151" height="174" rx="6" fill="#1A1B26"/>
+<text x="580" y="118" fill="#C0CAF5" font-size="15" font-weight="bold">Tokyo Night</text>
+<text x="580" y="138" fill="#A9B1D6" font-size="11">次要文字 textMuted</text>
+<rect x="580" y="148" width="131" height="44" rx="6" fill="#292E42"/>
+<text x="590" y="168" fill="#C0CAF5" font-size="11">卡片 card</text>
+<text x="590" y="184" fill="#7DCFFF" font-size="11">链接 link</text>
+<rect x="580" y="202" width="70" height="24" rx="5" fill="#7AA2F7"/>
+<text x="594" y="218" fill="#0D0D0D" font-size="11">强调色</text>
+<circle cx="664" cy="214" r="6" fill="#9ECE6A"/>
+<circle cx="682" cy="214" r="6" fill="#E0AF68"/>
+<circle cx="700" cy="214" r="6" fill="#F7768E"/>
+<text x="580" y="250" fill="#A9B1D6" font-size="10" font-family="monospace">#1A1B26 #7AA2F7</text>
+<text x="518" y="260" fill="#A9B1D6" font-size="9">tokyo</text>
+<rect x="741" y="86" width="225" height="190" rx="10" fill="#020617" stroke="#3a3f4b"/>
+<rect x="749" y="94" width="52" height="174" rx="6" fill="#020617"/>
+<rect x="807" y="94" width="151" height="174" rx="6" fill="#0F172A"/>
+<text x="817" y="118" fill="#E2E8F0" font-size="15" font-weight="bold">Ocean Dusk</text>
+<text x="817" y="138" fill="#94A3B8" font-size="11">次要文字 textMuted</text>
+<rect x="817" y="148" width="131" height="44" rx="6" fill="#1E293B"/>
+<text x="827" y="168" fill="#E2E8F0" font-size="11">卡片 card</text>
+<text x="827" y="184" fill="#38BDF8" font-size="11">链接 link</text>
+<rect x="817" y="202" width="70" height="24" rx="5" fill="#A78BFA"/>
+<text x="831" y="218" fill="#0D0D0D" font-size="11">强调色</text>
+<circle cx="901" cy="214" r="6" fill="#34D399"/>
+<circle cx="919" cy="214" r="6" fill="#FBBF24"/>
+<circle cx="937" cy="214" r="6" fill="#FB7185"/>
+<text x="817" y="250" fill="#94A3B8" font-size="10" font-family="monospace">#0F172A #A78BFA</text>
+<text x="755" y="260" fill="#94A3B8" font-size="9">ocean</text>
+<rect x="30" y="292" width="225" height="190" rx="10" fill="#1B1B1B" stroke="#3a3f4b"/>
+<rect x="38" y="300" width="52" height="174" rx="6" fill="#1B1B1B"/>
+<rect x="96" y="300" width="151" height="174" rx="6" fill="#282828"/>
+<text x="106" y="324" fill="#D4BE98" font-size="15" font-weight="bold">Gruvbox Material</text>
+<text x="106" y="344" fill="#A89984" font-size="11">次要文字 textMuted</text>
+<rect x="106" y="354" width="131" height="44" rx="6" fill="#32302F"/>
+<text x="116" y="374" fill="#D4BE98" font-size="11">卡片 card</text>
+<text x="116" y="390" fill="#7DAEA3" font-size="11">链接 link</text>
+<rect x="106" y="408" width="70" height="24" rx="5" fill="#A9B665"/>
+<text x="120" y="424" fill="#0D0D0D" font-size="11">强调色</text>
+<circle cx="190" cy="420" r="6" fill="#A9B665"/>
+<circle cx="208" cy="420" r="6" fill="#D8A657"/>
+<circle cx="226" cy="420" r="6" fill="#EA6962"/>
+<text x="106" y="456" fill="#A89984" font-size="10" font-family="monospace">#282828 #A9B665</text>
+<text x="44" y="466" fill="#A89984" font-size="9">gruvbox</text>
+<rect x="267" y="292" width="225" height="190" rx="10" fill="#21252B" stroke="#3a3f4b"/>
+<rect x="275" y="300" width="52" height="174" rx="6" fill="#21252B"/>
+<rect x="333" y="300" width="151" height="174" rx="6" fill="#282C34"/>
+<text x="343" y="324" fill="#ABB2BF" font-size="15" font-weight="bold">One Dark Pro</text>
+<text x="343" y="344" fill="#9DA5B4" font-size="11">次要文字 textMuted</text>
+<rect x="343" y="354" width="131" height="44" rx="6" fill="#2C313C"/>
+<text x="353" y="374" fill="#ABB2BF" font-size="11">卡片 card</text>
+<text x="353" y="390" fill="#61AFEF" font-size="11">链接 link</text>
+<rect x="343" y="408" width="70" height="24" rx="5" fill="#61AFEF"/>
+<text x="357" y="424" fill="#0D0D0D" font-size="11">强调色</text>
+<circle cx="427" cy="420" r="6" fill="#98C379"/>
+<circle cx="445" cy="420" r="6" fill="#E5C07B"/>
+<circle cx="463" cy="420" r="6" fill="#E06C75"/>
+<text x="343" y="456" fill="#9DA5B4" font-size="10" font-family="monospace">#282C34 #61AFEF</text>
+<text x="281" y="466" fill="#9DA5B4" font-size="9">onedark</text>
+<rect x="504" y="292" width="225" height="190" rx="10" fill="#101010" stroke="#3a3f4b"/>
+<rect x="512" y="300" width="52" height="174" rx="6" fill="#101010"/>
+<rect x="570" y="300" width="151" height="174" rx="6" fill="#101010"/>
+<text x="580" y="324" fill="#FFFFFF" font-size="15" font-weight="bold">Vesper</text>
+<text x="580" y="344" fill="#A0A0A0" font-size="11">次要文字 textMuted</text>
+<rect x="580" y="354" width="131" height="44" rx="6" fill="#1C1C1C"/>
+<text x="590" y="374" fill="#FFFFFF" font-size="11">卡片 card</text>
+<text x="590" y="390" fill="#FFC799" font-size="11">链接 link</text>
+<rect x="580" y="408" width="70" height="24" rx="5" fill="#FFC799"/>
+<text x="594" y="424" fill="#000000" font-size="11">强调色</text>
+<circle cx="664" cy="420" r="6" fill="#99FFE4"/>
+<circle cx="682" cy="420" r="6" fill="#FFC799"/>
+<circle cx="700" cy="420" r="6" fill="#FF8080"/>
+<text x="580" y="456" fill="#A0A0A0" font-size="10" font-family="monospace">#101010 #FFC799</text>
+<text x="518" y="466" fill="#A0A0A0" font-size="9">vesper</text>
+<rect x="741" y="292" width="225" height="190" rx="10" fill="#1E1F1C" stroke="#3a3f4b"/>
+<rect x="749" y="300" width="52" height="174" rx="6" fill="#1E1F1C"/>
+<rect x="807" y="300" width="151" height="174" rx="6" fill="#272822"/>
+<text x="817" y="324" fill="#F8F8F2" font-size="15" font-weight="bold">Monokai</text>
+<text x="817" y="344" fill="#CCCCC7" font-size="11">次要文字 textMuted</text>
+<rect x="817" y="354" width="131" height="44" rx="6" fill="#3E3D32"/>
+<text x="827" y="374" fill="#F8F8F2" font-size="11">卡片 card</text>
+<text x="827" y="390" fill="#66D9EF" font-size="11">链接 link</text>
+<rect x="817" y="408" width="70" height="24" rx="5" fill="#A6E22E"/>
+<text x="831" y="424" fill="#0D0D0D" font-size="11">强调色</text>
+<circle cx="901" cy="420" r="6" fill="#A6E22E"/>
+<circle cx="919" cy="420" r="6" fill="#FD971F"/>
+<circle cx="937" cy="420" r="6" fill="#F92672"/>
+<text x="817" y="456" fill="#CCCCC7" font-size="10" font-family="monospace">#272822 #A6E22E</text>
+<text x="755" y="466" fill="#CCCCC7" font-size="9">monokai</text>
+<text x="30" y="546" fill="#9aa3b2" font-size="12">出处: Nord / tokyonight.nvim / gruvbox-material / OneDark-Pro / Vesper / VS Code Monokai 官方仓库; 默认与 Ocean Dusk 为 HX 原创。对比度 8/8 达标。</text>
+</svg>
