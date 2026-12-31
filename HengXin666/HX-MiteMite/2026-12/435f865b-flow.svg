@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="sans-serif" font-size="13">
+<rect width="880" height="420" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">HX-MiteMite: lossless upgrade (HX-UI-Qt v0.21.0)</text>
+<g stroke="#333" fill="none" stroke-width="1.4">
+<rect x="20" y="50" width="250" height="150" rx="8" fill="#fdecea"/>
+<rect x="315" y="50" width="250" height="150" rx="8" fill="#e8f5e9"/>
+<rect x="610" y="50" width="250" height="150" rx="8" fill="#e3f2fd"/>
+<rect x="20" y="240" width="390" height="160" rx="8" fill="#fdecea"/>
+<rect x="470" y="240" width="390" height="160" rx="8" fill="#e8f5e9"/>
+<path d="M270 125 H315" marker-end="url(#a)"/><path d="M565 125 H610" marker-end="url(#a)"/>
+<path d="M410 320 H470" marker-end="url(#a)"/>
+</g>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+<g>
+<text x="32" y="72" font-weight="bold">today: progress.json / undo journal</text>
+<text x="32" y="96">read fails or file is newer</text>
+<text x="32" y="116">-> empty table, version ignored</text>
+<text x="32" y="136">-> next save() writes the empty table</text>
+<text x="32" y="156" fill="#b71c1c">all watch progress lost;</text>
+<text x="32" y="176" fill="#b71c1c">undo journal deleted unread</text>
+<text x="327" y="72" font-weight="bold">StateFile(path, 1, keys, "version")</text>
+<text x="327" y="96">Corrupt: moved to .corrupt-&lt;time&gt;</text>
+<text x="327" y="116">Newer: read-only, save refused</text>
+<text x="327" y="136">Older: .pre-v1 copy, then migrate</text>
+<text x="327" y="156">unknown keys written back</text>
+<text x="327" y="176">atomic QSaveFile write</text>
+<text x="622" y="72" font-weight="bold">app</text>
+<text x="622" y="96">progress kept across</text>
+<text x="622" y="116">upgrade -&gt; downgrade -&gt; upgrade</text>
+<text x="622" y="136">undo refuses a newer or broken</text>
+<text x="622" y="156">journal instead of deleting it</text>
+<text x="32" y="262" font-weight="bold">today: packaging/update.sh, install.sh</text>
+<text x="32" y="286">update.sh prunes ~/Apps/.old/*.AppImage (every app)</text>
+<text x="32" y="306">no swap record, no self test, no rollback</text>
+<text x="32" y="326">install.sh runs cmake --build on the owner machine</text>
+<text x="482" y="262" font-weight="bold">hx-appimage-install.sh (HX-UI-Qt)</text>
+<text x="482" y="286">release ships it beside the AppImage, in SHA256SUMS</text>
+<text x="482" y="306">update.sh: verify it, run install --self-test --desktop</text>
+<text x="482" y="326">.old keeps 3 per app; swap record .old/HX-MiteMite.swap.json</text>
+<text x="482" y="346">main: guardStartup() before the window, confirmSwap() after</text>
+<text x="482" y="366">2 unconfirmed starts -&gt; previous build restored</text>
+<text x="482" y="386">install.sh: CI release only, nothing compiled</text>
+</g>
+</svg>
