@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+<rect width="1200" height="660" fill="#14161b"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a8394"/></marker></defs>
+<text x="30" y="40" fill="#e6e8ee" font-size="20" font-weight="bold">W1: Web 按 seed 合成主题, 深色优先 (#230)</text>
+<text x="30" y="64" fill="#9aa3b2" font-size="13">数据从左到右; 两个切点的 core: 是协议纯函数 (P2), 安卓 A1 调同一份</text>
+
+<!-- sources -->
+<rect x="30" y="100" width="250" height="96" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="126" fill="#e6e8ee" font-size="14" font-weight="bold">主题插件 (扩展点 themes)</text>
+<text x="46" y="148" fill="#9aa3b2" font-size="12">8 个官方主题, engines.web &gt;=1233</text>
+<text x="46" y="168" fill="#9aa3b2" font-size="12">GET /plugin-contrib/themes (S1)</text>
+<text x="46" y="186" fill="#9aa3b2" font-size="12">服务端已 parseThemeFile</text>
+
+<rect x="30" y="220" width="250" height="96" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="246" fill="#e6e8ee" font-size="14" font-weight="bold">外观 (本机 aioa.appearance)</text>
+<text x="46" y="268" fill="#9aa3b2" font-size="12">theme: 深浅各选的运行时 id</text>
+<text x="46" y="288" fill="#9aa3b2" font-size="12">tweak, 强调色, 圆角, 紧凑</text>
+<text x="46" y="306" fill="#9aa3b2" font-size="12">外观页 "主题" 一行写这里</text>
+
+<rect x="30" y="340" width="250" height="76" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="366" fill="#e6e8ee" font-size="14" font-weight="bold">明暗与系统</text>
+<text x="46" y="388" fill="#9aa3b2" font-size="12">hx-theme.mode, 没选过 = 深色</text>
+<text x="46" y="406" fill="#9aa3b2" font-size="12">减少动效 / 减少透明度</text>
+
+<!-- PluginExtHost -->
+<rect x="330" y="110" width="200" height="76" rx="10" fill="#22262d" stroke="#3a3f4b"/>
+<text x="346" y="138" fill="#e6e8ee" font-size="14" font-weight="bold">PluginExtHost</text>
+<text x="346" y="160" fill="#9aa3b2" font-size="12">catalogOf -&gt; 主题目录</text>
+<text x="346" y="178" fill="#9aa3b2" font-size="12">停用即撤</text>
+<line x1="280" y1="148" x2="326" y2="148" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+
+<!-- ThemeHost box -->
+<rect x="580" y="96" width="370" height="340" rx="12" fill="#1a1d23" stroke="#5ed3c3"/>
+<text x="598" y="122" fill="#5ed3c3" font-size="15" font-weight="bold">ThemeHost (唯一写入处)</text>
+<text x="598" y="142" fill="#9aa3b2" font-size="12">core/theme-root.ts themeRoot / themeCacheOf</text>
+<rect x="598" y="156" width="334" height="104" rx="8" fill="#22262d" stroke="#3a3f4b"/>
+<text x="612" y="178" fill="#e6e8ee" font-size="13" font-weight="bold">ui.theme.resolve</text>
+<text x="612" y="198" fill="#9aa3b2" font-size="12">hx-ui:seed -&gt; core: 默认 (#E4E4E7 强调)</text>
+<text x="612" y="216" fill="#9aa3b2" font-size="12">-&gt; 选中主题 (含 extends) -&gt; 用户 tweak</text>
+<text x="612" y="234" fill="#9aa3b2" font-size="12">-&gt; 无障碍 (不透明面)</text>
+<text x="612" y="252" fill="#9aa3b2" font-size="12">再盖外观强调色 (字色同安卓 contrastOn)</text>
+<rect x="598" y="274" width="334" height="70" rx="8" fill="#22262d" stroke="#3a3f4b"/>
+<text x="612" y="296" fill="#e6e8ee" font-size="13" font-weight="bold">ui.theme.apply</text>
+<text x="612" y="316" fill="#9aa3b2" font-size="12">14 个 --hx-seed-* + data-skin=seed</text>
+<text x="612" y="334" fill="#9aa3b2" font-size="12">data-material, data-hx-mode; + 圆角 / 紧凑</text>
+<line x1="765" y1="260" x2="765" y2="270" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="612" y="372" fill="#9aa3b2" font-size="12">useLayoutEffect 写根元素, 撤掉上一份多出的变量</text>
+<text x="612" y="392" fill="#9aa3b2" font-size="12">深浅两份存 aioa.theme (给首屏)</text>
+<text x="612" y="412" fill="#9aa3b2" font-size="12">皮肤固定 seed, 旧 multica / quiet 收回</text>
+
+<line x1="530" y1="148" x2="576" y2="180" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="280" y1="268" x2="576" y2="230" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="280" y1="378" x2="576" y2="300" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+
+<!-- html root -->
+<rect x="1000" y="150" width="170" height="160" rx="10" fill="#22262d" stroke="#3a3f4b"/>
+<text x="1016" y="176" fill="#e6e8ee" font-size="14" font-weight="bold">&lt;html&gt;</text>
+<text x="1016" y="198" fill="#9aa3b2" font-size="12">HX-UI seed 皮肤</text>
+<text x="1016" y="216" fill="#9aa3b2" font-size="12">14 seed 推导全部</text>
+<text x="1016" y="234" fill="#9aa3b2" font-size="12">语义令牌 (CSS)</text>
+<text x="1016" y="262" fill="#9aa3b2" font-size="12">材质按</text>
+<text x="1016" y="280" fill="#9aa3b2" font-size="12">data-hx-region 挑</text>
+<line x1="950" y1="230" x2="996" y2="230" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+
+<!-- first paint -->
+<rect x="580" y="470" width="370" height="74" rx="10" fill="#22262d" stroke="#3a3f4b"/>
+<text x="598" y="496" fill="#e6e8ee" font-size="14" font-weight="bold">index.html 首屏脚本</text>
+<text x="598" y="518" fill="#9aa3b2" font-size="12">按明暗读 aioa.theme 那一份先写变量与属性</text>
+<text x="598" y="536" fill="#9aa3b2" font-size="12">登录拿到插件前就是选中的主题色, 不闪</text>
+<line x1="765" y1="436" x2="765" y2="466" stroke="#7a8394" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="950" y1="506" x2="1085" y2="314" stroke="#7a8394" stroke-width="1.5" marker-end="url(#a)"/>
+
+<!-- regions -->
+<rect x="30" y="470" width="500" height="74" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="496" fill="#e6e8ee" font-size="14" font-weight="bold">外壳稳定区域 data-hx-region</text>
+<text x="46" y="518" fill="#9aa3b2" font-size="12">window, sidebar, topbar, sheet, rail, composer, dialog, popover</text>
+<text x="46" y="536" fill="#9aa3b2" font-size="12">Shell, Sidebar, Inspector, ChatInput, overlay 等挂上</text>
+
+<!-- footer -->
+<text x="30" y="584" fill="#e6e8ee" font-size="13">能力表 CLIENT_CAPS.web.points.themes = 1233 (合入时改成实际部署运行号); 低于它的 engines.web 照拦, 安卓未登记只警告</text>
+<text x="30" y="608" fill="#9aa3b2" font-size="12">不做: 外观页重做 (W2), 安卓 (A1), 声明式皮 (P4); 近灰强调色下图表发灰由 HX-UI 2.33.0 修, 之后升级</text>
+</svg>
