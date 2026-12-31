@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" font-family="sans-serif" font-size="13">
+<rect width="880" height="330" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#444"/></marker></defs>
+<rect x="10" y="40" width="130" height="60" rx="8" fill="#fde2e2" stroke="#c33"/><text x="75" y="65" text-anchor="middle">不可信文件</text><text x="75" y="83" text-anchor="middle" font-size="11">网上下载的包</text>
+<rect x="180" y="40" width="150" height="60" rx="8" fill="#e8f0fe" stroke="#36c"/><text x="255" y="62" text-anchor="middle">detect()</text><text x="255" y="80" text-anchor="middle" font-size="11">签名扫描/容器/Apate/分卷</text>
+<rect x="370" y="40" width="150" height="60" rx="8" fill="#e8f0fe" stroke="#36c"/><text x="445" y="62" text-anchor="middle">list()</text><text x="445" y="80" text-anchor="middle" font-size="11">libarchive / 7zz + 编码判别</text>
+<rect x="560" y="40" width="140" height="60" rx="8" fill="#e8f0fe" stroke="#36c"/><text x="630" y="62" text-anchor="middle">extract → staging</text><text x="630" y="80" text-anchor="middle" font-size="11">路径消毒/大小预算</text>
+<rect x="740" y="40" width="130" height="60" rx="8" fill="#e6f4ea" stroke="#393"/><text x="805" y="62" text-anchor="middle">commit → 目标</text><text x="805" y="80" text-anchor="middle" font-size="11">链接逐级解析</text>
+<line x1="140" y1="70" x2="178" y2="70" stroke="#444" marker-end="url(#a)"/><line x1="330" y1="70" x2="368" y2="70" stroke="#444" marker-end="url(#a)"/><line x1="520" y1="70" x2="558" y2="70" stroke="#444" marker-end="url(#a)"/><line x1="700" y1="70" x2="738" y2="70" stroke="#444" marker-end="url(#a)"/>
+<g font-size="12" fill="#a50">
+<rect x="180" y="140" width="150" height="34" rx="6" fill="#fff4e5" stroke="#d80"/><text x="255" y="162" text-anchor="middle">fuzz_detect</text>
+<rect x="370" y="140" width="150" height="34" rx="6" fill="#fff4e5" stroke="#d80"/><text x="445" y="162" text-anchor="middle">fuzz_list + fuzz_codec</text>
+<rect x="560" y="140" width="140" height="34" rx="6" fill="#fff4e5" stroke="#d80"/><text x="630" y="162" text-anchor="middle">fuzz_extract</text>
+</g>
+<line x1="255" y1="140" x2="255" y2="102" stroke="#d80" stroke-dasharray="4"/><line x1="445" y1="140" x2="445" y2="102" stroke="#d80" stroke-dasharray="4"/><line x1="630" y1="140" x2="630" y2="102" stroke="#d80" stroke-dasharray="4"/>
+<text x="10" y="215" font-weight="bold">libFuzzer + ASan/UBSan, 种子 = #20 夹具; 崩溃样本 → tests/fuzz/regress (ctest 回放)</text>
+<text x="10" y="245" font-weight="bold">恶意包回归 (tst_archive_hostile):</text>
+<text x="10" y="268">zip-slip (\ UNC 绝对 ..%2f 全角) · 符号链接/硬链接逃逸 · 先链接后写穿 · 设备/FIFO · 超长名 · 重复条目</text>
+<text x="10" y="291">42.zip 嵌套炸弹 · 单条目高比例 · 谎报大小 · 截断/损坏 → Corrupt · 7zz 被杀/卡死 → 有限时间内报错</text>
+<text x="10" y="318" fill="#666">CI: 语料回放进 ctest; 每目标 60s fuzz 冒烟 (clang)</text>
+</svg>
