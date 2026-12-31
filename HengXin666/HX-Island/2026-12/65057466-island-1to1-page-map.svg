@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="860" viewBox="0 0 1290 860" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="1290" height="860" fill="#ffffff"/>
+<text x="645" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">HX-Island 整套照搬岛仔 (1:1) — 页面地图</text>
+<text x="645" y="60" text-anchor="middle" font-size="13" fill="#555">依据: 岛仔 @490af0d app.rs / model.rs, 基线文档 HX-Home docs/island-design-vs-daozai.md; 坐标单位 = 逻辑点</text>
+<text x="40" y="104" font-size="15" font-weight="bold" fill="#111">① 收起 (常驻栏)</text>
+<rect x="40" y="116" width="200" height="30" rx="15" fill="#000"/>
+<circle cx="70" cy="131" r="8" fill="none" stroke="#DCDCE0" stroke-width="2.6"/>
+<text x="140" y="137" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">22:01</text>
+<text x="200" y="136" text-anchor="middle" font-size="11" fill="#fff">9°</text>
+<text x="40" y="168" font-size="12" fill="#444">电量环 · 时钟 15.5 Bold · 天气 · 额度环 · 声波 …</text>
+<text x="40" y="186" font-size="12" fill="#444">间距 12, 最窄 96; 悬停展开 (离开 0.12 s 收起)</text>
+<text x="40" y="204" font-size="12" fill="#444">点时间 → 时光岛; 点天气 → 天气页</text>
+<line x1="250" y1="131" x2="330" y2="131" stroke="#555" stroke-width="2" marker-end="url(#a)"/><text x="290" y="122" text-anchor="middle" font-size="11" fill="#555">悬停</text>
+<text x="340" y="104" font-size="15" font-weight="bold" fill="#111">② 展开框架 419×140 (每页同一框架, 高度按页)</text>
+<path d="M340,116 h419 v107 a33,33 0 0 1 -33,33 h-353 a33,33 0 0 1 -33,-33 z" fill="#000"/>
+<text x="355" y="141" font-size="14.5" font-weight="bold" fill="#fff">待办<tspan fill="#30D158">清单</tspan></text>
+<text x="515" y="138" font-size="11" fill="#D2D2D6">11月1日 周日</text><text x="592" y="138" font-size="12.5" font-weight="bold" fill="#fff">22:01</text>
+<circle cx="734" cy="134" r="11" fill="#28282B"/><text x="734" y="138" text-anchor="middle" font-size="11" fill="#B2B2BA">·</text>
+<circle cx="361" cy="184" r="9" fill="#303033"/><text x="361" y="188" text-anchor="middle" font-size="11" fill="#fff">‹</text>
+<circle cx="738" cy="184" r="9" fill="#303033"/><text x="738" y="188" text-anchor="middle" font-size="11" fill="#fff">›</text>
+<rect x="400" y="156" width="300" height="60" rx="10" fill="#161618"/><text x="550" y="191" text-anchor="middle" font-size="12" fill="#8E8E99">页面内容 (绝对坐标, x 36…383)</text>
+<rect x="501.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<rect x="509.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<rect x="517.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<rect x="525.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<rect x="533.0" y="247" width="16" height="4" rx="2" fill="#fff"/>
+<rect x="553.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<rect x="561.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<rect x="569.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<rect x="577.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<rect x="585.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<rect x="593.0" y="247" width="4" height="4" rx="2" fill="#5C5C60"/>
+<text x="780" y="136" font-size="12" fill="#444">标题 14.5 Bold 双色 (x15, 基线25)</text>
+<text x="780" y="154" font-size="12" fill="#444">居中: 电量环 · 日期 11 · 时钟 12.5</text>
+<text x="780" y="172" font-size="12" fill="#444">右上齿轮 (394,18) → 本页设置</text>
+<text x="780" y="190" font-size="12" fill="#444">左右箭头 (21/398, 68) r9, 循环翻页</text>
+<text x="780" y="208" font-size="12" fill="#444">底部点: 4×4, 当前 16×4; 滚轮/←→</text>
+<text x="780" y="226" font-size="12" fill="#444">翻页: 滑 32, 0.34 s; 无页签行</text>
+<text x="780" y="244" font-size="12" fill="#B00020" font-weight="bold">自创 4 页签合并已废弃</text>
+<line x1="549" y1="262" x2="549" y2="300" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<text x="40" y="318" font-size="15" font-weight="bold" fill="#111">③ 13 个页面, 岛仔默认顺序 page_order=[12,0,1,2,3,4,5,6,7,8,11,9,10]; 默认开 11 页 (系统性能, 工作台默认关)</text>
+<rect x="40" y="336" width="164" height="92" rx="14" fill="#ffffff" stroke="#999" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="52" y="358" font-size="12" fill="#888">#1</text>
+<text x="122.0" y="386" text-anchor="middle" font-size="17" font-weight="bold" fill="#888">工作台</text>
+<text x="122.0" y="408" text-anchor="middle" font-size="11" fill="#888">高 office · 自定尺寸</text>
+<text x="192" y="358" text-anchor="end" font-size="11" font-weight="bold" fill="#B00020">默认关</text>
+<line x1="204" y1="382.0" x2="215" y2="382.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="216" y="336" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="228" y="358" font-size="12" fill="#fff">#2</text>
+<text x="298.0" y="386" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">音乐</text>
+<text x="298.0" y="408" text-anchor="middle" font-size="11" fill="#B2B2BA">高 140</text>
+<text x="368" y="358" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<line x1="380" y1="382.0" x2="391" y2="382.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="392" y="336" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="404" y="358" font-size="12" fill="#fff">#3</text>
+<text x="474.0" y="386" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">专注</text>
+<text x="474.0" y="408" text-anchor="middle" font-size="11" fill="#B2B2BA">高 140</text>
+<text x="544" y="358" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<line x1="556" y1="382.0" x2="567" y2="382.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="568" y="336" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="580" y="358" font-size="12" fill="#fff">#4</text>
+<text x="650.0" y="386" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">健康</text>
+<text x="650.0" y="408" text-anchor="middle" font-size="11" fill="#B2B2BA">高 140 · 喝水+久坐</text>
+<text x="720" y="358" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<line x1="732" y1="382.0" x2="743" y2="382.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="744" y="336" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="756" y="358" font-size="12" fill="#fff">#5</text>
+<text x="826.0" y="386" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">置物架</text>
+<text x="826.0" y="408" text-anchor="middle" font-size="11" fill="#B2B2BA">高 140 · 置物架|剪贴板</text>
+<text x="896" y="358" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<line x1="908" y1="382.0" x2="919" y2="382.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="920" y="336" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="932" y="358" font-size="12" fill="#fff">#6</text>
+<text x="1002.0" y="386" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">待办</text>
+<text x="1002.0" y="408" text-anchor="middle" font-size="11" fill="#B2B2BA">高 140</text>
+<text x="1072" y="358" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<line x1="1084" y1="382.0" x2="1095" y2="382.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1096" y="336" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="1108" y="358" font-size="12" fill="#fff">#7</text>
+<text x="1178.0" y="386" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">邮箱</text>
+<text x="1178.0" y="408" text-anchor="middle" font-size="11" fill="#B2B2BA">高 140 (正文 236)</text>
+<text x="1248" y="358" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<rect x="40" y="458" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="52" y="480" font-size="12" fill="#fff">#8</text>
+<text x="122.0" y="508" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">AI 额度</text>
+<text x="122.0" y="530" text-anchor="middle" font-size="11" fill="#B2B2BA">高 176</text>
+<text x="192" y="480" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<line x1="204" y1="504.0" x2="215" y2="504.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="216" y="458" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="228" y="480" font-size="12" fill="#fff">#9</text>
+<text x="298.0" y="508" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">日程</text>
+<text x="298.0" y="530" text-anchor="middle" font-size="11" fill="#B2B2BA">高 216</text>
+<text x="368" y="480" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<line x1="380" y1="504.0" x2="391" y2="504.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="392" y="458" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="404" y="480" font-size="12" fill="#fff">#10</text>
+<text x="474.0" y="508" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">天气</text>
+<text x="474.0" y="530" text-anchor="middle" font-size="11" fill="#B2B2BA">高 232</text>
+<text x="544" y="480" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<line x1="556" y1="504.0" x2="567" y2="504.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="568" y="458" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="580" y="480" font-size="12" fill="#fff">#11</text>
+<text x="650.0" y="508" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">时光岛</text>
+<text x="650.0" y="530" text-anchor="middle" font-size="11" fill="#B2B2BA">高 140</text>
+<text x="720" y="480" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<line x1="732" y1="504.0" x2="743" y2="504.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="744" y="458" width="164" height="92" rx="14" fill="#ffffff" stroke="#999" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="756" y="480" font-size="12" fill="#888">#12</text>
+<text x="826.0" y="508" text-anchor="middle" font-size="17" font-weight="bold" fill="#888">系统性能</text>
+<text x="826.0" y="530" text-anchor="middle" font-size="11" fill="#888">高 360</text>
+<text x="896" y="480" text-anchor="end" font-size="11" font-weight="bold" fill="#B00020">默认关</text>
+<line x1="908" y1="504.0" x2="919" y2="504.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="920" y="458" width="164" height="92" rx="14" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="932" y="480" font-size="12" fill="#fff">#13</text>
+<text x="1002.0" y="508" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">无线设备</text>
+<text x="1002.0" y="530" text-anchor="middle" font-size="11" fill="#B2B2BA">高 194</text>
+<text x="1072" y="480" text-anchor="end" font-size="11" font-weight="bold" fill="#30D158">默认开</text>
+<text x="40" y="580" font-size="12" fill="#444">‹ › / 底部点 / 滚轮 在已开启的页面间循环 (末页 → 首页); 实线黑底 = 默认开启, 虚线 = 默认关闭; 页面开关 = 模块开关, 至少保留一页</text>
+<line x1="600" y1="592" x2="600" y2="628" stroke="#555" stroke-width="2" marker-end="url(#a)"/><text x="612" y="614" font-size="11" fill="#555">任一页齿轮 → 对应设置页</text>
+<text x="40" y="658" font-size="15" font-weight="bold" fill="#111">④ 设置窗口「岛仔设置」</text>
+<text x="40" y="680" font-size="12" fill="#444">690×560 (最小 600×450), 跟随系统主题</text>
+<text x="40" y="698" font-size="12" fill="#444">侧栏 180 宽, 顶部搜索</text>
+<text x="40" y="716" font-size="12" fill="#444">页面管理: 岛上显示 (状态组件开关)</text>
+<text x="40" y="734" font-size="12" fill="#444">+ 功能页面 (13 页拖动排序/开关)</text>
+<text x="40" y="752" font-size="12" fill="#444">+ 常驻排列 (收起栏顺序)</text>
+<rect x="330" y="640" width="620" height="200" rx="10" fill="#19191B"/>
+<rect x="330" y="640" width="172" height="200" rx="10" fill="#1D1D20"/>
+<rect x="340" y="650" width="152" height="18" rx="9" fill="#2A2A2D"/><text x="348" y="663" font-size="10" fill="#8E8E99">搜索</text>
+<text x="342" y="686" font-size="10" fill="#8E8E99">岛仔</text><text x="342" y="702" font-size="11" fill="#fff">通用 · 外观 · 位置 · 页面管理</text>
+<text x="342" y="724" font-size="10" fill="#8E8E99">功能</text><text x="342" y="740" font-size="11" fill="#fff">音乐 · 专注与健康</text><text x="342" y="756" font-size="11" fill="#fff">待办与置物 · 消息提醒</text><text x="342" y="772" font-size="11" fill="#fff">邮箱 · 日程 · AI 额度</text><text x="342" y="788" font-size="11" fill="#fff">天气 · 时光岛</text><text x="342" y="804" font-size="11" fill="#fff">系统性能 · 无线设备</text>
+<line x1="340" y1="814" x2="492" y2="814" stroke="#333"/><text x="342" y="830" font-size="11" fill="#fff">插件 · 关于</text>
+<text x="522" y="670" font-size="13" font-weight="bold" fill="#fff">页面管理</text>
+<text x="522" y="690" font-size="11" fill="#B2B2BA">选择需要的页面和状态组件。</text>
+<text x="522" y="714" font-size="11" fill="#fff">岛上显示: 时间 · 电脑电量 · 天气 · 无线设备电量 · 系统性能 · AI 额度</text>
+<text x="522" y="738" font-size="11" fill="#fff">功能页面: ≡ 音乐 — 播放控制与同步歌词  ●</text>
+<text x="582" y="756" font-size="11" fill="#fff">≡ 专注 — 番茄钟与休息计时  ●</text>
+<text x="582" y="774" font-size="11" fill="#fff">≡ … 共 13 页 (拖动排序 + 开关)</text>
+<text x="522" y="800" font-size="11" fill="#B2B2BA">内容区边距 (22,16); 标签宽 80, 开关宽 34, 行距 16</text>
+</svg>
