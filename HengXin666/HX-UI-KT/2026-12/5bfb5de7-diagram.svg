@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+<rect width="1200" height="640" fill="#14161b"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a8394"/></marker></defs>
+<text x="30" y="40" fill="#e6e8ee" font-size="20" font-weight="bold">H3: HX-UI-KT 0.5.0 读 HX-UI 2.33 的 seed, 材质与字号</text>
+<text x="30" y="64" fill="#9aa3b2" font-size="13">左: HX-UI v2.33.0 (只读); 中: HX-UI-KT 本 PR; 右: HX-AIOA 安卓 (A1 接)。虚线 = 生成, 实线 = 调用</text>
+
+<text x="30" y="100" fill="#5ed3c3" font-size="13" font-weight="bold">HX-UI 2.33.0</text>
+<rect x="30" y="112" width="270" height="100" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="138" fill="#e6e8ee" font-size="14" font-weight="bold">src/hooks/seed-theme.ts</text>
+<text x="46" y="160" fill="#9aa3b2" font-size="12">seedsFrom3, deriveSeedTokens</text>
+<text x="46" y="180" fill="#9aa3b2" font-size="12">seedChartColors (固定分类色板)</text>
+<text x="46" y="200" fill="#9aa3b2" font-size="12">公式 hx-ui-seed/2</text>
+
+<rect x="30" y="236" width="270" height="100" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="262" fill="#e6e8ee" font-size="14" font-weight="bold">export-tokens -> tokens.json</text>
+<text x="46" y="284" fill="#9aa3b2" font-size="12">skins.seed, seed 段 (默认 seed, 色板)</text>
+<text x="46" y="304" fill="#9aa3b2" font-size="12">material 段 (五档数值, 字号变量)</text>
+<text x="46" y="324" fill="#9aa3b2" font-size="12">type 字号阶, radius 3xl</text>
+
+<rect x="30" y="360" width="270" height="80" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="46" y="386" fill="#e6e8ee" font-size="14" font-weight="bold">hooks/material.ts</text>
+<text x="46" y="408" fill="#9aa3b2" font-size="12">SHELL_LOOKS 平面 / 嵌板 / 壁纸</text>
+<text x="46" y="428" fill="#9aa3b2" font-size="12">FONT_SIZES 12 13 14 15</text>
+
+<text x="360" y="100" fill="#8b8df9" font-size="13" font-weight="bold">HX-UI-KT (本 PR, 0.4.1 -> 0.5.0)</text>
+<rect x="360" y="112" width="340" height="100" rx="10" fill="#1a1d23" stroke="#8b8df9"/>
+<text x="376" y="138" fill="#e6e8ee" font-size="14" font-weight="bold">tools/seed-cases.mjs (新)</text>
+<text x="376" y="160" fill="#9aa3b2" font-size="12">用 HX-UI 自己的函数算 27 例</text>
+<text x="376" y="180" fill="#9aa3b2" font-size="12">8 组三色 x 对比度 0 / 0.5 / 1 + Nord 14 seed</text>
+<text x="376" y="200" fill="#9aa3b2" font-size="12">-> tokens/hx-ui-2.33.0/seed-cases.json</text>
+
+<rect x="360" y="236" width="340" height="100" rx="10" fill="#1a1d23" stroke="#3a3f4b"/>
+<text x="376" y="262" fill="#e6e8ee" font-size="14" font-weight="bold">gen-tokens.mjs (--check 进 CI)</text>
+<text x="376" y="284" fill="#9aa3b2" font-size="12">HxUiTokens.kt (+7 令牌, seedDark, Type)</text>
+<text x="376" y="304" fill="#9aa3b2" font-size="12">HxSeedTokens.kt (新: seed 段, 色板, 材质)</text>
+<text x="376" y="324" fill="#9aa3b2" font-size="12">commonTest/SeedCases.kt (新)</text>
+
+<rect x="360" y="360" width="165" height="110" rx="10" fill="#1a1d23" stroke="#8b8df9"/>
+<text x="374" y="386" fill="#e6e8ee" font-size="14" font-weight="bold">HxSeed.kt (新)</text>
+<text x="374" y="408" fill="#9aa3b2" font-size="12">seed-theme.ts 逐行</text>
+<text x="374" y="428" fill="#9aa3b2" font-size="12">移植, 每步量化</text>
+<text x="374" y="448" fill="#9aa3b2" font-size="12">8 位 hex</text>
+
+<rect x="535" y="360" width="165" height="110" rx="10" fill="#1a1d23" stroke="#8b8df9"/>
+<text x="549" y="386" fill="#e6e8ee" font-size="14" font-weight="bold">HxShell.kt (新)</text>
+<text x="549" y="408" fill="#9aa3b2" font-size="12">HxMaterial 五档</text>
+<text x="549" y="428" fill="#9aa3b2" font-size="12">HxShellLook 三档</text>
+<text x="549" y="448" fill="#9aa3b2" font-size="12">HxType 字号阶</text>
+
+<rect x="360" y="494" width="340" height="110" rx="10" fill="#1a1d23" stroke="#8b8df9"/>
+<text x="376" y="520" fill="#e6e8ee" font-size="14" font-weight="bold">HxTheme(Appearance)</text>
+<text x="376" y="542" fill="#9aa3b2" font-size="12">+ seed, look, material, fontSize (默认都不变)</text>
+<text x="376" y="562" fill="#9aa3b2" font-size="12">AioaTokens + shell, type; AioaColors + codeBg</text>
+<text x="376" y="582" fill="#9aa3b2" font-size="12">seed 皮肤 -> 主题插件 -> 用户强调色</text>
+
+<rect x="760" y="112" width="200" height="100" rx="10" fill="#1a1d23" stroke="#3dd68c"/>
+<text x="776" y="138" fill="#e6e8ee" font-size="14" font-weight="bold">SeedTest 8/8</text>
+<text x="776" y="160" fill="#9aa3b2" font-size="12">27 例 x 44 令牌逐位同</text>
+<text x="776" y="180" fill="#9aa3b2" font-size="12">默认 seed = skins.seed</text>
+<text x="776" y="200" fill="#9aa3b2" font-size="12">图表色对 sheet &gt;= 3:1</text>
+
+<text x="1000" y="100" fill="#ebb353" font-size="13" font-weight="bold">HX-AIOA (A1)</text>
+<rect x="990" y="112" width="190" height="130" rx="10" fill="#1a1d23" stroke="#ebb353" stroke-dasharray="5 4"/>
+<text x="1004" y="138" fill="#e6e8ee" font-size="14" font-weight="bold">check:theme</text>
+<text x="1004" y="160" fill="#9aa3b2" font-size="12">hxUiKt 0.5.0</text>
+<text x="1004" y="180" fill="#9aa3b2" font-size="12">同步 tokensKt (48 行)</text>
+<text x="1004" y="200" fill="#9aa3b2" font-size="12">gen:theme 重出 theme.md</text>
+<text x="1004" y="220" fill="#9aa3b2" font-size="12">已试: 全过</text>
+
+<rect x="990" y="494" width="190" height="110" rx="10" fill="#1a1d23" stroke="#ebb353" stroke-dasharray="5 4"/>
+<text x="1004" y="520" fill="#e6e8ee" font-size="14" font-weight="bold">AppearanceStore</text>
+<text x="1004" y="542" fill="#9aa3b2" font-size="12">主题 seeds -> HxSeeds</text>
+<text x="1004" y="562" fill="#9aa3b2" font-size="12">tweak -> look / 字号</text>
+<text x="1004" y="582" fill="#9aa3b2" font-size="12">AioaThemeSeed.kt (core)</text>
+
+<path d="M300,162 L355,162" stroke="#7a8394" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M300,286 L355,286" stroke="#7a8394" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+<path d="M300,400 L355,410" stroke="#7a8394" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M530,212 L530,231" stroke="#7a8394" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+<path d="M530,336 L530,355" stroke="#7a8394" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+<path d="M442,470 L442,489" stroke="#7a8394" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M617,470 L617,489" stroke="#7a8394" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M700,286 C735,286 735,190 755,175" stroke="#7a8394" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M480,360 L480,348 L730,348 C760,348 800,260 830,217" stroke="#7a8394" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M700,286 C850,286 900,200 985,180" stroke="#7a8394" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M985,549 L705,549" stroke="#7a8394" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="740" y="540" fill="#9aa3b2" font-size="12">HxTheme(Appearance(seed = ...))</text>
+<text x="760" y="300" fill="#9aa3b2" font-size="12">库源码逐字节核对</text>
+</svg>
