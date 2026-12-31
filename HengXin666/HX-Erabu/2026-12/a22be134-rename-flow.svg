@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+  <rect width="900" height="300" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
+  <g stroke="#555" fill="none" stroke-width="1.5">
+    <rect x="20" y="40" width="170" height="70" rx="8" fill="#eef4ff"/>
+    <rect x="240" y="40" width="190" height="70" rx="8" fill="#eef4ff"/>
+    <rect x="480" y="40" width="190" height="70" rx="8" fill="#eef4ff"/>
+    <rect x="720" y="40" width="160" height="70" rx="8" fill="#e9f7ef"/>
+    <rect x="480" y="180" width="190" height="80" rx="8" fill="#fff4e5"/>
+    <rect x="720" y="180" width="160" height="80" rx="8" fill="#e9f7ef"/>
+    <path d="M190 75H238" marker-end="url(#a)"/><path d="M430 75H478" marker-end="url(#a)"/>
+    <path d="M670 75H718" marker-end="url(#a)"/><path d="M575 110V178" marker-end="url(#a)"/>
+    <path d="M670 220H718" marker-end="url(#a)"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="105" y="70">planRenames</text><text x="105" y="92" font-size="12">预览: Ok/重名/已存在/无效</text>
+    <text x="335" y="70">第一段: 让位</text><text x="335" y="92" font-size="12">被占的名 → .hx-erabu-rename-*</text>
+    <text x="575" y="70">第二段: 改到新名</text><text x="575" y="92" font-size="12">互换 / 顺延 (1→2, 2→3) 不冲突</text>
+    <text x="800" y="70">一个撤销步骤</text><text x="800" y="92" font-size="12">撤销 / 重做整批</text>
+    <text x="575" y="208">跳过 / 失败 / 取消</text><text x="575" y="230" font-size="12">临时名改回原名</text><text x="575" y="248" font-size="12">原名被占 → 原名 (2)</text>
+    <text x="800" y="215">不留临时名</text><text x="800" y="237" font-size="12">撤销步骤从实际位置起</text>
+  </g>
+  <text x="20" y="25" font-size="15" font-weight="bold" fill="#222">批量重命名 RenameMany: 两段改名</text>
+</svg>
