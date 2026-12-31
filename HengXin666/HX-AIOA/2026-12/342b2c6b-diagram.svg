@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="Inter, 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b93a7"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker>
+    <style>
+      .t{fill:#e6e8ee;font-size:15px;font-weight:600}
+      .s{fill:#9aa3b5;font-size:12.5px}
+      .m{fill:#c7cdd9;font-size:12px;font-family:'JetBrains Mono',ui-monospace,monospace}
+      .h{fill:#e6e8ee;font-size:22px;font-weight:700}
+      .lane{fill:#7c8599;font-size:12px;font-weight:600;letter-spacing:1px}
+      .box{fill:#1c212b;stroke:#323a4a;stroke-width:1.2}
+      .new{fill:#13261b;stroke:#2f7a4a;stroke-width:1.4}
+      .old{fill:#221a1a;stroke:#6b3a3a;stroke-width:1.2;stroke-dasharray:5 4}
+      .ln{stroke:#8b93a7;stroke-width:1.6;fill:none}
+      .lg{stroke:#4ade80;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="1400" height="760" fill="#0f1218"/>
+  <text x="40" y="52" class="h">W0 · Web 升级 HX-UI 2.29.0 → 2.32.0, 画面不变</text>
+  <text x="40" y="78" class="s">绿 = 本 PR 改的 · 红虚线 = 本 PR 删掉的 · 灰 = 不动</text>
+
+  <text x="40" y="122" class="lane">锁定版本</text>
+  <rect x="40" y="134" width="300" height="96" rx="10" class="new"/>
+  <text x="58" y="162" class="t">design/hx-ui.lock.json</text>
+  <text x="58" y="186" class="m">version 2.29.0 → 2.32.0</text>
+  <text x="58" y="208" class="s">client/web @hx/ui 与 pnpm-lock 同步</text>
+
+  <rect x="400" y="134" width="300" height="96" rx="10" class="new"/>
+  <text x="418" y="162" class="t">pnpm run gen:theme</text>
+  <text x="418" y="186" class="s">theme.gen.css / theme.gen.ts / Kt 不变</text>
+  <text x="418" y="208" class="s">docs/api/theme.md 只改版本行</text>
+  <path d="M340,182 L398,182" class="lg" marker-end="url(#ag)"/>
+
+  <rect x="760" y="134" width="600" height="96" rx="10" class="new"/>
+  <text x="778" y="162" class="t">check:theme 与 HX-UI-KT 解耦版本</text>
+  <text x="778" y="186" class="s">KT 按库里 HxUi.VERSION (2.29.0) 的发布包核对自己的生成物</text>
+  <text x="778" y="208" class="s">新守卫 ktLagErrors: KT 已有颜色 / 圆角 / 动效在 2.32 不许变, 只许新增</text>
+  <path d="M700,182 L758,182" class="lg" marker-end="url(#ag)"/>
+
+  <text x="40" y="282" class="lane">WEB KIT</text>
+  <rect x="40" y="294" width="300" height="150" rx="10" class="old"/>
+  <text x="58" y="322" class="t">kit/hx-next.tsx (垫片)</text>
+  <text x="58" y="346" class="s">W4 用 2.29 原子件拼的</text>
+  <text x="58" y="368" class="m">Metric · Timeline · Toolbar</text>
+  <text x="58" y="392" class="s">删除, aop 棘轮登记一并去掉</text>
+  <path d="M340,368 L398,368" class="ln" marker-end="url(#a)"/>
+
+  <rect x="400" y="294" width="300" height="150" rx="10" class="new"/>
+  <text x="418" y="322" class="t">HX-UI 2.32.0 真件</text>
+  <text x="418" y="346" class="m">@hx/ui/ui/{metric,timeline,toolbar}</text>
+  <text x="418" y="368" class="s">Toolbar: Radix 方向键, 搜索框回车提交</text>
+  <text x="418" y="392" class="s">Kit 只做语气映射 HX_TONE</text>
+  <path d="M700,368 L758,368" class="lg" marker-end="url(#ag)"/>
+
+  <rect x="760" y="294" width="290" height="150" rx="10" class="box"/>
+  <text x="778" y="322" class="t">KitMetric / KitTimeline / KitToolbar</text>
+  <text x="778" y="346" class="s">名字与参数不变</text>
+  <text x="778" y="368" class="s">切点 ui.pview.node 的 core: 实现</text>
+  <text x="778" y="392" class="s">ViewV113 不用改</text>
+
+  <rect x="1070" y="294" width="290" height="150" rx="10" class="new"/>
+  <text x="1088" y="322" class="t">ui/me/Look.tsx</text>
+  <text x="1088" y="346" class="s">2.32 ThemeSkin 多了 seed</text>
+  <text x="1088" y="368" class="s">外观页先不列 seed</text>
+  <text x="1088" y="392" class="s">(W1 改成按主题合成时再列)</text>
+
+  <text x="40" y="496" class="lane">官网 SITE</text>
+  <rect x="40" y="508" width="300" height="110" rx="10" class="old"/>
+  <text x="58" y="536" class="t">site/src/tokens.site.css</text>
+  <text x="58" y="560" class="s">手抄的字号阶 / 字距 / 毛玻璃 / 投影</text>
+  <text x="58" y="584" class="s">删除, build.mjs 不再拼它</text>
+  <path d="M340,562 L398,562" class="ln" marker-end="url(#a)"/>
+  <rect x="400" y="508" width="300" height="110" rx="10" class="new"/>
+  <text x="418" y="536" class="t">sync-hxui → tokens.gen.css</text>
+  <text x="418" y="560" class="s">同名同值令牌直接从 2.32 tokens.json 出</text>
+  <text x="418" y="584" class="m">sync-hxui --check 通过</text>
+
+  <text x="40" y="670" class="lane">截图 (暗色 1440)</text>
+  <rect x="40" y="682" width="1320" height="52" rx="10" class="box"/>
+  <text x="58" y="714" class="s">App 5 页 (设置, 插件界面, 提示词, 光效, 接入向导) 逐像素相同 · 官网 5 页相同 · 只有 ?pvmock&amp;v113 的指标卡, 时间线, 工具条换成 HX-UI 真件后略有不同</text>
+</svg>
