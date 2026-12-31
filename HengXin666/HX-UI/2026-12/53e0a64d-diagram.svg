@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Noto Sans CJK SC, Inter, sans-serif">
+<rect width="1200" height="640" fill="#121315"/>
+<text x="40" y="52" fill="#e6e6e3" font-size="24" font-weight="700">seed 皮肤图表 5 色: 2.32.0 跟强调色转色相 → 2.33.0 固定分类色板</text>
+<text x="40" y="80" fill="#9a9b9c" font-size="14">HX-AIOA 默认深色强调色 #E4E4E7 (OKLCH 色度 0.004) 下, 2.32.0 的 5 个系列都是同一个灰</text>
+<rect x="40" y="104" width="340" height="500" rx="14" fill="#1b1c1e" stroke="#ffffff1a"/>
+<text x="60" y="136" fill="#f26966" font-size="16" font-weight="700">2.32.0 (回归)</text>
+<text x="60" y="160" fill="#a1a2a1" font-size="12">chart-n = oklch(from accent l c h + 72°·(n-1))</text>
+<text x="60" y="178" fill="#a1a2a1" font-size="12">色度≈0 时转色相不改变颜色</text>
+<text x="60" y="204" fill="#c9cac8" font-size="13">灰强调色 · 深色 (sheet #1d1e20)</text>
+<rect x="60" y="214" width="50" height="34" rx="6" fill="#e4e4e7" stroke="#ffffff22"/>
+<text x="85" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#e4e4e7</text>
+<rect x="118" y="214" width="50" height="34" rx="6" fill="#e7e3e4" stroke="#ffffff22"/>
+<text x="143" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#e7e3e4</text>
+<rect x="176" y="214" width="50" height="34" rx="6" fill="#e6e4e2" stroke="#ffffff22"/>
+<text x="201" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#e6e4e2</text>
+<rect x="234" y="214" width="50" height="34" rx="6" fill="#e3e5e3" stroke="#ffffff22"/>
+<text x="259" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#e3e5e3</text>
+<rect x="292" y="214" width="50" height="34" rx="6" fill="#e2e5e6" stroke="#ffffff22"/>
+<text x="317" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#e2e5e6</text>
+<text x="60" y="304" fill="#c9cac8" font-size="13">灰强调色 · 浅色</text>
+<rect x="60" y="314" width="50" height="34" rx="6" fill="#18181b" stroke="#ffffff22"/>
+<text x="85" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#18181b</text>
+<rect x="118" y="314" width="50" height="34" rx="6" fill="#1b1718" stroke="#ffffff22"/>
+<text x="143" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#1b1718</text>
+<rect x="176" y="314" width="50" height="34" rx="6" fill="#1a1816" stroke="#ffffff22"/>
+<text x="201" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#1a1816</text>
+<rect x="234" y="314" width="50" height="34" rx="6" fill="#171917" stroke="#ffffff22"/>
+<text x="259" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#171917</text>
+<rect x="292" y="314" width="50" height="34" rx="6" fill="#15191a" stroke="#ffffff22"/>
+<text x="317" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#15191a</text>
+<text x="60" y="404" fill="#c9cac8" font-size="13">默认青强调色 · 深色</text>
+<rect x="60" y="414" width="50" height="34" rx="6" fill="#5ed3c3" stroke="#ffffff22"/>
+<text x="85" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#5ed3c3</text>
+<rect x="118" y="414" width="50" height="34" rx="6" fill="#8dbfff" stroke="#ffffff22"/>
+<text x="143" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#8dbfff</text>
+<rect x="176" y="414" width="50" height="34" rx="6" fill="#e2a3e0" stroke="#ffffff22"/>
+<text x="201" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#e2a3e0</text>
+<rect x="234" y="414" width="50" height="34" rx="6" fill="#f8a488" stroke="#ffffff22"/>
+<text x="259" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#f8a488</text>
+<rect x="292" y="414" width="50" height="34" rx="6" fill="#bfc36e" stroke="#ffffff22"/>
+<text x="317" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#bfc36e</text>
+<text x="60" y="504" fill="#c9cac8" font-size="13">Nord</text>
+<rect x="60" y="514" width="50" height="34" rx="6" fill="#88c0d0" stroke="#ffffff22"/>
+<text x="85" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#88c0d0</text>
+<rect x="118" y="514" width="50" height="34" rx="6" fill="#b4b0dc" stroke="#ffffff22"/>
+<text x="143" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#b4b0dc</text>
+<rect x="176" y="514" width="50" height="34" rx="6" fill="#d9a6b3" stroke="#ffffff22"/>
+<text x="201" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#d9a6b3</text>
+<rect x="234" y="514" width="50" height="34" rx="6" fill="#ceb08a" stroke="#ffffff22"/>
+<text x="259" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#ceb08a</text>
+<rect x="292" y="514" width="50" height="34" rx="6" fill="#9dc19e" stroke="#ffffff22"/>
+<text x="317" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#9dc19e</text>
+<rect x="410" y="104" width="380" height="500" rx="14" fill="#1b1c1e" stroke="#ffffff1a"/>
+<text x="430" y="136" fill="#5ed3c3" font-size="16" font-weight="700">2.33.0 推导 (seed.css = seedChartColors)</text>
+<rect x="430" y="164" width="340" height="62" rx="8" fill="#232427" stroke="#5ed3c355"/>
+<text x="444" y="188" fill="#e6e6e3" font-size="13" font-weight="700">1 色板 (同 default / quiet / multica)</text>
+<text x="444" y="210" fill="#a1a2a1" font-size="11">靛275 青190 琥珀75 品红330 绿150; 深色档 = theme.css 暗色值</text>
+<path d="M600 226 v10" stroke="#5ed3c3" stroke-width="2"/>
+<rect x="430" y="236" width="340" height="62" rx="8" fill="#232427" stroke="#5ed3c355"/>
+<text x="444" y="260" fill="#e6e6e3" font-size="13" font-weight="700">2 chart-1</text>
+<text x="444" y="282" fill="#a1a2a1" font-size="11">强调色 OKLCH 色度 ≥ 0.04 → 强调色, 否则 → 靛</text>
+<path d="M600 298 v10" stroke="#5ed3c3" stroke-width="2"/>
+<rect x="430" y="308" width="340" height="62" rx="8" fill="#232427" stroke="#5ed3c355"/>
+<text x="444" y="332" fill="#e6e6e3" font-size="13" font-weight="700">3 撞色</text>
+<text x="444" y="354" fill="#a1a2a1" font-size="11">色相离强调色 < 30° 的一色换成靛 (青绿都近只换更近的)</text>
+<path d="M600 370 v10" stroke="#5ed3c3" stroke-width="2"/>
+<rect x="430" y="380" width="340" height="62" rx="8" fill="#232427" stroke="#5ed3c355"/>
+<text x="444" y="404" fill="#e6e6e3" font-size="13" font-weight="700">4 模式</text>
+<text x="444" y="426" fill="#a1a2a1" font-size="11">sheet OKLab L < 0.5 → 深色档, 否则浅色档</text>
+<path d="M600 442 v10" stroke="#5ed3c3" stroke-width="2"/>
+<rect x="430" y="452" width="340" height="62" rx="8" fill="#232427" stroke="#5ed3c355"/>
+<text x="444" y="476" fill="#e6e6e3" font-size="13" font-weight="700">5 底线</text>
+<text x="444" y="498" fill="#a1a2a1" font-size="11">深色 L ≥ sheet+0.34, 浅色 L ≤ sheet−0.34 → 对 sheet ≥ 3:1</text>
+<path d="M600 514 v10" stroke="#5ed3c3" stroke-width="2"/>
+<rect x="430" y="524" width="340" height="62" rx="8" fill="#232427" stroke="#5ed3c355"/>
+<text x="444" y="548" fill="#e6e6e3" font-size="13" font-weight="700">CSS 双来源</text>
+<text x="444" y="570" fill="#a1a2a1" font-size="11">sheet 与 accent 各编进一个 oklab 色, color-mix 各半, 再 ×2 还原</text>
+<rect x="820" y="104" width="340" height="500" rx="14" fill="#1b1c1e" stroke="#ffffff1a"/>
+<text x="840" y="136" fill="#63ca84" font-size="16" font-weight="700">2.33.0 结果</text>
+<text x="840" y="160" fill="#a1a2a1" font-size="12">每色对 sheet 对比度 ≥ 3:1</text>
+<text x="840" y="204" fill="#c9cac8" font-size="13">灰强调色 · 深色: chart-1 = 靛</text>
+<rect x="840" y="214" width="50" height="34" rx="6" fill="#7989ff" stroke="#ffffff22"/>
+<text x="865" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#7989ff</text>
+<rect x="898" y="214" width="50" height="34" rx="6" fill="#00b9b2" stroke="#ffffff22"/>
+<text x="923" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#00b9b2</text>
+<rect x="956" y="214" width="50" height="34" rx="6" fill="#e49e22" stroke="#ffffff22"/>
+<text x="981" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#e49e22</text>
+<rect x="1014" y="214" width="50" height="34" rx="6" fill="#cf57c8" stroke="#ffffff22"/>
+<text x="1039" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#cf57c8</text>
+<rect x="1072" y="214" width="50" height="34" rx="6" fill="#439458" stroke="#ffffff22"/>
+<text x="1097" y="264" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#439458</text>
+<text x="840" y="304" fill="#c9cac8" font-size="13">灰强调色 · 浅色</text>
+<rect x="840" y="314" width="50" height="34" rx="6" fill="#5862e1" stroke="#ffffff22"/>
+<text x="865" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#5862e1</text>
+<rect x="898" y="314" width="50" height="34" rx="6" fill="#008d87" stroke="#ffffff22"/>
+<text x="923" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#008d87</text>
+<rect x="956" y="314" width="50" height="34" rx="6" fill="#b37000" stroke="#ffffff22"/>
+<text x="981" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#b37000</text>
+<rect x="1014" y="314" width="50" height="34" rx="6" fill="#b139ab" stroke="#ffffff22"/>
+<text x="1039" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#b139ab</text>
+<rect x="1072" y="314" width="50" height="34" rx="6" fill="#2f8247" stroke="#ffffff22"/>
+<text x="1097" y="364" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#2f8247</text>
+<text x="840" y="404" fill="#c9cac8" font-size="13">默认青强调色: chart-1 = 强调色, 青 → 靛</text>
+<rect x="840" y="414" width="50" height="34" rx="6" fill="#5ed3c3" stroke="#ffffff22"/>
+<text x="865" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#5ed3c3</text>
+<rect x="898" y="414" width="50" height="34" rx="6" fill="#7f8fff" stroke="#ffffff22"/>
+<text x="923" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#7f8fff</text>
+<rect x="956" y="414" width="50" height="34" rx="6" fill="#e49e22" stroke="#ffffff22"/>
+<text x="981" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#e49e22</text>
+<rect x="1014" y="414" width="50" height="34" rx="6" fill="#cf57c8" stroke="#ffffff22"/>
+<text x="1039" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#cf57c8</text>
+<rect x="1072" y="414" width="50" height="34" rx="6" fill="#439458" stroke="#ffffff22"/>
+<text x="1097" y="464" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#439458</text>
+<text x="840" y="504" fill="#c9cac8" font-size="13">Nord: chart-1 = 强调色</text>
+<rect x="840" y="514" width="50" height="34" rx="6" fill="#88c0d0" stroke="#ffffff22"/>
+<text x="865" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#88c0d0</text>
+<rect x="898" y="514" width="50" height="34" rx="6" fill="#7f8fff" stroke="#ffffff22"/>
+<text x="923" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#7f8fff</text>
+<rect x="956" y="514" width="50" height="34" rx="6" fill="#e49e22" stroke="#ffffff22"/>
+<text x="981" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#e49e22</text>
+<rect x="1014" y="514" width="50" height="34" rx="6" fill="#dc64d4" stroke="#ffffff22"/>
+<text x="1039" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#dc64d4</text>
+<rect x="1072" y="514" width="50" height="34" rx="6" fill="#5faf72" stroke="#ffffff22"/>
+<text x="1097" y="564" fill="#8b8c8d" font-size="10" text-anchor="middle" font-family="monospace">#5faf72</text>
+<text x="40" y="628" fill="#6f7071" font-size="11">default / quiet / multica 不读 seed.css, 画面逐像素不变; 浏览器计算值与 deriveSeedTokens 逐通道差 ≤ 1/255 (53 组主题)</text>
+</svg>
