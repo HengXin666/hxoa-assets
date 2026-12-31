@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="820" height="400" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#555"/></marker></defs>
+<text x="20" y="24" font-size="15" font-weight="bold">最近播放可删除: 只动记录, 不动视频文件</text>
+<g stroke="#334" stroke-width="1.2">
+<rect x="20" y="50" width="200" height="120" rx="8" fill="#eef3ff"/>
+<rect x="300" y="50" width="220" height="120" rx="8" fill="#fff4e0"/>
+<rect x="600" y="50" width="200" height="120" rx="8" fill="#e9f8ee"/>
+<rect x="20" y="230" width="200" height="130" rx="8" fill="#eef3ff"/>
+<rect x="300" y="230" width="220" height="130" rx="8" fill="#fff4e0"/>
+<rect x="600" y="230" width="200" height="130" rx="8" fill="#fde8e8"/>
+</g>
+<g stroke="#555" fill="none" stroke-width="1.4" marker-end="url(#a)">
+<path d="M220 110 H298"/><path d="M520 110 H598"/><path d="M220 295 H298"/><path d="M520 295 H598"/><path d="M410 170 V228"/>
+</g>
+<g fill="#111">
+<text x="35" y="75" font-weight="bold">最近播放页</text>
+<text x="35" y="98">悬停 × / 右键 从历史删除</text>
+<text x="35" y="118">选择模式: 勾选 Shift Ctrl Ctrl+A</text>
+<text x="35" y="138">清空全部 (确认弹窗)</text>
+<text x="35" y="158">底部提示条 撤销</text>
+<text x="315" y="75" font-weight="bold">progress.json v2</text>
+<text x="315" y="98">path → position, duration,</text>
+<text x="315" y="118">finished, updated, watched?</text>
+<text x="315" y="138">删历史 = 去掉 watched</text>
+<text x="315" y="158">撤销 = 把 watched 放回</text>
+<text x="615" y="75" font-weight="bold">不动</text>
+<text x="615" y="98">续播位置 (position)</text>
+<text x="615" y="118">番剧 已看完 标记</text>
+<text x="615" y="138">视频文件本身</text>
+<text x="35" y="255" font-weight="bold">设置 → 隐私</text>
+<text x="35" y="278">记录播放历史 开关</text>
+<text x="35" y="298">[ ] 同时清除续播位置</text>
+<text x="35" y="318">[ ] 同时清除缩略图缓存</text>
+<text x="35" y="338">清空播放历史 (确认)</text>
+<text x="315" y="255" font-weight="bold">每次写都 读-改-写</text>
+<text x="315" y="278">播放器的进度保存不会</text>
+<text x="315" y="298">把删掉的记录写回来</text>
+<text x="315" y="318">关掉记录: 照常存续播,</text>
+<text x="315" y="338">不盖 watched</text>
+<text x="615" y="255" font-weight="bold">可选清除 (只删这些)</text>
+<text x="615" y="278">state/watch_later/*</text>
+<text x="615" y="298">thumbnails/*/md5(uri).png</text>
+<text x="615" y="318">  (仅历史里的视频)</text>
+<text x="615" y="338">路径越界一律拒删</text>
+</g>
+</svg>
