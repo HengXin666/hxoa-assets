@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="900" height="560" fill="#f6f7fb"/>
+<text x="20" y="30" font-size="18" font-weight="700" fill="#222">天气页 / AI 额度页 布局 (展开宽 420, 内容 376)</text>
+<!-- weather -->
+<g transform="translate(20,50)">
+<rect width="420" height="300" rx="22" fill="#000"/>
+<text x="22" y="24" font-size="11" fill="#999">页指示 (框架 lane)</text>
+<circle cx="60" cy="80" r="26" fill="#333"/><text x="44" y="85" font-size="11" fill="#ccc">图标</text>
+<text x="96" y="92" font-size="34" font-weight="700" fill="#fff">-12°</text>
+<text x="96" y="114" font-size="12" fill="#fff">阴  13°/2°</text>
+<text x="96" y="132" font-size="11" fill="#999">定位 城市名 (elide)</text>
+<g fill="#262626"><rect x="214" y="44" width="88" height="36" rx="10"/><rect x="310" y="44" width="88" height="36" rx="10"/><rect x="214" y="86" width="88" height="36" rx="10"/></g>
+<rect x="310" y="86" width="88" height="36" rx="10" fill="#3a2e10"/>
+<text x="222" y="66" font-size="10" fill="#bbb">体感 / 湿度 / 风 / 日出日落 2x2</text>
+<line x1="22" y1="146" x2="398" y2="146" stroke="#333"/>
+<text x="22" y="164" font-size="10" fill="#fff">未来 12 小时 (时 · 图标 · 温度曲线 · 降水)</text>
+<polyline points="40,200 90,192 140,188 190,194 240,204 290,210 340,206 390,200" fill="none" stroke="#f5ae39" stroke-width="2"/>
+<line x1="22" y1="220" x2="398" y2="220" stroke="#222"/>
+<rect x="24" y="226" width="48" height="66" rx="9" fill="#1a1a1a"/>
+<text x="30" y="242" font-size="10" fill="#fff">今天  明天  周五 ... 7 列等宽</text>
+<polyline points="48,268 102,262 156,264 210,260 264,266 318,262 372,258" fill="none" stroke="#f5ae39" stroke-width="1.5"/>
+<polyline points="48,280 102,276 156,278 210,274 264,280 318,276 372,272" fill="none" stroke="#4ba3f7" stroke-width="1.5"/>
+</g>
+<!-- quota -->
+<g transform="translate(460,50)">
+<rect width="420" height="300" rx="22" fill="#000"/>
+<g fill="#1c1c1c"><rect x="22" y="40" width="110" height="24" rx="12" fill="#2b1f44"/><rect x="138" y="40" width="110" height="24" rx="12"/><rect x="254" y="40" width="110" height="24" rx="12"/></g>
+<text x="30" y="56" font-size="10" fill="#c8b3ff">供应商芯片 (elide, 超 3 个左右翻)</text>
+<circle cx="80" cy="140" r="44" fill="none" stroke="#7c5cff" stroke-width="7"/>
+<circle cx="80" cy="140" r="33" fill="none" stroke="#4ba3f7" stroke-width="6"/>
+<text x="62" y="146" font-size="20" font-weight="700" fill="#fff">14%</text>
+<text x="150" y="96" font-size="12" font-weight="700" fill="#fff">Codex · PLUS (elide)</text>
+<text x="150" y="124" font-size="11" fill="#fff">● 5 小时          剩余 14%</text>
+<text x="150" y="140" font-size="10" fill="#999">38 分钟后重置</text>
+<text x="150" y="164" font-size="11" fill="#fff">● 每周            剩余 43%</text>
+<text x="150" y="180" font-size="10" fill="#999">1 月 5 日 09:00 重置</text>
+<text x="150" y="214" font-size="10" fill="#777">12:31 更新 / 余额类: 大号 ¥ 金额 + 充值/赠送</text>
+<text x="22" y="270" font-size="10" fill="#999">≥100% 用尽: 橙色, 环满; 所有 Text 宽度绑定 + elide</text>
+</g>
+<g transform="translate(20,380)" font-size="13" fill="#222">
+<text y="0" font-weight="700">胶囊 / 提示</text>
+<rect y="14" width="200" height="34" rx="17" fill="#000"/><text x="16" y="36" fill="#fff" font-size="12">伞  14:00 前后有雨 (elide)</text>
+<rect x="230" y="14" width="200" height="34" rx="17" fill="#000"/><circle cx="252" cy="31" r="10" fill="none" stroke="#f5ae39" stroke-width="3"/><text x="270" y="36" fill="#fff" font-size="12">Codex 86%</text>
+<rect x="460" y="14" width="150" height="34" rx="17" fill="#000"/><text x="476" y="36" fill="#fff" font-size="12">12:30  云 -12°</text>
+<text y="80">数据: weather_parse 增加逐小时温度 / 是否白天 (detail.hours), 额度窗口给 remaining, 其余不动。</text>
+<text y="102">压测 fixtures: 超长城市名, -38°/46°, 8 个供应商, 超长模型名, 用量 135%。</text>
+</g>
+</svg>
