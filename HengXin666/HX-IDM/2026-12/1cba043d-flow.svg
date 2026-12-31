@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" font-family="sans-serif" font-size="13">
+<rect width="760" height="420" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<g stroke="#333" fill="none" marker-end="url(#a)">
+<path d="M130,50 L180,50"/><path d="M330,50 L380,50"/><path d="M530,50 L580,50"/>
+<path d="M655,72 L655,130"/><path d="M580,155 L530,155"/><path d="M380,155 L330,155"/>
+<path d="M255,177 L255,230"/><path d="M180,255 L130,255"/><path d="M330,255 L380,255"/>
+<path d="M455,277 L455,330"/>
+</g>
+<g fill="#eef4ff" stroke="#3366cc">
+<rect x="10" y="28" width="120" height="44" rx="6"/><rect x="180" y="28" width="150" height="44" rx="6"/>
+<rect x="380" y="28" width="150" height="44" rx="6"/><rect x="580" y="28" width="150" height="44" rx="6"/>
+<rect x="580" y="133" width="150" height="44" rx="6"/><rect x="380" y="133" width="150" height="44" rx="6"/>
+<rect x="180" y="133" width="150" height="44" rx="6"/>
+</g>
+<rect x="180" y="233" width="150" height="44" rx="6" fill="#fff6e5" stroke="#cc8800"/>
+<rect x="10" y="233" width="120" height="44" rx="6" fill="#e9f7ec" stroke="#2a8a3e"/>
+<rect x="380" y="233" width="150" height="44" rx="6" fill="#fdeaea" stroke="#c0392b"/>
+<rect x="380" y="333" width="150" height="44" rx="6" fill="#fdeaea" stroke="#c0392b"/>
+<g text-anchor="middle">
+<text x="70" y="55">update.sh</text>
+<text x="255" y="47">新 AppImage</text><text x="255" y="63">--version 自检</text>
+<text x="455" y="47">当前版硬链 .old</text><text x="455" y="63">rename 换上新版</text>
+<text x="655" y="47">systemctl stop</text><text x="655" y="63">SIGTERM: 暂停+落盘</text>
+<text x="655" y="152">快照 hxidm.sqlite</text><text x="655" y="168">(+wal) 到 backups/</text>
+<text x="455" y="152">systemctl start</text><text x="455" y="168">Store 先读版本</text>
+<text x="255" y="152">健康窗口: active,</text><text x="255" y="168">无重启, 未退出 78</text>
+<text x="255" y="260">健康?</text>
+<text x="70" y="260">完成</text>
+<text x="455" y="252">换回 .old</text><text x="455" y="268">恢复库快照</text>
+<text x="455" y="352">起旧版, 非零退出</text><text x="455" y="368">当前库另存不删</text>
+<text x="155" y="248" font-size="11">是</text><text x="355" y="248" font-size="11">否</text>
+</g>
+</svg>
