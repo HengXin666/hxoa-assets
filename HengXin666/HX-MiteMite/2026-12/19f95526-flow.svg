@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="980" height="430" fill="#0f1115"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b93a7"/></marker></defs>
+<g fill="#e6e8ee">
+<text x="20" y="28" font-size="16" font-weight="bold">HX-MiteMite 应用内更新 / 更新日志 / 版本对比</text>
+<rect x="20" y="50" width="250" height="150" rx="10" fill="#1b1f2a" stroke="#3b82f6"/>
+<text x="34" y="74" font-weight="bold">CI (appimage.yml, push main)</text>
+<text x="34" y="98">版本: 0.1.0-r&lt;N&gt; + commit + 日期</text>
+<text x="34" y="118">→ 编进程序 (--version, 设置页)</text>
+<text x="34" y="142">release_notes.py: 上个 tag..HEAD</text>
+<text x="34" y="162">合入 PR 按 feat/fix/perf… 分组</text>
+<text x="34" y="182">每条带 PR 链接 → Release 正文</text>
+<rect x="360" y="50" width="270" height="150" rx="10" fill="#1b1f2a" stroke="#a855f7"/>
+<text x="374" y="74" font-weight="bold">GitHub Releases</text>
+<text x="374" y="98">v0.1.0-r21, r22 … (AppImage,</text>
+<text x="374" y="118">SHA256SUMS, update.sh)</text>
+<text x="374" y="142">releases.atom (查新版, 不耗额度)</text>
+<text x="374" y="162">/releases?per_page=100 (日志正文)</text>
+<text x="374" y="182">缓存: XDG_CACHE_HOME/&lt;app&gt;/</text>
+<rect x="20" y="240" width="460" height="170" rx="10" fill="#1b1f2a" stroke="#22c55e"/>
+<text x="34" y="264" font-weight="bold">HX-UI-Qt 0.22.0 (通用)</text>
+<text x="34" y="288">HxUpdater: + revisionTag (r9 &lt; r10, -r&lt;N&gt; 算正式版)</text>
+<text x="34" y="308">                + checkIntervalHours, settingsFile</text>
+<text x="34" y="328">HxReleaseNotes: 列表 / 区间 (from, to] / 合并汇总</text>
+<text x="34" y="352">QML: UpdateBanner (有新版·下载进度·重启生效)</text>
+<text x="34" y="372">        ReleaseNotesView (按版本 Markdown)</text>
+<text x="34" y="392">        ReleaseCompareView (两版本, 默认 当前→最新)</text>
+<rect x="520" y="240" width="440" height="170" rx="10" fill="#1b1f2a" stroke="#f59e0b"/>
+<text x="534" y="264" font-weight="bold">HX-MiteMite 接入</text>
+<text x="534" y="288">启动后后台检查 (可关, 频率), 顶部 UpdateBanner</text>
+<text x="534" y="308">设置 → 更新: 当前版本 / 检查 / 自动下载</text>
+<text x="534" y="328">                     更新日志 / 版本对比</text>
+<text x="534" y="352">下载 → sha256 校验 → 原子换软链, 旧版进 .old</text>
+<text x="534" y="372">提示重启, 不强制; 开发构建只看日志不替换</text>
+<text x="534" y="392">不动视频与配置</text>
+</g>
+<g stroke="#8b93a7" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M270,125 L356,125"/><path d="M495,200 L300,236"/><path d="M495,200 L700,236"/><path d="M480,325 L516,325"/>
+</g>
+</svg>
