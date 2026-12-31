@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="900" height="210" fill="#15131a"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa"/></marker></defs>
+<g fill="#24212c" stroke="#5a5470">
+<rect x="20" y="20" width="200" height="170" rx="10"/><rect x="270" y="60" width="170" height="90" rx="10"/>
+<rect x="490" y="60" width="170" height="90" rx="10"/><rect x="710" y="60" width="170" height="90" rx="10" stroke="#f5ae39"/></g>
+<g fill="#eee"><text x="34" y="44" font-weight="bold">mpv 属性 (MpvCore)</text>
+<text x="34" y="70" fill="#bbb">video-params gamma/primaries/w/h</text><text x="34" y="92" fill="#bbb">video-target-params (gpu-next 才有)</text>
+<text x="34" y="114" fill="#bbb">track-list dolby-vision-profile</text><text x="34" y="136" fill="#bbb">container-fps, 声道数</text>
+<text x="34" y="158" fill="#bbb">补帧档位 / 着色器 / af 实际值</text><text x="34" y="180" fill="#f5ae39">target 缺省 → target-trc (auto=SDR)</text>
+<text x="284" y="92" font-weight="bold">badges::Signal</text><text x="284" y="116" fill="#bbb">纯数据, 一处组装</text>
+<text x="504" y="92" font-weight="bold">badges::compute</text><text x="504" y="116" fill="#bbb">表驱动 → Banner</text><text x="504" y="136" fill="#bbb">tst_badges 16 例</text>
+<text x="724" y="92" font-weight="bold">QualityBanner.qml</text><text x="724" y="116" fill="#bbb">左上滑入 · 光泽</text><text x="724" y="136" fill="#bbb">4.5s 收起 · 可关</text></g>
+<g stroke="#9aa" stroke-width="2" marker-end="url(#a)"><line x1="220" y1="105" x2="266" y2="105"/><line x1="440" y1="105" x2="486" y2="105"/><line x1="660" y1="105" x2="706" y2="105"/></g>
+</svg>
