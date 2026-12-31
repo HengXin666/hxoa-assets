@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="900" height="360" fill="#121315"/>
+<text x="24" y="34" fill="#EDEDEB" font-size="19" font-weight="600">HX-UI-KT 0.5.0: 数据件只从 stillInk() 取色</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#9B9CA0"/></marker></defs>
+<g font-size="13">
+<rect x="24" y="60" width="230" height="250" rx="10" fill="#1B1C1F" stroke="#2A2B2F"/>
+<text x="40" y="86" fill="#9B9CA0">调用方传的颜色</text>
+<text x="40" y="118" fill="#EDEDEB">teal / amber / accent</text>
+<text x="40" y="142" fill="#EDEDEB">success / chart1..5</text>
+<text x="40" y="174" fill="#E5A73B">warning</text>
+<text x="40" y="198" fill="#F2603F">danger</text>
+<text x="40" y="236" fill="#9B9CA0">用量占比 fraction</text>
+<text x="40" y="260" fill="#9B9CA0">(Meter 自动)</text>
+</g>
+<path d="M260 185 L330 185" stroke="#9B9CA0" stroke-width="2" marker-end="url(#a)"/>
+<g font-size="13">
+<rect x="338" y="60" width="230" height="250" rx="10" fill="#1B1C1F" stroke="#2A2B2F"/>
+<text x="354" y="86" fill="#9B9CA0">StillInk (Still.kt)</text>
+<text x="354" y="118" fill="#EDEDEB">of(c): 非语义 -&gt; 灰</text>
+<text x="354" y="142" fill="#EDEDEB">part(i, c): 灰阶由亮到暗</text>
+<text x="354" y="166" fill="#EDEDEB">nowOf(c): 现在 = 主字色</text>
+<text x="354" y="190" fill="#EDEDEB">level(f): &gt;=80% / &gt;=90%</text>
+<text x="354" y="230" fill="#9B9CA0">ChartRead.kt</text>
+<text x="354" y="254" fill="#9B9CA0">按住 / 横拖读数, 点一下照常</text>
+</g>
+<path d="M574 185 L644 185" stroke="#9B9CA0" stroke-width="2" marker-end="url(#a)"/>
+<g font-size="13">
+<rect x="652" y="60" width="224" height="250" rx="10" fill="#1B1C1F" stroke="#2A2B2F"/>
+<text x="668" y="86" fill="#9B9CA0">原名件, 新画法</text>
+<rect x="668" y="104" width="190" height="4" rx="2" fill="#2A2B2F"/><rect x="668" y="104" width="70" height="4" rx="2" fill="#9B9CA0"/>
+<rect x="668" y="120" width="190" height="4" rx="2" fill="#2A2B2F"/><rect x="668" y="120" width="160" height="4" rx="2" fill="#E5A73B"/>
+<rect x="668" y="136" width="190" height="6" rx="3" fill="#2A2B2F"/><rect x="668" y="136" width="176" height="6" rx="3" fill="#F2603F"/>
+<g fill="#3B3D41"><rect x="668" y="170" width="10" height="30"/><rect x="684" y="178" width="10" height="22"/><rect x="700" y="166" width="10" height="34"/><rect x="716" y="182" width="10" height="18"/><rect x="732" y="172" width="10" height="28"/></g>
+<rect x="748" y="160" width="10" height="40" fill="#EDEDEB"/>
+<text x="668" y="232" fill="#EDEDEB">Meter UsageBar TickMeter</text>
+<text x="668" y="252" fill="#EDEDEB">AreaChart MiniSpark Trend</text>
+<text x="668" y="272" fill="#EDEDEB">FocusBars StackBars Status</text>
+<text x="668" y="292" fill="#9B9CA0">删: Neon, 分段, 描线, 呼吸</text>
+</g>
+<text x="24" y="340" fill="#64656A" font-size="12">消费方 HX-AIOA 升到 0.5.0 后, 数据页不再自己挑色 (HX-AIOA #2478)</text>
+</svg>
