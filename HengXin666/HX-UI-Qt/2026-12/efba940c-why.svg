@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" font-family="sans-serif" font-size="13">
+<rect width="760" height="250" fill="#111827"/>
+<text x="20" y="28" fill="#f9fafb" font-size="15" font-weight="bold">CHANGELOG 0.17.0 Dialog line: what it says vs what happened</text>
+<rect x="20" y="45" width="340" height="180" rx="10" fill="#3b1d1d" stroke="#ef4444"/>
+<text x="36" y="70" fill="#fca5a5" font-weight="bold">Now (wrong)</text>
+<text x="36" y="96" fill="#f3f4f6">一键体检 opens 改钉预览</text>
+<text x="36" y="116" fill="#f3f4f6">→ preview "used to open underneath"</text>
+<text x="36" y="136" fill="#f3f4f6">   the checkup dialog</text>
+<text x="36" y="166" fill="#9ca3af">Blames the hx-pxy symptom on</text>
+<text x="36" y="184" fill="#9ca3af">Dialog creation order.</text>
+<rect x="400" y="45" width="340" height="180" rx="10" fill="#14321f" stroke="#22c55e"/>
+<text x="416" y="70" fill="#86efac" font-weight="bold">Corrected (matches v0.17.0 release)</text>
+<text x="416" y="96" fill="#f3f4f6">Dialog fix: the dialog opened last</text>
+<text x="416" y="116" fill="#f3f4f6">stacks on top (was creation order)</text>
+<text x="416" y="146" fill="#f3f4f6">hx-pxy symptom: screenshot run left</text>
+<text x="416" y="166" fill="#f3f4f6">the preview open between the dark</text>
+<text x="416" y="186" fill="#f3f4f6">and light passes</text>
+<line x1="362" y1="135" x2="396" y2="135" stroke="#e5e7eb" stroke-width="2"/>
+<polygon points="396,130 404,135 396,140" fill="#e5e7eb"/>
+</svg>
