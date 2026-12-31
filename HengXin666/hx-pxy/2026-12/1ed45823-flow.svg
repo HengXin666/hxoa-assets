@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect width="980" height="430" fill="#0f172a"/>
+<text x="24" y="32" fill="#e2e8f0" font-size="17" font-weight="600">「被谁使用」: 共享入口按成员记账 + 进程归到 systemd unit</text>
+<g fill="#1e293b" stroke="#334155">
+<rect x="24" y="62" width="200" height="96" rx="10"/><rect x="24" y="214" width="200" height="96" rx="10"/>
+<rect x="290" y="62" width="250" height="96" rx="10"/><rect x="290" y="214" width="250" height="120" rx="10"/>
+<rect x="610" y="62" width="346" height="96" rx="10"/><rect x="610" y="214" width="346" height="120" rx="10"/>
+</g>
+<text x="40" y="88" fill="#93c5fd" font-weight="600">Mihomo /connections</text>
+<text x="40" y="110" fill="#cbd5e1">inboundName + inboundUser</text>
+<text x="40" y="130" fill="#cbd5e1">每秒一次 (已有采集器)</text>
+<text x="40" y="240" fill="#93c5fd" font-weight="600">编译器</text>
+<text x="40" y="262" fill="#cbd5e1">聚合入口 + IN-USER 成员</text>
+<text x="40" y="282" fill="#cbd5e1">→ (入口, 用户名) → listener_id</text>
+<text x="306" y="88" fill="#86efac" font-weight="600">① metrics 归属</text>
+<text x="306" y="110" fill="#cbd5e1">共享入口连接同时记到聚合行</text>
+<text x="306" y="130" fill="#cbd5e1">和成员 listener (之前只记聚合)</text>
+<text x="306" y="240" fill="#86efac" font-weight="600">① traffic_totals (SQLite)</text>
+<text x="306" y="262" fill="#cbd5e1">+ last_used_at (迁移回填)</text>
+<text x="306" y="282" fill="#cbd5e1">+ 成员记账起点 (meta, 版本化)</text>
+<text x="306" y="302" fill="#cbd5e1">每分钟一次短事务, 重启 5 秒 Flush</text>
+<text x="626" y="88" fill="#fcd34d" font-weight="600">REST</text>
+<text x="626" y="110" fill="#cbd5e1">GET /listeners/usage  累计 · 最近使用 · 记账起点</text>
+<text x="626" y="130" fill="#cbd5e1">POST /listeners/unused/delete  闲置复核后批量删</text>
+<text x="626" y="240" fill="#fcd34d" font-weight="600">② 使用者 (用量账本)</text>
+<text x="626" y="262" fill="#cbd5e1">来源端口 → /proc/net/tcp inode → pid</text>
+<text x="626" y="282" fill="#cbd5e1">pid → /proc/pid/cgroup → unit / scope</text>
+<text x="626" y="302" fill="#cbd5e1">显示: webx 服务名 &gt; unit &gt; 进程名</text>
+<text x="626" y="322" fill="#cbd5e1">中转 · 出口组 · 节点池 页显示</text>
+<g stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M224 110H288"/><path d="M224 262H288"/><path d="M415 158V212"/><path d="M540 274C575 274 575 110 608 110"/><path d="M224 120C255 150 590 200 608 262"/>
+</g>
+<text x="24" y="380" fill="#94a3b8">Qt 中转页: 每行「最近使用 · N 天前 / 从未」, 可排序; 筛选「从未使用 / 30 天未用」→ 二次确认 → 批量删除 (一次 Apply)</text>
+<text x="24" y="402" fill="#94a3b8">「从未」只在记账起点之后才算: 升级当天的共享成员显示「记账 0 天」, 不会被 30 天筛选误删</text>
+</svg>
