@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+  <rect width="980" height="520" fill="#0f1115"/>
+  <text x="24" y="38" fill="#e6e8ee" font-size="20" font-weight="600">A2: 安卓渲染插件界面件 1.13</text>
+  <text x="24" y="62" fill="#8a90a0" font-size="13">同一份样例 protocol/fixtures/plugin-view/v113.json, 与 Web W4 同名 Kit 件</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b8def"/></marker></defs>
+  <g font-size="13">
+    <rect x="24" y="96" width="200" height="110" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+    <text x="40" y="122" fill="#e6e8ee" font-weight="600">服务端 GET /plugin-view</text>
+    <text x="40" y="146" fill="#8a90a0">downgradeView(view, vf)</text>
+    <text x="40" y="168" fill="#8a90a0">vf 含 22 个 1.13 能力</text>
+    <text x="40" y="190" fill="#e0a84f">toastx 不报 -&gt; 剥掉</text>
+
+    <rect x="270" y="96" width="210" height="110" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+    <text x="286" y="122" fill="#e6e8ee" font-weight="600">pvjson 解析</text>
+    <text x="286" y="146" fill="#8a90a0">PvJson.kt + PvJsonV113.kt</text>
+    <text x="286" y="168" fill="#8a90a0">ask -&gt; confirm + yes + tone</text>
+    <text x="286" y="190" fill="#8a90a0">PvFeats.V113</text>
+
+    <rect x="526" y="96" width="210" height="110" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+    <text x="542" y="122" fill="#e6e8ee" font-weight="600">模型 (kit)</text>
+    <text x="542" y="146" fill="#8a90a0">sealed PvV113 : PvNode</text>
+    <text x="542" y="168" fill="#8a90a0">PvLead, Section 头部, pop</text>
+    <text x="542" y="190" fill="#8a90a0">PluginView.kt 只加可选字段</text>
+
+    <rect x="782" y="96" width="174" height="110" rx="10" fill="#1a2233" stroke="#5b8def"/>
+    <text x="798" y="122" fill="#e6e8ee" font-weight="600">切点 ui.pview.node</text>
+    <text x="798" y="146" fill="#8a90a0">core: PvV113View</text>
+    <text x="798" y="168" fill="#8a90a0">ui.pview.action.pop</text>
+    <text x="798" y="190" fill="#8a90a0">core: PvPop -&gt; KitSheet</text>
+
+    <line x1="224" y1="151" x2="266" y2="151" stroke="#5b8def" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="480" y1="151" x2="522" y2="151" stroke="#5b8def" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="736" y1="151" x2="778" y2="151" stroke="#5b8def" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="869" y1="206" x2="869" y2="244" stroke="#5b8def" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+  <rect x="24" y="250" width="932" height="180" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+  <text x="40" y="276" fill="#e6e8ee" font-size="14" font-weight="600">Kit 件 (KitV113.kt / KitV113Data.kt), 用 HX-UI-KT 0.4.1 的件拼</text>
+  <g font-size="12" fill="#c9ccd6">
+    <text x="40" y="304">KitMetric = Card + MiniSpark</text>
+    <text x="40" y="326">KitMeter = TickMeter + TickLegend</text>
+    <text x="40" y="348">KitBadge = Dot / LiveDot + KitTagChip</text>
+    <text x="40" y="370">KitSegmentView = KitSegment</text>
+    <text x="40" y="392">KitKbd = raisedSkin 键帽</text>
+    <text x="350" y="304">KitCode = CodeBlock + KitCopy</text>
+    <text x="350" y="326">KitCopyView = CodeBlock (打码) + KitCopy</text>
+    <text x="350" y="348">KitTimeline = Icon / Dot + Text</text>
+    <text x="350" y="370">KitStepList = KitRowGroup + KitRow</text>
+    <text x="350" y="392">KitAvatars = LocalPvFace + CountChip</text>
+    <text x="660" y="304">KitChart = ComboChart / RingMeter</text>
+    <text x="660" y="326">KitMarkdown = 块切分 + Text / CodeBlock</text>
+    <text x="660" y="348">KitToolbar = Field + 分段 + 动作</text>
+    <text x="660" y="370">KitColumns = 竖排 Column</text>
+    <text x="660" y="392">段头 = KitBlock + 动作行</text>
+  </g>
+  <text x="40" y="416" fill="#8a90a0" font-size="12">HX-UI-KT 发版带 Metric / Timeline / Toolbar 后换库件</text>
+  <g font-size="12">
+    <rect x="24" y="446" width="932" height="54" rx="10" fill="#141a14" stroke="#2f4a2f"/>
+    <text x="40" y="468" fill="#7fc47f">已验: 容器 gradle compileTestKotlinDesktop 通过; V113 parse / feats / markdown 单测通过; check:kit, check:aop, server 38/38</text>
+    <text x="40" y="488" fill="#e0a84f">待做: 渲染类截图交 CI (容器 skiko 起不来); 去掉 ui-kit todo 要 kit:shots 两端截图; toastx 另做</text>
+  </g>
+</svg>
