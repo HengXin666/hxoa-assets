@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+  <rect width="980" height="470" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+  <text x="20" y="30" font-size="17" font-weight="bold" fill="#222">HX-IDM 直链上游健康检查 (h1)</text>
+
+  <g fill="#eef4ff" stroke="#4a78c2">
+    <rect x="20" y="60" width="200" height="74" rx="8"/>
+    <rect x="20" y="160" width="200" height="74" rx="8"/>
+  </g>
+  <text x="32" y="82" fill="#1f3d73" font-weight="bold">脚本插件 manifest.json</text>
+  <text x="32" y="102" fill="#333">"upstreams": [{id, url, kind,</text>
+  <text x="32" y="120" fill="#333"> probe:{url, loginPattern…}}]</text>
+  <text x="32" y="182" fill="#1f3d73" font-weight="bold">main.js 可选 probe(id)</text>
+  <text x="32" y="202" fill="#333">C++: Plugin::upstreams()</text>
+  <text x="32" y="220" fill="#333">     / probeUpstream()</text>
+
+  <rect x="290" y="95" width="220" height="110" rx="8" fill="#f3f0ff" stroke="#7a5cc2"/>
+  <text x="302" y="118" fill="#3d2a73" font-weight="bold">PluginHost::probeUpstream</text>
+  <text x="302" y="140" fill="#333">有 probe() → 插件自己判断</text>
+  <text x="302" y="160" fill="#333">否则 HTTP 探测 + 插件 cookie</text>
+  <text x="302" y="180" fill="#333">停用的插件不发请求</text>
+
+  <rect x="580" y="60" width="380" height="180" rx="8" fill="#fff8ec" stroke="#c28a2a"/>
+  <text x="592" y="82" fill="#6b4a10" font-weight="bold">判定 → UpstreamHealth</text>
+  <circle cx="600" cy="104" r="6" fill="#2e9d57"/><text x="614" y="109">可用: 2xx/3xx (okPattern 命中)</text>
+  <circle cx="600" cy="130" r="6" fill="#d64545"/><text x="614" y="135">不可用: 网络错误 / 5xx / 其它 4xx / okPattern 不符</text>
+  <circle cx="600" cy="156" r="6" fill="#d89b1c"/><text x="614" y="161">需登录: 401 / 403 / loginPattern (如 31001)</text>
+  <circle cx="600" cy="182" r="6" fill="#d89b1c"/><text x="614" y="187">限流: 429 / rateLimitPattern</text>
+  <circle cx="600" cy="208" r="6" fill="#999"/><text x="614" y="213">未知: 没有检查 / 插件 probe() 出错</text>
+
+  <rect x="290" y="285" width="300" height="160" rx="8" fill="#eefaf2" stroke="#2e9d57"/>
+  <text x="302" y="308" fill="#1d5c33" font-weight="bold">UpstreamMonitor (调度)</text>
+  <text x="302" y="330" fill="#333">按需: 全部检查 / 单个插件 /</text>
+  <text x="302" y="348" fill="#333">  新建任务粘贴了从没查过的链接</text>
+  <text x="302" y="370" fill="#333">后台: 仅窗口打开时, 单次定时器</text>
+  <text x="302" y="388" fill="#333">  到下一个到期项, 每项最多 30 分钟一次</text>
+  <text x="302" y="410" fill="#333">第三方解析: 后台从不检查</text>
+  <text x="302" y="430" fill="#b03030" font-weight="bold">关窗 = 零定时器 (perf-resident)</text>
+
+  <rect x="660" y="285" width="300" height="160" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+  <text x="672" y="308" fill="#1f3d73" font-weight="bold">界面 (HX-UI-Qt)</text>
+  <text x="672" y="330" fill="#333">插件页 / 设置›插件:</text>
+  <text x="672" y="348" fill="#333">  卡片「解析插件 · 直链上游」</text>
+  <text x="672" y="366" fill="#333">  Badge 状态点 + 检查时间 + 延迟 + 原因</text>
+  <text x="672" y="390" fill="#333">新建任务对话框:</text>
+  <text x="672" y="408" fill="#333">  链接被插件接管时显示状态点</text>
+  <text x="672" y="426" fill="#333">  (多个上游取最差)</text>
+
+  <rect x="20" y="300" width="200" height="110" rx="8" fill="#fafafa" stroke="#999" stroke-dasharray="5,3"/>
+  <text x="32" y="322" fill="#444" font-weight="bold">UiHost::shownChanged</text>
+  <text x="32" y="344" fill="#333">窗口建好 → setActive(true)</text>
+  <text x="32" y="364" fill="#333">窗口释放 → setActive(false)</text>
+  <text x="32" y="388" fill="#777">--start-hidden: 从不检查</text>
+
+  <g stroke="#555" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M220,97 L290,130"/>
+    <path d="M220,197 L290,170"/>
+    <path d="M510,150 L580,150"/>
+    <path d="M440,285 L420,205"/>
+    <path d="M590,365 L660,365"/>
+    <path d="M220,355 L290,355"/>
+  </g>
+  <text x="446" y="255" fill="#555">调用</text>
+  <text x="596" y="356" fill="#555">rows</text>
+</svg>
