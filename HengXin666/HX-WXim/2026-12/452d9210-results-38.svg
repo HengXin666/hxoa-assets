@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="20" font-weight="bold">#38 单字顺序对齐 DLL: 回放 858 句 / 21390 键 (%)</text>
+<rect x="560" y="16" width="14" height="14" fill="#9aa5b1"/><text x="580" y="28" font-size="13">main 7ce2a05 (#40 后)</text>
+<rect x="740" y="16" width="14" height="14" fill="#07C160"/><text x="760" y="28" font-size="13">本 PR</text>
+<text x="20" y="76" font-size="14">预编辑</text>
+<rect x="130" y="60" width="256.9" height="14" fill="#9aa5b1"/><text x="392.9" y="72" font-size="12">96.46</text>
+<rect x="130" y="76" width="258.6" height="14" fill="#07C160"/><text x="394.6" y="88" font-size="12">96.48 (+0.02)</text>
+<text x="700" y="82" font-size="11" fill="#666">轴起点 93</text>
+<text x="20" y="118" font-size="14">首选</text>
+<rect x="130" y="102" width="101.6" height="14" fill="#9aa5b1"/><text x="237.6" y="114" font-size="12">86.46</text>
+<rect x="130" y="118" width="103.6" height="14" fill="#07C160"/><text x="239.6" y="130" font-size="12">86.52 (+0.06)</text>
+<text x="700" y="124" font-size="11" fill="#666">轴起点 83</text>
+<text x="20" y="160" font-size="14">前5</text>
+<rect x="130" y="144" width="139.2" height="14" fill="#9aa5b1"/><text x="275.2" y="156" font-size="12">90.93</text>
+<rect x="130" y="160" width="142.9" height="14" fill="#07C160"/><text x="278.9" y="172" font-size="12">91.01 (+0.08)</text>
+<text x="700" y="166" font-size="11" fill="#666">轴起点 88</text>
+<text x="20" y="202" font-size="14">整页</text>
+<rect x="130" y="186" width="32.6" height="14" fill="#9aa5b1"/><text x="168.6" y="198" font-size="12">34.08</text>
+<rect x="130" y="202" width="47.7" height="14" fill="#07C160"/><text x="183.7" y="214" font-size="12">35.96 (+1.88)</text>
+<text x="700" y="208" font-size="11" fill="#666">轴起点 30</text>
+<text x="20" y="244" font-size="14">上屏词首选</text>
+<rect x="130" y="228" width="45.4" height="14" fill="#9aa5b1"/><text x="181.4" y="240" font-size="12">65.97</text>
+<rect x="130" y="244" width="45.4" height="14" fill="#07C160"/><text x="181.4" y="256" font-size="12">65.97 (+0.00)</text>
+<text x="700" y="250" font-size="11" fill="#666">轴起点 63</text>
+<text x="20" y="286" font-size="14">2字母前5</text>
+<rect x="130" y="270" width="136.1" height="14" fill="#9aa5b1"/><text x="272.1" y="282" font-size="12">89.57</text>
+<rect x="130" y="286" width="121.9" height="14" fill="#07C160"/><text x="257.9" y="298" font-size="12">89.22 (-0.35)</text>
+<text x="700" y="292" font-size="11" fill="#666">轴起点 86</text>
+<text x="20" y="322" font-size="16" font-weight="bold">二分: 2 字母前 5 重合 (zh 上 中 挤到 再 前面的来源)</text>
+<text x="20" y="351" font-size="13">main (#40 后)</text><rect x="200" y="339" width="365.6" height="14" fill="#07C160"/><text x="571.6" y="351" font-size="12">89.57</text>
+<text x="20" y="373" font-size="13">仅 LM 打分</text><rect x="200" y="361" width="337.6" height="14" fill="#07C160"/><text x="543.6" y="373" font-size="12">89.22</text>
+<text x="20" y="395" font-size="13">仅 LTR 列</text><rect x="200" y="383" width="234.4" height="14" fill="#FA5151"/><text x="440.4" y="395" font-size="12">87.93</text>
+<text x="20" y="417" font-size="13">LM+LTR 含 35=2</text><rect x="200" y="405" width="206.4" height="14" fill="#FA5151"/><text x="412.4" y="417" font-size="12">87.58</text>
+<text x="20" y="439" font-size="13">合入版</text><rect x="200" y="427" width="337.6" height="14" fill="#07C160"/><text x="543.6" y="439" font-size="12">89.22</text>
+<text x="20" y="464" font-size="12" fill="#666">去掉 LTR 列 35=2 (两字母声母整输入) 后 zh 的 70 键回来; 剩余 -0.35 是 ka 的 咯 (次要读音, 留在 notes/mix.md)</text>
+</svg>
