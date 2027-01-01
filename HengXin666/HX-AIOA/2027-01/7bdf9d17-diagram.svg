@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+<rect width="980" height="300" fill="#0f1115"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b8def"/></marker></defs>
+<text x="24" y="38" fill="#e6e8ee" font-size="20" font-weight="600">T2 GitHub: 走势头部换指标卡, 12 周换面积图</text>
+<text x="24" y="62" fill="#8a90a0" font-size="13">server/src/github/trend-view.ts headNodes / weeksChart -&gt; overview.card 与 repo.detail 插槽</text>
+<rect x="24" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="38" y="122" fill="#e6e8ee" font-size="13" font-weight="600">GithubAcct.trend</text>
+<text x="38" y="148" fill="#8a90a0" font-size="12">已有快照 (D1/KV)</text>
+<text x="38" y="170" fill="#8a90a0" font-size="12">本 PR 不加读</text>
+<text x="38" y="192" fill="#8a90a0" font-size="12">不加请求</text>
+<line x1="236" y1="171.0" x2="260" y2="171.0" stroke="#5b8def" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="264" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="278" y="122" fill="#e6e8ee" font-size="13" font-weight="600">headNodes</text>
+<text x="278" y="148" fill="#8a90a0" font-size="12">metric 14 天提交</text>
+<text x="278" y="170" fill="#8a90a0" font-size="12">spark 每天提交</text>
+<text x="278" y="192" fill="#8a90a0" font-size="12">stats PR 合入 / Issue</text>
+<line x1="476" y1="171.0" x2="500" y2="171.0" stroke="#5b8def" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="504" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="518" y="122" fill="#e6e8ee" font-size="13" font-weight="600">weeksChart</text>
+<text x="518" y="148" fill="#8a90a0" font-size="12">chart area 12 周</text>
+<text x="518" y="170" fill="#8a90a0" font-size="12">title 含合计</text>
+<text x="518" y="192" fill="#8a90a0" font-size="12">卡片插槽收 metric/chart</text>
+<line x1="716" y1="171.0" x2="740" y2="171.0" stroke="#5b8def" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="744" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="758" y="122" fill="#e6e8ee" font-size="13" font-weight="600">两端渲染</text>
+<text x="758" y="148" fill="#8a90a0" font-size="12">KitMetric + KitChart</text>
+<text x="758" y="170" fill="#e0a84f" font-size="12">老端 metric -&gt; stats</text>
+<text x="758" y="192" fill="#e0a84f" font-size="12">chart 单系列 -&gt; bars</text>
+<text x="24" y="276" fill="#8a90a0" font-size="12">黄字 = 老端 (没带 vf) 由宿主 downgradeView 降级的样子</text>
+</svg>
