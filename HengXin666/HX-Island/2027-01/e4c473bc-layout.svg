@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" font-family="sans-serif" font-size="13">
+<rect width="760" height="330" fill="#cfdcec"/>
+<path d="M90 10 h580 q-24 0 -24 24 v110 q0 28 -28 28 h-476 q-28 0 -28 -28 v-110 q0 -24 -24 -24z" fill="#000"/>
+<text x="140" y="42" fill="#fff" font-weight="bold" font-size="16">待办<tspan fill="#34c759">清单</tspan></text>
+<text x="300" y="42" fill="#fff">◔ 11月1日 周日 <tspan font-weight="bold">09:41</tspan></text>
+<text x="590" y="42" fill="#fff">ılı ⚙</text>
+<circle cx="130" cy="100" r="11" fill="#2a2a2a"/><text x="126" y="105" fill="#fff">‹</text>
+<circle cx="630" cy="100" r="11" fill="#2a2a2a"/><text x="626" y="105" fill="#fff">›</text>
+<text x="160" y="100" fill="#fff" font-size="30" font-weight="bold">0/3</text><text x="160" y="122" fill="#8e8e93">左栏: 主信息</text>
+<rect x="380" y="58" width="220" height="80" rx="14" fill="#1c1c1e"/><text x="395" y="90" fill="#fff">右栏: 列表卡 / 控制</text><text x="395" y="112" fill="#8e8e93">超长文字… 单行省略</text>
+<g fill="#5a5a5a"><circle cx="345" cy="160" r="3"/><circle cx="356" cy="160" r="3"/></g><rect x="364" y="157" width="20" height="6" rx="3" fill="#fff"/><g fill="#5a5a5a"><circle cx="392" cy="160" r="3"/><circle cx="403" cy="160" r="3"/><circle cx="414" cy="160" r="3"/></g>
+<text x="90" y="205" fill="#111" font-weight="bold">顶栏: 两色页名 | 电量+日期+时间 | 状态  ·  ‹ › 翻页 + 页点 (≤8 页), 删除图标页签排</text>
+<text x="90" y="230" fill="#111">页: 音乐 · 工作台(日程/待办/消息/置物架/剪贴板) · 专注 · 天气 · AI 额度 · 系统性能 · 托盘</text>
+<text x="90" y="255" fill="#111">临时弹出 (不占页点): 系统提示 OSD · 审批 · 语音 · 验证码 · 到点提醒</text>
+<text x="90" y="280" fill="#111">收起: 480x60 胶囊 = 电量环 · 大时间 · 常驻项 · 律动条</text>
+<text x="90" y="305" fill="#111">验收: 每页 左岛仔/右我们 并排截图, 页数一致, 长文本不溢出</text>
+</svg>
