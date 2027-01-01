@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" font-family="Noto Sans SC, sans-serif" font-size="14">
+<rect width="860" height="300" fill="#fff"/>
+<g stroke="#333" fill="#f4f4f4">
+<rect x="20" y="40" width="170" height="60" rx="8"/><rect x="20" y="180" width="170" height="60" rx="8"/>
+<rect x="250" y="110" width="190" height="70" rx="8" fill="#fde9e4"/>
+<rect x="500" y="110" width="150" height="70" rx="8"/>
+<rect x="700" y="40" width="140" height="60" rx="8"/><rect x="700" y="180" width="140" height="60" rx="8"/>
+</g>
+<g fill="#111">
+<text x="105" y="66" text-anchor="middle">系统深色模式</text><text x="105" y="86" text-anchor="middle" font-size="12">isSystemInDarkTheme()</text>
+<text x="105" y="206" text-anchor="middle">外观 → 明暗</text><text x="105" y="226" text-anchor="middle" font-size="12">跟随系统 / 浅色 / 深色</text>
+<text x="345" y="138" text-anchor="middle">AppearancePrefs.resolve</text><text x="345" y="160" text-anchor="middle" font-size="12">mode ?: system → dark</text>
+<text x="575" y="138" text-anchor="middle">withTheme</text><text x="575" y="160" text-anchor="middle" font-size="12">seed 深浅两份, 取当前</text>
+<text x="770" y="66" text-anchor="middle">AioaTheme / 静</text><text x="770" y="86" text-anchor="middle" font-size="12">库现成浅色令牌</text>
+<text x="770" y="206" text-anchor="middle">系统栏图标</text><text x="770" y="226" text-anchor="middle" font-size="12">SystemBars(dark)</text>
+</g>
+<g stroke="#E5482A" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M190 70 L250 130"/><path d="M190 210 L250 160"/><path d="M440 145 L500 145"/><path d="M650 135 L700 75"/><path d="M650 160 L700 205"/>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#E5482A"/></marker></defs>
+<text x="20" y="24" font-size="15" font-weight="bold">安卓明暗: 默认跟随系统, 外观里可固定浅色或深色</text>
+</svg>
