@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+  <rect width="980" height="560" fill="#0f1115"/>
+  <text x="24" y="38" fill="#e6e8ee" font-size="20" font-weight="600">A2 跟进: 安卓插件界面件 1.13 补齐</text>
+  <text x="24" y="62" fill="#8a90a0" font-size="13">基于 main 06b8bda, HX-UI-KT 仍 0.4.1 (A1 #2513 升 0.5.0 互不依赖); 样例 protocol/fixtures/plugin-view/v113.json</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b8def"/></marker></defs>
+  <g font-size="13">
+    <rect x="24" y="90" width="300" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+    <text x="40" y="116" fill="#e6e8ee" font-weight="600">回执 toastx</text>
+    <text x="40" y="140" fill="#8a90a0">PvFeats.V113 报 toastx -&gt; 服务端不剥</text>
+    <text x="40" y="162" fill="#8a90a0">PvJsonV113.toast -&gt; PvToast</text>
+    <text x="40" y="184" fill="#8a90a0">PvState.act: rich -&gt; pvReplyToast</text>
+    <text x="40" y="206" fill="#8a90a0">kitToast(error=危险, undo=act)</text>
+    <text x="40" y="228" fill="#e0a84f">只有一句话: 照旧界面上方</text>
+
+    <rect x="340" y="90" width="300" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+    <text x="356" y="116" fill="#e6e8ee" font-weight="600">ui 模块 (kit/)</text>
+    <text x="356" y="140" fill="#8a90a0">tabs 有图标 -&gt; PvIconTabs</text>
+    <text x="356" y="162" fill="#8a90a0">   Chip(icon) + KitSwap</text>
+    <text x="356" y="184" fill="#8a90a0">KitColumns(cols, items)</text>
+    <text x="356" y="206" fill="#8a90a0">   宽 ≥ 280×cols + 16×(cols-1) 横排</text>
+    <text x="356" y="228" fill="#8a90a0">md -&gt; LocalPvMarkdown (默认 KitMarkdown)</text>
+
+    <rect x="656" y="90" width="300" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+    <text x="672" y="116" fill="#e6e8ee" font-weight="600">App 根 AvatarLocals</text>
+    <text x="672" y="140" fill="#8a90a0">LocalPvFace:</text>
+    <text x="672" y="162" fill="#8a90a0">   有 uid -&gt; PersonFace (真头像)</text>
+    <text x="672" y="184" fill="#8a90a0">   只有名字 -&gt; KitAvatar 非账号兜底</text>
+    <text x="672" y="206" fill="#8a90a0">LocalPvMarkdown:</text>
+    <text x="672" y="228" fill="#8a90a0">   MarkdownText(extLinks=false)</text>
+
+    <line x1="640" y1="165" x2="656" y2="165" stroke="#5b8def" stroke-width="2" marker-end="url(#a)"/>
+
+    <rect x="24" y="270" width="932" height="120" rx="10" fill="#141821" stroke="#2a2f3a"/>
+    <text x="40" y="296" fill="#e6e8ee" font-weight="600">宽度决定并排列</text>
+    <rect x="40" y="312" width="150" height="66" rx="8" fill="#1d2230" stroke="#3a4152"/>
+    <text x="52" y="334" fill="#8a90a0">手机 412</text>
+    <rect x="52" y="342" width="126" height="12" rx="3" fill="#5b8def"/>
+    <rect x="52" y="360" width="126" height="12" rx="3" fill="#4fb88a"/>
+    <rect x="220" y="312" width="330" height="66" rx="8" fill="#1d2230" stroke="#3a4152"/>
+    <text x="232" y="334" fill="#8a90a0">平板 / 横屏 900: 两列等宽</text>
+    <rect x="232" y="346" width="146" height="22" rx="3" fill="#5b8def"/>
+    <rect x="392" y="346" width="146" height="22" rx="3" fill="#4fb88a"/>
+    <text x="580" y="334" fill="#8a90a0">指标卡 (蓝) 与计量条 (绿) 来自样例 columns 2</text>
+    <text x="580" y="358" fill="#8a90a0">CI: compare/v113-light|dark.png 竖排</text>
+    <text x="580" y="378" fill="#8a90a0">     compare/v113-wide.png 横排 (新增)</text>
+
+    <rect x="24" y="414" width="932" height="120" rx="10" fill="#171a21" stroke="#3a2a2a"/>
+    <text x="40" y="440" fill="#e6e8ee" font-weight="600">不做</text>
+    <text x="40" y="464" fill="#8a90a0">ui-kit.ts 14 个 android todo 不删: gen-ui-docs --check 要两端 PNG 已提交; 容器无 skiko, CI 截图只上传产物</text>
+    <text x="40" y="486" fill="#8a90a0">分段选项图标, toast 警告 / 提示两档, Markdown 表格, 升 HX-UI-KT (归 A1)</text>
+    <text x="40" y="508" fill="#8a90a0">截图齐后另一个小 PR 删 todo (KitColumns / KitAvatars / KitMarkdown 与 A2 其余 11 个)</text>
+  </g>
+</svg>
