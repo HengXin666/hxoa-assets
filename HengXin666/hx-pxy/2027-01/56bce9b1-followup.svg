@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490" font-family="sans-serif">
+<rect width="760" height="490" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" fill="#222">#241 之后延后的代理页事项</text>
+<rect x="20" y="60" width="720" height="60" rx="8" fill="#e8f0fe" stroke="#888"/>
+<text x="36" y="85" font-size="15" fill="#111">#241 已交付 0.3.26</text><text x="36" y="107" font-size="13" fill="#555">GLOBAL 精简 · 先筛后测 · 路由总览 · 谁在用</text>
+<rect x="20" y="140" width="720" height="60" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="36" y="165" font-size="15" fill="#111">1 配置拓扑视图</text><text x="36" y="187" font-size="13" fill="#555">规则层 → 组 → 当前节点, 可点组切换</text>
+<line x1="380" y1="120" x2="380" y2="140" stroke="#888"/>
+<rect x="20" y="220" width="720" height="60" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="36" y="245" font-size="15" fill="#111">2 用途筛选</text><text x="36" y="267" font-size="13" fill="#555">IP 验货标签并进 /groups, Gemini / 流媒体 / AI</text>
+<line x1="380" y1="200" x2="380" y2="220" stroke="#888"/>
+<rect x="20" y="300" width="720" height="60" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="36" y="325" font-size="15" fill="#111">3 每地区最快一个</text><text x="36" y="347" font-size="13" fill="#555">地区筛选落地后再看是否需要</text>
+<line x1="380" y1="280" x2="380" y2="300" stroke="#888"/>
+<rect x="20" y="380" width="720" height="60" rx="8" fill="#f4f4f4" stroke="#888"/>
+<text x="36" y="405" font-size="15" fill="#111">4 小修</text><text x="36" y="427" font-size="13" fill="#555">/explain 隐藏组 hx-google-ai 显示 0 成员</text>
+<line x1="380" y1="360" x2="380" y2="380" stroke="#888"/>
+</svg>
