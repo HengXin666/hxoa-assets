@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="760" height="300" fill="#101218"/>
+<text x="20" y="28" fill="#fff" font-size="16" font-weight="bold">p7 收起胶囊与弹出层 (HX-Island#80)</text>
+<text x="20" y="58" fill="#8e8e93">收起胶囊 (ResidentRow, 高度随面板 ≤ 50, 不盖 KDE 面板)</text>
+<rect x="20" y="68" width="330" height="43" rx="14" fill="#000"/>
+<circle cx="45" cy="89" r="11" fill="none" stroke="#fff" stroke-width="2.5"/><text x="38" y="93" fill="#fff" font-size="9">76</text>
+<text x="66" y="96" fill="#fff" font-size="18" font-weight="bold">09:41</text>
+<text x="128" y="95" fill="#ffc93c">☁</text><text x="144" y="95" fill="#fff" font-weight="bold">9°</text>
+<circle cx="190" cy="89" r="13" fill="none" stroke="#8e43ff" stroke-width="3"/>
+<circle cx="224" cy="89" r="13" fill="none" stroke="#ff741a" stroke-width="3"/>
+<circle cx="258" cy="89" r="13" fill="none" stroke="#287eff" stroke-width="3"/>
+<text x="285" y="94" fill="#fff">▍▎▍▎</text>
+<text x="370" y="84" fill="#ccc">电量环+数字 · 粗体时间 · WeatherResident ·</text>
+<text x="370" y="102" fill="#ccc">QuotaResident 服务色粗环 · 律动条</text>
+<text x="20" y="148" fill="#8e8e93">展开时有临时活动 (OTP / 语音 / 审批 / 到点提醒): 不画翻页框架, 岛缩成活动自己的尺寸</text>
+<rect x="20" y="160" width="250" height="110" rx="24" fill="#000" stroke="#333"/>
+<text x="34" y="184" fill="#fff" font-weight="bold">翻页框架 520x176</text>
+<text x="34" y="206" fill="#ccc">两色页名 / 箭头 / 页点</text>
+<path d="M280 215 h60" stroke="#fff" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#fff"/></marker></defs>
+<text x="286" y="205" fill="#30d158" font-size="11">临时活动到</text>
+<rect x="350" y="160" width="190" height="60" rx="20" fill="#000" stroke="#333"/>
+<text x="400" y="182" fill="#8e8e93" font-size="11">微信 · 验证码</text><text x="390" y="206" fill="#30d158" font-size="20" font-weight="bold">482910</text>
+<rect x="555" y="160" width="190" height="110" rx="20" fill="#000" stroke="#333"/>
+<text x="570" y="190" fill="#fff" font-size="20" font-weight="bold">15:00</text><text x="570" y="212" fill="#fff" font-weight="bold">会议标题</text>
+<text x="570" y="255" fill="#8e8e93" font-size="11">今天 · 15:00–16:00</text>
+<text x="350" y="240" fill="#ccc" font-size="11">验证码居中 (岛仔)</text><text x="350" y="256" fill="#ccc" font-size="11">会议提醒独立小岛 447x169</text>
+</svg>
