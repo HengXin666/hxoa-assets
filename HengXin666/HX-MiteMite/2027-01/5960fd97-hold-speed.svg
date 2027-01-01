@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="760" height="300" fill="#111"/>
+<rect x="20" y="20" width="720" height="150" rx="6" fill="#2a3340"/>
+<rect x="300" y="32" width="160" height="28" rx="14" fill="#000" fill-opacity=".6"/>
+<text x="380" y="51" fill="#fff" text-anchor="middle">2x 倍速中  ↑↓ 换档</text>
+<text x="380" y="110" fill="#8aa" text-anchor="middle">按住 → 或长按画面</text>
+<rect x="40" y="150" width="680" height="4" fill="#555"/><rect x="40" y="150" width="260" height="4" fill="#fb7299"/>
+<g fill="none" stroke="#ccc" stroke-width="1.5">
+<rect x="30" y="200" width="110" height="40" rx="8"/><rect x="230" y="200" width="130" height="40" rx="8"/><rect x="460" y="200" width="150" height="40" rx="8"/>
+<path d="M140 220 H230"/><path d="M360 220 H460"/><path d="M295 240 V280 H85 V240"/><path d="M535 240 V290 H85 V240"/>
+</g>
+<g fill="#ddd" text-anchor="middle">
+<text x="85" y="225">空闲</text><text x="295" y="225">按下 (等 350ms)</text><text x="535" y="225">临时倍速 (2x)</text>
+<text x="185" y="212" font-size="12">按下</text><text x="410" y="212" font-size="12">到时</text>
+<text x="190" y="275" font-size="12">松开 = 短按: 快进 5 秒</text><text x="650" y="285" font-size="12">松开: 回到原倍速</text>
+<text x="690" y="225" font-size="12">↑↓: 1.5/2/3/4</text>
+</g></svg>

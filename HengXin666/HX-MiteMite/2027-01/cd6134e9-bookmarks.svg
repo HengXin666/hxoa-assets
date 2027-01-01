@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="760" height="260" fill="#111"/>
+<rect x="40" y="200" width="680" height="5" fill="#555"/><rect x="40" y="200" width="300" height="5" fill="#fb7299"/>
+<g fill="#ffd54f"><circle cx="150" cy="202" r="4"/><circle cx="410" cy="202" r="4"/><circle cx="610" cy="202" r="4"/></g>
+<rect x="470" y="30" width="250" height="140" rx="8" fill="#222" stroke="#444"/>
+<g fill="#ddd"><text x="485" y="55" font-weight="bold">书签</text>
+<text x="485" y="85">03:12  名场面</text><text x="485" y="112">09:40</text><text x="485" y="139">15:02  ED 前彩蛋</text></g>
+<g fill="#999" font-size="12"><text x="40" y="60">B: 加书签</text><text x="40" y="82">Ctrl+B: 加书签并写备注</text><text x="40" y="104">Shift+B: 书签列表 (点击跳转)</text>
+<text x="40" y="240">按文件存到状态目录 bookmarks.json</text></g></svg>
