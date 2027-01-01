@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Noto Sans CJK SC, sans-serif">
+  <rect width="760" height="300" fill="#16181d"/>
+  <text x="190" y="32" fill="#eee" font-size="18" text-anchor="middle">改前: 头像旁竖线</text>
+  <text x="570" y="32" fill="#eee" font-size="18" text-anchor="middle">改后: 无竖线, 留白分组</text>
+  <line x1="380" y1="15" x2="380" y2="285" stroke="#444"/>
+  <g transform="translate(30,55)">
+    <circle cx="14" cy="14" r="12" fill="#e9c9a8"/><text x="36" y="19" fill="#ddd" font-size="13">Hark 与 Mmai 讨论了 6 条</text>
+    <line x1="40" y1="34" x2="40" y2="200" stroke="#888" stroke-width="3"/>
+    <circle cx="60" cy="52" r="8" fill="#e9c9a8"/><text x="74" y="56" fill="#bbb" font-size="12">Hark: 我倾向保持顶到最新</text>
+    <circle cx="60" cy="86" r="8" fill="#e9c9a8"/><text x="74" y="90" fill="#bbb" font-size="12">Mmai: 还没修完</text>
+    <rect x="48" y="108" width="270" height="40" rx="6" fill="#3a3322"/><line x1="49" y1="108" x2="49" y2="148" stroke="#e5a72a" stroke-width="3"/>
+    <circle cx="62" cy="128" r="8" fill="#e9c9a8"/><text x="76" y="132" fill="#ddd" font-size="12">Mmai @你: 能修, 约 1 天</text>
+    <text x="52" y="180" fill="#888" font-size="12">∨ 收起</text>
+  </g>
+  <g transform="translate(410,55)">
+    <circle cx="14" cy="14" r="12" fill="#e9c9a8"/><text x="36" y="19" fill="#ddd" font-size="13">Hark 与 Mmai 讨论了 6 条</text>
+    <circle cx="44" cy="52" r="8" fill="#e9c9a8"/><text x="58" y="56" fill="#bbb" font-size="12">Hark: 我倾向保持顶到最新</text>
+    <circle cx="44" cy="86" r="8" fill="#e9c9a8"/><text x="58" y="90" fill="#bbb" font-size="12">Mmai: 还没修完</text>
+    <rect x="30" y="108" width="280" height="40" rx="6" fill="#3a3322"/>
+    <circle cx="44" cy="128" r="8" fill="#e9c9a8"/><text x="58" y="132" fill="#ddd" font-size="12">Mmai @你: 能修, 约 1 天</text>
+    <text x="36" y="180" fill="#888" font-size="12">∨ 收起</text>
+    <text x="30" y="220" fill="#7fb17f" font-size="12">小头像对齐标题字, @你 只留淡黄底圆角</text>
+  </g>
+</svg>
