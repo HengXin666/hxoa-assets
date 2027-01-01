@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" font-family="sans-serif" font-size="13">
+<rect width="760" height="200" fill="#fff"/>
+<g fill="#eef2f8" stroke="#445">
+<rect x="10" y="30" width="150" height="50" rx="6"/><rect x="10" y="110" width="150" height="50" rx="6"/>
+<rect x="220" y="70" width="180" height="60" rx="6"/>
+<rect x="460" y="15" width="280" height="40" rx="6"/><rect x="460" y="80" width="280" height="40" rx="6"/><rect x="460" y="145" width="280" height="40" rx="6"/>
+</g>
+<g fill="#223"><text x="20" y="52">Hub rows (cards)</text><text x="20" y="70">hasContent per page</text>
+<text x="20" y="132">pages.enabled / order</text><text x="20" y="150">(settings 页面管理)</text>
+<text x="230" y="95">PageRegistry</text><text x="230" y="115">visiblePages = on ∧ content</text>
+<text x="470" y="40">pager (PageFocus) + nearest fallback</text>
+<text x="470" y="105">ExpandedView ring + page dots (d2)</text>
+<text x="470" y="170">settings: 暂无数据，有数据时自动显示</text></g>
+<g stroke="#445" fill="none" marker-end="url(#a)"><path d="M160 55 L220 90"/><path d="M160 135 L220 110"/>
+<path d="M400 90 L460 35"/><path d="M400 100 L460 100"/><path d="M400 110 L460 165"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#445"/></marker></defs>
+</svg>
