@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ACB1BA"/></marker>
+  </defs>
+  <rect width="980" height="470" fill="#181C22"/>
+  <text x="32" y="44" fill="#EDEEF2" font-size="22" font-weight="700">A1b 能力表登记安卓 themes (android-1689)</text>
+  <text x="32" y="70" fill="#ACB1BA" font-size="13">A1 合入 (3383f32) → android.yml 运行 1689 → 标签 android-1689 → 本 PR 把占位 99999 换成 1689</text>
+
+  <g font-size="13">
+    <rect x="32" y="100" width="280" height="120" rx="12" fill="#1D2127" stroke="#363940"/>
+    <text x="48" y="126" fill="#EDEEF2" font-weight="600">之前 (A1 合入后)</text>
+    <text x="48" y="150" fill="#ACB1BA">ANDROID_THEMES_SINCE = 99999 (TODO)</text>
+    <text x="48" y="172" fill="#ACB1BA">android.known = 1475</text>
+    <text x="48" y="194" fill="#ACB1BA">主题插件 engines.android &gt;=1475</text>
+
+    <rect x="350" y="100" width="280" height="120" rx="12" fill="#1D2127" stroke="#7AA2F7"/>
+    <text x="366" y="126" fill="#EDEEF2" font-weight="600">本 PR</text>
+    <text x="366" y="150" fill="#ACB1BA">ANDROID_THEMES_SINCE = 1689</text>
+    <text x="366" y="172" fill="#ACB1BA">android.known = 1689</text>
+    <text x="366" y="194" fill="#ACB1BA">8 个主题插件 &gt;=1689, 版本 1.0.2</text>
+
+    <rect x="668" y="100" width="280" height="120" rx="12" fill="#1D2127" stroke="#363940"/>
+    <text x="684" y="126" fill="#EDEEF2" font-weight="600">市场 "插件 × 端"</text>
+    <text x="684" y="150" fill="#ACB1BA">安卓: 缺能力 → 支持 (≥1689)</text>
+    <text x="684" y="172" fill="#ACB1BA">Web: 支持 (≥1254) 不变</text>
+    <text x="684" y="194" fill="#ACB1BA">旧安卓 (&lt;1689): 需要更新</text>
+
+    <path d="M312 160H346" stroke="#ACB1BA" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M630 160H664" stroke="#ACB1BA" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="32" y="250" width="440" height="180" rx="12" fill="#1D2127" stroke="#363940"/>
+    <text x="48" y="276" fill="#EDEEF2" font-weight="600">manifest-check (A1 的改动保留)</text>
+    <text x="48" y="300" fill="#ACB1BA">points 没登记 → 只警告 "还没接上"</text>
+    <text x="48" y="322" fill="#ACB1BA">登记了但 &gt; known (合入到发布之间) → 只警告</text>
+    <text x="48" y="344" fill="#ACB1BA">登记且 ≤ known → 低于它照拦</text>
+    <text x="48" y="376" fill="#9ECE6A">现在: themes 1689 = known, 安卓按构建号拦</text>
+    <text x="48" y="398" fill="#ACB1BA">测试: widgets (没登记) / known 调到 1688 / 1689 照拦</text>
+
+    <rect x="508" y="250" width="440" height="180" rx="12" fill="#1D2127" stroke="#363940"/>
+    <text x="524" y="276" fill="#EDEEF2" font-weight="600">check:plugins 查发布</text>
+    <text x="524" y="300" fill="#ACB1BA">在线: git ls-remote 查 android-N 标签</text>
+    <text x="524" y="322" fill="#E0AF68">android-1689 构建中 → 暂报 "没有发布过"</text>
+    <text x="524" y="344" fill="#ACB1BA">离线: 按 known = 1689 检查, 通过</text>
+    <text x="524" y="376" fill="#9ECE6A">标签出现后重跑即过, 再合入</text>
+    <text x="524" y="398" fill="#ACB1BA">文档构建号由 gen:ui-docs 生成</text>
+  </g>
+</svg>
