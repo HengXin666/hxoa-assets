@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker>
+  </defs>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="20" y="30" font-size="17" font-weight="bold" fill="#222">HX-Island 设置窗口 (岛仔 1:1) 结构</text>
+
+  <!-- entry points -->
+  <g>
+    <rect x="20" y="55" width="200" height="150" rx="8" fill="#eef3fb" stroke="#7a9cc9"/>
+    <text x="32" y="76" font-weight="bold" fill="#234">打开入口</text>
+    <text x="32" y="100" fill="#333">页面右上齿轮 (gear)</text>
+    <text x="32" y="120" fill="#333">  → settings:&lt;页 key&gt;</text>
+    <text x="32" y="142" fill="#333">托盘页「设置…」</text>
+    <text x="32" y="164" fill="#333">卡片动作 settings:&lt;分区&gt;</text>
+    <text x="32" y="186" fill="#333">hx-island --settings (D-Bus)</text>
+  </g>
+
+  <!-- window -->
+  <g>
+    <rect x="260" y="55" width="420" height="330" rx="8" fill="#f7f7f9" stroke="#888"/>
+    <text x="272" y="76" font-weight="bold" fill="#222">SettingsWindow.qml → SetRoot.qml</text>
+    <rect x="272" y="88" width="140" height="285" rx="6" fill="#e9ebef" stroke="#aaa"/>
+    <text x="282" y="108" font-weight="bold" fill="#333">侧栏 SetSidebarRow</text>
+    <text x="282" y="128" fill="#444">SetSearchBox 搜索</text>
+    <text x="282" y="150" fill="#666">岛仔</text>
+    <text x="290" y="168" fill="#333">通用 外观 位置</text>
+    <text x="290" y="184" fill="#333">页面管理</text>
+    <text x="282" y="204" fill="#666">功能</text>
+    <text x="290" y="222" fill="#333">音乐 专注与健康</text>
+    <text x="290" y="240" fill="#333">待办与置物 消息提醒</text>
+    <text x="290" y="258" fill="#333">邮箱 AI 额度 日程</text>
+    <text x="290" y="276" fill="#333">天气 时光岛</text>
+    <text x="290" y="294" fill="#333">系统性能 无线设备</text>
+    <text x="282" y="316" fill="#333">关于</text>
+    <text x="282" y="338" fill="#777" font-size="11">图标: assets/settings-icons</text>
+    <text x="282" y="354" fill="#777" font-size="11">(qrc 模块资源)</text>
+
+    <rect x="424" y="88" width="244" height="285" rx="6" fill="#ffffff" stroke="#aaa"/>
+    <text x="434" y="108" font-weight="bold" fill="#333">内容 SetSec&lt;分区&gt;.qml (16 个)</text>
+    <text x="434" y="132" fill="#444">SetFeatureHeader 功能卡 (打开)</text>
+    <text x="434" y="152" fill="#444">SetCard / SetRow / SetSeparator</text>
+    <text x="434" y="172" fill="#444">SetSwitch SetSegmented SetCombo</text>
+    <text x="434" y="192" fill="#444">SetSlider SetStepper SetField</text>
+    <text x="434" y="212" fill="#444">SetResidentStrip 常驻顺序 (拖动)</text>
+    <text x="434" y="232" fill="#444">SetAdvanced 高级 折叠</text>
+    <text x="434" y="262" fill="#666">颜色: SetPal (QML singleton)</text>
+    <text x="434" y="280" fill="#666">  跟随 general.settings_theme</text>
+  </g>
+
+  <!-- controller -->
+  <g>
+    <rect x="720" y="55" width="240" height="190" rx="8" fill="#fdf3e7" stroke="#d09a55"/>
+    <text x="732" y="76" font-weight="bold" fill="#432">SettingsController (C++)</text>
+    <text x="732" y="100" fill="#333">value(path) 默认值 / 原样</text>
+    <text x="732" y="120" fill="#333">setValue(path, v)</text>
+    <text x="732" y="140" fill="#333">setValues({...}) 一次写多键</text>
+    <text x="732" y="160" fill="#333">setPages(order, enabled)</text>
+    <text x="732" y="180" fill="#333">searchCity / weatherNow()</text>
+    <text x="732" y="200" fill="#333">openPage(key) → pageRequested</text>
+    <text x="732" y="224" fill="#776" font-size="11">QSaveFile 原子写, 0600, 保留手写键</text>
+  </g>
+
+  <g>
+    <rect x="720" y="285" width="240" height="60" rx="8" fill="#eef7ee" stroke="#6a6"/>
+    <text x="732" y="308" font-weight="bold" fill="#243">~/.config/hx-island/config.json</text>
+    <text x="732" y="330" fill="#333">ConfigWatcher (200 ms 去抖)</text>
+  </g>
+
+  <g>
+    <rect x="260" y="420" width="700" height="120" rx="8" fill="#eef3fb" stroke="#7a9cc9"/>
+    <text x="272" y="442" font-weight="bold" fill="#234">岛 (实时生效)</text>
+    <text x="272" y="466" fill="#333">applyConfig → ProviderHub: hoverSwitch, pagesEnabled, pagesOrder, providers.* 重建</text>
+    <text x="272" y="488" fill="#333">island.js pageOn(i, enabled) / pagePos(i, order) → PageFocus 排序 + ExpandedView ring / 圆点</text>
+    <text x="272" y="510" fill="#333">pageRequested(key) → PageFocus.choose("dz:" + key): 下次展开显示该页</text>
+    <text x="272" y="530" fill="#a55" font-size="12">其余 general.* / appearance.* / music.* … 目前只保存, 岛侧尚未读取</text>
+  </g>
+
+  <line x1="220" y1="130" x2="258" y2="130" stroke="#555" marker-end="url(#a)"/>
+  <line x1="680" y1="150" x2="718" y2="150" stroke="#555" marker-end="url(#a)"/>
+  <line x1="840" y1="245" x2="840" y2="283" stroke="#555" marker-end="url(#a)"/>
+  <line x1="840" y1="345" x2="840" y2="418" stroke="#555" marker-end="url(#a)"/>
+  <path d="M720,200 C600,260 560,380 560,418" fill="none" stroke="#555" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="600" y="405" fill="#666" font-size="11">openPage</text>
+</svg>
