@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Inter, 'Noto Sans CJK SC', sans-serif" font-size="13">
+<rect width="760" height="300" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g fill="#f4f4f1" stroke="#999">
+<rect x="20" y="30" width="220" height="70" rx="10"/>
+<rect x="20" y="170" width="220" height="90" rx="10"/>
+<rect x="300" y="100" width="200" height="90" rx="10"/>
+<rect x="560" y="30" width="180" height="70" rx="10"/>
+<rect x="560" y="170" width="180" height="90" rx="10"/>
+</g>
+<text x="30" y="55" font-weight="600">HxRiseSheet (页面根上的一层)</text>
+<text x="30" y="78" fill="#555">画法不变, 改成调共用层</text>
+<text x="30" y="195" font-weight="600">KitOverlay(kind = Rise)</text>
+<text x="30" y="216" fill="#555">单独全屏窗口 (安卓 edge-to-edge)</text>
+<text x="30" y="236" fill="#555">top 在状态栏下 68 / null 按内容高</text>
+<text x="30" y="254" fill="#555">skin, handle, xOnly, anchor</text>
+<text x="310" y="125" font-weight="600">RiseSheetLayer (internal)</text>
+<text x="310" y="147" fill="#555">实底 surface, 顶角 36 底角 46</text>
+<text x="310" y="167" fill="#555">遮罩, 下拉关, 收起后 onGone</text>
+<text x="570" y="55" font-weight="600">App: StillSheet</text>
+<text x="570" y="78" fill="#555">线程弹层, 在干活</text>
+<text x="570" y="195" font-weight="600">ChatLook.Still (静)</text>
+<text x="570" y="216" fill="#555">key still, 排在最后</text>
+<text x="570" y="236" fill="#555">群聊跟聊天样式设置</text>
+<g stroke="#555" stroke-width="1.4" fill="none" marker-end="url(#a)">
+<path d="M240 65 L300 125"/>
+<path d="M240 215 L300 165"/>
+<path d="M560 65 L242 200"/>
+</g>
+<text x="380" y="282" fill="#777" text-anchor="middle">HX-UI-KT 0.7.2: check:kit 不许 App 开 Dialog, 所以线程弹层走 KitOverlay; Rise 让它画成 v5 新稿</text>
+</svg>
