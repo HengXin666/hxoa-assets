@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="640" height="380" fill="#111"/>
+<text x="40" y="30" fill="#999">现在</text><text x="330" y="30" fill="#999">改后</text>
+<rect x="40" y="45" width="150" height="190" rx="8" fill="#18191c"/>
+<g fill="#eee" text-anchor="middle"><text x="115" y="72">2.0x</text><text x="115" y="102">1.5x</text><text x="115" y="132">1.25x</text><text x="115" y="162">1.0x</text><text x="115" y="192">0.75x</text><text x="115" y="222">0.5x</text></g>
+<text x="40" y="260" fill="#f66" font-size="12">当前 1.2x: 不在列表, 没有高亮</text>
+<rect x="330" y="45" width="170" height="320" rx="8" fill="#18191c"/>
+<g fill="#eee" text-anchor="middle"><text x="415" y="72">4.0x</text><text x="415" y="100">3.0x</text><text x="415" y="128">2.0x</text><text x="415" y="156">1.5x</text><text x="415" y="184">1.25x</text>
+<text x="415" y="212" fill="#fb7299" font-weight="bold">自定义 1.2x</text><text x="415" y="240">1.0x</text><text x="415" y="268">0.75x</text><text x="415" y="296">0.5x</text><text x="415" y="324">0.25x</text></g>
+<text x="520" y="212" fill="#999" font-size="12">按值插入, 高亮</text>
+<text x="330" y="372" fill="#999" font-size="12">设置 → 播放: 倍速沿用到下一个文件 (默认关, 每个文件从 1x 开始)</text>
+</svg>
