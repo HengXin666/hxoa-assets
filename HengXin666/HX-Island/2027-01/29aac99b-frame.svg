@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Noto Sans CJK SC, sans-serif">
+  <rect width="760" height="360" fill="#151821"/>
+  <text x="20" y="28" fill="#fff" font-size="16" font-weight="700">a0 岛框架: 刘海形展开岛 520x176 + 翻页导航 (取代图标页签排)</text>
+  <!-- island notch -->
+  <path d="M96 44 H120 Q140 44 140 64 V176 Q140 220 168 220 H632 Q660 220 660 176 V64 Q660 44 680 44 H704" fill="none"/>
+  <path d="M100 44 H700 Q680 44 680 64 V192 Q680 220 652 220 H148 Q120 220 120 192 V64 Q120 44 100 44 Z" fill="#000"/>
+  <text x="160" y="76" fill="#fff" font-size="15" font-weight="700">番茄<tspan fill="#fd685c">专注</tspan></text>
+  <circle cx="330" cy="71" r="8" fill="none" stroke="#ddd" stroke-width="2"/>
+  <text x="345" y="76" fill="#8e8e93" font-size="12">11月1日 周日</text>
+  <text x="430" y="76" fill="#fff" font-size="13" font-weight="700">09:41</text>
+  <text x="600" y="76" fill="#fff" font-size="12">▮▯▮ ⚙</text>
+  <circle cx="141" cy="140" r="11" fill="#2a2a2a"/><text x="137" y="145" fill="#fff" font-size="13">‹</text>
+  <circle cx="659" cy="140" r="11" fill="#2a2a2a"/><text x="655" y="145" fill="#fff" font-size="13">›</text>
+  <rect x="160" y="88" width="480" height="104" fill="none" stroke="#5a5a5a" stroke-dasharray="4 3"/>
+  <text x="172" y="110" fill="#8e8e93" font-size="12">内容区 440x110 (页面道实现: 左主信息 | 右 #1c1c1e 列表卡)</text>
+  <rect x="384" y="203" width="20" height="6" rx="3" fill="#fff"/>
+  <circle cx="413" cy="206" r="3" fill="#5a5a5a"/><circle cx="424" cy="206" r="3" fill="#5a5a5a"/><circle cx="375" cy="206" r="3" fill="#5a5a5a"/>
+  <text x="20" y="252" fill="#ddd" font-size="13">页注册表 (config.json pages.enabled / pages.order, ≤8): 音乐播放 · 工作台 · 番茄专注 · 天气预报 · AI 额度 · 系统性能 · 系统托盘</text>
+  <text x="20" y="274" fill="#ddd" font-size="13">卡片 → 页 (island.js pageOf); 页点数 = 启用页数; 箭头 / 页点 / 滚轮翻页, 悬停切页可选 (默认关)</text>
+  <text x="20" y="296" fill="#ddd" font-size="13">临时活动 (OSD / 审批 / 语音 / 验证码 / 到点提醒): 弹在岛上, 无页点, 翻页即回原页</text>
+  <text x="20" y="318" fill="#ddd" font-size="13">收起: 贴顶胶囊, 下圆角; 无活动时 电量环 · 粗体时间 · 常驻项 (AI 额度环, 天气) · 律动条</text>
+  <text x="20" y="340" fill="#8e8e93" font-size="12">验收: CI island-shots 与 ref/music.png, focus.png, compact.png, showcase-work.png 并排</text>
+</svg>
