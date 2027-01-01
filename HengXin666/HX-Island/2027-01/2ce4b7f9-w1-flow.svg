@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" font-family="sans-serif" font-size="13">
+<rect width="760" height="250" fill="#fff"/>
+<g stroke="#333" fill="#eef4ff"><rect x="20" y="30" width="200" height="70" rx="8"/><rect x="20" y="140" width="200" height="70" rx="8"/>
+<rect x="290" y="80" width="190" height="90" rx="8" fill="#e8ffe8"/><rect x="550" y="30" width="190" height="70" rx="8" fill="#fff5e0"/><rect x="550" y="140" width="190" height="70" rx="8" fill="#fff5e0"/></g>
+<text x="120" y="58" text-anchor="middle">BlueZ (system bus)</text><text x="120" y="78" text-anchor="middle" font-size="11">Device1 / Battery1, ObjectManager</text>
+<text x="120" y="168" text-anchor="middle">UPower (system bus)</text><text x="120" y="188" text-anchor="middle" font-size="11">battery fallback + 2.4G receivers</text>
+<text x="385" y="115" text-anchor="middle">WirelessProvider</text><text x="385" y="135" text-anchor="middle" font-size="11">read-only, wireless/devices</text><text x="385" y="152" text-anchor="middle" font-size="11">connected first, then 历史设备</text>
+<text x="645" y="62" text-anchor="middle">无线设备 page</text><text x="645" y="82" text-anchor="middle" font-size="11">rings, faded history, detail</text>
+<text x="645" y="172" text-anchor="middle">resident bar</text><text x="645" y="192" text-anchor="middle" font-size="11">connected + battery, max 2</text>
+<g stroke="#333" stroke-width="1.5" marker-end="url(#a)"><line x1="220" y1="65" x2="288" y2="110"/><line x1="220" y1="175" x2="288" y2="145"/><line x1="480" y1="110" x2="548" y2="70"/><line x1="480" y1="145" x2="548" y2="172"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="235" font-size="11" fill="#666">GetManagedObjects + InterfacesAdded/Removed + PropertiesChanged; EnumerateDevices + DeviceAdded/Removed. No Connect/Disconnect/Set.</text>
+</svg>
