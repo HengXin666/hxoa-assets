@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" font-family="sans-serif" font-size="13">
+<rect width="880" height="330" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">p6: 岛上真实歌词与音量 (HX-Island#80)</text>
+<g stroke="#333" fill="none" stroke-width="1.4">
+<rect x="20" y="50" width="250" height="230" rx="10" fill="#f4f1fb"/>
+<rect x="330" y="50" width="220" height="230" rx="10" fill="#eef6f0"/>
+<rect x="610" y="50" width="250" height="230" rx="10" fill="#eef2fa"/>
+</g>
+<text x="32" y="72" font-weight="bold">HXLoLi Studio</text>
+<text x="32" y="96">TrackLoader -> ASS 文件</text>
+<text x="32" y="118">plain_lyrics: 按几何还原一行一句</text>
+<text x="32" y="136" fill="#666">(照博客 plainLyrics.ts 移植)</text>
+<text x="32" y="160">LyricFeed: 按播放时钟, 单发定时器</text>
+<text x="32" y="178" fill="#666">只在下一句开始时醒, 暂停不醒</text>
+<text x="32" y="202">CommandServer "lyrics watch"</text>
+<text x="32" y="220" fill="#666">保持连接, 换句推一行 JSON</text>
+<text x="32" y="244">MPRIS Volume (已有, 可写)</text>
+<text x="342" y="72" font-weight="bold">本地套接字 + D-Bus</text>
+<text x="342" y="100">hxloli-studio-$USER</text>
+<text x="342" y="122" fill="#666">-> lyrics watch</text>
+<text x="342" y="142" fill="#666">&lt;- {title,prev,line,next,</text>
+<text x="342" y="160" fill="#666">     translation}\n 每换一句</text>
+<text x="342" y="196">org.mpris.MediaPlayer2.*</text>
+<text x="342" y="218" fill="#666">Volume: 读 + Properties.Set</text>
+<text x="622" y="72" font-weight="bold">HX-Island</text>
+<text x="622" y="96">StudioLyrics: Studio 上总线就连,</text>
+<text x="622" y="114" fill="#666">断了在换曲/状态变时再连, 无轮询</text>
+<text x="622" y="138">mprisCard(): detail.lyrics</text>
+<text x="622" y="156" fill="#666">{prev,line,next} 挂 Studio 卡</text>
+<text x="622" y="180">action volume: 滚轮 ±5%, 点击静音</text>
+<text x="622" y="198" fill="#666">detail.volume 0..1</text>
+<text x="622" y="222">AmbientGlow: 无封面 -> 中性灰</text>
+<text x="622" y="240" fill="#666">低强度 (0.35), 不用 Theme.brand</text>
+<g stroke="#5b4bb7" stroke-width="2" fill="#5b4bb7">
+<line x1="270" y1="205" x2="330" y2="140"/><line x1="550" y1="140" x2="610" y2="150"/>
+<line x1="270" y1="244" x2="330" y2="210"/><line x1="550" y1="210" x2="610" y2="185"/>
+</g>
+<text x="20" y="310" fill="#444">验收: tst_mpris/tst_studio_lyrics (假 Studio 套接字), Studio tst 解析真实形状 ASS, CI island-shots 音乐页真实形状数据</text>
+</svg>
