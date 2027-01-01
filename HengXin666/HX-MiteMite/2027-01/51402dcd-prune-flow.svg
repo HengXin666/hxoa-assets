@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="200" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="860" height="200" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#555"/></marker></defs>
+<g stroke="#555" fill="#f3f6fb">
+<rect x="10" y="60" width="150" height="70" rx="8"/><rect x="200" y="60" width="160" height="70" rx="8"/>
+<rect x="400" y="60" width="200" height="70" rx="8"/><rect x="640" y="60" width="205" height="70" rx="8"/></g>
+<g stroke="#555" marker-end="url(#a)"><line x1="160" y1="95" x2="198" y2="95"/><line x1="360" y1="95" x2="398" y2="95"/><line x1="600" y1="95" x2="638" y2="95"/></g>
+<g text-anchor="middle" fill="#222">
+<text x="85" y="90">push main</text><text x="85" y="110">构建 AppImage</text>
+<text x="280" y="90">发布 v0.1.0-rN</text><text x="280" y="110">make_latest</text>
+<text x="500" y="90">prune-releases.sh</text><text x="500" y="110">按创建时间排 v0.1.0-r*</text>
+<text x="742" y="90">留最新 5 个 + latest</text><text x="742" y="110">旧的 gh release delete --cleanup-tag</text></g>
+<text x="430" y="170" text-anchor="middle" fill="#666" font-size="12">update.sh 读 releases/latest 与其 SHA256SUMS, latest 永不删除; PR 上只跑 DRY_RUN 测试 (ci.yml)</text>
+</svg>
