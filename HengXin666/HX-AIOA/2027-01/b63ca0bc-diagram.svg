@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+<rect width="980" height="300" fill="#0f1115"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b8def"/></marker></defs>
+<text x="24" y="38" fill="#e6e8ee" font-size="20" font-weight="600">T2 待办: 看板顶部换成工具条分段</text>
+<text x="24" y="62" fill="#8a90a0" font-size="13">protocol/src/v1/todo-board-view.ts pickNodes -&gt; 服务端 actBoard -&gt; 两端同名 Kit 件</text>
+<rect x="24" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="38" y="122" fill="#e6e8ee" font-size="13" font-weight="600">todoBoardView</text>
+<text x="38" y="148" fill="#8a90a0" font-size="12">pickSeg: 群里 本群/全部</text>
+<text x="38" y="170" fill="#8a90a0" font-size="12">来源 2 到 5 个: 我的/..</text>
+<text x="38" y="192" fill="#8a90a0" font-size="12">看法 8 个: 仍是下拉</text>
+<line x1="236" y1="171.0" x2="260" y2="171.0" stroke="#5b8def" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="264" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="278" y="122" fill="#e6e8ee" font-size="13" font-weight="600">toolbar.segmented</text>
+<text x="278" y="148" fill="#8a90a0" font-size="12">点一下提交 {scope: all}</text>
+<text x="278" y="170" fill="#8a90a0" font-size="12">或 {src: &lt;uid&gt;}</text>
+<text x="278" y="192" fill="#8a90a0" font-size="12">form 与 args 合并</text>
+<line x1="476" y1="171.0" x2="500" y2="171.0" stroke="#5b8def" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="504" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="518" y="122" fill="#e6e8ee" font-size="13" font-weight="600">boardApply pick</text>
+<text x="518" y="148" fill="#8a90a0" font-size="12">只改带来的字段</text>
+<text x="518" y="170" fill="#8a90a0" font-size="12">看法 / 筛选不动</text>
+<text x="518" y="192" fill="#8a90a0" font-size="12">状态按位置存</text>
+<line x1="716" y1="171.0" x2="740" y2="171.0" stroke="#5b8def" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="744" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="758" y="122" fill="#e6e8ee" font-size="13" font-weight="600">两端渲染</text>
+<text x="758" y="148" fill="#8a90a0" font-size="12">Web KitToolbar+Segment</text>
+<text x="758" y="170" fill="#8a90a0" font-size="12">安卓 KitToolbar</text>
+<text x="758" y="192" fill="#e0a84f" font-size="12">老端: 自动提交的下拉</text>
+<text x="24" y="276" fill="#8a90a0" font-size="12">黄字 = 老端 (没带 vf) 由宿主 downgradeView 降级的样子</text>
+</svg>
