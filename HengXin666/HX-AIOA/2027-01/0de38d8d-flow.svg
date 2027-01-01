@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="860" height="360" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">改前: 静下各页各画各的底</text>
+<g fill="#f4f4f5" stroke="#999">
+<rect x="20" y="44" width="250" height="30" rx="6"/><rect x="20" y="82" width="250" height="30" rx="6"/><rect x="20" y="120" width="250" height="30" rx="6"/>
+<rect x="20" y="158" width="250" height="30" rx="6"/><rect x="20" y="196" width="250" height="30" rx="6"/>
+</g>
+<g fill="#222"><text x="30" y="64">首页 / 设置: 主题 seed canvas</text><text x="30" y="102">数据页 StillData: 静底</text>
+<text x="30" y="140">群聊 StillChat: 另起 HxTheme (静底, 圆角字号重置)</text><text x="30" y="178">议题内页 / 云 Agent: chatBackdrop = background</text>
+<text x="30" y="216">弹层: Rise 面 (surface)</text></g>
+<text x="460" y="28" font-size="16" font-weight="bold">改后: 一个令牌 Aioa.colors.page</text>
+<rect x="460" y="44" width="380" height="60" rx="8" fill="#121315"/><text x="474" y="70" fill="#EDEDEB">AioaTheme: 聊天样式=静 时 canvas = 静底</text><text x="474" y="92" fill="#9B9CA0">(StillChatSkin 的 page, 深 #121315 / 浅 #F6F6F4)</text>
+<g stroke="#E5482A" stroke-width="2" fill="none"><path d="M650 104 V130"/></g>
+<g fill="#f4f4f5" stroke="#999"><rect x="460" y="132" width="380" height="120" rx="8"/></g>
+<g fill="#222"><text x="474" y="156">首页 / 设置 / 数据页 / 群聊 / 议题页 / 议题内页 /</text><text x="474" y="178">云 Agent 会话 都读 Aioa.colors.page</text>
+<text x="474" y="204">StillChat 改用 HxSkinScope: 只换色, 圆角字号跟外层</text><text x="474" y="230">chatBackdrop 在静下画 page</text></g>
+<rect x="460" y="266" width="380" height="40" rx="8" fill="#1B1C1F"/><text x="474" y="291" fill="#EDEDEB">线程 / 在干活弹层: 只用 Kit Rise 面</text>
+<text x="20" y="336" fill="#555">验证: desktopTest 渲染真件, 各页取页底像素必须全等 (深浅各一轮)</text>
+</svg>
