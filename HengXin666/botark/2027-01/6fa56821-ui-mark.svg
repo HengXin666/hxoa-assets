@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="220" viewBox="0 0 860 220" font-family="'Noto Sans CJK SC',sans-serif" font-size="14">
+<rect width="860" height="220" fill="#f8fafc"/>
+<text x="30" y="36" font-size="18" font-weight="700" fill="#0f172a">1.13.34: 标出 API 驱动的会话, 收起等待中的项目</text>
+<g fill="#fff" stroke="#cbd5e1"><rect x="30" y="64" width="250" height="110" rx="8"/><rect x="305" y="64" width="250" height="110" rx="8"/><rect x="580" y="64" width="250" height="110" rx="8"/></g>
+<text x="46" y="92" font-weight="700" fill="#0f172a">REST 建项目 / 发消息</text><text x="46" y="116" fill="#475569">记进 session-origins.json</text><text x="46" y="138" fill="#475569">密钥名, 首末时间</text>
+<text x="321" y="92" font-weight="700" fill="#0f172a">界面标记</text><text x="321" y="116" fill="#475569">Bot 行, 聊天头, 项目页</text><text x="321" y="138" fill="#475569">插头图标 + 强调色</text>
+<text x="596" y="92" font-weight="700" fill="#0f172a">「等待中 (N)」</text><text x="596" y="116" fill="#475569">已完成·待处理收到底部</text><text x="596" y="138" fill="#475569">默认折叠, 记住展开</text>
+<g stroke="#475569" stroke-width="1.6"><line x1="280" y1="119" x2="301" y2="119"/><line x1="555" y1="119" x2="576" y2="119"/></g>
+</svg>
