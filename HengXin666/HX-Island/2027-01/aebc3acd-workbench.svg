@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="Noto Sans CJK SC, sans-serif">
+  <rect width="640" height="300" fill="#1b2130"/>
+  <text x="20" y="22" fill="#cfd6e4" font-size="13">p2 工作台: 日程 / 待办 / 消息 / 置物架 / 剪贴板 合成一页 (内容区 440x110, 框架画顶栏/箭头/页点)</text>
+  <path d="M60 36 h520 v110 a28 28 0 0 1 -28 28 h-464 a28 28 0 0 1 -28 -28 z" fill="#000"/>
+  <text x="90" y="62" fill="#fff" font-size="15" font-weight="700">待办<tspan fill="#30d158">清单</tspan></text>
+  <text x="250" y="62" fill="#fff" font-size="12">1月4日 周一  <tspan font-weight="700">14:15</tspan></text>
+  <text x="330" y="80" fill="#8e8e93" font-size="9">← a0 框架 (titleParts 来自本页)</text>
+  <circle cx="78" cy="118" r="10" fill="#2a2a2a"/><circle cx="562" cy="118" r="10" fill="#2a2a2a"/>
+  <g>
+    <rect x="100" y="74" width="196" height="20" rx="10" fill="#1c1c1e"/>
+    <rect x="138" y="76" width="36" height="16" rx="8" fill="#2c2c2e"/>
+    <text x="106" y="88" fill="#8e8e93" font-size="10">日程  <tspan fill="#fff">待办</tspan>  消息  置物架  剪贴板</text>
+    <text x="100" y="138" fill="#fff" font-size="34" font-weight="700">1/3</text>
+    <text x="166" y="138" fill="#8e8e93" font-size="11">已完成</text>
+    <rect x="100" y="146" width="70" height="22" rx="11" fill="#2c2c2e"/><text x="110" y="161" fill="#fff" font-size="11">⊕ 加一个</text>
+    <rect x="176" y="146" width="70" height="22" rx="11" fill="#2c2c2e"/><text x="186" y="161" fill="#fff" font-size="11">✎ 改一下</text>
+  </g>
+  <rect x="308" y="74" width="232" height="96" rx="14" fill="#1c1c1e"/>
+  <text x="320" y="98" fill="#fff" font-size="12">○ 健身            20:00</text>
+  <text x="320" y="126" fill="#fff" font-size="12">○ 给猫加水        22:30</text>
+  <text x="320" y="154" fill="#8e8e93" font-size="12">● 交周报          11:30</text>
+  <g font-size="11" fill="#cfd6e4">
+    <text x="20" y="206">左栏: 页内分段 (文字, 当前段白底胶囊) → 大数字/下一项 → 胶囊按钮 (#2c2c2e, 主按钮强调色)</text>
+    <text x="20" y="224">右栏: #1c1c1e 圆角 14 列表卡, 行单行省略; 置物架为文件格 (可拖出), 剪贴板点一下重新复制</text>
+    <text x="20" y="242">数据: 直接读 agenda / notify+otp / shelf / clip 卡片 (provider 不改), 动作仍走 hub.activate / hub.answer</text>
+    <text x="20" y="260">注册表: a0 的页注册表里四个旧页 (Agenda/Notify/Shelf/Clip) → 一个 workbench 页</text>
+    <text x="20" y="278">验收: CI island-shots 每段一张 + 长文本压测, 与岛仔 todo/calendar/shelf/notifications 并排</text>
+  </g>
+</svg>
