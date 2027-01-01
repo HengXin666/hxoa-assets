@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="588" viewBox="0 0 1140 588" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1140" height="588" fill="#ffffff"/>
+<text x="30" y="40" font-size="20" font-weight="700" fill="#222">[Roadmap] 2027-01 播放器补齐</text>
+<path d="M530,221.0 C570.0,221.0 570.0,109.0 610,109.0" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="546.5" y="146.0" width="47" height="18" rx="4" fill="#fff" opacity="0.9"/>
+<text x="570.0" y="159.0" font-size="12" fill="#444" text-anchor="middle">字幕轨</text>
+<path d="M820,445.0 C860.0,445.0 860.0,109.0 900,109.0" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="836.5" y="258.0" width="47" height="18" rx="4" fill="#fff" opacity="0.9"/>
+<text x="860.0" y="271.0" font-size="12" fill="#444" text-anchor="middle">内容键</text>
+<path d="M1005.0,260 L1005.0,294" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="975.0" y="258.0" width="60" height="18" rx="4" fill="#fff" opacity="0.9"/>
+<text x="1005.0" y="271.0" font-size="12" fill="#444" text-anchor="middle">番名映射</text>
+<rect x="30" y="70" width="210" height="78" rx="10" fill="#fde8f1" stroke="#c2407a" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="135.0" y="114.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">MPRIS + 空闲抑制</text>
+<rect x="30" y="182" width="210" height="78" rx="10" fill="#fde8f1" stroke="#c2407a" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="135.0" y="226.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">SIGTERM 落盘退出</text>
+<rect x="30" y="294" width="210" height="78" rx="10" fill="#fde8f1" stroke="#c2407a" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="135.0" y="330.5" font-size="15" font-weight="600" fill="#222" text-anchor="middle">org.hx.MiteMite1</text>
+<text x="135.0" y="346.5" font-size="11.5" fill="#555" text-anchor="middle">Status / GrabFrame / Open</text>
+<rect x="320" y="70" width="210" height="78" rx="10" fill="#fff4e5" stroke="#d9822b" stroke-width="1.8"/>
+<text x="425.0" y="114.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">长按倍速 AB 循环 书签</text>
+<rect x="320" y="182" width="210" height="78" rx="10" fill="#fff4e5" stroke="#d9822b" stroke-width="1.8"/>
+<text x="425.0" y="226.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">字幕微调 外挂 按番记忆</text>
+<rect x="320" y="294" width="210" height="78" rx="10" fill="#fff4e5" stroke="#d9822b" stroke-width="1.8"/>
+<text x="425.0" y="338.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">章节 + 跳片头</text>
+<rect x="320" y="406" width="210" height="78" rx="10" fill="#fff4e5" stroke="#d9822b" stroke-width="1.8"/>
+<text x="425.0" y="450.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">右键菜单 命令面板 快捷键</text>
+<rect x="30" y="406" width="210" height="78" rx="10" fill="#fff4e5" stroke="#d9822b" stroke-width="1.8"/>
+<text x="135.0" y="450.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">Tokei 规则 Hako 清单</text>
+<rect x="610" y="70" width="210" height="78" rx="10" fill="#f3f0ff" stroke="#6b4fd0" stroke-width="1.8"/>
+<text x="715.0" y="114.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">Whisper 本地字幕</text>
+<rect x="610" y="182" width="210" height="78" rx="10" fill="#f3f0ff" stroke="#6b4fd0" stroke-width="1.8"/>
+<text x="715.0" y="226.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">真 HDR 输出</text>
+<rect x="610" y="294" width="210" height="78" rx="10" fill="#f3f0ff" stroke="#6b4fd0" stroke-width="1.8"/>
+<text x="715.0" y="330.5" font-size="15" font-weight="600" fill="#222" text-anchor="middle">HX-IDM 对接</text>
+<text x="715.0" y="346.5" font-size="11.5" fill="#555" text-anchor="middle">等 HX-UI-Qt #39</text>
+<rect x="610" y="406" width="210" height="78" rx="10" fill="#f3f0ff" stroke="#6b4fd0" stroke-width="1.8"/>
+<text x="715.0" y="442.5" font-size="15" font-weight="600" fill="#222" text-anchor="middle">跨设备续播</text>
+<text x="715.0" y="458.5" font-size="11.5" fill="#555" text-anchor="middle">先有 Hako 备份</text>
+<rect x="900" y="70" width="210" height="78" rx="10" fill="#f3f0ff" stroke="#6b4fd0" stroke-width="1.8"/>
+<text x="1005.0" y="106.5" font-size="15" font-weight="600" fill="#222" text-anchor="middle">CF-Drive WebDAV</text>
+<text x="1005.0" y="122.5" font-size="11.5" fill="#555" text-anchor="middle">复用续播内容键</text>
+<rect x="900" y="182" width="210" height="78" rx="10" fill="#f3f0ff" stroke="#6b4fd0" stroke-width="1.8"/>
+<text x="1005.0" y="218.5" font-size="15" font-weight="600" fill="#222" text-anchor="middle">B 站弹幕叠加</text>
+<text x="1005.0" y="234.5" font-size="11.5" fill="#555" text-anchor="middle">次字幕/叠加层</text>
+<rect x="900" y="294" width="210" height="78" rx="10" fill="#f3f0ff" stroke="#6b4fd0" stroke-width="1.8"/>
+<text x="1005.0" y="338.0" font-size="15" font-weight="600" fill="#222" text-anchor="middle">Bangumi 标记已看</text>
+<rect x="30" y="554" width="16" height="14" rx="3" fill="#fde8f1" stroke="#c2407a"/>
+<text x="52" y="566" font-size="12" fill="#444">P0 系统集成</text>
+<rect x="133" y="554" width="16" height="14" rx="3" fill="#fff4e5" stroke="#d9822b"/>
+<text x="155" y="566" font-size="12" fill="#444">P1 播放体验</text>
+<rect x="236" y="554" width="16" height="14" rx="3" fill="#f3f0ff" stroke="#6b4fd0"/>
+<text x="258" y="566" font-size="12" fill="#444">P2 只立项</text>
+</svg>
