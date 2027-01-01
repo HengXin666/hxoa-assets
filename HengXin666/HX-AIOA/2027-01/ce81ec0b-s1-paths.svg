@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <text x="24" y="36" font-size="20" font-weight="700" fill="#111">Web 核心路径: 进群聊天 → 看 Agent 干活 → 处理 @我 / 等我确认</text>
+
+  <!-- BEFORE -->
+  <text x="24" y="78" font-size="16" font-weight="700" fill="#b42318">现状: 同一件事有 3 到 4 个全局入口 (侧栏 9 个全局项)</text>
+  <g font-size="14" fill="#111">
+    <rect x="24" y="96" width="150" height="46" rx="8" fill="#f2f4f7" stroke="#98a2b3"/><text x="99" y="124" text-anchor="middle">打开 Web</text>
+    <rect x="214" y="96" width="170" height="46" rx="8" fill="#f2f4f7" stroke="#98a2b3"/><text x="299" y="124" text-anchor="middle">切项目 → 点群</text>
+    <rect x="424" y="96" width="170" height="46" rx="8" fill="#f2f4f7" stroke="#98a2b3"/><text x="509" y="124" text-anchor="middle">群里聊天</text>
+    <line x1="174" y1="119" x2="212" y2="119" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="384" y1="119" x2="422" y2="119" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <text x="640" y="110" font-weight="700">看 Agent 干活 (4 处)</text>
+    <rect x="640" y="120" width="120" height="30" rx="6" fill="#ecfdf3" stroke="#12b76a"/><text x="700" y="140" text-anchor="middle" font-size="13">群内工作轨</text>
+    <rect x="768" y="120" width="120" height="30" rx="6" fill="#fef3f2" stroke="#f04438"/><text x="828" y="140" text-anchor="middle" font-size="13">芯片 进行中</text>
+    <rect x="896" y="120" width="140" height="30" rx="6" fill="#fef3f2" stroke="#f04438"/><text x="966" y="140" text-anchor="middle" font-size="13">左下角 Agent 状态</text>
+    <rect x="1044" y="120" width="140" height="30" rx="6" fill="#fef3f2" stroke="#f04438"/><text x="1114" y="140" text-anchor="middle" font-size="13">任务看板 群里的 Agent</text>
+
+    <text x="640" y="186" font-weight="700">处理 @我 / 等我确认 (4 处)</text>
+    <rect x="640" y="196" width="120" height="30" rx="6" fill="#ecfdf3" stroke="#12b76a"/><text x="700" y="216" text-anchor="middle" font-size="13">芯片 需要我</text>
+    <rect x="768" y="196" width="120" height="30" rx="6" fill="#fef3f2" stroke="#f04438"/><text x="828" y="216" text-anchor="middle" font-size="13">收件箱</text>
+    <rect x="896" y="196" width="140" height="30" rx="6" fill="#fef3f2" stroke="#f04438"/><text x="966" y="216" text-anchor="middle" font-size="13">总览 需要我 卡</text>
+    <rect x="1044" y="196" width="140" height="30" rx="6" fill="#fef3f2" stroke="#f04438"/><text x="1114" y="216" text-anchor="middle" font-size="13">任务看板 等我确认</text>
+
+    <text x="640" y="262" font-weight="700">看全局进度 (3 页平铺在工作台)</text>
+    <rect x="640" y="272" width="120" height="30" rx="6" fill="#fffaeb" stroke="#f79009"/><text x="700" y="292" text-anchor="middle" font-size="13">任务看板</text>
+    <rect x="768" y="272" width="120" height="30" rx="6" fill="#fffaeb" stroke="#f79009"/><text x="828" y="292" text-anchor="middle" font-size="13">全局进展</text>
+    <rect x="896" y="272" width="140" height="30" rx="6" fill="#fffaeb" stroke="#f79009"/><text x="966" y="292" text-anchor="middle" font-size="13">落实总账</text>
+    <rect x="1044" y="272" width="140" height="30" rx="6" fill="#f2f4f7" stroke="#98a2b3"/><text x="1114" y="292" text-anchor="middle" font-size="13">总览 (藏在 ⚙)</text>
+    <line x1="594" y1="119" x2="636" y2="135" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="594" y1="125" x2="636" y2="211" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  </g>
+  <text x="24" y="180" font-size="13" fill="#475467">红框 = 与别处同一份数据的重复入口;</text>
+  <text x="24" y="200" font-size="13" fill="#475467">例: 需要我 已含两条 @我, 收件箱又列同样两条;</text>
+  <text x="24" y="220" font-size="13" fill="#475467">进行中 与 Agent 状态 都读 presence, 同一个 Agent 出现两次。</text>
+  <text x="24" y="250" font-size="13" fill="#475467">底部还有 更新动态 常驻一行 (新版本已自动弹窗)。</text>
+
+  <line x1="24" y1="330" x2="1176" y2="330" stroke="#d0d5dd" stroke-dasharray="6 4"/>
+
+  <!-- AFTER -->
+  <text x="24" y="368" font-size="16" font-weight="700" fill="#067647">精简后: 每件事一个入口 (侧栏全局项 9 → 3: 两枚芯片 + 总览)</text>
+  <g font-size="14" fill="#111">
+    <rect x="24" y="386" width="150" height="46" rx="8" fill="#f2f4f7" stroke="#98a2b3"/><text x="99" y="414" text-anchor="middle">打开 Web</text>
+    <rect x="214" y="386" width="170" height="46" rx="8" fill="#f2f4f7" stroke="#98a2b3"/><text x="299" y="414" text-anchor="middle">切项目 → 点群</text>
+    <rect x="424" y="386" width="170" height="46" rx="8" fill="#f2f4f7" stroke="#98a2b3"/><text x="509" y="414" text-anchor="middle">群里聊天</text>
+    <line x1="174" y1="409" x2="212" y2="409" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="384" y1="409" x2="422" y2="409" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <text x="640" y="400" font-weight="700">看 Agent 干活</text>
+    <rect x="640" y="410" width="120" height="30" rx="6" fill="#ecfdf3" stroke="#12b76a"/><text x="700" y="430" text-anchor="middle" font-size="13">群内工作轨</text>
+    <rect x="768" y="410" width="416" height="30" rx="6" fill="#ecfdf3" stroke="#12b76a"/><text x="976" y="430" text-anchor="middle" font-size="13">跨群: 芯片 进行中 = 在跑任务 + Agent 状态 (工作中 / 异常 / 待命 / 空闲)</text>
+
+    <text x="640" y="476" font-weight="700">处理 @我 / 等我确认</text>
+    <rect x="640" y="486" width="544" height="30" rx="6" fill="#ecfdf3" stroke="#12b76a"/><text x="912" y="506" text-anchor="middle" font-size="13">芯片 需要我 = 要我处理的事 + 提醒我的会话 (原收件箱, 去重)</text>
+
+    <text x="640" y="552" font-weight="700">看全局进度 (偶尔)</text>
+    <rect x="640" y="562" width="544" height="30" rx="6" fill="#f2f4f7" stroke="#98a2b3"/><text x="912" y="582" text-anchor="middle" font-size="13">工作台 总览 ▸ (默认收起) 任务看板 / 全局进展 / 落实总账, 地址不变</text>
+    <line x1="594" y1="409" x2="636" y2="425" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="594" y1="415" x2="636" y2="501" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  </g>
+  <text x="24" y="470" font-size="13" fill="#475467">芯片常驻顶部, 红点即提醒; 点开是右侧弹层,</text>
+  <text x="24" y="490" font-size="13" fill="#475467">不离开当前群, 点一行才跳转。</text>
+  <text x="24" y="520" font-size="13" fill="#475467">更新动态 收进头像行 ⚙ 菜单 (有新版时 ⚙ 上一个点)。</text>
+  <text x="24" y="612" font-size="12" fill="#98a2b3">HX-AIOA Web 侧栏精简 · 2027-01-01</text>
+</svg>
