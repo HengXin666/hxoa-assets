@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="1120" height="560" fill="#13151c"/>
+<g font-size="15" fill="#fff">
+<text x="20" y="28" font-size="18" font-weight="700">p3: 三页的内容区 (440x110, 框架画顶栏/箭头/页点)</text>
+<!-- focus -->
+<g transform="translate(20,50)">
+<text x="0" y="0" font-weight="700">番茄<tspan fill="#fc5855">专注</tspan></text>
+<rect x="0" y="12" width="440" height="110" rx="8" fill="#000" stroke="#444" stroke-dasharray="4 3"/>
+<circle cx="58" cy="60" r="43" fill="none" stroke="#fc5855" stroke-width="9"/>
+<text x="58" y="66" text-anchor="middle" font-size="22">⏱</text>
+<text x="288" y="50" text-anchor="middle" font-size="40" font-weight="700">25:00</text>
+<circle cx="368" cy="34" r="13" fill="#2c2c2e"/><text x="368" y="39" text-anchor="middle" font-size="13">↻</text>
+<text x="288" y="70" text-anchor="middle" font-size="13" fill="#8e8e93">专注时间</text>
+<rect x="144" y="85" width="109" height="31" rx="15.5" fill="#5a3a37"/><text x="198" y="106" text-anchor="middle" fill="#feb4ae">专注</text>
+<rect x="265" y="85" width="45" height="31" rx="15.5" fill="#fc5855"/><text x="287" y="106" text-anchor="middle">▶</text>
+<rect x="322" y="85" width="109" height="31" rx="15.5" fill="#2c2c2e"/><text x="376" y="106" text-anchor="middle">休息</text>
+<text x="0" y="150" font-size="13" fill="#8e8e93">左: 阶段进度环+计时图标; 右: 大号倒计时, 重置, 专注 / 开始暂停 / 休息 胶囊</text>
+<text x="0" y="170" font-size="13" fill="#8e8e93">数据: agenda/focus (进行中) 否则 agenda/today.detail.focus (空闲); 动作 focus-start / focus-break / focus-stop</text>
+</g>
+<!-- sys -->
+<g transform="translate(600,50)">
+<text x="0" y="0" font-weight="700">系统<tspan fill="#00b9b2">性能</tspan></text>
+<rect x="0" y="12" width="440" height="110" rx="8" fill="#000" stroke="#444" stroke-dasharray="4 3"/>
+<g font-size="12">
+<rect x="0" y="12" width="141" height="110" rx="14" fill="#1c1c1e"/><circle cx="14" cy="30" r="3" fill="#00b9b2"/><text x="22" y="34">CPU</text><text x="12" y="76" font-size="32" font-weight="700">12<tspan font-size="13">%</tspan></text><text x="12" y="108" fill="#8e8e93">67 °C</text><rect x="116" y="26" width="14" height="82" rx="5" fill="#2c2c2e"/><rect x="116" y="96" width="14" height="12" rx="5" fill="#00b9b2"/>
+<rect x="149" y="12" width="141" height="110" rx="14" fill="#1c1c1e"/><circle cx="163" cy="30" r="3" fill="#e49e22"/><text x="171" y="34">内存</text><text x="161" y="76" font-size="32" font-weight="700">32<tspan font-size="13">%</tspan></text><text x="161" y="108" fill="#8e8e93">9.8 / 31.0 GB</text><rect x="265" y="26" width="14" height="82" rx="5" fill="#2c2c2e"/><rect x="265" y="82" width="14" height="26" rx="5" fill="#e49e22"/>
+<rect x="298" y="12" width="142" height="110" rx="14" fill="#1c1c1e"/><circle cx="312" cy="30" r="3" fill="#4ba3f7"/><text x="320" y="34">网络</text><rect x="384" y="22" width="46" height="18" rx="9" fill="#00b9b2"/><text x="407" y="35" text-anchor="middle" fill="#000">代理</text><text x="310" y="70" font-size="20" font-weight="700">↓ 8.6 MB/s</text><text x="310" y="92" font-size="14">↑ 1.2 MB/s</text><text x="310" y="112" fill="#8e8e93">香港 02 · 38 ms</text>
+</g>
+<text x="0" y="150" font-size="13" fill="#8e8e93">按 device-status.png: 三块 #1c1c1e 圆角 14 指标卡; CPU/内存 竖条水位;</text>
+<text x="0" y="170" font-size="13" fill="#8e8e93">网络卡并入 ProxyPage: 下行/上行 + 节点 + 系统代理胶囊开关</text>
+</g>
+<!-- tray -->
+<g transform="translate(20,320)">
+<text x="0" y="0" font-weight="700">系统<tspan fill="#4ba3f7">托盘</tspan></text>
+<rect x="0" y="12" width="440" height="110" rx="8" fill="#000" stroke="#444" stroke-dasharray="4 3"/>
+<text x="4" y="66" font-size="40" font-weight="700">7</text><text x="4" y="90" font-size="13" fill="#8e8e93">个托盘图标</text><text x="4" y="112" font-size="14">悬停: 进程名…</text>
+<rect x="132" y="12" width="308" height="110" rx="14" fill="#1c1c1e"/>
+<g fill="#3a3a3e"><circle cx="160" cy="44" r="11"/><circle cx="200" cy="44" r="11"/><circle cx="240" cy="44" r="11"/><circle cx="280" cy="44" r="11"/><circle cx="320" cy="44" r="11"/><circle cx="360" cy="44" r="11"/><circle cx="400" cy="44" r="11"/><circle cx="160" cy="88" r="11"/></g>
+<text x="0" y="150" font-size="13" fill="#8e8e93">左: 图标数 + 悬停项名 (进程名); 右: 深灰卡内图标网格; 悬停提示 (#53) 保留</text>
+</g>
+<g transform="translate(600,330)" font-size="14" fill="#ccc">
+<text x="0" y="0" font-weight="700" fill="#fff">流程</text>
+<text x="0" y="28">1. 从 origin/main 写三页 (只动自己的文件) + 压测 fixture</text>
+<text x="0" y="52">2. a0 推 v4/frame 后变基, 接页注册表</text>
+<text x="0" y="76">3. CI island-shots → 左岛仔 右我们 并排图</text>
+<text x="0" y="100">4. 不像就改; PR Closes #子 issue, a0 合后变基 main, squash</text>
+</g>
+</g>
+</svg>
