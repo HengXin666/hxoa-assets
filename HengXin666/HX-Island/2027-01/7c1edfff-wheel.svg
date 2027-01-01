@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="200" font-family="sans-serif" font-size="13"><rect width="620" height="200" fill="#fff"/>
+<text x="20" y="26" font-size="15" font-weight="bold">滚轮事件分发: 先给可滚动内容, 到边界再翻页</text>
+<g fill="#eef4ff" stroke="#4a6fd1"><rect x="20" y="80" width="110" height="36"/><rect x="180" y="60" width="170" height="36"/><rect x="180" y="120" width="170" height="36"/><rect x="420" y="60" width="180" height="36"/><rect x="420" y="120" width="180" height="36"/></g>
+<text x="32" y="103">滚轮 / 触控板</text><text x="190" y="83">指针下有可滚动列表?</text><text x="190" y="143">否 / 已在边界且停顿</text><text x="430" y="83">滚动列表 (不翻页)</text><text x="430" y="143">翻页 (一格)</text>
+<g stroke="#888"><line x1="130" y1="98" x2="180" y2="78"/><line x1="130" y1="98" x2="180" y2="138"/><line x1="350" y1="78" x2="420" y2="78"/><line x1="350" y1="138" x2="420" y2="138"/></g></svg>
