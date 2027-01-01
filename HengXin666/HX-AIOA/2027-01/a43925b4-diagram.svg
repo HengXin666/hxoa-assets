@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" font-family="Noto Sans CJK SC, PingFang SC, sans-serif">
+<rect width="980" height="300" fill="#0f1115"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b8def"/></marker></defs>
+<text x="24" y="38" fill="#e6e8ee" font-size="20" font-weight="600">T2 地铁: 车上页加走法时间线</text>
+<text x="24" y="62" fill="#8a90a0" font-size="13">server/src/metro/view.ts legsTimeline -&gt; 插件页 (space.panel) 行程段</text>
+<rect x="24" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="38" y="122" fill="#e6e8ee" font-size="13" font-weight="600">Trip (已有)</text>
+<text x="38" y="148" fill="#8a90a0" font-size="12">plan.legs 上车时刻</text>
+<text x="38" y="170" fill="#8a90a0" font-size="12">shift 晚点校正</text>
+<text x="38" y="192" fill="#8a90a0" font-size="12">eta 到达</text>
+<line x1="236" y1="171.0" x2="260" y2="171.0" stroke="#5b8def" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="264" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="278" y="122" fill="#e6e8ee" font-size="13" font-weight="600">legsTimeline</text>
+<text x="278" y="148" fill="#8a90a0" font-size="12">上车 / 换乘 / 到达</text>
+<text x="278" y="170" fill="#8a90a0" font-size="12">时刻 fmt clock</text>
+<text x="278" y="192" fill="#8a90a0" font-size="12">下一站 primary</text>
+<line x1="476" y1="171.0" x2="500" y2="171.0" stroke="#5b8def" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="504" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="518" y="122" fill="#e6e8ee" font-size="13" font-weight="600">行程段</text>
+<text x="518" y="148" fill="#8a90a0" font-size="12">进度条 (现在到哪)</text>
+<text x="518" y="170" fill="#8a90a0" font-size="12">时间线 (怎么走)</text>
+<text x="518" y="192" fill="#8a90a0" font-size="12">结束行程</text>
+<line x1="716" y1="171.0" x2="740" y2="171.0" stroke="#5b8def" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="744" y="96" width="210" height="150" rx="10" fill="#171a21" stroke="#2a2f3a"/>
+<text x="758" y="122" fill="#e6e8ee" font-size="13" font-weight="600">两端渲染</text>
+<text x="758" y="148" fill="#8a90a0" font-size="12">Web KitTimeline</text>
+<text x="758" y="170" fill="#8a90a0" font-size="12">安卓 KitTimeline</text>
+<text x="758" y="192" fill="#e0a84f" font-size="12">老端: rail</text>
+<text x="24" y="276" fill="#8a90a0" font-size="12">黄字 = 老端 (没带 vf) 由宿主 downgradeView 降级的样子</text>
+</svg>
