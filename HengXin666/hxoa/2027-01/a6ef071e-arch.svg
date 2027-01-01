@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" font-family="sans-serif" font-size="13">
+<rect width="960" height="460" fill="#0f172a"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#94a3b8"/></marker></defs>
+<text x="20" y="30" fill="#e2e8f0" font-size="17" font-weight="bold">云 Agent 插件架构 (hxoa #222)</text>
+<g fill="none" stroke-width="1.5">
+<rect x="20" y="70" width="200" height="150" rx="10" stroke="#38bdf8"/>
+<rect x="290" y="60" width="380" height="330" rx="12" stroke="#a78bfa"/>
+<rect x="740" y="70" width="200" height="150" rx="10" stroke="#34d399"/>
+<rect x="740" y="270" width="200" height="110" rx="10" stroke="#fbbf24"/>
+<rect x="20" y="270" width="200" height="110" rx="10" stroke="#f472b6"/>
+</g>
+<text x="35" y="95" fill="#38bdf8" font-weight="bold">本机 Agent</text>
+<text x="35" y="120" fill="#cbd5e1">Claude Code / Codex</text>
+<text x="35" y="145" fill="#cbd5e1">hxoa cloud new|send|reply</text>
+<text x="35" y="170" fill="#cbd5e1">或 A2A 客户端</text>
+<text x="35" y="195" fill="#cbd5e1">(JSON-RPC + SSE)</text>
+<text x="35" y="295" fill="#f472b6" font-weight="bold">面板 (127.0.0.1:7071)</text>
+<text x="35" y="320" fill="#cbd5e1">插件开关 (默认关)</text>
+<text x="35" y="343" fill="#cbd5e1">网关增删 + 健康检查</text>
+<text x="35" y="366" fill="#cbd5e1">初始化提示词模板</text>
+<text x="305" y="85" fill="#a78bfa" font-weight="bold">hxoad · internal/cloudagent (全局生效)</text>
+<g fill="#1e293b" stroke="#475569"><rect x="305" y="100" width="170" height="70" rx="6"/><rect x="490" y="100" width="165" height="70" rx="6"/><rect x="305" y="185" width="350" height="60" rx="6"/><rect x="305" y="260" width="170" height="115" rx="6"/><rect x="490" y="260" width="165" height="115" rx="6"/></g>
+<text x="315" y="122" fill="#e2e8f0">/v1/cloud/*</text><text x="315" y="142" fill="#94a3b8">hxoa 令牌鉴权</text><text x="315" y="160" fill="#94a3b8">关着时 404 + 提示</text>
+<text x="500" y="122" fill="#e2e8f0">/a2a/{gw}/{agent}</text><text x="500" y="142" fill="#94a3b8">agent card</text><text x="500" y="160" fill="#94a3b8">message/send|stream</text>
+<text x="315" y="208" fill="#e2e8f0">会话层: contextId = BotArk 会话, taskId = 发出的消息</text>
+<text x="315" y="230" fill="#94a3b8">新会话: 建会话 → 发初始化提示词 (可含 hxoa 连接提示) → 发用户消息</text>
+<text x="315" y="282" fill="#e2e8f0">BotArk 客户端</text><text x="315" y="302" fill="#94a3b8">health / workspace</text><text x="315" y="320" fill="#94a3b8">projects 建/列</text><text x="315" y="338" fill="#94a3b8">messages 发/取/stop</text><text x="315" y="356" fill="#94a3b8">events SSE (按需)</text>
+<text x="500" y="282" fill="#e2e8f0">cloud-agent.json</text><text x="500" y="302" fill="#94a3b8">0600, 数据目录</text><text x="500" y="320" fill="#94a3b8">enabled, gateways</text><text x="500" y="338" fill="#94a3b8">(base + API 密钥)</text><text x="500" y="356" fill="#94a3b8">init_prompt 模板</text>
+<text x="755" y="95" fill="#34d399" font-weight="bold">BotArk REST v1</text>
+<text x="755" y="120" fill="#cbd5e1">/api/v1/workspace</text><text x="755" y="143" fill="#cbd5e1">/accounts/{id}/projects</text><text x="755" y="166" fill="#cbd5e1">.../messages, /events</text><text x="755" y="189" fill="#cbd5e1">Bearer API 密钥</text>
+<text x="755" y="295" fill="#fbbf24" font-weight="bold">云 Agent</text><text x="755" y="320" fill="#cbd5e1">Hark / Grok / Dot /</text><text x="755" y="343" fill="#cbd5e1">Mmai / Hermes</text>
+<g stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)" fill="none">
+<path d="M220,130 L303,130"/><path d="M220,160 L488,160"/>
+<path d="M220,325 L303,325"/>
+<path d="M655,300 L738,150"/><path d="M840,220 L840,268"/>
+<path d="M390,170 L390,183"/><path d="M572,170 L572,183"/><path d="M390,245 L390,258"/>
+</g>
+</svg>
