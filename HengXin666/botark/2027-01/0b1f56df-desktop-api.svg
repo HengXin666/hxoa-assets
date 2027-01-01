@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="240" viewBox="0 0 860 240" font-family="'Noto Sans CJK SC',sans-serif" font-size="14">
+<rect width="860" height="240" fill="#f8fafc"/>
+<text x="30" y="36" font-size="18" font-weight="700" fill="#0f172a">桌面 BotArk 本地 REST (1.13.33)</text>
+<g fill="#fff" stroke="#cbd5e1"><rect x="30" y="70" width="220" height="110" rx="8"/><rect x="320" y="70" width="220" height="110" rx="8"/><rect x="610" y="70" width="220" height="110" rx="8"/></g>
+<text x="46" y="98" font-weight="700" fill="#0f172a">hxoad 云 Agent 插件</text><text x="46" y="122" fill="#475569">Bearer local-api-token</text><text x="46" y="144" fill="#475569">REST + SSE 事件流</text>
+<text x="336" y="98" font-weight="700" fill="#0f172a">127.0.0.1:29179</text><text x="336" y="122" fill="#475569">同一个 RestApi</text><text x="336" y="144" fill="#475569">只认回环 Host</text>
+<text x="626" y="98" font-weight="700" fill="#0f172a">桌面 BotArk (主窗口)</text><text x="626" y="122" fill="#475569">IPC 捕获, UI 不变</text><text x="626" y="144" fill="#475569">与远程账号同步</text>
+<g stroke="#475569" stroke-width="1.6"><line x1="250" y1="125" x2="316" y2="125"/><line x1="540" y1="125" x2="606" y2="125"/></g>
+<text x="30" y="214" fill="#475569">BOTARK_DESKTOP_API=0 关闭; health 报 mode 与同步状态, 用来发现失步</text>
+</svg>
