@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="sans-serif" font-size="13">
+  <rect width="760" height="300" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+  <g fill="#f4f6fa" stroke="#8892a6">
+    <rect x="20" y="30" width="200" height="70" rx="8"/>
+    <rect x="280" y="30" width="200" height="70" rx="8"/>
+    <rect x="540" y="30" width="200" height="70" rx="8"/>
+    <rect x="20" y="190" width="200" height="70" rx="8"/>
+    <rect x="280" y="190" width="200" height="70" rx="8"/>
+    <rect x="540" y="190" width="200" height="70" rx="8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="120" y="58">服务注册 POST /api/services</text>
+    <text x="120" y="80" fill="#555">+ egressGroup: "美国落地"</text>
+    <text x="380" y="58">HX-webx 注册表</text>
+    <text x="380" y="80" fill="#555">data/registry.json</text>
+    <text x="640" y="58">服务卡片</text>
+    <text x="640" y="80" fill="#555">徽标: 出口 美国落地</text>
+    <text x="120" y="218">hx-pxyd 用量采样</text>
+    <text x="120" y="240" fill="#555">listener → consumers (进程)</text>
+    <text x="380" y="218">按进程 / pid 对上服务名</text>
+    <text x="380" y="240" fill="#555">HX-webx 运行态 pid</text>
+    <text x="640" y="218">核对: 声明 vs 实际</text>
+    <text x="640" y="240" fill="#555">不一致时卡片标黄</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="220" y1="65" x2="278" y2="65"/>
+    <line x1="480" y1="65" x2="538" y2="65"/>
+    <line x1="220" y1="225" x2="278" y2="225"/>
+    <line x1="480" y1="225" x2="538" y2="225"/>
+    <line x1="640" y1="190" x2="640" y2="102"/>
+  </g>
+  <text x="20" y="20" fill="#333" font-weight="bold">阶段 1: 声明 + 显示 (上)    阶段 2: 自动核对 (下, 依赖 hx-pxy #245 consumers)</text>
+  <text x="20" y="290" fill="#777" font-size="12">只改代码与 PR; 运行中的 hx-webx 容器由机主自己决定何时重部署</text>
+</svg>
