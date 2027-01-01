@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+  <rect width="880" height="420" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+  <text x="440" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">HX-MiteMite 动作注册表: 一处登记, 三处读取</text>
+  <g>
+    <rect x="30" y="60" width="230" height="170" rx="10" fill="#eef4ff" stroke="#4a78c2"/>
+    <text x="145" y="84" text-anchor="middle" font-weight="bold" fill="#234">登记 (QML)</text>
+    <text x="45" y="110" fill="#333">AppAction { actionId; title;</text>
+    <text x="45" y="130" fill="#333">  group; defaultKeys; scopes;</text>
+    <text x="45" y="150" fill="#333">  enabled; onActivated }</text>
+    <text x="45" y="178" fill="#555" font-size="12">PlayerActions.qml / ViewerPane</text>
+    <text x="45" y="196" fill="#555" font-size="12">GridPane / RecentPane / Main</text>
+    <text x="45" y="214" fill="#555" font-size="12">新功能: 加一个 AppAction 即可</text>
+  </g>
+  <g>
+    <rect x="325" y="60" width="230" height="170" rx="10" fill="#fff6e6" stroke="#c28a2a"/>
+    <text x="440" y="84" text-anchor="middle" font-weight="bold" fill="#532">Actions (C++ 单例)</text>
+    <text x="340" y="110" fill="#333">add / list / trigger</text>
+    <text x="340" y="130" fill="#333">keys(id) = 用户改绑 ?? 默认</text>
+    <text x="340" y="150" fill="#333">conflicts(id, key) 按作用域</text>
+    <text x="340" y="170" fill="#333">setKeys / reset / resetAll</text>
+    <text x="340" y="196" fill="#555" font-size="12">持久化 ~/.config/hx-mitemite/</text>
+    <text x="340" y="214" fill="#555" font-size="12">keys.ini (XDG)</text>
+  </g>
+  <line x1="260" y1="145" x2="322" y2="145" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <g>
+    <rect x="620" y="55" width="230" height="70" rx="10" fill="#eafaf0" stroke="#3a9a5a"/>
+    <text x="735" y="82" text-anchor="middle" font-weight="bold" fill="#253">画面右键菜单</text>
+    <text x="735" y="104" text-anchor="middle" fill="#444" font-size="12">PlayerMenu: 文字+快捷键+勾选</text>
+    <rect x="620" y="150" width="230" height="70" rx="10" fill="#eafaf0" stroke="#3a9a5a"/>
+    <text x="735" y="177" text-anchor="middle" font-weight="bold" fill="#253">命令面板</text>
+    <text x="735" y="199" text-anchor="middle" fill="#444" font-size="12">Ctrl+Shift+P / Ctrl+K 搜索执行</text>
+    <rect x="620" y="245" width="230" height="70" rx="10" fill="#eafaf0" stroke="#3a9a5a"/>
+    <text x="735" y="272" text-anchor="middle" font-weight="bold" fill="#253">设置 → 快捷键</text>
+    <text x="735" y="294" text-anchor="middle" fill="#444" font-size="12">改绑 / 冲突提示 / 恢复默认</text>
+  </g>
+  <line x1="555" y1="120" x2="617" y2="92" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="555" y1="150" x2="617" y2="185" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="555" y1="190" x2="617" y2="275" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="30" y="270" width="525" height="120" rx="10" fill="#f6f6f6" stroke="#999"/>
+  <text x="45" y="295" font-weight="bold" fill="#333">快捷键生效路径</text>
+  <text x="45" y="320" fill="#333">AppAction 本身是 Shortcut: sequences = Actions.keys(actionId)</text>
+  <text x="45" y="342" fill="#333">改绑后 revision 变化, 所有 Shortcut 立即换键, 无需重启</text>
+  <text x="45" y="364" fill="#555" font-size="12">后续: 注册表 + 命令面板通用后抽进 HX-UI-Qt (本 issue 先在 MiteMite 落地)</text>
+  <line x1="440" y1="230" x2="440" y2="268" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+</svg>
