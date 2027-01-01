@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="452" font-family="sans-serif" font-size="14"><rect width="900" height="452" fill="#fff"/>
+<text x="170" y="30" font-weight="bold" text-anchor="middle">HX-IDM 现在 (本地实现/绕过)</text><text x="680" y="30" font-weight="bold" text-anchor="middle">HX-UI-Qt feat/idm-upstream</text>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#555"/></marker></defs>
+<rect x="10" y="50" width="320" height="40" rx="6" fill="#fde8e8" stroke="#c55"/><text x="170" y="75" text-anchor="middle">Sidebar headerExtra[0].round hack</text>
+<rect x="460" y="50" width="430" height="40" rx="6" fill="#e6f4ea" stroke="#3a7"/><text x="675" y="75" text-anchor="middle">Sidebar.appIconRound</text>
+<line x1="330" y1="70" x2="458" y2="70" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="10" y="106" width="320" height="40" rx="6" fill="#fde8e8" stroke="#c55"/><text x="170" y="131" text-anchor="middle">F3SegmentMap (HX-IDM)</text>
+<rect x="460" y="106" width="430" height="40" rx="6" fill="#e6f4ea" stroke="#3a7"/><text x="675" y="131" text-anchor="middle">SegmentMap.highlight / hoverIndex</text>
+<line x1="330" y1="126" x2="458" y2="126" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="10" y="162" width="320" height="40" rx="6" fill="#fde8e8" stroke="#c55"/><text x="170" y="187" text-anchor="middle">F3SegmentTable / F3SegmentLegend</text>
+<rect x="460" y="162" width="430" height="40" rx="6" fill="#e6f4ea" stroke="#3a7"/><text x="675" y="187" text-anchor="middle">SegmentTable / SegmentLegend</text>
+<line x1="330" y1="182" x2="458" y2="182" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="10" y="218" width="320" height="40" rx="6" fill="#fde8e8" stroke="#c55"/><text x="170" y="243" text-anchor="middle">F6TimePicker / F6WeekdayPicker</text>
+<rect x="460" y="218" width="430" height="40" rx="6" fill="#e6f4ea" stroke="#3a7"/><text x="675" y="243" text-anchor="middle">TimePicker / WeekdayPicker</text>
+<line x1="330" y1="238" x2="458" y2="238" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="10" y="274" width="320" height="40" rx="6" fill="#fde8e8" stroke="#c55"/><text x="170" y="299" text-anchor="middle">自写 TaskRow (TransferRow 写死状态)</text>
+<rect x="460" y="274" width="430" height="40" rx="6" fill="#e6f4ea" stroke="#3a7"/><text x="675" y="299" text-anchor="middle">TransferRow statusText / sizeText / indeterminateBar / extraActions</text>
+<line x1="330" y1="294" x2="458" y2="294" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="10" y="330" width="320" height="40" rx="6" fill="#fde8e8" stroke="#c55"/><text x="170" y="355" text-anchor="middle">输入预排序, 文件夹仍在前</text>
+<rect x="460" y="330" width="430" height="40" rx="6" fill="#e6f4ea" stroke="#3a7"/><text x="675" y="355" text-anchor="middle">FileTreeModel.sortOrder = LargestFirst</text>
+<line x1="330" y1="350" x2="458" y2="350" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="10" y="386" width="320" height="40" rx="6" fill="#fde8e8" stroke="#c55"/><text x="170" y="411" text-anchor="middle">软件渲染 Icon 漏出 clip</text>
+<rect x="460" y="386" width="430" height="40" rx="6" fill="#e6f4ea" stroke="#3a7"/><text x="675" y="411" text-anchor="middle">Icon: software 后端用 Canvas 绘制</text>
+<line x1="330" y1="406" x2="458" y2="406" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+</svg>
