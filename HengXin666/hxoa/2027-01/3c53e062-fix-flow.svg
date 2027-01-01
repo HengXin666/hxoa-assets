@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="'Noto Sans CJK SC',sans-serif" font-size="14">
+<rect width="900" height="300" fill="#f8fafc"/>
+<text x="30" y="36" font-size="18" font-weight="700" fill="#0f172a">v2.40.1: 首条消息复用连接提示, 修实用中发现的问题</text>
+<g fill="#fff" stroke="#cbd5e1"><rect x="30" y="70" width="250" height="90" rx="8"/><rect x="325" y="70" width="250" height="90" rx="8"/><rect x="620" y="70" width="250" height="90" rx="8"/></g>
+<text x="46" y="98" font-weight="700" fill="#0f172a">之前</text><text x="46" y="122" fill="#475569">特写的开头 + 转发说明</text><text x="46" y="144" fill="#b91c1c">真 Hark 账号拒接</text>
+<text x="341" y="98" font-weight="700" fill="#0f172a">现在</text><text x="341" y="122" fill="#475569">面板连接提示原文 + 任务</text><text x="341" y="144" fill="#475569">不说身份, 不说转发</text>
+<text x="636" y="98" font-weight="700" fill="#0f172a">验收</text><text x="636" y="122" fill="#475569">真账号连上 hxoa 干活</text><text x="636" y="144" fill="#475569">reply 拿到全文</text>
+<g stroke="#475569" stroke-width="1.6"><line x1="280" y1="115" x2="320" y2="115"/><line x1="575" y1="115" x2="615" y2="115"/></g>
+<text x="30" y="200" font-weight="700" fill="#0f172a">同时修</text>
+<text x="30" y="226" fill="#475569">回复匹配到空消息 · exec 不带 -r/-c 开新会话 · 首条误报失步 · BotArk 502 说清楚</text>
+<text x="30" y="250" fill="#475569">status 只列开放分组 · upgrade 没代理变量时走 HX-PXY (127.0.0.1:17897)</text>
+</svg>
