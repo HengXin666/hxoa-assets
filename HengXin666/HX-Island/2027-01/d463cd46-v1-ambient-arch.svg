@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="980" height="470" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#444"/></marker></defs>
+<text x="20" y="28" font-size="17" font-weight="bold">#v1 音乐氛围光：数据流与生命周期</text>
+<g stroke="#444" fill="none" stroke-width="1.4">
+<rect x="20" y="60" width="170" height="70" rx="8" fill="#eef4ff"/>
+<rect x="20" y="160" width="170" height="70" rx="8" fill="#eef4ff"/>
+<rect x="240" y="100" width="215" height="90" rx="8" fill="#fff4e6"/>
+<rect x="490" y="60" width="210" height="70" rx="8" fill="#eaf8ee"/>
+<rect x="490" y="160" width="210" height="70" rx="8" fill="#eaf8ee"/>
+<rect x="750" y="40" width="210" height="60" rx="8" fill="#f3eefe"/>
+<rect x="750" y="120" width="210" height="60" rx="8" fill="#f3eefe"/>
+<rect x="750" y="200" width="210" height="60" rx="8" fill="#f3eefe"/>
+<rect x="240" y="300" width="450" height="80" rx="8" fill="#f6f6f6"/>
+<rect x="740" y="300" width="220" height="80" rx="8" fill="#fdecef"/>
+<path d="M190 95 L240 130" marker-end="url(#a)"/><path d="M190 195 L240 165" marker-end="url(#a)"/>
+<path d="M455 130 L490 100" marker-end="url(#a)"/><path d="M455 160 L490 190" marker-end="url(#a)"/>
+<path d="M700 95 L750 70" marker-end="url(#a)"/><path d="M700 195 L750 150" marker-end="url(#a)"/><path d="M700 205 L750 230" marker-end="url(#a)"/>
+<path d="M470 300 L470 230" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M740 340 L690 340" marker-end="url(#a)"/>
+</g>
+<g fill="#222">
+<text x="32" y="85" font-weight="bold">MPRIS 正在播放</text><text x="32" y="105">glowCard（暂停=null）</text><text x="32" y="122">+ 专辑封面 ArtPalette 三色</text>
+<text x="32" y="185" font-weight="bold">PipeWire 被动采集</text><text x="32" y="205">播放器所在输出的 monitor</text><text x="32" y="222">只读，无请求即 800ms 拆除</text>
+<text x="252" y="125" font-weight="bold">Spectrum (C++, 30 帧/秒)</text><text x="252" y="145">1024 点 FFT, Hann 窗</text><text x="252" y="163">32 对数频带 40Hz–16kHz + 包络</text><text x="252" y="181">节拍：低频起音, 间隔≥240ms</text>
+<text x="502" y="85" font-weight="bold">AudioLevels</text><text x="502" y="105">fine[32] · level · bass · beats</text><text x="502" y="122">capturing（仅有观看者时）</text>
+<text x="502" y="185" font-weight="bold">AmbientLight.qml</text><text x="502" y="205">5 种样式, 场景图/Shapes 渲染</text><text x="502" y="222">wanted=开启 ∧ 播放中 ∧ 可见</text>
+<text x="762" y="65" font-weight="bold">灵动岛周围</text><text x="762" y="85">沿岛仔轮廓 (含肩部)</text>
+<text x="762" y="145" font-weight="bold">屏幕四边</text><text x="762" y="165">4 个 layer-shell 条, 穿透输入</text>
+<text x="762" y="225" font-weight="bold">屏幕底部</text><text x="762" y="245">1 个 layer-shell 条 (仅 Wayland)</text>
+<text x="252" y="325" font-weight="bold">设置 › 音乐 › 氛围光 (music.ambient.*)</text><text x="252" y="345">开关 · 位置 · 样式 (每项都是实时预览小窗) · 强度 · 颜色来源</text><text x="252" y="365">预览用示例节奏, 仅页面可见时运行; 改动实时生效</text>
+<text x="762" y="325" font-weight="bold">空闲 = 零开销</text><text x="762" y="345">无采集流 无计时器</text><text x="762" y="365">无动画 无额外窗口</text>
+</g>
+<text x="20" y="420" fill="#555">halo 柔光呼吸 · ripple 节拍涟漪 · bars 频谱线 · ribbon 流光 · sparkle 星光粒子 · glow 三色光晕（原有, 默认）</text>
+<text x="20" y="445" fill="#555">禁止 X11：边框条只在 Wayland + layer-shell 下出现，其他平台不显示。</text>
+</svg>
