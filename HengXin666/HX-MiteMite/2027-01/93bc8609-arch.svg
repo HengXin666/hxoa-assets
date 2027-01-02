@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="980" height="430" fill="#15171c"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa4b2"/></marker></defs>
+<g fill="#1f232b" stroke="#4b5563">
+<rect x="20" y="30" width="250" height="170" rx="10"/>
+<rect x="340" y="30" width="300" height="370" rx="10"/>
+<rect x="710" y="30" width="250" height="110" rx="10"/>
+<rect x="710" y="170" width="250" height="110" rx="10"/>
+<rect x="710" y="300" width="250" height="100" rx="10"/>
+<rect x="20" y="240" width="250" height="160" rx="10"/>
+</g>
+<g fill="#e5e7eb">
+<text x="35" y="58" font-weight="bold">播放器 hx-mitemite</text>
+<text x="35" y="84">右键 "离线精修此视频"</text>
+<text x="35" y="108">状态: 排队 / 进度 / 可用</text>
+<text x="35" y="132">可用时 video-add final.mkv select</text>
+<text x="35" y="156">播精修轨时关实时着色器</text>
+<text x="35" y="180">"播放原片" 开关切回</text>
+<text x="355" y="58" font-weight="bold">hx-refine (独立进程, uv venv)</text>
+<text x="355" y="86">SQLite WAL 任务队列</text>
+<text x="355" y="110">切段 (ffmpeg, 按关键帧/帧号)</text>
+<text x="355" y="134">每段: 后端命令 in.mkv → out.mkv</text>
+<text x="355" y="158">manifest.json: 段号 + sha256</text>
+<text x="355" y="182">续跑: 校验通过的段跳过</text>
+<text x="355" y="206">暂停 = 写完当前段后退出:</text>
+<text x="370" y="230">播放器在播 / 用电池 / GPU 热</text>
+<text x="355" y="254">拼接 final.mkv (帧数, 时间戳同原片)</text>
+<text x="355" y="278">缓存 key = 流哈希 + 模型哈希</text>
+<text x="370" y="300">+ 参数 + 流水线版本</text>
+<text x="355" y="326">install: URL + sha256 清单</text>
+<text x="370" y="348">(权重不进仓库和 AppImage)</text>
+<text x="355" y="376" fill="#fca5a5">任何失败只记在任务上, 不影响播放</text>
+<text x="725" y="58" font-weight="bold">reference (已实现)</text>
+<text x="725" y="84">ffmpeg lanczos 缩放</text>
+<text x="725" y="108">不用 GPU, 端到端可跑</text>
+<text x="725" y="198" font-weight="bold">id46 (桩)</text>
+<text x="725" y="224">ComfyUI API 127.0.0.1</text>
+<text x="725" y="248">ID4.6 Restore LoRA, 逐帧</text>
+<text x="725" y="328" font-weight="bold">seedvr2 (桩)</text>
+<text x="725" y="354">numz inference_cli.py</text>
+<text x="725" y="378">SeedVR2-3B, 视频原生</text>
+<text x="35" y="268" font-weight="bold">缓存 $XDG_CACHE_HOME/hx-refine</text>
+<text x="35" y="294">&lt;key&gt;/seg_00000.mkv ...</text>
+<text x="35" y="318">&lt;key&gt;/manifest.json</text>
+<text x="35" y="342">&lt;key&gt;/final.mkv</text>
+<text x="35" y="366">队列 $XDG_DATA_HOME/hx-refine</text>
+</g>
+<g stroke="#9aa4b2" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M270 90 H335"/>
+<path d="M640 85 H705"/>
+<path d="M640 225 H705"/>
+<path d="M640 350 H705"/>
+<path d="M340 300 H275"/>
+<path d="M145 240 V205"/>
+</g>
+<g fill="#9aa4b2" font-size="12">
+<text x="276" y="80">enqueue</text><text x="276" y="112">status</text>
+<text x="646" y="76">段 + 参数</text>
+<text x="278" y="292">写段</text>
+<text x="152" y="226">读 final.mkv</text>
+</g>
+</svg>
