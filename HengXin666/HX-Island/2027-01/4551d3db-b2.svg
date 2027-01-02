@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="860" height="250" fill="#0a0e15"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7cc7ff"/></marker></defs>
+<g fill="#121a26" stroke="#2a3a52">
+<rect x="20" y="40" width="190" height="80" rx="10"/><rect x="250" y="40" width="200" height="80" rx="10"/>
+<rect x="490" y="40" width="160" height="80" rx="10"/><rect x="690" y="20" width="150" height="50" rx="10"/>
+<rect x="690" y="90" width="150" height="50" rx="10"/><rect x="690" y="160" width="150" height="50" rx="10"/></g>
+<g fill="#e8eef8">
+<text x="34" y="66">weather_parse.cpp</text><text x="34" y="88" fill="#b2b2ba" font-size="12">now / days / hours</text><text x="34" y="106" fill="#ffc448" font-size="12">+ code, day (is_day)</text>
+<text x="264" y="66">dzweather.js</text><text x="264" y="88" fill="#b2b2ba" font-size="12">kind(code, day) = weather.rs:39</text><text x="264" y="106" fill="#b2b2ba" font-size="12">paint() = weather_ui.rs icon_shapes</text>
+<text x="504" y="66">WeatherIcon.qml</text><text x="504" y="88" fill="#b2b2ba" font-size="12">Canvas, size box</text><text x="504" y="106" fill="#b2b2ba" font-size="12">t &lt; 0 静态 / t 动效</text>
+<text x="702" y="42">常驻栏 / 提示条</text><text x="702" y="60" fill="#b2b2ba" font-size="12">15 静态</text>
+<text x="702" y="112">天气页 大图标</text><text x="702" y="130" fill="#b2b2ba" font-size="12">46 动效 6 s + 色调光晕</text>
+<text x="702" y="182">七日 16 / 逐小时 15</text><text x="702" y="200" fill="#b2b2ba" font-size="12">夜间阵雨: 小雨云</text></g>
+<g stroke="#7cc7ff" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M210 80 H246"/><path d="M450 80 H486"/><path d="M650 70 L686 45"/><path d="M650 80 H686 L686 115"/><path d="M650 95 L686 185"/></g>
+<text x="20" y="160" fill="#8e8e99" font-size="12">之前: 白色 Lucide 线条 (sun / cloud-rain …), 阵雨与雨同图</text>
+<text x="20" y="180" fill="#8e8e99" font-size="12">之后: 岛仔自绘彩色图标 11 种 (太阳/月牙/多云/阴/雾/细雨/雨/阵雨/雪/雷), 数值与配色逐项照抄</text>
+<text x="20" y="226" fill="#66dbff" font-size="12">#118 第 6 条遗留 · part of #54</text>
+</svg>
