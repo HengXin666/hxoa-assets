@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+  <rect width="880" height="300" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <text x="20" y="28" font-size="16" font-weight="bold" fill="#222">重页面分段呈现: PageHost + Staged</text>
+  <g fill="#f3f4f6" stroke="#9ca3af">
+    <rect x="20" y="60" width="150" height="60" rx="8"/>
+    <rect x="200" y="60" width="170" height="60" rx="8"/>
+    <rect x="400" y="60" width="150" height="60" rx="8"/>
+    <rect x="580" y="60" width="130" height="60" rx="8"/>
+    <rect x="740" y="60" width="120" height="60" rx="8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="95" y="86">点侧栏</text><text x="95" y="104" fill="#666" font-size="11">current = icons</text>
+    <text x="285" y="86">异步孵化页面骨架</text><text x="285" y="104" fill="#666" font-size="11">stage 0 only, 6 ms/帧</text>
+    <text x="475" y="86">预热 + 切换动画</text><text x="475" y="104" fill="#666" font-size="11">render-thread animators</text>
+    <text x="645" y="86">settled</text><text x="645" y="104" fill="#666" font-size="11">Staged 开始数帧</text>
+    <text x="800" y="86">stage n</text><text x="800" y="104" fill="#666" font-size="11">第 2n 帧异步加载</text>
+  </g>
+  <g stroke="#555" marker-end="url(#a)"><line x1="170" y1="90" x2="198" y2="90"/><line x1="370" y1="90" x2="398" y2="90"/><line x1="550" y1="90" x2="578" y2="90"/><line x1="710" y1="90" x2="738" y2="90"/></g>
+  <text x="20" y="160" font-size="14" font-weight="bold" fill="#222">帧时间线 (每格一帧)</text>
+  <g font-size="11" fill="#fff" text-anchor="middle">
+    <rect x="20" y="175" width="60" height="28" fill="#60a5fa"/><text x="50" y="193">孵化</text>
+    <rect x="82" y="175" width="60" height="28" fill="#60a5fa"/><text x="112" y="193">孵化</text>
+    <rect x="144" y="175" width="60" height="28" fill="#a78bfa"/><text x="174" y="193">预热</text>
+    <rect x="206" y="175" width="160" height="28" fill="#34d399"/><text x="286" y="193">切换动画 (首屏)</text>
+    <rect x="368" y="175" width="60" height="28" fill="#fbbf24"/><text x="398" y="193">stage 1</text>
+    <rect x="492" y="175" width="60" height="28" fill="#fbbf24"/><text x="522" y="193">stage 2</text>
+    <rect x="616" y="175" width="60" height="28" fill="#fbbf24"/><text x="646" y="193">stage 3</text>
+  </g>
+  <text x="20" y="235" fill="#444">以前: 整页 (图标墙 250 个图标 / 外壳 4 节 / 更新 4 个演示) 在一帧里布局与建节点, 这一帧超过 20 ms。</text>
+  <text x="20" y="256" fill="#444">现在: 首屏随页面建好, 其余块在切换结束后每隔一帧建一块; 截图与测试 (asynchronous: false) 仍一次同步建完。</text>
+  <text x="20" y="277" fill="#444">空闲时不跑任何东西: Staged 只在等待期间要帧, 建好后不再连窗口信号。</text>
+</svg>
