@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520" font-family="Noto Sans SC, sans-serif" font-size="14">
+  <rect width="1040" height="520" fill="#0f1115"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b93a7"/></marker></defs>
+  <text x="24" y="34" fill="#e6e8ee" font-size="18" font-weight="600">W6 leader 全局盘面: 一行一件事 = 原话 → 派给谁 → 状态 → PR/部署 → 证据 → 主人验收</text>
+  <g fill="#1a1e27" stroke="#3a4152">
+    <rect x="24" y="70" width="230" height="70" rx="10"/>
+    <rect x="24" y="160" width="230" height="70" rx="10"/>
+    <rect x="24" y="250" width="230" height="70" rx="10"/>
+    <rect x="24" y="340" width="230" height="70" rx="10"/>
+  </g>
+  <g fill="#e6e8ee"><text x="40" y="98">群里 @ 派活 (已有)</text><text x="40" y="188">hxoa cloud / Hark 派活 (新)</text><text x="40" y="278">GitHub PR / issue / 部署 (已有)</text><text x="40" y="368">主人点 通过 / 打回 (新)</text></g>
+  <g fill="#8b93a7" font-size="12"><text x="40" y="120">dispatch / start 事件</text><text x="40" y="210">POST /api/v1/bindings 手工登记</text><text x="40" y="300">vcs.pr.event, 部署 webhook</text><text x="40" y="390">POST /api/v1/bindings/review</text></g>
+  <rect x="360" y="150" width="300" height="180" rx="12" fill="#142033" stroke="#4d7cff"/>
+  <text x="380" y="182" fill="#e6e8ee" font-weight="600">Binding (原话绑定, 已有表 topic_bind)</text>
+  <g fill="#aab3c5" font-size="12">
+    <text x="380" y="208">room + seq, issues, prs, agents, stage</text>
+    <text x="380" y="230">evidence[] (pr / deploy / verify / shot)</text>
+    <text x="380" y="252" fill="#7fd1a8">+ said (登记的原话, 无群消息时)</text>
+    <text x="380" y="274" fill="#7fd1a8">+ entry (主人怎么点进去实操)</text>
+    <text x="380" y="296" fill="#7fd1a8">+ review {通过|打回, 一句话, 时间}</text>
+    <text x="380" y="318">只在事件到达时写, 不加轮询</text>
+  </g>
+  <g stroke="#8b93a7" fill="none" marker-end="url(#a)"><path d="M254 105 L360 190"/><path d="M254 195 L360 215"/><path d="M254 285 L360 260"/><path d="M254 375 L360 300"/><path d="M660 240 L760 240"/><path d="M880 330 L880 420 L254 420 L254 410"/></g>
+  <rect x="760" y="150" width="256" height="180" rx="12" fill="#1a1e27" stroke="#3a4152"/>
+  <text x="776" y="182" fill="#e6e8ee" font-weight="600">Web #/overview/ledger</text>
+  <g fill="#aab3c5" font-size="12"><text x="776" y="208">顶部: 在途 / 待验收 / 打回 / 已落实</text><text x="776" y="230">行: 原话 · 派给谁 · 六格进度</text><text x="776" y="252">PR / 部署胶囊 · 截图缩略 (统一尺寸)</text><text x="776" y="274">"去实操" 直达入口</text><text x="776" y="296">[通过] [打回 + 一句话]</text><text x="776" y="318">局部更新: 只改变了的行</text></g>
+  <text x="300" y="448" fill="#8b93a7" font-size="12">打回: 群里派的 → 在原话下回一条 @执行者; hxoa 派的 → 执行者经 GET /api/v1/ctx/ledger 读到 review.note</text>
+  <text x="24" y="490" fill="#8b93a7" font-size="12">不做: 不新增轮询, 不改安卓, 不改 hxoad (hxoa 侧只调用登记接口; 自动上报另开单)</text>
+</svg>
