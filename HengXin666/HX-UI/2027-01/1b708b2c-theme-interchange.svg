@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="13">
+  <rect width="1100" height="540" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+  <text x="24" y="32" font-size="17" font-weight="600" fill="#111">主题交换: 三种格式经一个中枢互转 (提议方案 A)</text>
+  <g stroke="#bbb" fill="#f6f7f9">
+    <rect x="24" y="64" width="300" height="150" rx="8"/>
+    <rect x="776" y="64" width="300" height="150" rx="8"/>
+    <rect x="380" y="230" width="340" height="150" rx="8" fill="#eef3ff" stroke="#7a95d9"/>
+    <rect x="24" y="410" width="1052" height="110" rx="8"/>
+  </g>
+  <g fill="#111">
+    <text x="40" y="90" font-weight="600">codex-theme-v1 (Codex App)</text>
+    <text x="40" y="114">surface ink accent (hex)</text>
+    <text x="40" y="134">contrast 0-100, opaqueWindows</text>
+    <text x="40" y="154">fonts.ui / fonts.code</text>
+    <text x="40" y="174">semanticColors: diffAdded diffRemoved skill</text>
+    <text x="40" y="194">codeThemeId, variant (一串一个模式)</text>
+    <text x="792" y="90" font-weight="600">hxui-theme-v1 (HX-UI-Qt 原语)</text>
+    <text x="792" y="114">surface ink accent, contrast 0-100</text>
+    <text x="792" y="134">radius density motion chrome</text>
+    <text x="792" y="154">translucentSidebar sidebarTint glassOpacity</text>
+    <text x="792" y="174">material solid|frosted|liquid, fonts.ui/mono</text>
+    <text x="792" y="194">semantic success warning danger info</text>
+    <text x="396" y="256" font-weight="600">中枢: hxTheme 1 seeds (HX-UI / KT)</text>
+    <text x="396" y="280">14 seed: canvas sidebar sheet card border</text>
+    <text x="396" y="300">text textMuted accent accentText link</text>
+    <text x="396" y="320">success warning danger codeBg + contrast 0..1</text>
+    <text x="396" y="340">+ material (5 档) + x-hxui / x-codex 透传段</text>
+    <text x="396" y="364" fill="#345">推导: deriveSeedTokens = HxSeed.derive (已逐位)</text>
+    <text x="40" y="436" font-weight="600">共享样例 seed-cases.json (随 HX-UI release 发布, 三库 CI 逐位核对)</text>
+    <text x="40" y="460">{ in: "codex-theme-v1:{...}", seeds: {14 个 hex}, derived: {令牌 hex}, back: "codex-theme-v1:{...}" }</text>
+    <text x="40" y="482">HX-UI: scripts/seed-check.ts   KT: SeedTest (SeedCases.kt 由 gen-tokens 生成)   Qt: ctest tst_themeinterchange (新)</text>
+    <text x="40" y="504" fill="#a33">有损: seeds→Codex 丢 11 个 seed; Codex→seeds 丢 codeThemeId/skill (放进 x-codex); Qt 形状原语放进 x-hxui</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M220 214 Q250 285 376 285"/>
+    <path d="M376 340 Q180 340 120 218"/>
+    <path d="M880 214 Q850 285 724 285"/>
+    <path d="M724 340 Q920 340 980 218"/>
+    <path d="M550 380 V406"/>
+  </g>
+  <g fill="#345" font-size="12">
+    <text x="200" y="262">seedsFrom3(bg,fg,accent)</text>
+    <text x="150" y="362">toCodex: sheet/text/accent</text>
+    <text x="740" y="262">fromHxui (同 seedsFrom3)</text>
+    <text x="820" y="362">toHxui: 三色 + x-hxui</text>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="13">
+  <rect width="960" height="400" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+  <text x="24" y="32" font-size="17" font-weight="600" fill="#111">弹簧令牌: 一份数, 三端换算</text>
+  <g stroke="#bbb" fill="#f6f7f9">
+    <rect x="24" y="60" width="250" height="120" rx="8"/>
+    <rect x="354" y="60" width="250" height="120" rx="8"/>
+    <rect x="684" y="60" width="252" height="120" rx="8"/>
+    <rect x="24" y="250" width="250" height="120" rx="8"/>
+    <rect x="354" y="250" width="250" height="120" rx="8"/>
+    <rect x="684" y="250" width="252" height="120" rx="8" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="#111">
+    <text x="40" y="86" font-weight="600">HX-UI src/motion/springs.ts</text>
+    <text x="40" y="110">SPRING_TOKENS (源)</text>
+    <text x="40" y="132">snappy 0.2464s ζ0.8335</text>
+    <text x="40" y="150">smooth 0.3897s ζ0.9303</text>
+    <text x="40" y="168">bouncy 0.3628s ζ0.4619  gentle 0.6s ζ1</text>
+    <text x="370" y="86" font-weight="600">scripts/export-tokens.ts</text>
+    <text x="370" y="110">dist/tokens.json</text>
+    <text x="370" y="132">motion.spring.{snappy,smooth,bouncy,</text>
+    <text x="370" y="150">gentle} = response + dampingRatio</text>
+    <text x="370" y="168">随 release tgz 发布 (2.34.0)</text>
+    <text x="700" y="86" font-weight="600">HX-UI-KT tools/gen-tokens.mjs</text>
+    <text x="700" y="110">tokens/hx-ui-2.34.0 + lock</text>
+    <text x="700" y="132">HxUi.Spring.* (HxSpringToken)</text>
+    <text x="700" y="150">stiffness = (2π / response)²</text>
+    <text x="700" y="168">--check 在 CI</text>
+    <text x="40" y="276" font-weight="600">src/motion/presets.ts (React)</text>
+    <text x="40" y="300">spring.* = springOf(token, mass)</text>
+    <text x="40" y="322">取整后 = 原值 520/34/0.8, 260/30, 300/16</text>
+    <text x="40" y="344">ui-check 核对; follow 不进令牌</text>
+    <text x="370" y="276" font-weight="600">HxMotion (Compose)</text>
+    <text x="370" y="300">snappy/smooth/bouncy/gentle 读令牌</text>
+    <text x="370" y="322">easeOut = HxUi.Easing.out (0.22,1,0.36,1)</text>
+    <text x="370" y="344">press / page 仍是本库自有</text>
+    <text x="700" y="276" font-weight="600" fill="#666">HX-UI-Qt gen_theme.py (后续)</text>
+    <text x="700" y="300" fill="#666">SPRINGS 改读 motion.spring</text>
+    <text x="700" y="322" fill="#666">settle 由 response, ζ 推出</text>
+    <text x="700" y="344" fill="#666">归 Top10 第 1 条 (令牌升级)</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M274 120 H350"/>
+    <path d="M604 120 H680"/>
+    <path d="M149 180 V246"/>
+    <path d="M810 180 V210 H479 V246"/>
+    <path d="M604 140 Q650 200 760 246" stroke-dasharray="5 4"/>
+  </g>
+</svg>
