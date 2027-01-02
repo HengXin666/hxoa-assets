@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="760" height="430" fill="#111"/>
+<text x="20" y="30" fill="#fff" font-size="16">#119 剩余设置项：接通（绿）或置灰「暂未支持」（灰）</text>
+<g fill="#fff">
+<text x="20" y="62">位置</text><rect x="120" y="48" width="200" height="22" rx="6" fill="#2f8f4e"/><text x="128" y="64">显示屏 → ScreenManager</text>
+<rect x="330" y="48" width="410" height="22" rx="6" fill="#555"/><text x="338" y="64">水平位置 · 顶栏适配 · 显示方式</text>
+<text x="20" y="96">邮箱</text><rect x="120" y="82" width="200" height="22" rx="6" fill="#2f8f4e"/><text x="128" y="98">验证码高亮 / 隐藏 → notify</text>
+<rect x="330" y="82" width="410" height="22" rx="6" fill="#555"/><text x="338" y="98">仅验证码 · 避让弹出 · 同步操作 · 添加邮箱 (无 IMAP)</text>
+<text x="20" y="130">待办</text><rect x="330" y="116" width="410" height="22" rx="6" fill="#555"/><text x="338" y="132">CalDAV 同步待办 · 自动同步 · 连接 (只读 VEVENT)</text>
+<text x="20" y="164">专注与健康</text><rect x="120" y="150" width="620" height="22" rx="6" fill="#2f8f4e"/><text x="128" y="166">久坐提醒 + 时长 · 午休不提醒 → agenda 提醒 (ReminderScheduler quiet span) · 专注中不打扰</text>
+<text x="20" y="198">系统性能</text><rect x="120" y="184" width="200" height="22" rx="6" fill="#2f8f4e"/><text x="128" y="200">显示在岛上 (已接通)</text>
+<rect x="330" y="184" width="410" height="22" rx="6" fill="#555"/><text x="338" y="200">温度 · 常驻样式 · 展开页</text>
+<text x="20" y="240">7 通知状态</text><rect x="120" y="226" width="620" height="22" rx="6" fill="#2f8f4e"/><text x="128" y="242">notify provider 实际状态：已接管 / 镜像中 / 未连接 / 已关闭</text>
+<text x="20" y="274">8 关于</text><rect x="120" y="260" width="620" height="22" rx="6" fill="#2f8f4e"/><text x="128" y="276">「自动更新」→「发布页」</text>
+<text x="20" y="308">9 外观</text><rect x="120" y="294" width="620" height="22" rx="6" fill="#2f8f4e"/><text x="128" y="310">删掉只有一个选项的「皮肤」行</text>
+<text x="20" y="342">11 托盘</text><rect x="120" y="328" width="620" height="22" rx="6" fill="#2f8f4e"/><text x="128" y="344">每个图标下显示应用名 (10.5 px)</text>
+<text x="20" y="376">12 无障碍</text><rect x="120" y="362" width="620" height="22" rx="6" fill="#2f8f4e"/><text x="128" y="378">SetSwitch/SetRow/SetButton/SetSegmented：Accessible.* + Tab 聚焦 + 空格/回车/←→</text>
+</g>
+<text x="20" y="416" fill="#aaa" font-size="12">config.json 变化 → ConfigWatcher → applyConfig：notify/agenda 重建，Hub.position 推给 ScreenManager（实时生效）</text>
+</svg>
