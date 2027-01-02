@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="760" height="260" fill="#181818"/>
+<text x="20" y="32" fill="#eee" font-size="17">下载组件搬上 modern-ui (HX-IDM 迁移的前置)</text>
+<rect x="20" y="60" width="200" height="150" rx="10" fill="#262626" stroke="#555"/>
+<text x="35" y="85" fill="#aaa">feat/download-components</text>
+<text x="35" y="108" fill="#ddd">0.16.0 基线 (#39, 未发布)</text>
+<text x="35" y="132" fill="#ddd">SegmentMap · SpeedGraph</text>
+<text x="35" y="152" fill="#ddd">TransferRow · DropZone</text>
+<text x="35" y="172" fill="#ddd">FileTreeSelector</text>
+<rect x="280" y="60" width="200" height="150" rx="10" fill="#1f2a3a" stroke="#4a8cff"/>
+<text x="295" y="85" fill="#9cc2ff">feat/modern-ui (#60)</text>
+<text x="295" y="108" fill="#ddd">0.25.0: PageHost · Staged</text>
+<text x="295" y="132" fill="#ddd">材质 · 弹簧 · chrome</text>
+<text x="295" y="156" fill="#ddd">+ 下载组件 (cherry-pick)</text>
+<text x="295" y="180" fill="#ddd">+ Sidebar.appIconRound</text>
+<rect x="540" y="60" width="200" height="150" rx="10" fill="#1f3326" stroke="#3fb950"/>
+<text x="555" y="85" fill="#7ee2a0">HX-IDM</text>
+<text x="555" y="108" fill="#ddd">pin 这一提交 (TODO(pin))</text>
+<text x="555" y="132" fill="#ddd">不再 fork / 不再钩 Avatar</text>
+<text x="555" y="156" fill="#ddd">标签发布后换成 tag</text>
+<path d="M220 135 H275" stroke="#aaa" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480 135 H535" stroke="#aaa" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#aaa"/></marker></defs>
+<text x="20" y="240" fill="#888" font-size="12">画廊: 下载 / 新建下载 页 (面板组, PageHost) · 测试: tst_downloadmodels / tst_downloadviews / tst_util</text>
+</svg>
