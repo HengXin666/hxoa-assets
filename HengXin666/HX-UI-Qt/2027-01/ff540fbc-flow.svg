@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" font-family="sans-serif" font-size="13">
+<rect width="760" height="250" fill="#fafafa"/>
+<text x="20" y="28" font-size="15" font-weight="bold">主题切换: 之前 vs 之后</text>
+<text x="20" y="58" font-weight="bold" fill="#b33">之前</text>
+<rect x="70" y="44" width="170" height="26" fill="#f3c6c6"/><text x="78" y="62">GUI 线程阻塞 ~95-135 ms</text>
+<rect x="240" y="44" width="450" height="26" fill="#f7e0b5"/><text x="248" y="62">数百个 Behavior ColorAnimation 同时逐帧跑 (预设/材质无遮罩)</text>
+<text x="70" y="90" fill="#555">检查器 groups 绑定读 15 个 Theme 值 → 每个值变一次就整表重建 (~15 次, 70-85 ms)</text>
+<text x="20" y="140" font-weight="bold" fill="#285">之后</text>
+<rect x="70" y="126" width="60" height="26" fill="#c9e7d2"/><text x="76" y="144">冻结帧</text>
+<rect x="130" y="126" width="40" height="26" fill="#f3c6c6"/><text x="134" y="144">~12ms</text>
+<rect x="170" y="126" width="300" height="26" fill="#cfe0f7"/><text x="178" y="144">一次快照淡出 / 波纹 (唯一在动的东西)</text>
+<text x="70" y="176" fill="#555">Theme.restyling=true 时 dur* = 0: 所有 Behavior 一步到位; 预设/材质/密度/半透明走 ThemeTransition.crossFade</text>
+<text x="70" y="198" fill="#555">检查器行 Qt.callLater 合并为每次切换重建一次</text>
+<text x="70" y="228" fill="#555">同 PR: 背景模糊开关 (无真模糊时不再全透明) · 输入法 wayland;fcitx + 无 X11 的 fcitx5 插件</text>
+</svg>
