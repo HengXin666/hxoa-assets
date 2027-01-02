@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="Noto Sans SC, sans-serif" font-size="13">
+<rect width="900" height="300" fill="#121315"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9A9BA0"/></marker></defs>
+<g fill="#1B1C1F" stroke="#3A3B3F">
+<rect x="20" y="30" width="230" height="240" rx="12"/><rect x="330" y="30" width="240" height="240" rx="12"/><rect x="650" y="30" width="230" height="240" rx="12"/></g>
+<text x="36" y="58" fill="#EDEDEB" font-weight="600">一个开关: LocalStillApp</text>
+<text x="36" y="84" fill="#9B9CA0">外观 → 聊天样式 = 静 时</text><text x="36" y="104" fill="#9B9CA0">StillPage 标上 (App 根)</text>
+<text x="36" y="134" fill="#9B9CA0">静群聊里 LocalStillRoom</text><text x="36" y="164" fill="#9B9CA0">stillNow() = 两者之一</text>
+<text x="36" y="200" fill="#9B9CA0">QQ / Multica: 全部照旧</text>
+<text x="346" y="58" fill="#EDEDEB" font-weight="600">通用件按它换画法</text>
+<text x="346" y="84" fill="#9B9CA0">Notice (代 KitNotice, 36 个文件)</text>
+<text x="346" y="108" fill="#9B9CA0">ActionSheet → Rise 实底弹层</text>
+<text x="346" y="132" fill="#9B9CA0">GiPage / GiSection → 静页头,</text><text x="346" y="150" fill="#9B9CA0">  实底分组板, 静皮</text>
+<text x="346" y="176" fill="#9B9CA0">回合掉线说明 → 一行灰字 + 点</text>
+<text x="346" y="200" fill="#9B9CA0">议题页 ⋯ → 卡片 Rise 弹层</text>
+<text x="346" y="224" fill="#9B9CA0">群公告图标 → 次字色</text>
+<text x="666" y="58" fill="#EDEDEB" font-weight="600">守卫</text>
+<text x="666" y="84" fill="#9B9CA0">StillSweepShotTest:</text><text x="666" y="104" fill="#9B9CA0">真组件 深 / 浅</text>
+<text x="666" y="128" fill="#9B9CA0">断言旧件不出现</text><text x="666" y="152" fill="#9B9CA0">(玻璃图标块, 折叠卡)</text>
+<text x="666" y="186" fill="#9B9CA0">与 v5 稿并排图</text>
+<line x1="250" y1="150" x2="326" y2="150" stroke="#9A9BA0" marker-end="url(#a)"/><line x1="570" y1="150" x2="646" y2="150" stroke="#F2603F" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
