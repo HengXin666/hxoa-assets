@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="sans-serif" font-size="13">
+<rect width="860" height="360" fill="#ffffff"/>
+<text x="20" y="28" font-size="15" font-weight="bold">现在: 列表离开组合, 滚动状态跟着丢</text>
+<rect x="20" y="44" width="170" height="54" rx="8" fill="#f1f1ef" stroke="#888"/><text x="32" y="66">列表页 (滚到第 30 行)</text><text x="32" y="86" fill="#666">rememberScrollState</text>
+<rect x="250" y="44" width="170" height="54" rx="8" fill="#f1f1ef" stroke="#888"/><text x="262" y="66">if (子页) { 子页; return }</text><text x="262" y="86" fill="#666">列表被移出组合</text>
+<rect x="480" y="44" width="170" height="54" rx="8" fill="#fbe9e7" stroke="#c0392b"/><text x="492" y="66">返回: 列表重新组合</text><text x="492" y="86" fill="#c0392b">滚动归零, 回到顶部</text>
+<line x1="190" y1="71" x2="250" y2="71" stroke="#333" marker-end="url(#a)"/><line x1="420" y1="71" x2="480" y2="71" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="140" font-size="15" font-weight="bold">改后: 来路上的每一层都存进同一个页面状态仓库 (SaveableStateHolder)</text>
+<rect x="20" y="156" width="170" height="70" rx="8" fill="#eef5ee" stroke="#2e7d32"/><text x="32" y="178">外壳 / 群内层 / 我的</text><text x="32" y="198" fill="#555">KeptPages: 每层一个键</text><text x="32" y="216" fill="#555">出栈的层丢掉状态</text>
+<rect x="250" y="156" width="170" height="70" rx="8" fill="#eef5ee" stroke="#2e7d32"/><text x="262" y="178">页内 列表 → 详情</text><text x="262" y="198" fill="#555">列表那支包 KeepState</text><text x="262" y="216" fill="#555">详情每次新开</text>
+<rect x="480" y="156" width="170" height="70" rx="8" fill="#eef5ee" stroke="#2e7d32"/><text x="492" y="178">铃铛 需要你 弹层</text><text x="492" y="198" fill="#555">从弹层推入的页返回</text><text x="492" y="216" fill="#555">重开弹层, 分段与滚动还在</text>
+<rect x="690" y="156" width="150" height="70" rx="8" fill="#eef5ee" stroke="#2e7d32"/><text x="702" y="178">首页</text><text x="702" y="198" fill="#555">每个项目一份</text><text x="702" y="216" fill="#555">列表位置</text>
+<rect x="20" y="262" width="820" height="60" rx="8" fill="#f7f7f5" stroke="#888"/>
+<text x="32" y="286">键按层级拼 (外层键/内层键), 同一页同时出现两次也不撞键; 仓库随 Activity 存盘, 进程被回收后回来也停在原处。</text>
+<text x="32" y="308" fill="#555">系统返回键与手势返回走同一组 BackHandler, 行为一致。测试: 桌面 Compose 测试画真组件, 进子页再返回, 断言第一行与偏移。</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
