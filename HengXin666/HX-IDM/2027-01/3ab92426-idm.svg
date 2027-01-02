@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="820" height="300" fill="#181818"/>
+<text x="20" y="32" fill="#eee" font-size="17">HX-IDM 迁到 HX-UI-Qt modern UI</text>
+<rect x="20" y="55" width="360" height="200" rx="10" fill="#262626" stroke="#555"/>
+<text x="35" y="80" fill="#aaa">现在 (HX-UI-Qt feat/download-components, 0.16 基线)</text>
+<text x="35" y="106" fill="#ddd">StackLayout 切页, 无过渡, 全部页同时构建</text>
+<text x="35" y="130" fill="#ddd">自写设置页: 导航 / 搜索 / 卡片 (HxUi 已有)</text>
+<text x="35" y="154" fill="#ddd">侧栏头像钩子: headerExtra[0].round = false</text>
+<text x="35" y="178" fill="#ddd">速度卡: 不透明卡片压在侧栏上</text>
+<text x="35" y="202" fill="#ddd">无 Ctrl+K, 无材质 / 预设, 标题固定</text>
+<text x="35" y="226" fill="#ddd">CI 默认拉 v0.16.0 / 旧分支</text>
+<rect x="440" y="55" width="360" height="200" rx="10" fill="#1f2a3a" stroke="#4a8cff"/>
+<text x="455" y="80" fill="#9cc2ff">迁移后 (0.25.0 modern-ui + HX-UI-Qt#66)</text>
+<text x="455" y="106" fill="#ddd">PageHost: 交叉淡入 + 上浮, 异步建页, 4 页常驻</text>
+<text x="455" y="130" fill="#ddd">HxUi SettingsPage / Section / Group 搜索</text>
+<text x="455" y="154" fill="#ddd">Sidebar.appIconRound: false, 玻璃侧栏 + 虚化</text>
+<text x="455" y="178" fill="#ddd">速度卡用 glass 墨色, 标题栏 crumbs</text>
+<text x="455" y="202" fill="#ddd">Ctrl+K 命令面板, 界面风格 (HX/磨砂/液态/Vetta)</text>
+<text x="455" y="226" fill="#ddd">主题编辑器按需加载; TabBar 透镜 (液态时)</text>
+<path d="M380 155 H435" stroke="#aaa" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#aaa"/></marker></defs>
+<text x="20" y="282" fill="#888" font-size="12">托盘不动: 仍是 QSystemTrayIcon + 看板娘图标 (TrayIcon / TrayPresenter). CI 出 dark+light 离屏截图 artifact.</text>
+</svg>
