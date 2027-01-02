@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" font-family="sans-serif" font-size="14">
+<rect width="760" height="220" fill="#fff"/>
+<text x="20" y="28" font-weight="bold">update.sh: where the rollback hint comes from</text>
+<rect x="20" y="50" width="200" height="34" rx="5" fill="#eef" stroke="#336"/><text x="30" y="72">update.sh: tmp=$(mktemp -d)</text>
+<rect x="260" y="50" width="240" height="34" rx="5" fill="#eef" stroke="#336"/><text x="270" y="72">bash $tmp/hx-appimage-install.sh</text>
+<rect x="540" y="50" width="200" height="34" rx="5" fill="#eef" stroke="#336"/><text x="550" y="72">trap EXIT: rm -rf $tmp</text>
+<line x1="220" y1="67" x2="260" y2="67" stroke="#333" marker-end="url(#a)"/><line x1="500" y1="67" x2="540" y2="67" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="125" fill="#b00">before: back with: /tmp/tmp.XXXX/hx-appimage-install.sh rollback --app HX-MiteMite  (gone)</text>
+<text x="20" y="160" fill="#070">after:  back with: update.sh rollback  (the installer line rewritten by update.sh)</text>
+<text x="20" y="195" font-size="12">packaging/tests/update-test.sh checks the hint and that no temporary path is printed</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
