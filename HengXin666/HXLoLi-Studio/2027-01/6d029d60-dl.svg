@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="170" font-family="sans-serif" font-size="13">
+<rect width="700" height="170" fill="#fafafa"/>
+<text x="20" y="28" font-size="15" font-weight="bold">HXLoLi-Studio: HX-UI-Qt v0.26.0</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#555"/></marker></defs>
+<rect x="20" y="50" width="190" height="100" rx="10" fill="#e8f0fe" stroke="#4a6fd1"/>
+<text x="32" y="75">HX-UI-Qt v0.26.0</text>
+<text x="32" y="95">GIT_TAG v0.26.0</text>
+<text x="32" y="115">GIT_SHALLOW TRUE</text>
+<line x1="212" y1="100" x2="238" y2="100" stroke="#555" marker-end="url(#a)"/>
+<rect x="240" y="50" width="190" height="100" rx="10" fill="#e8f0fe" stroke="#4a6fd1"/>
+<text x="252" y="75">更新器限流修复</text>
+<text x="252" y="95">本机 feat/hx-ui-qt-b2</text>
+<text x="252" y="115">正在换成 HxUi 更新器</text>
+<text x="252" y="135">此 PR 不动 src/update</text>
+<line x1="432" y1="100" x2="458" y2="100" stroke="#555" marker-end="url(#a)"/>
+<rect x="460" y="50" width="190" height="100" rx="10" fill="#e8f0fe" stroke="#4a6fd1"/>
+<text x="472" y="75">HxUi 组件</text>
+<text x="472" y="95">主题切换交叉淡入</text>
+<text x="472" y="115">模糊开关回退</text>
+</svg>
