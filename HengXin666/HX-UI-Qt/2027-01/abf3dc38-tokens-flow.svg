@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="-apple-system,Segoe UI,Noto Sans CJK SC,sans-serif">
+<rect width="960" height="360" rx="16" fill="#181818"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8a8a"/></marker></defs>
+<g font-size="14" fill="#fff">
+<rect x="30" y="40" width="270" height="70" rx="10" fill="#222" stroke="#339cff"/>
+<text x="46" y="68" font-weight="600">HX-UI 2.33.0 dist/tokens.json</text><text x="46" y="92" fill="#aaa" font-size="12">tokens/hx-ui-tokens.json (copy)</text>
+<rect x="30" y="140" width="250" height="70" rx="10" fill="#222" stroke="#5ec27a"/>
+<text x="46" y="168" font-weight="600">tokens/hx-ui.lock.json</text><text x="46" y="192" fill="#aaa" font-size="12">version + sha256 of the copy</text>
+<rect x="30" y="240" width="250" height="90" rx="10" fill="#222" stroke="#e0a63c"/>
+<text x="46" y="268" font-weight="600">tokens/platform-delta.json</text><text x="46" y="290" fill="#aaa" font-size="12">Qt's deliberate differences:</text><text x="46" y="308" fill="#aaa" font-size="12">key · token value · qt value · reason</text>
+<rect x="360" y="120" width="240" height="110" rx="10" fill="#222" stroke="#8a8a8a"/>
+<text x="376" y="150" font-weight="600">tools/gen_theme.py</text><text x="376" y="174" fill="#aaa" font-size="12">radius / duration / type / spring</text><text x="376" y="192" fill="#aaa" font-size="12">= delta ?? token</text><text x="376" y="214" fill="#aaa" font-size="12">--check: lock, delta, stale output</text>
+<rect x="670" y="60" width="270" height="70" rx="10" fill="#222" stroke="#339cff"/>
+<text x="686" y="88" font-weight="600">Theme.qml · theme_presets.h</text><text x="686" y="112" fill="#aaa" font-size="12">byte-identical to main today</text>
+<rect x="680" y="220" width="250" height="90" rx="10" fill="#2a1a1a" stroke="#ff6b6b"/>
+<text x="696" y="248" font-weight="600">ctest + CI fail on drift</text><text x="696" y="270" fill="#aaa" font-size="12">copy ≠ lock · HX-UI changed a value</text><text x="696" y="288" fill="#aaa" font-size="12">under a delta key · stale delta key</text>
+</g>
+<g stroke="#8a8a8a" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M300 75C320 75 320 150 358 155"/><path d="M280 175L358 175"/><path d="M280 285C320 285 320 200 358 195"/>
+<path d="M600 150C640 150 640 95 678 95"/><path d="M600 200C640 200 640 265 678 265"/>
+</g>
+</svg>
