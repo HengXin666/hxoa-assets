@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="880" height="360" fill="#181818"/>
+<text x="24" y="36" fill="#fff" font-size="20" font-weight="600">HX-Hako GUI → HX-UI-Qt 现代界面 (0.25, feat/modern-ui)</text>
+<g font-size="13">
+<rect x="24" y="60" width="380" height="270" rx="12" fill="#232323" stroke="#444"/>
+<text x="40" y="86" fill="#aaa" font-size="15" font-weight="600">现在 (HX-UI-Qt v0.3.4)</text>
+<text x="40" y="116" fill="#ddd">Loader 切页: 一帧里建完整页, 无过渡</text>
+<text x="40" y="142" fill="#ddd">IconButton 标题栏 · 主题一闪而切</text>
+<text x="40" y="168" fill="#ddd">设置: 一页 Card 堆叠, 无搜索, 只有深浅色</text>
+<text x="40" y="194" fill="#ddd">条目 / 文件: 自写 ListView 行 (hover 矩形)</text>
+<text x="40" y="220" fill="#ddd">快照菜单: Instantiator 插 MenuItem</text>
+<text x="40" y="246" fill="#ddd">时间线: 鼠标 only, NumberAnimation</text>
+<text x="40" y="272" fill="#ddd">可疑快照: 一次点击就恢复</text>
+<text x="40" y="298" fill="#ddd">无 Ctrl+K, 无更新横幅, 侧栏不透明</text>
+<rect x="476" y="60" width="380" height="270" rx="12" fill="#1d2a3a" stroke="#339cff"/>
+<text x="492" y="86" fill="#339cff" font-size="15" font-weight="600">迁移后 (0.25 现代界面)</text>
+<text x="492" y="116" fill="#eee">PageHost: 交叉淡入 + 上浮, 异步孵化, 缓存 3 页</text>
+<text x="492" y="142" fill="#eee">TitleBarButton + ThemeTransition 圆形波切换</text>
+<text x="492" y="168" fill="#eee">SettingsPage: 分区 + 搜索, 材质 实色/毛玻璃/液态</text>
+<text x="492" y="194" fill="#eee">DetailList: 键盘, 焦点环, 按名跳转</text>
+<text x="492" y="220" fill="#eee">Menu model · Staged 分段建下半页</text>
+<text x="492" y="246" fill="#eee">时间线: Tab/←→ + FocusRing + SpringBehavior</text>
+<text x="492" y="272" fill="#eee">HoldButton: 可疑快照按住才恢复</text>
+<text x="492" y="298" fill="#eee">CommandPalette · UpdateBanner · 玻璃侧栏</text>
+</g>
+<path d="M412 195 h56" stroke="#339cff" stroke-width="3" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#339cff"/></marker></defs>
+<text x="24" y="350" fill="#888" font-size="12">只动 gui/ ; hako/ (Python CLI), bootstrap/, site/ 不变. 构建与截图由 CI (gui.yml) 验证.</text>
+</svg>
