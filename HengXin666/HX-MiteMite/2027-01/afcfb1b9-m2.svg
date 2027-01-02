@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="760" height="300" fill="#181818"/>
+<text x="20" y="30" fill="#fff" font-size="16" font-weight="bold">HX-MiteMite → HX-UI-Qt 现代界面 (0.25.0 feat/modern-ui)</text>
+<g fill="#2a2a2a" stroke="#444"><rect x="20" y="50" width="330" height="230" rx="10"/><rect x="410" y="50" width="330" height="230" rx="10"/></g>
+<text x="35" y="75" fill="#aaa" font-weight="bold">现在 (HX-UI-Qt v0.24.0)</text>
+<text x="425" y="75" fill="#339cff" font-weight="bold">迁移后</text>
+<g fill="#ddd">
+<text x="35" y="105">设置: 自写 SettingsPane + Card 列表</text>
+<text x="35" y="130">命令面板: 自写 CommandPalette.qml (168 行)</text>
+<text x="35" y="155">Ctrl+K: 自己的动作, 与新 AppWindow 冲突</text>
+<text x="35" y="180">标题栏: IconButton</text>
+<text x="35" y="205">更新横幅: 自画 Rectangle 卡片</text>
+<text x="35" y="230">主题: 只有亮 / 暗</text>
+<text x="425" y="105">SettingsPage + SettingsGroup (搜索设置)</text>
+<text x="425" y="130">HX-UI-Qt CommandPalette 读动作表</text>
+<text x="425" y="155">Ctrl+K 归 AppWindow, Ctrl+Shift+P 照旧</text>
+<text x="425" y="180">TitleBarButton (codex chrome)</text>
+<text x="425" y="205">PopupSurface 浮层 (液态玻璃下折射)</text>
+<text x="425" y="230">设置 → 外观: ThemeEditor (磨砂 / 液态)</text>
+</g>
+<path d="M355 165 h45" stroke="#339cff" stroke-width="3" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#339cff"/></marker></defs>
+<text x="20" y="295" fill="#777" font-size="11">part of HengXin666/HX-UI-Qt#60 · 截图 (暗 / 亮, offscreen) 来自 CI 的 screenshots 产物</text>
+</svg>
