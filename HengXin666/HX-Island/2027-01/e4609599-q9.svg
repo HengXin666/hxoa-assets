@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" font-family="sans-serif" font-size="13">
+<rect width="860" height="330" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">ResidentBar quota rings: why 'slot' of null, once per ring</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#444"/></marker></defs>
+<g>
+<rect x="20" y="50" width="190" height="56" rx="8" fill="#fde2e2" stroke="#c33"/>
+<text x="30" y="72">new unread → bellOn</text><text x="30" y="92">or quota refresh (new array)</text>
+<rect x="250" y="50" width="200" height="56" rx="8" fill="#fde2e2" stroke="#c33"/>
+<text x="260" y="72">quotas: [] / new array</text><text x="260" y="92">Repeater model: bar.quotas</text>
+<rect x="490" y="40" width="350" height="76" rx="8" fill="#fde2e2" stroke="#c33"/>
+<text x="500" y="62">same turn: every delegate released,</text><text x="500" y="82">its context gone, the Rings still alive;</text><text x="500" y="102">bar.layout changes → Ring.cx: bar.cx(q.slot)</text>
+<line x1="210" y1="78" x2="248" y2="78" stroke="#444" marker-end="url(#a)"/>
+<line x1="450" y1="78" x2="488" y2="78" stroke="#444" marker-end="url(#a)"/>
+<text x="500" y="140" fill="#c33" font-weight="bold">→ q is null: TypeError ×3 (one per ring) at ResidentBar.qml:249</text>
+</g>
+<line x1="20" y1="165" x2="840" y2="165" stroke="#ccc"/>
+<g>
+<text x="20" y="190" font-weight="bold">Fix</text>
+<rect x="20" y="205" width="250" height="100" rx="8" fill="#e2f5e6" stroke="#393"/>
+<text x="30" y="227">ListModel of ring positions,</text><text x="30" y="247">append-only (high-water mark)</text><text x="30" y="267">delegates never destroyed</text><text x="30" y="287">(no rebuild when it grows)</text>
+<rect x="300" y="205" width="250" height="100" rx="8" fill="#e2f5e6" stroke="#393"/>
+<text x="310" y="227">each delegate reads</text><text x="310" y="247">bar.quotas[index]; hidden</text><text x="310" y="267">when empty; inner rings:</text><text x="310" y="287">model 2, visible per window</text>
+<rect x="580" y="205" width="260" height="100" rx="8" fill="#e2f5e6" stroke="#393"/>
+<text x="590" y="227">tst_resident_quota: real surface,</text><text x="590" y="247">置物架 + optional pages off,</text><text x="590" y="267">startup / bell / refreshes;</text><text x="590" y="287">fails on any QML TypeError</text>
+<line x1="270" y1="255" x2="298" y2="255" stroke="#444" marker-end="url(#a)"/>
+<line x1="550" y1="255" x2="578" y2="255" stroke="#444" marker-end="url(#a)"/>
+</g>
+</svg>
