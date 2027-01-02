@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" font-family="sans-serif" font-size="13">
+<rect width="860" height="300" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g stroke="#555" fill="none" stroke-width="1.5">
+<rect x="20" y="30" width="190" height="90" rx="10" fill="#eef4ff"/>
+<rect x="260" y="30" width="190" height="90" rx="10" fill="#eef4ff"/>
+<rect x="500" y="30" width="330" height="90" rx="10" fill="#eef4ff"/>
+<rect x="260" y="180" width="190" height="90" rx="10" fill="#f3fbef"/>
+<rect x="500" y="180" width="330" height="90" rx="10" fill="#f3fbef"/>
+<path d="M210 75 H255" marker-end="url(#a)"/><path d="M450 75 H495" marker-end="url(#a)"/>
+<path d="M355 120 V175" marker-end="url(#a)"/><path d="M450 225 H495" marker-end="url(#a)"/>
+</g>
+<g fill="#111">
+<text x="35" y="55" font-weight="bold">HX-UI 2.33.0</text><text x="35" y="78">src/styles/*.css</text><text x="35" y="98">src/hooks/seed-theme.ts</text>
+<text x="275" y="55" font-weight="bold">dist/tokens.json</text><text x="275" y="78">export-tokens.ts</text><text x="275" y="98">type blur shadow material seed</text>
+<text x="515" y="55" font-weight="bold">HX-UI-Qt tokens/hx-ui-tokens.json</text><text x="515" y="78">tools/gen_theme.py → src/generated/Theme.qml</text><text x="515" y="98">新令牌: 字号阶 字距 3xl 圆角 毛玻璃 材质</text>
+<text x="275" y="205" font-weight="bold">seedtheme.cpp</text><text x="275" y="228">seed-theme.ts 逐式移植</text><text x="275" y="248">tokens.json seed.derived 核对</text>
+<text x="515" y="205" font-weight="bold">HxThemeEngine / Theme</text><text x="515" y="228">Theme.seed 设了才走 seed 推导, 图表固定色板</text><text x="515" y="248">不设新属性: 现有画面与 API 不变</text>
+</g></svg>
