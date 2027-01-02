@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="26" font-weight="bold">展开/翻页一帧里 GUI 线程做了什么 (main 8a0c48c, gl + threaded, 2x 屏)</text>
+<g font-size="12">
+<rect x="20" y="50" width="330" height="200" fill="#fdecec" stroke="#d94a4a"/>
+<text x="30" y="70" font-weight="bold">现在: 每帧</text>
+<text x="30" y="92">DzSpring (FrameAnimation, GUI 线程) 走一步</text>
+<text x="30" y="112">→ DzShape.shadow(): 39 个外扩轮廓 (每物理 px 一层)</text>
+<text x="30" y="132">→ 39 个 Shape × CurveRenderer, 每个 PathMultiline</text>
+<text x="30" y="150">   (74 点外框 + 74 点洞, OddEven) 在 polish 里重新处理</text>
+<text x="30" y="170">→ GUI 线程一帧 ~20–90 ms, 渲染线程在等它</text>
+<text x="30" y="196" fill="#d94a4a" font-weight="bold">移动帧间隔 p50 38 / p95 80 / p99 89 ms</text>
+<text x="30" y="214" fill="#d94a4a">(≈ 26 fps, 屏幕 160 Hz / 240 Hz)</text>
+<text x="30" y="236" fill="#777">旧 [frame] 在排队到 GUI 线程的槽里计时, 一次阻塞 = 十行同一时间戳</text>
+<rect x="400" y="50" width="340" height="200" fill="#eaf6ea" stroke="#3a9a4a"/>
+<text x="410" y="70" font-weight="bold">改后: 每帧</text>
+<text x="410" y="92">DzSpring 走一步 → 同样的 dzshape.js 轮廓 (岛仔数值不变)</text>
+<text x="410" y="112">→ 一个 DzMesh: 实心填充 + 1 物理 px 羽化带</text>
+<text x="410" y="132">   (岛仔 egui gradient_mesh 的画法), 一次 draw call</text>
+<text x="410" y="152">→ 在渲染线程 sync 里三角化, 几千个顶点的算术</text>
+<text x="410" y="172">software 后端 / HX_ISLAND_SHAPE_SHADOW=1 仍走 Shape</text>
+<text x="410" y="196" fill="#3a9a4a" font-weight="bold">目标: 移动帧 dt p95 ≤ 1.5 × 刷新周期</text>
+<text x="410" y="214" fill="#3a9a4a">(HDMI-A-3 160 Hz: 9.4 ms; eDP-1 240 Hz: 6.3 ms; 60 Hz: 25 ms)</text>
+<text x="410" y="236" fill="#777">新 [frame]: dt / gui / render 在各自线程计时 + [frames] 汇总</text>
+</g>
+<text x="20" y="280" font-size="11" fill="#555">数据: journalctl --user -u hx-island, 108 个移动帧 (窗口 700x640, 翻页 mpris ↔ tokei), 2027-01-02</text>
+</svg>
