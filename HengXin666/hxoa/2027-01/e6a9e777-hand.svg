@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="210" font-family="sans-serif" font-size="13">
+<rect width="720" height="210" fill="#fff"/>
+<text x="20" y="25" fill="#c44">旧: 停旧进程 → 换文件 → 起新进程 (约 3 秒 connection refused, 反代 502)</text>
+<rect x="20" y="50" width="160" height="50" rx="6" fill="#e8f0fe" stroke="#46a"/><text x="32" y="72">hxoad upgrade --swap</text><text x="32" y="90">先换好文件</text>
+<rect x="250" y="50" width="200" height="50" rx="6" fill="#e6f4ea" stroke="#4a6"/><text x="262" y="72">SIGUSR2 → 原地 exec</text><text x="262" y="90">监听 socket 不关, PID 不变</text>
+<rect x="520" y="50" width="180" height="50" rx="6" fill="#fef7e0" stroke="#c90"/><text x="532" y="72">3 秒没确认 (旧版)</text><text x="532" y="90">回退原方式</text>
+<rect x="250" y="140" width="200" height="50" rx="6" fill="#e6f4ea" stroke="#4a6"/><text x="262" y="162">直接重启: 新的先监听</text><text x="262" y="180">(SO_REUSEPORT) 再停旧的</text>
+<line x1="180" y1="75" x2="250" y2="75" stroke="#333" marker-end="url(#a)"/><line x1="450" y1="75" x2="520" y2="75" stroke="#333" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="610" y1="100" x2="450" y2="160" stroke="#333" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#333"/></marker></defs>
+</svg>
