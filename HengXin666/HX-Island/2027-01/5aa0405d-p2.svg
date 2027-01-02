@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" font-family="sans-serif" font-size="14">
+<rect width="760" height="230" fill="#fafafa"/>
+<rect x="20" y="30" width="200" height="160" rx="10" fill="#e8eefc" stroke="#5b7bd5"/>
+<text x="120" y="55" text-anchor="middle" font-weight="bold">设置窗口</text>
+<text x="35" y="82">搜索设置 (新)</text><text x="35" y="104">外观 › 不透明度 (新)</text>
+<text x="35" y="126">通用 › 展开方式 (新)</text><text x="35" y="148">通用 › 翻页箭头 (新)</text><text x="35" y="170">其余 66 行</text>
+<rect x="280" y="70" width="200" height="80" rx="10" fill="#fff4e0" stroke="#d59b2b"/>
+<text x="380" y="98" text-anchor="middle" font-weight="bold">config.json</text>
+<text x="380" y="122" text-anchor="middle">SettingsController pref()</text>
+<rect x="540" y="30" width="200" height="160" rx="10" fill="#e6f6ea" stroke="#3a9a55"/>
+<text x="640" y="55" text-anchor="middle" font-weight="bold">岛 (IslandSurface)</text>
+<text x="555" y="82">bodyAlpha</text><text x="555" y="104">expandOnClick</text><text x="555" y="126">showArrows</text>
+<text x="555" y="148">overrides ← ShotStage.parity</text><text x="555" y="170">P&lt;row&gt;a / P&lt;row&gt;b 截图</text>
+<path d="M220 110 H280 M480 110 H540" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#333"/></marker></defs>
+<text x="380" y="215" text-anchor="middle" fill="#555">每一行设置 → 岛上可见的前后对照；看不见效果的行由 tst_settings_audit 覆盖</text>
+</svg>
