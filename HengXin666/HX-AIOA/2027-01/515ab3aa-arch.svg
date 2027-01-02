@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+<rect width="980" height="420" fill="#0f1115"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8aa4ff"/></marker></defs>
+<text x="24" y="34" fill="#e8ebf2" font-size="18" font-weight="600">W4 代码评审页重做: 数据 → 分块视图 (每块一个 key) → 只换变了的那块</text>
+<g fill="#181c24" stroke="#2c3442"><rect x="24" y="70" width="190" height="300" rx="12"/><rect x="262" y="70" width="330" height="300" rx="12"/><rect x="640" y="70" width="316" height="300" rx="12"/></g>
+<text x="40" y="98" fill="#8aa4ff" font-weight="600">REVIEW_DB (D1)</text>
+<g fill="#c9cfdb"><text x="40" y="130">cr_repo 仓库配置</text><text x="40" y="158">cr_run 每个 PR</text><text x="40" y="186">cr_round 各轮</text><text x="40" y="214">cr_finding 台账</text></g>
+<text x="40" y="262" fill="#8b93a3" font-size="12">数据变了 → 服务端推</text><text x="40" y="280" fill="#8b93a3" font-size="12">pdata_sync (不轮询)</text>
+<text x="278" y="98" fill="#8aa4ff" font-weight="600">server/src/codereview/view*.ts</text>
+<g font-size="13"><rect x="278" y="114" width="298" height="34" rx="8" fill="#222938"/><text x="292" y="136" fill="#e8ebf2">cr-kpi 顶部指标: 启用仓库 / 评审中 / 待改</text>
+<rect x="278" y="156" width="298" height="34" rx="8" fill="#222938"/><text x="292" y="178" fill="#e8ebf2">cr-repos 仓库卡片 (等宽等高), 表单收进弹层</text>
+<rect x="278" y="198" width="298" height="34" rx="8" fill="#222938"/><text x="292" y="220" fill="#e8ebf2">cr-runs PR 行: 轮次进度条 + 待改数对齐成列</text>
+<rect x="278" y="240" width="298" height="34" rx="8" fill="#222938"/><text x="292" y="262" fill="#e8ebf2">cr-pr-* 详情: 条目头, 各轮时间线, 收敛柱图</text>
+<rect x="278" y="282" width="298" height="34" rx="8" fill="#222938"/><text x="292" y="304" fill="#e8ebf2">cr-find-* 发现按 必须改 / 建议改 / 顺手 分组</text></g>
+<text x="278" y="348" fill="#8b93a3" font-size="12">按钮回 ViewReply.patch (按 key), 不回整份 view</text>
+<text x="656" y="98" fill="#8aa4ff" font-weight="600">Web / 安卓 Kit (同一套节点)</text>
+<g fill="#c9cfdb" font-size="13"><text x="656" y="130">hero / stats / grid / progress</text><text x="656" y="156">flow (各轮) / bars (每轮新开 vs 解决)</text><text x="656" y="182">group + list (发现分档)</text><text x="656" y="208">sheet (添加 / 编辑仓库)</text></g>
+<text x="656" y="252" fill="#e8ebf2">只重绘 key 变了的那块:</text><text x="656" y="276" fill="#c9cfdb" font-size="13">滚动, 折叠, 焦点都保留, 不闪加载</text>
+<text x="656" y="318" fill="#8b93a3" font-size="12">整棵替换的平台问题由 W1 修;</text><text x="656" y="336" fill="#8b93a3" font-size="12">本单只保证评审页每块有稳定 key</text>
+<path d="M214 220 H258" stroke="#8aa4ff" stroke-width="2" marker-end="url(#a)"/><path d="M592 220 H636" stroke="#8aa4ff" stroke-width="2" marker-end="url(#a)"/>
+</svg>
