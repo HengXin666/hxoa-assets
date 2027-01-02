@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="720" height="250" fill="#181818"/>
+<text x="20" y="28" fill="#fff" font-size="16">HXLoLi-Studio: 自绘界面 → HX-UI-Qt modern UI</text>
+<g fill="#262626" stroke="#444"><rect x="20" y="50" width="300" height="180" rx="10"/><rect x="400" y="50" width="300" height="180" rx="10"/></g>
+<g fill="#bbb"><text x="36" y="76">现在 (HX-UI-Qt v0.3.4 + 本地副本)</text>
+<text x="36" y="104">Frame/TitleBar/Edge 自绘窗框</text><text x="36" y="126">NavPane + NavItem 侧栏</text>
+<text x="36" y="148">StackLayout + 手写淡入</text><text x="36" y="170">SettingCard/Row/Toggle, IconButton, PillButton</text>
+<text x="36" y="192">Theme 垫片强制暗色, Toast</text></g>
+<g fill="#ff88ff"><text x="416" y="76">之后 (feat/modern-ui)</text></g>
+<g fill="#ddd"><text x="416" y="104">Hx.AppWindow (阴影, 缩放, 标题栏, 通知)</text><text x="416" y="126">Hx.Sidebar 玻璃材质 + SidebarItem</text>
+<text x="416" y="148">Hx.PageHost 切页 (渲染线程动画)</text><text x="416" y="170">Page/Section/SettingsGroup/ToggleSwitch</text>
+<text x="416" y="192">明暗跟系统 + 设置里可切, Lucide 图标</text></g>
+<path d="M330 140 h60" stroke="#ff88ff" stroke-width="3" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#ff88ff"/></marker></defs>
+</svg>
