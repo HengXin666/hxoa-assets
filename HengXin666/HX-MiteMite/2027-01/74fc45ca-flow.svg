@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" font-family="sans-serif" font-size="13">
+<rect width="860" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="15" font-weight="bold">双击视频到窗口第一帧 (r37, 无窗口测, 毫秒)</text>
+<text x="20" y="62">现在: 菜单项 Exec=~/Apps/HX-MiteMite.AppImage</text>
+<rect x="20" y="72" width="190" height="34" fill="#f4b183"/><text x="28" y="94">挂载 squashfs ~200-300</text>
+<rect x="210" y="72" width="150" height="34" fill="#9dc3e6"/><text x="218" y="94">Qt/QML 类型 ~150</text>
+<rect x="360" y="72" width="60" height="34" fill="#c5e0b4"/><text x="366" y="94">30</text>
+<rect x="420" y="72" width="160" height="34" fill="#ffe699"/><text x="428" y="94">首帧渲染 ~160</text>
+<text x="600" y="94">≈ 650-970</text>
+<text x="20" y="150">s5 改后: Exec=~/Apps/.HX-MiteMite/run → 解开的 &lt;版本&gt;/AppRun (APPIMAGE 照旧指向 AppImage)</text>
+<rect x="20" y="160" width="40" height="34" fill="#f4b183"/><text x="26" y="182">50</text>
+<rect x="60" y="160" width="150" height="34" fill="#9dc3e6"/><text x="68" y="182">Qt/QML 类型 ~150</text>
+<rect x="210" y="160" width="60" height="34" fill="#c5e0b4"/><text x="216" y="182">30</text>
+<rect x="270" y="160" width="160" height="34" fill="#ffe699"/><text x="278" y="182">首帧渲染 ~160</text>
+<text x="450" y="182">≈ 400-470</text>
+<text x="20" y="236">s6: 首屏只建播放需要的 (设置页/动画库/最近/网格/命令面板/分类对话框 用到才建), 缩短蓝段和黄段</text>
+<text x="20" y="262">回退/自检/swap.json 自确认照旧: run 跟着 ~/Apps/HX-MiteMite.AppImage 软链走, 没解开的版本直接跑 AppImage 并在后台解开</text>
+</svg>
