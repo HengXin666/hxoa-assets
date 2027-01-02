@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="Noto Sans SC, sans-serif" font-size="14">
+<rect width="880" height="420" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="bold" fill="#111">#2633 后续: 剩余非插件页局部更新</text>
+<g fill="none" stroke="#555" stroke-width="1.5">
+<rect x="20" y="60" width="250" height="330" rx="8"/><rect x="315" y="60" width="250" height="330" rx="8"/><rect x="610" y="60" width="250" height="330" rx="8"/>
+</g>
+<text x="35" y="88" font-weight="bold" fill="#1d4ed8">总览 / 空间 / 云 Agent</text>
+<text x="35" y="118" fill="#222">SpaceBoard 整份重取</text>
+<text x="35" y="144" fill="#222">CloudAgentSpace runs 整份</text>
+<text x="35" y="170" fill="#222">BotBoard 每秒整板重画</text>
+<text x="35" y="196" fill="#222">todos 全量 rebuild</text>
+<text x="35" y="222" fill="#222">projects full 帧整份替换</text>
+<text x="330" y="88" font-weight="bold" fill="#1d4ed8">群聊 / 外壳</text>
+<text x="330" y="118" fill="#222">成员页刷新转圈</text>
+<text x="330" y="144" fill="#222">铃铛 useAttention 新对象</text>
+<text x="330" y="170" fill="#222">BellData 每次重发</text>
+<text x="330" y="196" fill="#222">shell/Recent 行无 memo</text>
+<text x="625" y="88" font-weight="bold" fill="#1d4ed8">我 / 网盘</text>
+<text x="625" y="118" fill="#222">网盘上传进度整表重画</text>
+<text x="625" y="144" fill="#222">插件市场帧整份重取</text>
+<text x="625" y="170" fill="#222">头像页 Avatars</text>
+<text x="625" y="196" fill="#222">存储页分段回弹</text>
+<g fill="#f1f5f9" stroke="#94a3b8"><rect x="35" y="300" width="810" height="70" rx="6"/></g>
+<text x="50" y="328" fill="#111">同一原则 (#2633 已落地): 重取结果按 id 结构共享并入, 有旧数据不清空不转圈, 行组件 memo</text>
+<text x="50" y="352" fill="#111">每处: 渲染计数或不闪加载态自测接进 kit.yml, 亮暗前后对比图</text>
+</svg>
