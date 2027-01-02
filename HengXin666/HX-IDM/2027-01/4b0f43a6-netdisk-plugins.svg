@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="1120" height="560" fill="#ffffff"/>
+  <text x="560" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">HX-IDM 网盘插件: 分享链接 → 直链 → 分片下载</text>
+
+  <!-- column 1: input -->
+  <rect x="20" y="70" width="170" height="120" rx="8" fill="#eef3fb" stroke="#4a78c2"/>
+  <text x="105" y="94" text-anchor="middle" font-weight="bold">输入</text>
+  <text x="105" y="118" text-anchor="middle">分享链接 ?pwd=提取码</text>
+  <text x="105" y="138" text-anchor="middle">分享文案 / 剪贴板</text>
+  <text x="105" y="158" text-anchor="middle">CLI · 浏览器扩展</text>
+  <text x="105" y="178" text-anchor="middle" fill="#666">TaskManager::add</text>
+
+  <!-- column 2: plugin kinds -->
+  <rect x="230" y="60" width="250" height="150" rx="8" fill="#fff5e6" stroke="#d48a1f"/>
+  <text x="355" y="84" text-anchor="middle" font-weight="bold">C++ 站点引擎 (Engine + Hook)</text>
+  <text x="355" y="106" text-anchor="middle">quark 泛化: 夸克 / UC (profile)</text>
+  <text x="355" y="126" text-anchor="middle">百度 (转存→dlink→清理)</text>
+  <text x="355" y="146" text-anchor="middle">阿里云盘 (转存, refresh_token)</text>
+  <text x="355" y="168" text-anchor="middle" fill="#666">账本 ledger · 任务操作 · inspect</text>
+  <text x="355" y="188" text-anchor="middle" fill="#666">子 Job 交给 http 引擎</text>
+
+  <rect x="230" y="240" width="250" height="130" rx="8" fill="#eaf7ee" stroke="#3a9a5b"/>
+  <text x="355" y="264" text-anchor="middle" font-weight="bold">JS 解析器 (Resolver, 同 QQ 闪传)</text>
+  <text x="355" y="286" text-anchor="middle">蓝奏云 (免登录)</text>
+  <text x="355" y="306" text-anchor="middle">天翼云盘 · 123云盘 · 移动云盘</text>
+  <text x="355" y="328" text-anchor="middle" fill="#666">manifest upstreams + probe()</text>
+  <text x="355" y="348" text-anchor="middle" fill="#666">返回 items[{url, headers, size}]</text>
+
+  <!-- column 3: credentials -->
+  <rect x="520" y="60" width="250" height="150" rx="8" fill="#f4eefb" stroke="#7a4fc2"/>
+  <text x="645" y="84" text-anchor="middle" font-weight="bold">登录 / 凭据 (共用模块)</text>
+  <text x="645" y="106" text-anchor="middle">Firefox cookies.sqlite 只读副本</text>
+  <text x="645" y="126" text-anchor="middle">手动 Cookie / refresh_token</text>
+  <text x="645" y="146" text-anchor="middle">令牌刷新: access_token / sessionKey</text>
+  <text x="645" y="166" text-anchor="middle">(可选) 应用内扫码登录</text>
+  <text x="645" y="188" text-anchor="middle" fill="#666">不写日志 · 不进账本</text>
+
+  <!-- column 3b: share resolve -->
+  <rect x="520" y="240" width="250" height="130" rx="8" fill="#eef3fb" stroke="#4a78c2"/>
+  <text x="645" y="264" text-anchor="middle" font-weight="bold">分享解析</text>
+  <text x="645" y="286" text-anchor="middle">提取码 → share token / stoken</text>
+  <text x="645" y="306" text-anchor="middle">列目录 (分页, 递归)</text>
+  <text x="645" y="326" text-anchor="middle">签名参数 (sign / Mcloud-Sign / md5)</text>
+  <text x="645" y="348" text-anchor="middle" fill="#666">A 直接取链 / B 转存后取链</text>
+
+  <!-- column 4: direct link -->
+  <rect x="810" y="150" width="140" height="130" rx="8" fill="#fff5e6" stroke="#d48a1f"/>
+  <text x="880" y="176" text-anchor="middle" font-weight="bold">直链</text>
+  <text x="880" y="198" text-anchor="middle">有时效 (分钟~8h)</text>
+  <text x="880" y="218" text-anchor="middle">下载前才取</text>
+  <text x="880" y="238" text-anchor="middle">403/过期 → 重取</text>
+  <text x="880" y="260" text-anchor="middle" fill="#666">relink</text>
+
+  <!-- column 5: http engine -->
+  <rect x="970" y="120" width="135" height="190" rx="8" fill="#eaf7ee" stroke="#3a9a5b"/>
+  <text x="1037" y="146" text-anchor="middle" font-weight="bold">http 引擎</text>
+  <text x="1037" y="170" text-anchor="middle">headers:</text>
+  <text x="1037" y="190" text-anchor="middle">UA·Cookie·Referer</text>
+  <text x="1037" y="212" text-anchor="middle">Range 分片</text>
+  <text x="1037" y="232" text-anchor="middle">连接数上限/网盘</text>
+  <text x="1037" y="254" text-anchor="middle">断点续传</text>
+  <text x="1037" y="276" text-anchor="middle">GET 0-0 探测</text>
+
+  <!-- arrows -->
+  <line x1="190" y1="130" x2="228" y2="130" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="190" y1="150" x2="228" y2="290" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="480" y1="130" x2="518" y2="130" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="480" y1="300" x2="518" y2="300" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="645" y1="210" x2="645" y2="238" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="770" y1="300" x2="808" y2="240" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="950" y1="215" x2="968" y2="215" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M1037,310 L1037,400 L480,400 L480,180" fill="none" stroke="#999" stroke-dasharray="5,4" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="760" y="394" text-anchor="middle" fill="#777">完成后清理本次转存 (仅 B 方式, Hook)</text>
+
+  <!-- upstream monitor -->
+  <rect x="20" y="430" width="1085" height="110" rx="8" fill="#fafafa" stroke="#bbb"/>
+  <text x="40" y="456" font-weight="bold">直链上游健康 (ARCHITECTURE §4.1)</text>
+  <text x="40" y="480">每个插件声明 upstreams: official-api (免账号) / needs-login (用户 Cookie) / third-party-parse (他人解析站, 默认不用, 不在本方案内)</text>
+  <text x="40" y="502">状态: 可用 · 不可用 · 需登录 · 限流 · 未知 — 插件页与新建下载对话框显示状态点; probe 只调一个便宜接口 (账号信息 / 根目录 1 条)</text>
+  <text x="40" y="524" fill="#666">协议按官方文档和公开实现重写, 不拷贝 AGPL 脚本代码</text>
+</svg>
