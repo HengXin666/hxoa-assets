@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="Noto Sans SC, sans-serif" font-size="13">
+<rect width="880" height="300" fill="#121315"/>
+<g fill="#1B1C1F" stroke="#3A3B3F">
+<rect x="20" y="30" width="190" height="96" rx="10"/><rect x="20" y="170" width="190" height="96" rx="10"/>
+<rect x="260" y="100" width="190" height="96" rx="10"/>
+<rect x="500" y="30" width="170" height="96" rx="10"/><rect x="500" y="170" width="170" height="96" rx="10"/>
+<rect x="710" y="100" width="150" height="96" rx="10"/></g>
+<g fill="#E8E8E6">
+<text x="34" y="56" font-weight="600">BusRoot (ChatModel)</text><text x="34" y="80" fill="#9A9BA0">取数: 项目, 会话行,</text><text x="34" y="100" fill="#9A9BA0">进行中, 铃铛</text>
+<text x="34" y="196" font-weight="600">DataLane (ChatModel)</text><text x="34" y="220" fill="#9A9BA0">取数: 告警, 主机,</text><text x="34" y="240" fill="#9A9BA0">Agent 今天</text>
+<text x="274" y="126" font-weight="600">纯数据 (HomeState /</text><text x="274" y="146" font-weight="600">DataLaneState)</text><text x="274" y="172" fill="#9A9BA0">不带 Context, 可测</text>
+<text x="514" y="56" font-weight="600">HomeView (pages)</text><text x="514" y="80" fill="#9A9BA0">消息 标题, 干活一行,</text><text x="514" y="100" fill="#9A9BA0">实底会话行</text>
+<text x="514" y="196" font-weight="600">DataLaneView (pages)</text><text x="514" y="220" fill="#9A9BA0">StillBlock: Agent 今天,</text><text x="514" y="240" fill="#9A9BA0">告警, 设备</text>
+<text x="724" y="126" font-weight="600">手机 App</text><text x="724" y="150" fill="#9A9BA0">+ desktopTest</text><text x="724" y="170" fill="#9A9BA0">同一份组件截图</text></g>
+<g stroke="#E5482A" stroke-width="2" fill="none"><path d="M210 78 L260 130"/><path d="M210 218 L260 166"/><path d="M450 140 L500 78"/><path d="M450 156 L500 218"/><path d="M670 78 L710 132"/><path d="M670 218 L710 164"/></g>
+<text x="20" y="292" fill="#6B6C70" font-size="12">ChatModel 只在外层取数; 画法在 pages/ (App 与截图测试共用), CI 截图比的就是手机上跑的组件。</text>
+</svg>
