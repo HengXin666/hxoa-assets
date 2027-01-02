@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="900" height="380" fill="#111"/>
+<text x="20" y="32" fill="#fff" font-size="18" font-weight="bold">messengers provider (C++): 微信 / QQ 实例 → 未读 → 精确唤起</text>
+<g fill="none" stroke="#666" stroke-width="1.5">
+<rect x="20" y="60" width="230" height="60" rx="10"/><rect x="20" y="140" width="230" height="60" rx="10"/><rect x="20" y="220" width="230" height="60" rx="10"/>
+<rect x="330" y="120" width="250" height="110" rx="14" stroke="#4fc3f7"/>
+<rect x="660" y="60" width="220" height="60" rx="10"/><rect x="660" y="140" width="220" height="60" rx="10"/><rect x="660" y="220" width="220" height="60" rx="10"/>
+</g>
+<g fill="#ddd">
+<text x="32" y="84">/proc 主进程 (pid + starttime)</text><text x="32" y="106" fill="#999" font-size="12">wechat / qq；排除 --type= 与 WeChatAppEx</text>
+<text x="32" y="164">StatusNotifierItem (异步)</text><text x="32" y="186" fill="#999" font-size="12">NeedsAttention / 叠加图标 / 图标闪烁</text>
+<text x="32" y="244">通知 monitor (只读)</text><text x="32" y="266" fill="#999" font-size="12">desktop-entry wechat|qq，不读正文</text>
+<text x="345" y="148" fill="#4fc3f7" font-weight="bold">MessengersProvider</text>
+<text x="345" y="172" font-size="12">id = app-pid-starttime</text>
+<text x="345" y="192" font-size="12">按启动顺序编号 ①②，退出不重绑</text>
+<text x="345" y="212" font-size="12">HX_ISLAND_FAKE_MESSENGERS=1 夹具</text>
+<text x="672" y="84">instances / anyUnread</text><text x="672" y="106" fill="#999" font-size="12">收起红点、右侧竖条图标</text>
+<text x="672" y="164">arrived(id, app)</text><text x="672" y="186" fill="#999" font-size="12">岛边光束</text>
+<text x="672" y="244">activate(id)</text><text x="672" y="266" fill="#999" font-size="12">SNI Activate + xdg token</text>
+</g>
+<g stroke="#4fc3f7" stroke-width="1.5" marker-end="url(#a)"><line x1="250" y1="90" x2="330" y2="150"/><line x1="250" y1="170" x2="330" y2="175"/><line x1="250" y1="250" x2="330" y2="200"/>
+<line x1="580" y1="150" x2="660" y2="90"/><line x1="580" y1="175" x2="660" y2="170"/><line x1="580" y1="200" x2="660" y2="250"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4fc3f7"/></marker></defs>
+<text x="20" y="320" fill="#aaa" font-size="13">本机实测 (2027-01-02): 微信 4.x 已装 (/opt/wechat/wechat, wechat.desktop)，当前未运行，托盘 11 项中无微信/QQ；</text>
+<text x="20" y="342" fill="#aaa" font-size="13">LinuxQQ 未安装；plasmanotifyrc 有 [Applications][wechat] → 微信通知的 desktop-entry 为 "wechat"。</text>
+</svg>
