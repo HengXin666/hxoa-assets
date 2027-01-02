@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" font-family="sans-serif" font-size="13">
+<rect width="640" height="120" fill="#fff"/>
+<g stroke="#444" fill="none"><rect x="10" y="35" width="180" height="50" rx="6" fill="#e8f0fe"/><rect x="230" y="35" width="180" height="50" rx="6" fill="#fde8e8"/><rect x="450" y="35" width="180" height="50" rx="6" fill="#e6f4ea"/>
+<path d="M190 60 H228"/><path d="M410 60 H448"/></g>
+<g text-anchor="middle" fill="#222"><text x="100" y="57">item.createObject(menu)</text><text x="100" y="75">父对象是 Popup, 不是 Item</text>
+<text x="320" y="57">警告: not placed in</text><text x="320" y="75">the graphics scene</text>
+<text x="540" y="57">menu.addItem(it)</text><text x="540" y="75">之后才进 contentItem</text></g>
+</svg>
