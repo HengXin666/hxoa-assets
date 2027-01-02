@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="13">
+<rect width="1000" height="470" fill="#0f1115"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8aa4ff"/></marker></defs>
+<text x="24" y="32" fill="#e8ebf2" font-size="17" font-weight="600">W8 代码评审内容: 之前只有行评 + 总评计数, 之后先交结构化报告, 闸门拦缺段</text>
+<text x="24" y="66" fill="#f28b82" font-weight="600">之前</text>
+<g fill="#181c24" stroke="#2c3442"><rect x="70" y="50" width="170" height="40" rx="8"/><rect x="290" y="50" width="200" height="40" rx="8"/><rect x="540" y="50" width="190" height="40" rx="8"/><rect x="780" y="50" width="196" height="40" rx="8"/></g>
+<g fill="#c9cfdb"><text x="84" y="75">任务卡 + diff</text><text x="304" y="75">submit: 行评 + 一两句总评</text><text x="554" y="75">闸门: 锚点 / 证据 / 预算</text><text x="794" y="75">PR: 行评 + 计数总评</text></g>
+<g stroke="#8aa4ff" stroke-width="2" marker-end="url(#a)"><path d="M240 70 H286"/><path d="M490 70 H536"/><path d="M730 70 H776"/></g>
+<text x="24" y="140" fill="#81c995" font-weight="600">之后</text>
+<g fill="#181c24" stroke="#2c3442">
+<rect x="24" y="160" width="220" height="150" rx="10"/><rect x="274" y="160" width="230" height="270" rx="10"/><rect x="534" y="160" width="200" height="150" rx="10"/><rect x="764" y="160" width="212" height="270" rx="10"/></g>
+<text x="40" y="184" fill="#8aa4ff" font-weight="600">任务卡 (show)</text>
+<g fill="#c9cfdb"><text x="40" y="210">服务端先判改动类型</text><text x="40" y="232">引用的 issue / PR (refs)</text><text x="40" y="254">规则核对表 (AGENTS + 主人规则)</text><text x="40" y="276">每类必答段清单</text></g>
+<text x="290" y="184" fill="#8aa4ff" font-weight="600">评审 Agent 交报告 + 行评</text>
+<g fill="#c9cfdb"><text x="290" y="210">一句话结论 · 类型标签</text><text x="290" y="232">调用链路图 之前 vs 之后 (固定链接)</text><text x="290" y="254">好处 · 风险 (高/中/低, 依据, 建议)</text><text x="290" y="276">回溯: 当初需求与验收逐条核</text><text x="290" y="298">规则核对: 逐条 ok / 违反 / 不适用</text><text x="290" y="320">宏观: 插件/AOP · CF 红线 · 两端</text><text x="290" y="342">按类型必答段: 界面截图亮暗,</text><text x="290" y="362">性能前后数字, 数据迁移回滚 ...</text><text x="290" y="392" fill="#8b93a3">行评 = 附录</text></g>
+<text x="550" y="184" fill="#8aa4ff" font-weight="600">闸门</text>
+<g fill="#c9cfdb"><text x="550" y="210">原锚点 / 证据 / 预算</text><text x="550" y="232">+ 缺类型 / 缺必答段</text><text x="550" y="254">+ 图不是固定链接</text><text x="550" y="276">+ 回溯漏 ref / 规则漏条</text></g>
+<text x="550" y="300" fill="#f28b82" font-size="12">缺一项整份退回, 每条一句理由</text>
+<text x="780" y="184" fill="#8aa4ff" font-weight="600">发到两处</text>
+<g fill="#c9cfdb"><text x="780" y="210">PR 总评: 结论在前, 链路图,</text><text x="780" y="232">风险表, 回溯表, 规则表</text><text x="780" y="262">评审页 PR 详情: 结构化卡片</text><text x="780" y="284">结论 · 类型 · 链路图</text><text x="780" y="306">风险 (严重度色) · 回溯表</text><text x="780" y="328">规则表 · 宏观方向</text><text x="780" y="358" fill="#8b93a3">按 key 局部更新</text></g>
+<g stroke="#8aa4ff" stroke-width="2" marker-end="url(#a)"><path d="M244 235 H270"/><path d="M504 235 H530"/><path d="M734 235 H760"/></g>
+<path d="M634 310 V440 H389 V434" stroke="#f28b82" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="470" y="458" fill="#f28b82" font-size="12">退回补 (每轮最多交 3 次)</text>
+</svg>
