@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" font-family="sans-serif" font-size="13">
+<rect width="760" height="260" fill="#fff"/>
+<rect x="290" y="15" width="180" height="40" rx="6" fill="#fef7e0" stroke="#c90"/><text x="318" y="40">leader: 拆活 + 评审</text>
+<rect x="20" y="100" width="170" height="60" rx="6" fill="#e8f0fe" stroke="#46a"/><text x="32" y="124">W1 平台: 局部更新</text><text x="32" y="144">插件界面按键增量合并</text>
+<rect x="205" y="100" width="170" height="60" rx="6" fill="#e8f0fe" stroke="#46a"/><text x="217" y="124">W2 平台: 插件自带前端</text><text x="217" y="144">(#2351) 宿主 + 切点</text>
+<rect x="390" y="100" width="170" height="60" rx="6" fill="#e6f4ea" stroke="#4a6"/><text x="402" y="124">W3 番剧记录重做</text><text x="402" y="144">海报统一 2:3, 交互</text>
+<rect x="575" y="100" width="170" height="60" rx="6" fill="#e6f4ea" stroke="#4a6"/><text x="587" y="124">W4 代码评审页重做</text><text x="587" y="144">可视化, 对齐</text>
+<rect x="200" y="200" width="360" height="40" rx="6" fill="#f3e8fd" stroke="#84b"/><text x="212" y="225">W5 清理无人认领的 issue / PR 与群里开着的议题</text>
+<g stroke="#333"><line x1="380" y1="55" x2="105" y2="100"/><line x1="380" y1="55" x2="290" y2="100"/><line x1="380" y1="55" x2="475" y2="100"/><line x1="380" y1="55" x2="660" y2="100"/><line x1="380" y1="55" x2="380" y2="200"/></g>
+</svg>
