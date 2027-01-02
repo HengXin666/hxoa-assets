@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="190" font-family="sans-serif" font-size="13">
+<rect width="640" height="190" fill="#fff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">浏览器页识别: 后台算, 前台只收增量</text>
+<rect x="20" y="50" width="260" height="120" rx="8" fill="none" stroke="#555"/>
+<text x="32" y="75">后台线程: 抓取/解析/解析插件</text><text x="32" y="100">去重 (磁盘检查), Cookie 读取</text><text x="32" y="125">产出差异 (新增/变化的行)</text>
+<line x1="280" y1="110" x2="360" y2="110" stroke="#555" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#555"/></marker></defs>
+<rect x="360" y="50" width="260" height="120" rx="8" fill="none" stroke="#555"/>
+<text x="372" y="75">GUI 线程: 每帧 ≤2 ms 应用差异</text><text x="372" y="100">insertRows / dataChanged, 不重置</text><text x="372" y="125">滚动位置保持, 不掉帧</text><text x="372" y="150">换主题: 隐藏页不重绘</text>
+</svg>
