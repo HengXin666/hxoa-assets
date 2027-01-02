@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" font-family="sans-serif" font-size="13">
+<rect width="820" height="360" fill="#fafafa"/>
+<text x="20" y="28" font-size="16" font-weight="bold">#117 rows 8 / 9 / 14 / 17 — what moves off the GUI thread and what stops</text>
+<g>
+<rect x="20" y="50" width="380" height="130" rx="8" fill="#fff" stroke="#c33"/>
+<text x="35" y="72" font-weight="bold" fill="#c33">Before (GUI thread)</text>
+<text x="35" y="95">NotifyMonitor ctor: open + Hello + BecomeMonitor</text>
+<text x="35" y="113">  send_with_reply_and_block(…, 2000 ms) per owner change</text>
+<text x="35" y="131">NotifyServer: isServiceRegistered + registerService (sync)</text>
+<text x="35" y="149">audio: ~47 frameChanged/s on near-silence</text>
+<text x="35" y="167">HX-Pxy / Hako card stays after the app is gone</text>
+</g>
+<g>
+<rect x="420" y="50" width="380" height="130" rx="8" fill="#fff" stroke="#393"/>
+<text x="435" y="72" font-weight="bold" fill="#393">After</text>
+<text x="435" y="95">connect on a worker thread → adopt() on GUI → ready()</text>
+<text x="435" y="113">RequestName(DO_NOT_QUEUE) async, ReleaseName async</text>
+<text x="435" y="131">still frame (Δ ≤ 1/512, no beat): not posted, no signal</text>
+<text x="435" y="149">Pxy: no card while disconnected; Hako: no card when</text>
+<text x="435" y="167">  status read fails</text>
+</g>
+<g>
+<rect x="20" y="200" width="780" height="140" rx="8" fill="#fff" stroke="#36c"/>
+<text x="35" y="222" font-weight="bold" fill="#36c">Row 8: activation token on a notification click</text>
+<text x="35" y="247">press on island surface → xdg_activation_v1.get_activation_token(serial, seat, surface) → done(token)</text>
+<text x="35" y="270">takeover: ActivationToken(id, token) → ActionInvoked(id, key) → NotificationClosed(id, 2)</text>
+<text x="35" y="293">mirror: Plasma InvokeAction(id, key) has no token arg → only apps the island launches get XDG_ACTIVATION_TOKEN</text>
+<text x="35" y="316">no token within 500 ms / no Wayland / built without wayland-client: the click goes on without one</text>
+</g>
+</svg>
