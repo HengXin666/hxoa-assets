@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Noto Sans CJK SC, sans-serif" font-size="14">
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#111">HX-MiteMite main pages: show/hide -> HxUi PageHost + Staged</text>
+<text x="20" y="62" font-weight="bold" fill="#b42318">Before (c4be609)</text>
+<rect x="20" y="72" width="400" height="300" rx="10" fill="#fef3f2" stroke="#f04438"/>
+<text x="36" y="98" fill="#333">Main.qml: every pane made at start, anchors.fill</text>
+<g fill="#fff" stroke="#f97066"><rect x="36" y="110" width="110" height="30" rx="6"/><rect x="156" y="110" width="110" height="30" rx="6"/><rect x="276" y="110" width="128" height="30" rx="6"/>
+<rect x="36" y="150" width="110" height="30" rx="6"/><rect x="156" y="150" width="110" height="30" rx="6"/><rect x="276" y="150" width="128" height="30" rx="6"/></g>
+<g fill="#333"><text x="48" y="130">ViewerPane</text><text x="170" y="130">GridPane</text><text x="288" y="130">Loader{Player}</text>
+<text x="48" y="170">AnimePane</text><text x="168" y="170">RecentPane</text><text x="288" y="170">SettingsPane</text></g>
+<text x="36" y="206" fill="#333">visible: win.mode === "x"  (instant swap, no motion)</text>
+<text x="36" y="230" fill="#333">设置: all section files built in one frame on first show</text>
+<text x="36" y="254" fill="#333">main.cpp / benches: window.property("viewer")</text>
+<text x="36" y="278" fill="#333">Shots.qml: win.viewer / win.grid.grid / win.recent ...</text>
+<text x="36" y="302" fill="#333">self-test: SettingsPane { id: pane } alone</text>
+<text x="36" y="326" fill="#333">actions of 看图/网格/最近 live inside the panes</text>
+<text x="470" y="62" font-weight="bold" fill="#067647">After</text>
+<rect x="470" y="72" width="410" height="300" rx="10" fill="#ecfdf3" stroke="#12b76a"/>
+<rect x="486" y="86" width="378" height="92" rx="8" fill="#fff" stroke="#32d583"/>
+<text x="500" y="108" fill="#333" font-weight="bold">PageHost (objectName pageHost), current: win.mode</text>
+<text x="500" y="130" fill="#333">pages: keyed Components, incubated async (6 ms/frame)</text>
+<text x="500" y="150" fill="#333">crossfade + rise on render-thread animators, cached</text>
+<text x="500" y="170" fill="#333">reduced motion / shots: synchronous, no motion</text>
+<rect x="486" y="190" width="180" height="70" rx="8" fill="#fff" stroke="#32d583"/>
+<text x="498" y="212" fill="#333" font-weight="bold">Pages.qml registry</text>
+<text x="498" y="234" fill="#333">pages.viewer / grid / ...</text>
+<text x="498" y="252" fill="#333">withPage(key, fn)</text>
+<rect x="680" y="190" width="184" height="70" rx="8" fill="#fff" stroke="#32d583"/>
+<text x="692" y="212" fill="#333" font-weight="bold">Staged</text>
+<text x="692" y="234" fill="#333">设置: asked section first,</text>
+<text x="692" y="252" fill="#333">the rest after the switch</text>
+<text x="486" y="284" fill="#333">PageActions.qml: page actions always registered</text>
+<text x="486" y="306" fill="#333">main.cpp / Shots / self-test: via the registry</text>
+<text x="486" y="328" fill="#333">设置 → 快捷键: Ctrl+K (窗口自带) read-only row</text>
+<text x="486" y="350" fill="#333">--bench-pages: frame times per switch (CI, offscreen)</text>
+<line x1="424" y1="220" x2="466" y2="220" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#555"/></marker></defs>
+<text x="20" y="400" fill="#666" font-size="12">HX-UI-Qt pin: v0.25.0 -> v0.26.0 (updater: no GitHub API quota exhaustion, #62)</text>
+</svg>
