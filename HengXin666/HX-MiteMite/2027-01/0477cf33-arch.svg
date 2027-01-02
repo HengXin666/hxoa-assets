@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803d"/>
+    </marker>
+    <style>
+      .t{font-size:15px;font-weight:700;fill:#0f172a}
+      .s{font-size:12.5px;fill:#334155}
+      .m{font-size:11.5px;fill:#64748b}
+      .l{font-size:12px;fill:#475569}
+      .box{fill:#fff;stroke:#94a3b8;stroke-width:1.5;rx:10}
+      .ln{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .gl{stroke:#15803d;stroke-width:2;fill:none;marker-end:url(#g)}
+      .dash{stroke-dasharray:5 4}
+    </style>
+  </defs>
+  <rect width="1000" height="640" fill="#f8fafc"/>
+  <text x="24" y="34" font-size="19" font-weight="700" fill="#0f172a">离线精修档: 进程与数据流</text>
+  <text x="24" y="56" class="m">播放器只发任务和换轨. 模型在独立进程里跑, 权重安装时下载并校验 sha256.</text>
+
+  <!-- Player -->
+  <rect x="24" y="84" width="270" height="200" class="box" style="stroke:#2563eb"/>
+  <text x="40" y="110" class="t">HX-MiteMite 播放器</text>
+  <text x="40" y="130" class="m">Qt6/QML + libmpv (不链接任何模型)</text>
+  <text x="40" y="158" class="s">1. 菜单 "精修此视频" → 提交任务</text>
+  <text x="40" y="180" class="s">2. 播放中: 告诉守护进程 "正在播放"</text>
+  <text x="40" y="202" class="s">3. 缓存就绪: mpv video-add 换视频轨</text>
+  <text x="40" y="224" class="s">   音轨 / 字幕 / 时间戳仍用原片</text>
+  <text x="40" y="246" class="s">4. 播放精修轨时关掉实时放大着色器</text>
+  <text x="40" y="270" class="m">IPC: Unix socket, 每行一个 JSON</text>
+
+  <!-- Daemon -->
+  <rect x="360" y="84" width="290" height="200" class="box" style="stroke:#7c3aed"/>
+  <text x="376" y="110" class="t">hx-refine 守护进程</text>
+  <text x="376" y="130" class="m">独立进程 (systemd --user), 自带 venv</text>
+  <text x="376" y="158" class="s">任务队列: SQLite (WAL), 重启不丢</text>
+  <text x="376" y="180" class="s">状态: 排队 / 运行 / 暂停 / 完成 / 失败</text>
+  <text x="376" y="208" class="s">暂停条件 (任一成立):</text>
+  <text x="390" y="228" class="s">· 播放器正在播放</text>
+  <text x="390" y="246" class="s">· 用电池 (UPower OnBattery)</text>
+  <text x="390" y="264" class="s">· GPU ≥ 85 °C 或在降频</text>
+
+  <!-- Model store -->
+  <rect x="716" y="84" width="260" height="200" class="box" style="stroke:#b45309"/>
+  <text x="732" y="110" class="t">模型库 (安装时)</text>
+  <text x="732" y="130" class="m">~/.local/share/HX-MiteMite/models</text>
+  <text x="732" y="158" class="s">仓库里只放清单: URL + sha256</text>
+  <text x="732" y="180" class="s">下载 HF / ModelScope 镜像</text>
+  <text x="732" y="202" class="s">sha256 不符就删掉并报错</text>
+  <text x="732" y="224" class="s">NC 许可的模型要用户点同意</text>
+  <text x="732" y="252" class="m">AppImage / 仓库里没有权重</text>
+
+  <!-- Worker -->
+  <rect x="360" y="336" width="290" height="150" class="box" style="stroke:#0891b2"/>
+  <text x="376" y="362" class="t">模型工人 (子进程, 一次一段)</text>
+  <text x="376" y="388" class="s">主档: SeedVR2-3B CLI</text>
+  <text x="376" y="410" class="s">快档: DeH264 / DPIR → SPAN (TensorRT)</text>
+  <text x="376" y="432" class="s">帧号精确解码 (VapourSynth + BestSource)</text>
+  <text x="376" y="454" class="s">每段前后多取 4 帧, 写出时丢掉</text>
+  <text x="376" y="474" class="m">暂停 = 写完当前段后退出, 释放全部显存</text>
+
+  <!-- Segments -->
+  <rect x="716" y="336" width="260" height="150" class="box" style="stroke:#0891b2"/>
+  <text x="732" y="362" class="t">分段断点</text>
+  <text x="732" y="388" class="s">seg_00042.mkv (HEVC 10bit)</text>
+  <text x="732" y="410" class="s">manifest.json: 段号, 帧区间,</text>
+  <text x="732" y="430" class="s">  sha256, 状态</text>
+  <text x="732" y="454" class="s">续跑: 跳过已完成且校验过的段</text>
+
+  <!-- Mux + cache -->
+  <rect x="24" y="336" width="270" height="150" class="box" style="stroke:#15803d"/>
+  <text x="40" y="362" class="t">合成 + 缓存</text>
+  <text x="40" y="388" class="s">ffmpeg concat 所有段 → final.mkv</text>
+  <text x="40" y="410" class="s">帧数 / 帧率 / 时间戳与原片一致</text>
+  <text x="40" y="432" class="s">cache/&lt;key&gt;/final.mkv, 按大小 LRU 清理</text>
+  <text x="40" y="456" class="m">key = sha256(视频流) + 模型 sha256</text>
+  <text x="40" y="474" class="m">      + 参数 + 流水线版本</text>
+
+  <!-- arrows -->
+  <path d="M294,150 L358,150" class="ln"/>
+  <text x="300" y="142" class="l">任务</text>
+  <path d="M358,190 L296,190" class="ln"/>
+  <text x="300" y="206" class="l">进度</text>
+  <path d="M714,180 L652,180" class="ln dash"/>
+  <text x="662" y="172" class="l">权重路径</text>
+  <path d="M505,284 L505,334" class="ln"/>
+  <text x="512" y="314" class="l">启动 / 续跑</text>
+  <path d="M650,410 L714,410" class="ln"/>
+  <path d="M846,486 L846,540 L159,540 L159,488" class="ln"/>
+  <text x="420" y="534" class="l">全部段完成 → 合成</text>
+  <path d="M120,336 L120,286" class="gl"/>
+  <text x="128" y="318" font-size="12px" fill="#15803d">video-add 换轨</text>
+
+  <!-- footer -->
+  <rect x="24" y="560" width="952" height="60" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="40" y="584" class="s">原片: B站 720p / 1080p H.264 / HEVC. 精修输出: 720p → 1080p; 1080p → 1080p 1× 修复 (4K 太慢, 见上表).</text>
+  <text x="40" y="604" class="s">播放器照常用原片 + 实时档播放; 精修完成后同一时间点换成精修视频轨, 不重开文件.</text>
+</svg>
