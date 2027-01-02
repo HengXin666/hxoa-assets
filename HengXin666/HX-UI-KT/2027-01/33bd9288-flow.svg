@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="sans-serif" font-size="13">
+<rect width="860" height="330" fill="#121315"/>
+<text x="20" y="28" fill="#eee" font-size="15" font-weight="bold">图表颜色从哪来 (HX-UI-KT StillInk)</text>
+<rect x="20" y="50" width="190" height="60" rx="10" fill="#1d1f22" stroke="#444"/>
+<text x="32" y="74" fill="#ddd">HxLook.chart</text><text x="32" y="96" fill="#999">荧光 (默认) / 平</text>
+<rect x="250" y="50" width="200" height="60" rx="10" fill="#1d1f22" stroke="#444"/>
+<text x="262" y="74" fill="#ddd">stillInk(): 静墨色</text><text x="262" y="96" fill="#999">trend = 线色 (青)</text>
+<line x1="210" y1="80" x2="250" y2="80" stroke="#888" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#888"/></marker></defs>
+<text x="20" y="150" fill="#ff8a7a" font-weight="bold">现在</text>
+<text x="20" y="172" fill="#bbb">折线 / 面积 / 火花线: trend + 光晕  ✓ 发光</text>
+<text x="20" y="194" fill="#bbb">条 level() / 段 part() / 泳道 lane / 柱 hist / 热力 heatOf / 环: 灰阶, 无光晕  ✗</text>
+<text x="20" y="236" fill="#4fe0c0" font-weight="bold">改后 (只在荧光)</text>
+<text x="20" y="258" fill="#bbb">用量条, 单段占比, 环, 热力格, 现在那根柱: 线色 trend + 同色光晕</text>
+<text x="20" y="280" fill="#bbb">堆叠段, 多段占比, 泳道 (Agent 今天): 分类色 ChartPalette.hues + 光晕; 历史柱: 线色压暗</text>
+<text x="20" y="302" fill="#bbb">过线仍是警告 / 严重色; 平 外观一个颜色都不变; 页面骨架 (字, 底, 发丝线) 仍灰阶</text>
+<rect x="490" y="50" width="350" height="60" rx="10" fill="#1d1f22" stroke="#4fe0c0"/>
+<text x="502" y="74" fill="#ddd">part / series / level / laneOf / heat / barHist</text><text x="502" y="96" fill="#999">glow 时着色, 画时 trendGlow / glowArc / glowLine</text>
+<line x1="450" y1="80" x2="490" y2="80" stroke="#888" marker-end="url(#a)"/>
+</svg>
