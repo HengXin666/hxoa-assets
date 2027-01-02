@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<style>.b{fill:#1e2530;stroke:#5b6b80;stroke-width:1.5;rx:10}.t{fill:#e8eef6;font-size:15px}.s{fill:#9fb0c4;font-size:12px}.h{fill:#ffd27a;font-size:13px;font-weight:bold}.a{stroke:#8aa0b8;stroke-width:2;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8aa0b8"/></marker></defs>
+<rect width="1100" height="430" fill="#11161d"/>
+<text x="20" y="32" fill="#fff" font-size="20" font-weight="bold">真人画质增强: 处理链与本次样片实测 (s9)</text>
+<rect class="b" x="20" y="60" width="160" height="90"/><text class="t" x="34" y="88">B站片源</text><text class="s" x="34" y="110">H.264/HEVC/AV1</text><text class="s" x="34" y="128">480p 游客 · 1080p 登录</text><text class="s" x="34" y="144">~150–700 kbps (480p)</text>
+<rect class="b" x="220" y="60" width="180" height="90"/><text class="t" x="234" y="88">① 去块/去噪 (可选)</text><text class="s" x="234" y="110">GLSL: nlmeans · hdeband</text><text class="s" x="234" y="128">神经: DPIR · SCUNet</text>
+<rect class="b" x="440" y="60" width="200" height="90"/><text class="t" x="454" y="88">② 亮度 2× 超分</text><text class="s" x="454" y="110">现用 FSRCNNX 8-0-4-1</text><text class="s" x="454" y="128">候选 ArtCNN · RAVU · nnedi3</text><text class="s" x="454" y="144">神经 SPAN · Real-ESRGAN</text>
+<rect class="b" x="680" y="60" width="170" height="90"/><text class="t" x="694" y="88">③ 色度</text><text class="s" x="694" y="110">KrigBilateral</text><text class="s" x="694" y="128">(否则 ewa 插值)</text>
+<rect class="b" x="890" y="60" width="190" height="90"/><text class="t" x="904" y="88">④ mpv 缩放到窗口/放大</text><text class="s" x="904" y="110">ewa_lanczossharp</text><text class="s" x="904" y="128">2× 目标 · 3× 放大裁切</text>
+<path class="a" d="M180,105 H218"/><path class="a" d="M400,105 H438"/><path class="a" d="M640,105 H678"/><path class="a" d="M850,105 H888"/>
+<text class="h" x="20" y="195">三条落地路线</text>
+<rect class="b" x="20" y="210" width="340" height="100"/><text class="t" x="34" y="236">A. 纯 GLSL (libmpv 现有链)</text><text class="s" x="34" y="258">② ArtCNN C4F16_DS → ③ KrigBilateral</text><text class="s" x="34" y="276">样片: 块效应低于现用 FSRCNNX, 不乱造细节</text><text class="s" x="34" y="294">nlmeans 前置会抹叶子/眉毛, 不建议</text>
+<rect class="b" x="380" y="210" width="340" height="100"/><text class="t" x="394" y="236">B. 神经网络 (vf, TensorRT/ONNX)</text><text class="s" x="394" y="258">2xLiveActionV1_SPAN (样片三类都最好)</text><text class="s" x="394" y="276">去块且保小字; ESRGAN/SCUNet 毁中文小字</text><text class="s" x="394" y="294">放大由 mpv 接在 SR 输出之后</text>
+<rect class="b" x="740" y="210" width="340" height="100"/><text class="t" x="754" y="236">C. NVIDIA VSR (VFX SDK / RTX VSR)</text><text class="s" x="754" y="258">Linux: VFX SDK 自定义 vf</text><text class="s" x="754" y="276">Windows: d3d11vpp scaling-mode=nvidia</text><text class="s" x="754" y="294">本容器无 GPU, 未实测</text>
+<text class="h" x="20" y="350">本次实测 (容器内, CPU + lavapipe Vulkan, 无 GPU)</text>
+<text class="s" x="20" y="372">10 段 B站真人样片 × 10 s (舞蹈 3 · 讲解 4 · 风景 3) · 11 个 GLSL 方案 via ffmpeg libplacebo · 5 个神经方案 via PyTorch CPU</text>
+<text class="s" x="20" y="392">同一帧同一裁切: 2× 目标与 3× 放大 · 最近邻放大看伪影 · 指标: 块效应 / 锐度 / 平坦区噪声 / 色彩 / 10 帧闪烁</text>
+<text class="s" x="20" y="412">不含 GPU 实测 fps; 计算量为 FLOPs 与公开数据</text>
+</svg>
