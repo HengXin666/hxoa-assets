@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" font-family="WenQuanYi Zen Hei, WenQuanYi Micro Hei, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="550" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">节点评测三层: 延迟 / 多目的地网速 / 纯净度共识</text>
+<rect x="40" y="70" width="220" height="120" rx="10" fill="#eef4ff" stroke="#4a78c2" stroke-width="2"/>
+<text x="150.0" y="114.66666666666667" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">节点 (订阅叶子)</text>
+<text x="150.0" y="134.66666666666666" text-anchor="middle" font-size="14"  fill="#222">经隐藏测试入口</text>
+<text x="150.0" y="154.66666666666666" text-anchor="middle" font-size="14"  fill="#222">hx-probe / hx-audit-1..4</text>
+<rect x="330" y="60" width="330" height="130" rx="10" fill="#e9f7ee" stroke="#3a9a5b" stroke-width="2"/>
+<text x="495.0" y="99.66666666666667" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">L1 延迟 (已有, 常驻便宜)</text>
+<text x="495.0" y="119.66666666666667" text-anchor="middle" font-size="14"  fill="#222">URL test 204 / 真延迟</text>
+<text x="495.0" y="139.66666666666666" text-anchor="middle" font-size="14"  fill="#222">有界并发 ≤16, 0 字节载荷</text>
+<text x="495.0" y="159.66666666666666" text-anchor="middle" font-size="14"  fill="#222">成本: ~1 请求/节点/轮</text>
+<rect x="330" y="220" width="330" height="170" rx="10" fill="#fff5e6" stroke="#d58a1c" stroke-width="2"/>
+<text x="495.0" y="261.8333333333333" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">L2 多目的地实测网速 (第一片)</text>
+<text x="495.0" y="280.8333333333333" text-anchor="middle" font-size="13"  fill="#222">Cloudflare / Google 边缘 (dl.google.com)</text>
+<text x="495.0" y="299.8333333333333" text-anchor="middle" font-size="13"  fill="#222">Netflix OCA (fast.com 动态取地址)</text>
+<text x="495.0" y="318.8333333333333" text-anchor="middle" font-size="13"  fill="#222">Apple CDN, 可配自定义</text>
+<text x="495.0" y="337.8333333333333" text-anchor="middle" font-size="13"  fill="#222">每目的地 ≤8 MB + ≤8 s, 总 ≤32 MB</text>
+<text x="495.0" y="356.8333333333333" text-anchor="middle" font-size="13"  fill="#222">按需 / 低频抽样, 一次一个节点</text>
+<rect x="330" y="420" width="330" height="170" rx="10" fill="#fdecef" stroke="#c2466a" stroke-width="2"/>
+<text x="495.0" y="461.8333333333333" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">L3 纯净度与地区 (ipaudit 已有底座)</text>
+<text x="495.0" y="480.8333333333333" text-anchor="middle" font-size="13"  fill="#222">多源: ipinfo ip-api IPPure ipapi.is</text>
+<text x="495.0" y="499.8333333333333" text-anchor="middle" font-size="13"  fill="#222">proxycheck Layer3 RDAP DNSBL ...</text>
+<text x="495.0" y="518.8333333333334" text-anchor="middle" font-size="13"  fill="#222">可选密钥: AbuseIPDB Scamalytics</text>
+<text x="495.0" y="537.8333333333334" text-anchor="middle" font-size="13"  fill="#222">新增候选: IPQS ipdata DB-IP</text>
+<text x="495.0" y="556.8333333333334" text-anchor="middle" font-size="13"  fill="#222">按出口去重, 24h 缓存, 限速 + 429 退避</text>
+<line x1="260" y1="130" x2="330" y2="125" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="140" x2="330" y2="300" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="150" x2="330" y2="500" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="730" y="60" width="330" height="130" rx="10" fill="#f4f4f4" stroke="#888" stroke-width="2"/>
+<text x="895.0" y="109.66666666666667" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">结果</text>
+<text x="895.0" y="129.66666666666666" text-anchor="middle" font-size="14"  fill="#222">delay ms, testedAt</text>
+<text x="895.0" y="149.66666666666666" text-anchor="middle" font-size="14"  fill="#222">→ /groups, /board sort=delay</text>
+<rect x="730" y="220" width="330" height="170" rx="10" fill="#f4f4f4" stroke="#888" stroke-width="2"/>
+<text x="895.0" y="271.3333333333333" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">SpeedSummary</text>
+<text x="895.0" y="290.3333333333333" text-anchor="middle" font-size="13"  fill="#222">每目的地: bytes, ttfb, avg bps, reason</text>
+<text x="895.0" y="309.3333333333333" text-anchor="middle" font-size="13"  fill="#222">中位数 / 最慢 / 视频最慢</text>
+<text x="895.0" y="328.3333333333333" text-anchor="middle" font-size="13"  fill="#222">视频档: 4K ≥25 / 1080p ≥8 / 720p ≥4 Mbps</text>
+<text x="895.0" y="347.3333333333333" text-anchor="middle" font-size="13"  fill="#222">GET /speedtest/multi (SSE)</text>
+<rect x="730" y="420" width="330" height="170" rx="10" fill="#f4f4f4" stroke="#888" stroke-width="2"/>
+<text x="895.0" y="471.3333333333333" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">纯净档 band (下一片)</text>
+<text x="895.0" y="490.3333333333333" text-anchor="middle" font-size="13"  fill="#222">原生住宅 / 干净 / 一般 / 已污染 / 未知</text>
+<text x="895.0" y="509.3333333333333" text-anchor="middle" font-size="13"  fill="#222">grade + type + origin 共识, 未知不算干净</text>
+<text x="895.0" y="528.3333333333334" text-anchor="middle" font-size="13"  fill="#222">board 筛选: exitCountry, band, grade</text>
+<text x="895.0" y="547.3333333333334" text-anchor="middle" font-size="13"  fill="#222">分类组跟随, 探测不直接改组</text>
+<line x1="660" y1="125" x2="730" y2="125" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="660" y1="305" x2="730" y2="305" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="660" y1="505" x2="730" y2="505" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<text x="550" y="620" text-anchor="middle" font-size="13" fill="#666">成本递增: L1 持续 → L2 按需抽样, 字节封顶 → L3 按出口去重 + 缓存; 全部有界队列, 无无界重试</text>
+</svg>
