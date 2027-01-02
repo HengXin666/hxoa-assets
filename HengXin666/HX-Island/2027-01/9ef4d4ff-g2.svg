@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+  <rect width="880" height="330" fill="#1b2130"/>
+  <text x="20" y="28" fill="#fff" font-size="16" font-weight="bold">消息 (WeChat / QQ) UI — 1:1 with 岛仔</text>
+  <!-- collapsed -->
+  <text x="20" y="62" fill="#9ab">① 收起：常驻条 + 未读图标 (draw_unread_stack)</text>
+  <path d="M60 75 h210 v18 a12 12 0 0 1 -12 12 h-186 a12 12 0 0 1 -12 -12z" fill="#000"/>
+  <text x="80" y="95" fill="#fff" font-weight="bold">09:41</text>
+  <circle cx="226" cy="89" r="8" fill="#46cb7b"/><circle cx="231" cy="82" r="2.6" fill="#ff3b30"/>
+  <circle cx="248" cy="89" r="8" fill="#3eacf8"/><circle cx="253" cy="82" r="2.6" fill="#ff3b30"/>
+  <text x="60" y="128" fill="#789" font-size="11">x 16 + 22k, y 14, scale .85 / .92, dot (+8, −7) r 2.6</text>
+  <!-- light -->
+  <text x="20" y="168" fill="#9ab">② arrived(id, app) → 边缘沿光 (message_light.rs)</text>
+  <path d="M60 180 h210 v18 a12 12 0 0 1 -12 12 h-186 a12 12 0 0 1 -12 -12z" fill="#000" stroke="#46cb7b" stroke-width="2"/>
+  <text x="60" y="232" fill="#789" font-size="11">1.55 s · START .08 · TRAVEL .95 · ×1.35 · 6 s → .45</text>
+  <text x="60" y="248" fill="#789" font-size="11">MessageLight (C++ QQuickItem): mesh on render-thread sync,</text>
+  <text x="60" y="262" fill="#789" font-size="11">GLOW 9 rings / REACH 15 + CORE 1.2; update() per afterAnimating</text>
+  <!-- expanded -->
+  <text x="330" y="62" fill="#9ab">③ 展开：右侧账号栏 (messenger_badge_rect / draw_unread_capsule)</text>
+  <path d="M340 75 h320 v120 a30 30 0 0 1 -30 30 h-260 a30 30 0 0 1 -30 -30z" fill="#000"/>
+  <text x="440" y="150" fill="#666">展开页</text>
+  <rect x="668" y="83" width="40" height="112" rx="20" fill="#000"/>
+  <circle cx="688" cy="105" r="9" fill="#46cb7b"/><circle cx="698" cy="96" r="2.6" fill="#ff4848"/><circle cx="698" cy="113" r="6" fill="#eee"/><text x="695" y="117" font-size="9" font-weight="bold" fill="#1c1c1c">1</text>
+  <circle cx="688" cy="139" r="9" fill="#46cb7b"/><circle cx="698" cy="130" r="2.6" fill="#ff4848"/><circle cx="698" cy="147" r="6" fill="#eee"/><text x="695" y="151" font-size="9" font-weight="bold" fill="#1c1c1c">2</text>
+  <circle cx="688" cy="173" r="10" fill="#3eacf8"/>
+  <text x="720" y="100" fill="#789" font-size="11">W 40 · gap 8 · top +8</text>
+  <text x="720" y="116" fill="#789" font-size="11">h 4 + 36n (≥3: page h)</text>
+  <text x="720" y="132" fill="#789" font-size="11">appear: (p − .7)/.3</text>
+  <text x="720" y="148" fill="#789" font-size="11">click → activate(id)</text>
+  <text x="720" y="164" fill="#789" font-size="11">hover: white .1 disc</text>
+  <!-- data -->
+  <rect x="330" y="250" width="530" height="62" rx="8" fill="#242b3d" stroke="#456"/>
+  <text x="345" y="272" fill="#fff">messengers: instances[{id, app, index, unread}] · anyUnread · arrived · activate</text>
+  <text x="345" y="292" fill="#9ab" font-size="12">C++ provider (parallel change) · until then qml/MessengersStub.qml (HX_ISLAND_FAKE_MESSENGERS=1)</text>
+  <text x="345" y="306" fill="#9ab" font-size="12">设置 › 消息与提示 › 微信与 QQ: messenger.rail / messenger.edge_light (tst_settings_audit 65, 66)</text>
+</svg>
