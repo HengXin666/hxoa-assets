@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" font-family="sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#aaa"/></marker></defs>
+<rect width="820" height="330" fill="#111"/>
+<text x="20" y="28" fill="#eee" font-size="15">BotArk 1.13.35 本地 /api/v1/events: Hark 会话的两条来源</text>
+<rect x="20" y="60" width="170" height="50" rx="8" fill="#222" stroke="#888"/><text x="105" y="82" fill="#eee" text-anchor="middle">Hark stream 事件</text><text x="105" y="100" fill="#aaa" text-anchor="middle" font-size="11">(现在不带 sessionId)</text>
+<rect x="260" y="60" width="220" height="50" rx="8" fill="#222" stroke="#c55"/><text x="370" y="82" fill="#eee" text-anchor="middle">restApi.relayHarkEvent</text><text x="370" y="100" fill="#c55" text-anchor="middle" font-size="11">!projectId → return, 完整 delta 不发</text>
+<rect x="560" y="60" width="240" height="50" rx="8" fill="#1a2a1a" stroke="#5a5"/><text x="680" y="80" fill="#eee" text-anchor="middle">期望: message_delta</text><text x="680" y="98" fill="#aaa" text-anchor="middle" font-size="11">projectId, full text, full:true, done:true</text>
+<rect x="20" y="170" width="170" height="50" rx="8" fill="#222" stroke="#888"/><text x="105" y="200" fill="#eee" text-anchor="middle">mobileSync 实时事件</text>
+<rect x="260" y="170" width="220" height="50" rx="8" fill="#222" stroke="#888"/><text x="370" y="192" fill="#eee" text-anchor="middle">subscribeMobileSyncEvents</text><text x="370" y="210" fill="#aaa" text-anchor="middle" font-size="11">只在有文字/工具时发</text>
+<rect x="560" y="150" width="240" height="90" rx="8" fill="#2a1a1a" stroke="#c55"/><text x="680" y="172" fill="#eee" text-anchor="middle">实际: 精简 message_delta</text><text x="680" y="190" fill="#aaa" text-anchor="middle" font-size="11">accountId, botId, messageId, text:"", tools, seq</text><text x="680" y="208" fill="#aaa" text-anchor="middle" font-size="11">无 projectId / done / full / 文字</text><text x="680" y="226" fill="#aaa" text-anchor="middle" font-size="11">结束只有 typing{isTyping:false}</text>
+<line x1="190" y1="85" x2="260" y2="85" stroke="#aaa" marker-end="url(#a)"/><line x1="480" y1="85" x2="560" y2="85" stroke="#5a5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="190" y1="195" x2="260" y2="195" stroke="#aaa" marker-end="url(#a)"/><line x1="480" y1="195" x2="560" y2="195" stroke="#aaa" marker-end="url(#a)"/>
+<rect x="20" y="265" width="780" height="50" rx="8" fill="#1a1a2a" stroke="#58c"/><text x="410" y="286" fill="#eee" text-anchor="middle">根治: A) relay 从 Hark stream 的会话 id (conversationId/其他字段) 回填 projectId, 照常发带完整文字与 done:true 的 delta</text><text x="410" y="304" fill="#eee" text-anchor="middle">或 B) 回合结束 (busy=false / typing false) 时发完整 message 事件 {accountId, projectId, messageId, text, tools}</text>
+</svg>
