@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" font-family="sans-serif" font-size="13">
+<rect width="860" height="300" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#555"/></marker></defs>
+<g stroke="#555" fill="none" marker-end="url(#a)"><path d="M170,70 H220"/><path d="M400,70 H450"/><path d="M620,70 H670"/><path d="M760,95 V160"/><path d="M670,190 H620"/><path d="M450,190 H400"/><path d="M310,95 V160"/></g>
+<rect x="20" y="40" width="150" height="60" rx="8" fill="#e8f0ff" stroke="#36c"/><text x="95" y="65" text-anchor="middle">火狐配置目录</text><text x="95" y="85" text-anchor="middle" font-size="11">标签页 + Cookie</text>
+<rect x="220" y="40" width="180" height="60" rx="8" fill="#e8f0ff" stroke="#36c"/><text x="310" y="65" text-anchor="middle">浏览器会话插件</text><text x="310" y="85" text-anchor="middle" font-size="11">CookieSource (按域名给登录态)</text>
+<rect x="450" y="40" width="170" height="60" rx="8" fill="#fff7e0" stroke="#c90"/><text x="535" y="65" text-anchor="middle">站点解析插件</text><text x="535" y="85" text-anchor="middle" font-size="11">终音社: 网盘链接+解压密码</text>
+<rect x="670" y="40" width="170" height="60" rx="8" fill="#fff7e0" stroke="#c90"/><text x="755" y="65" text-anchor="middle">网盘插件</text><text x="755" y="85" text-anchor="middle" font-size="11">夸克 / 百度 / UC ...</text>
+<rect x="670" y="160" width="170" height="60" rx="8" fill="#e9f7ee" stroke="#393"/><text x="755" y="185" text-anchor="middle">HTTP 引擎</text><text x="755" y="205" text-anchor="middle" font-size="11">带 Cookie/Referer 分片下载</text>
+<rect x="450" y="160" width="170" height="60" rx="8" fill="#e9f7ee" stroke="#393"/><text x="535" y="185" text-anchor="middle">解压插件</text><text x="535" y="205" text-anchor="middle" font-size="11">调 HX-Erabu 解压 (多层/伪装)</text>
+<rect x="220" y="160" width="180" height="60" rx="8" fill="#f3e8ff" stroke="#83c"/><text x="310" y="185" text-anchor="middle">「浏览器」页</text><text x="310" y="205" text-anchor="middle" font-size="11">列出可下载项, 勾选, 本地去重</text>
+</svg>
