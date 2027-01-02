@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Noto Sans SC, sans-serif" font-size="14">
+<rect width="900" height="420" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<rect x="30" y="30" width="260" height="150" rx="10" fill="#eef4ff" stroke="#4a7bd0"/>
+<text x="50" y="58" font-weight="700">kit/layout.ts (唯一真源)</text>
+<text x="50" y="84">KIT_RATIO: poster 2:3 / square / wide</text>
+<text x="50" y="106">KIT_TRACK: 海报列宽 8rem 固定</text>
+<text x="50" y="128">KIT_GAP: 栅格间距 4px 网格</text>
+<text x="50" y="150">KIT_TYPE: 标题 / 次行 / 数字</text>
+<rect x="340" y="30" width="250" height="150" rx="10" fill="#f4f4f4" stroke="#888"/>
+<text x="360" y="58" font-weight="700">Kit 组件 (client/web/src/ui/kit)</text>
+<text x="360" y="84">KitPoster + Grid: subgrid 行对齐</text>
+<text x="360" y="106">KitMedia: 固定比例框 + 同尺寸骨架</text>
+<text x="360" y="128">KitStats / 卡片栅格: 等宽等高</text>
+<text x="360" y="150">KitBlock / KitGroup: 同一套间距</text>
+<rect x="640" y="30" width="230" height="150" rx="10" fill="#f4f4f4" stroke="#888"/>
+<text x="660" y="58" font-weight="700">插件界面渲染 (pview)</text>
+<text x="660" y="84">image 节点 → KitMedia</text>
+<text x="660" y="106">图 + 资料 → 左图右文</text>
+<text x="660" y="128">posters / cards / stats</text>
+<text x="660" y="150">不改插件业务逻辑</text>
+<line x1="290" y1="105" x2="338" y2="105" stroke="#555" marker-end="url(#a)"/>
+<line x1="590" y1="105" x2="638" y2="105" stroke="#555" marker-end="url(#a)"/>
+<rect x="30" y="240" width="400" height="140" rx="10" fill="#fff7e6" stroke="#d09a3a"/>
+<text x="50" y="268" font-weight="700">守门: tools/check-kit-layout.ts (进 check:kit)</text>
+<text x="50" y="294">kit / pview 里的 &lt;img&gt; 必须套比例框</text>
+<text x="50" y="316">栅格列宽只从 layout.ts 取, 不写临时 minmax</text>
+<text x="50" y="338">卡片栅格不许 items-start (框要等高)</text>
+<rect x="470" y="240" width="400" height="140" rx="10" fill="#eaf7ee" stroke="#3a9a5a"/>
+<text x="490" y="268" font-weight="700">受益面 (前后截图, 亮暗, 2x)</text>
+<text x="490" y="294">番剧记录: 首页 / 详情 / 声优页</text>
+<text x="490" y="316">GitHub / 待办 / Agent / 流程 插件页</text>
+<text x="490" y="338">?pvmock 海报墙与组件样例</text>
+<line x1="230" y1="180" x2="230" y2="238" stroke="#555" marker-end="url(#a)"/>
+<line x1="670" y1="180" x2="670" y2="238" stroke="#555" marker-end="url(#a)"/>
+</svg>
