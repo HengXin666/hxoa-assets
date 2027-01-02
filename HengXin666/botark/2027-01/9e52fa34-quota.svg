@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" font-family="sans-serif" font-size="13">
+<rect width="760" height="260" fill="#fff"/>
+<rect x="20" y="40" width="150" height="50" rx="6" fill="#e8f0fe" stroke="#4a6"/><text x="35" y="70">GUI / cloud status</text>
+<rect x="250" y="40" width="200" height="50" rx="6" fill="#fef7e0" stroke="#c90"/><text x="262" y="62">quotaBook (缓存, 落盘)</text><text x="262" y="80">立刻回上次读数 + 读数时间</text>
+<rect x="540" y="40" width="200" height="50" rx="6" fill="#fde8e8" stroke="#c44"/><text x="552" y="62">BotArk /accounts/{id}/quota</text><text x="552" y="80">每账号真查, 慢 (秒级)</text>
+<line x1="170" y1="65" x2="250" y2="65" stroke="#333" marker-end="url(#a)"/>
+<line x1="450" y1="65" x2="540" y2="65" stroke="#333" stroke-dasharray="5 4" marker-end="url(#a)"/><text x="455" y="55">后台刷新 (不阻塞)</text>
+<rect x="250" y="160" width="200" height="50" rx="6" fill="#e6f4ea" stroke="#4a6"/><text x="262" y="182">后台暖机: 每 5 分钟</text><text x="262" y="200">8 路并发读全部账号</text>
+<line x1="350" y1="160" x2="350" y2="90" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="130" fill="#c44">旧: 每次查询等 1.5 秒真查, 大多数账号报「额度读取超时」</text>
+<text x="20" y="240" fill="#282">新: 查询只读缓存; 没读过的才短等; 读失败保留上次好读数</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#333"/></marker></defs>
+</svg>
