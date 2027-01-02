@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="14">
+<rect width="760" height="300" fill="#1c1c1e"/>
+<text x="20" y="30" fill="#fff" font-size="16" font-weight="bold">之前: 一个 Loader, 每次翻页销毁+重建</text>
+<g fill="none" stroke="#ff6b6b" stroke-width="2">
+<rect x="20" y="45" width="150" height="50" rx="8"/><rect x="300" y="45" width="150" height="50" rx="8"/><rect x="580" y="45" width="150" height="50" rx="8"/></g>
+<text x="40" y="75" fill="#fff">Loader: 天气页</text><text x="320" y="75" fill="#fff">destroy + create</text><text x="600" y="75" fill="#fff">Loader: 日程页</text>
+<path d="M175 70 H295 M455 70 H575" stroke="#aaa" stroke-width="2" marker-end="url(#a)"/>
+<text x="190" y="62" fill="#aaa" font-size="12">滚轮 turn</text>
+<text x="20" y="160" fill="#fff" font-size="16" font-weight="bold">之后: 常驻页面 (Repeater + ListModel), 翻页只切 activeKey</text>
+<g stroke-width="2" fill="none">
+<rect x="20" y="180" width="160" height="50" rx="8" stroke="#8e8e93" stroke-dasharray="5 4"/>
+<rect x="200" y="180" width="160" height="50" rx="8" stroke="#30d158"/>
+<rect x="380" y="180" width="160" height="50" rx="8" stroke="#8e8e93" stroke-dasharray="5 4"/>
+<rect x="560" y="180" width="180" height="50" rx="8" stroke="#64d2ff" stroke-dasharray="2 3"/></g>
+<text x="35" y="210" fill="#aaa">天气 visible:false</text><text x="215" y="210" fill="#30d158">日程 active (滑入)</text>
+<text x="395" y="210" fill="#aaa">AI 额度 visible:false</text><text x="570" y="210" fill="#64d2ff">邻页 异步预孵化</text>
+<text x="20" y="265" fill="#ccc" font-size="13">隐藏页: 计时器 running: visible 停止, 卡片冻结为离开时的值; 收起岛时全部释放; 焦点页不缓存</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#aaa"/></marker></defs>
+</svg>
