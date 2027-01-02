@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="sans-serif" font-size="13">
+<rect width="900" height="430" fill="#fff"/>
+<style>.t{fill:#222}.r{fill:#b00020}.g{fill:#1b6e20}.b{stroke:#555;fill:#f4f6fa}.l{stroke:#888;stroke-width:1.5}</style>
+<text x="20" y="28" font-size="16" class="t">TestLeanStreamRepliesWithoutDesync: 精简事件流回合收尾的竞态</text>
+<line x1="60" y1="70" x2="860" y2="70" class="l"/>
+<text x="20" y="74" class="t">fake</text>
+<line x1="60" y1="170" x2="860" y2="170" class="l"/>
+<text x="20" y="174" class="t">hub</text>
+<rect x="70" y="50" width="120" height="40" rx="6" class="b"/><text x="80" y="75" class="t">step2 结论 结束</text>
+<rect x="420" y="50" width="160" height="40" rx="6" class="b"/><text x="430" y="68" class="t">step3 报告 结束</text><text x="430" y="84" class="t">typing=false, busy=false</text>
+<rect x="90" y="150" width="150" height="40" rx="6" class="b"/><text x="98" y="168" class="t">catch-up 读: r2,r3</text><text x="98" y="184" class="t">r3.seen = T</text>
+<rect x="250" y="150" width="160" height="40" rx="6" class="b"/><text x="258" y="168" class="t">busy 撑住 pending</text><text x="258" y="184" class="t">TurnQuiet 照样在走</text>
+<rect x="440" y="150" width="190" height="40" rx="6" fill="#fde8ea" stroke="#b00020"/><text x="448" y="168" class="r">busy 清掉 -&gt; settle</text><text x="448" y="184" class="r">now-T &gt; TurnQuiet: 落定</text>
+<rect x="680" y="150" width="170" height="40" rx="6" class="b"/><text x="688" y="168" class="t">CatchupDelay 后读到 r4</text><text x="688" y="184" class="t">已经晚了</text>
+<text x="440" y="215" class="r">回复只有 "结论: hi" (r3), Pending=false  &lt;- CI 报错</text>
+<text x="20" y="260" font-size="15" class="t">根因</text>
+<text x="20" y="282" class="t">精简流的 typing=false / busy=false 只说 "结束了", 内容要等 CatchupDelay 后的读取才进缓存;</text>
+<text x="20" y="300" class="t">但 busy 一清, outcomeOf 就按旧缓存判静默 (静默计时在 busy 期间已经走完), 把半截回复当成整回合落定.</text>
+<text x="20" y="340" font-size="15" class="g">修法</text>
+<text x="20" y="362" class="g">hub.behind[k]: 精简流听到结束时记下; busyIn(k) 把它算作忙; catch-up 读完并收进缓存才清</text>
+<text x="20" y="380" class="g">(读开始后又来新结束则不清); 重试用尽也清, 退回原行为. 与事件到达先后, 机器快慢无关.</text>
+<text x="20" y="410" class="t">只在精简流 (h.lean) 生效; 完整事件流不受影响.</text>
+</svg>
