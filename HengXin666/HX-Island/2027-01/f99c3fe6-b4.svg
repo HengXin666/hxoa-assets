@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" font-family="sans-serif" font-size="13">
+<rect width="720" height="300" fill="#1b2130"/>
+<text x="20" y="26" fill="#fff" font-size="15" font-weight="bold">HX 应用: page declares 640 → frame follows</text>
+<rect x="20" y="50" width="200" height="60" rx="10" fill="#161618" stroke="#66dbff"/>
+<text x="32" y="74" fill="#66dbff">HxAppsPage</text><text x="32" y="96" fill="#b2b2ba">pageWidth: 640 (was 419)</text>
+<rect x="260" y="50" width="200" height="60" rx="10" fill="#161618" stroke="#66dbff"/>
+<text x="272" y="74" fill="#66dbff">ExpandedView</text><text x="272" y="96" fill="#b2b2ba">implicitWidth = max(419, pageWidth)</text>
+<rect x="500" y="50" width="200" height="60" rx="10" fill="#161618" stroke="#66dbff"/>
+<text x="512" y="74" fill="#66dbff">IslandSurface</text><text x="512" y="96" fill="#b2b2ba">openW → pageWS.target, loader w</text>
+<path d="M220 80h40M460 80h40" stroke="#fff" stroke-width="2"/>
+<rect x="500" y="130" width="200" height="50" rx="10" fill="#161618" stroke="#8e8e99"/>
+<text x="512" y="152" fill="#fff">layer surface 480 → 700</text><text x="512" y="170" fill="#b2b2ba">(strip stays 480)</text>
+<path d="M600 110v20" stroke="#fff" stroke-width="2"/>
+<text x="20" y="150" fill="#fff">body: 640 − 2×38 = 564 → 2 columns × 278, gap 8</text>
+<g fill="#161618" stroke="#555"><rect x="20" y="165" width="150" height="34" rx="8"/><rect x="176" y="165" width="150" height="34" rx="8"/>
+<rect x="20" y="205" width="150" height="34" rx="8"/><rect x="176" y="205" width="150" height="34" rx="8"/>
+<rect x="20" y="245" width="150" height="34" rx="8"/><rect x="176" y="245" width="150" height="34" rx="8"/></g>
+<g fill="#fff"><text x="30" y="187">HX-Pxy</text><text x="186" y="187">HX-IDM</text><text x="30" y="227">HX-Tokei</text><text x="186" y="227">HX-Hako</text><text x="30" y="267">HX-webx</text><text x="186" y="267">HX-Top</text></g>
+<text x="350" y="215" fill="#b2b2ba">3 rows ≈ 274 px ≤ body max 328 px: no scroll</text>
+<text x="350" y="235" fill="#b2b2ba">before: 1 column × 6 ≈ 450 px &gt; 328 → overflow</text>
+</svg>
