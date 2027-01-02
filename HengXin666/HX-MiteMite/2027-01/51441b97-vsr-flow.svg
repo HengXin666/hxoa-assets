@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" font-family="sans-serif" font-size="13">
+<rect width="900" height="330" fill="#1b1d23"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#9ab"/></marker></defs>
+<g fill="#eee">
+<rect x="20" y="30" width="150" height="50" rx="8" fill="#2d3340" stroke="#6a8"/><text x="38" y="60">真人预设 + VSR 开关</text>
+<rect x="220" y="30" width="190" height="50" rx="8" fill="#2d3340" stroke="#6a8"/><text x="234" y="52">首次使用: 下载 nvidia-vfx</text><text x="234" y="70">wheel, sha256 校验, 只解 VSR 库</text>
+<rect x="460" y="30" width="180" height="50" rx="8" fill="#2d3340" stroke="#6a8"/><text x="474" y="52">子进程 nvvsr_probe</text><text x="474" y="70">(驱动 / 库 / GPU 检查)</text>
+<rect x="690" y="30" width="190" height="50" rx="8" fill="#2a3a2d" stroke="#6c6"/><text x="704" y="52">vf @mitemite-vsr:vapoursynth</text><text x="704" y="70">vsr.vpy → libvsnvvsr (VSR)</text>
+<rect x="460" y="160" width="180" height="50" rx="8" fill="#3a2d2d" stroke="#c66"/><text x="474" y="182">回退: ArtCNN GLSL 链</text><text x="474" y="200">(现有真人预设)</text>
+<rect x="690" y="160" width="190" height="50" rx="8" fill="#3a2d2d" stroke="#c66"/><text x="704" y="182">vf 运行时失败</text><text x="704" y="200">→ 去掉 vf, 回 GLSL / 原片</text>
+<rect x="220" y="250" width="420" height="50" rx="8" fill="#2d3340" stroke="#68a"/><text x="234" y="272">CI: packaging/build-deps.sh 按固定提交构建 libnvvsr + libvsnvvsr</text><text x="234" y="290">(Orneyfish/nvidia-video-super-resolution-linux); NVIDIA 库不进 AppImage</text>
+</g>
+<g stroke="#9ab" stroke-width="2" marker-end="url(#a)" fill="none">
+<path d="M170,55 H218"/><path d="M410,55 H458"/><path d="M640,55 H688"/>
+<path d="M315,80 V185 H458"/><path d="M550,80 V158"/><path d="M785,80 V158"/><path d="M690,185 H642"/>
+<path d="M430,250 L760,82"/>
+</g>
+<g fill="#c99" font-size="11"><text x="322" y="120">下载/校验失败</text><text x="556" y="120">probe 失败</text><text x="792" y="120">mpv 关掉 vf</text></g>
+</svg>
