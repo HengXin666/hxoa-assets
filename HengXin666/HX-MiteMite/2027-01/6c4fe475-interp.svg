@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="sans-serif" font-size="14">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-weight="bold">补帧 governor sample, once a second</text>
+<text x="20" y="62" fill="#b00">before</text>
+<rect x="80" y="45" width="150" height="30" rx="5" fill="#fde" stroke="#b00"/><text x="92" y="65">QTimer 1 s (GUI)</text>
+<rect x="270" y="45" width="300" height="30" rx="5" fill="#fde" stroke="#b00"/><text x="280" y="65">7 x mpv_get_property, GUI waits on core</text>
+<rect x="610" y="45" width="130" height="30" rx="5" fill="#eee" stroke="#555"/><text x="622" y="65">Governor</text>
+<line x1="230" y1="60" x2="270" y2="60" stroke="#333" marker-end="url(#a)"/><line x1="570" y1="60" x2="610" y2="60" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="152" fill="#070">after</text>
+<rect x="80" y="135" width="150" height="30" rx="5" fill="#dfd" stroke="#070"/><text x="92" y="155">QTimer 1 s (GUI)</text>
+<rect x="270" y="135" width="300" height="30" rx="5" fill="#dfd" stroke="#070"/><text x="280" y="155">Poll.begin + 6 x get_property_async</text>
+<text x="272" y="185" font-size="12">returns at once; pause from the observed property</text>
+<rect x="270" y="205" width="300" height="30" rx="5" fill="#dfd" stroke="#070"/><text x="280" y="225">GET_PROPERTY_REPLY on drainEvents</text>
+<rect x="610" y="205" width="130" height="30" rx="5" fill="#eee" stroke="#555"/><text x="622" y="225">Governor</text>
+<text x="272" y="260" font-size="12">Poll.reply: sample once all 6 are in; new rung / mode cancels the round</text>
+<line x1="230" y1="150" x2="270" y2="150" stroke="#333" marker-end="url(#a)"/><line x1="420" y1="165" x2="420" y2="205" stroke="#333" stroke-dasharray="4" marker-end="url(#a)"/><line x1="570" y1="220" x2="610" y2="220" stroke="#333" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
