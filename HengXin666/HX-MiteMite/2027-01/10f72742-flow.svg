@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" font-family="sans-serif" font-size="13">
+<rect width="720" height="200" fill="#fff"/>
+<g fill="#eef" stroke="#336">
+<rect x="10" y="20" width="200" height="60"/><rect x="10" y="110" width="200" height="60"/>
+<rect x="260" y="65" width="200" height="60"/><rect x="510" y="65" width="200" height="60"/></g>
+<text x="20" y="45">已有文件 (~/.cache/hx-mitemite-sr)</text><text x="20" y="65">SPAN onnx / LoRA / SeedVR2</text>
+<text x="20" y="135">restore_cond.pt (s17 kit)</text><text x="20" y="155">ComfyUI + venv</text>
+<text x="270" y="90">硬链接 + sha256 校验</text><text x="270" y="110">backends.json 设置</text>
+<text x="520" y="90">hx-refine backends</text><text x="520" y="110">全部 ready → 播放器</text>
+<g stroke="#336" marker-end="url(#a)"><line x1="210" y1="50" x2="258" y2="90"/><line x1="210" y1="140" x2="258" y2="100"/><line x1="460" y1="95" x2="508" y2="95"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#336"/></marker></defs>
+</svg>
