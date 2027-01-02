@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<rect width="760" height="300" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold" fill="#181818">HX-ArchGuard agent: 界面层换到 HX-UI-Qt 现代 UI (0.25.0)</text>
+<g fill="none" stroke="#c8c8c8"><rect x="20" y="48" width="340" height="230" rx="10"/><rect x="400" y="48" width="340" height="230" rx="10"/></g>
+<text x="36" y="72" font-weight="bold" fill="#6b6b6b">现在 (HxUi v0.6.0)</text>
+<text x="416" y="72" font-weight="bold" fill="#1f6feb">之后 (feat/modern-ui f9fa255, TODO(pin))</text>
+<g fill="#181818">
+<text x="36" y="100">管理窗口: Loader 同步切页, 每次重建</text>
+<text x="36" y="124">标题栏: 固定文字, 无操作</text>
+<text x="36" y="148">设置页: Card + SettingRow</text>
+<text x="36" y="172">主题: 只有明暗, 瞬间切换</text>
+<text x="36" y="196">进程链: 只能鼠标点开</text>
+<text x="36" y="220">卡片出现: 线性淡入</text>
+<text x="36" y="244">CI: 只编译 + 测试</text>
+<text x="416" y="100">PageHost 异步孵化 + 缓存 3 页, Staged 表格</text>
+<text x="416" y="124">扁平标题栏: 页名 + 分组标签, 搜索, 明暗波纹</text>
+<text x="416" y="148">Codex 分组 (Section surface), Ctrl+K 命令面板</text>
+<text x="416" y="172">材质: 平面 / 磨砂 / 液态玻璃 (侧栏透明+模糊)</text>
+<text x="416" y="196">进程链可 Tab / 空格 / 回车展开, 焦点环</text>
+<text x="416" y="220">卡片: 弹簧令牌淡入+落位, 平滑滚轮</text>
+<text x="416" y="244">CI: + 离屏深浅截图产物</text>
+</g>
+<text x="20" y="294" font-size="11" fill="#b42318">不动: polkit 监听 / 授权 / 记忆 / 守卫逻辑 (src/core, src/sys), 卡片按钮仍只调 cards.act</text>
+</svg>
