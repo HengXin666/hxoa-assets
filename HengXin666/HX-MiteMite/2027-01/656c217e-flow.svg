@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" font-family="sans-serif" font-size="13">
+<rect width="860" height="330" fill="#fff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="24" font-size="15" font-weight="bold">真人预设 + 对比: 现在 vs 修后</text>
+<rect x="20" y="40" width="120" height="40" rx="6" fill="#e8eef8" stroke="#557"/><text x="40" y="65">解码帧</text>
+<rect x="190" y="40" width="170" height="40" rx="6" fill="#fde8e8" stroke="#a55"/><text x="200" y="65">vf: RTX VSR 整帧放大</text>
+<rect x="410" y="40" width="200" height="40" rx="6" fill="#fde8e8" stroke="#a55"/><text x="420" y="58">glsl: 空 (没有存原画/混合)</text><text x="420" y="74">左右两边都是 VSR</text>
+<rect x="660" y="40" width="180" height="40" rx="6" fill="#eee" stroke="#777"/><text x="670" y="65">屏幕: 标签"原画"是假的</text>
+<line x1="140" y1="60" x2="188" y2="60" stroke="#333" marker-end="url(#a)"/><line x1="360" y1="60" x2="408" y2="60" stroke="#333" marker-end="url(#a)"/><line x1="610" y1="60" x2="658" y2="60" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="120" font-size="14" font-weight="bold" fill="#285">修后</text>
+<rect x="20" y="135" width="120" height="40" rx="6" fill="#e8eef8" stroke="#557"/><text x="40" y="160">解码帧</text>
+<rect x="190" y="135" width="200" height="60" rx="6" fill="#e6f5ea" stroke="#5a7"/><text x="200" y="155">vpy 内: 原画 bicubic 到同尺寸</text><text x="200" y="172">+ VSR, 按分割线拼接</text><text x="200" y="188">(线位置每帧读文件)</text>
+<rect x="440" y="135" width="200" height="60" rx="6" fill="#e6f5ea" stroke="#5a7"/><text x="450" y="160">同尺寸, 同位置</text><text x="450" y="177">只差增强本身</text>
+<line x1="140" y1="155" x2="188" y2="155" stroke="#333" marker-end="url(#a)"/><line x1="390" y1="165" x2="438" y2="165" stroke="#333" marker-end="url(#a)"/>
+<text x="20" y="235" font-size="14" font-weight="bold">失败回退</text>
+<rect x="20" y="250" width="200" height="50" rx="6" fill="#fff4e0" stroke="#b83"/><text x="30" y="272">着色器/滤镜出错或输出异常</text><text x="30" y="290">(mpv 日志, 平面分量)</text>
+<rect x="270" y="250" width="200" height="50" rx="6" fill="#e6f5ea" stroke="#5a7"/><text x="280" y="272">撤掉整条链</text><text x="280" y="290">回原画, 画质行写原因</text>
+<line x1="220" y1="275" x2="268" y2="275" stroke="#333" marker-end="url(#a)"/>
+</svg>
