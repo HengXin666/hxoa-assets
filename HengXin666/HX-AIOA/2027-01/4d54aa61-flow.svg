@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="sans-serif" font-size="13">
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="28" font-size="15" font-weight="bold">从会话里打开的页: 返回回到会话原处 (手机外壳 BusShell)</text>
+<text x="20" y="58" fill="#b00" font-weight="bold">现在</text>
+<g fill="none" stroke="#999"><rect x="20" y="70" width="130" height="40" rx="8"/><rect x="190" y="70" width="170" height="40" rx="8"/><rect x="400" y="70" width="150" height="40" rx="8"/><rect x="590" y="70" width="150" height="40" rx="8"/></g>
+<text x="32" y="95">会话 (群聊 / 群设置)</text><text x="200" y="95">点 打开 / 插件 / 链接</text><text x="410" y="95">g.close() + 推入页</text><text x="602" y="95" fill="#b00">返回 → 首页, 会话没了</text>
+<g stroke="#999" marker-end="url(#a)"><line x1="150" y1="90" x2="188" y2="90"/><line x1="360" y1="90" x2="398" y2="90"/><line x1="550" y1="90" x2="588" y2="90"/></g>
+<text x="20" y="150" fill="#070" font-weight="bold">改后</text>
+<g fill="none" stroke="#2a7"><rect x="20" y="162" width="130" height="40" rx="8"/><rect x="190" y="162" width="170" height="40" rx="8"/><rect x="400" y="162" width="150" height="40" rx="8"/><rect x="590" y="162" width="150" height="40" rx="8"/></g>
+<text x="32" y="187">会话 (群聊 / 群设置)</text><text x="200" y="187">推入页盖在会话之上</text><text x="410" y="187">会话不关, 状态留着</text><text x="602" y="187" fill="#070">返回 → 会话原处</text>
+<g stroke="#2a7" marker-end="url(#a)"><line x1="150" y1="182" x2="188" y2="182"/><line x1="360" y1="182" x2="398" y2="182"/><line x1="550" y1="182" x2="588" y2="182"/></g>
+<text x="20" y="240">BusNav 记 chat (被盖住的会话) + chatAt (会话之下有几页); 栈里 chatAt 之后的页深度排在会话之上,</text>
+<text x="20" y="260">KeptPages 换到更深的页不丢会话那层; 出栈退到 chatAt 露出会话。换了别的会话 = 原会话已关, 记号作废。</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#888"/></marker></defs>
+</svg>
