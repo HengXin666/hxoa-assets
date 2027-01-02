@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="Noto Sans CJK SC, sans-serif">
+  <rect width="980" height="520" fill="#0f1115"/>
+  <text x="24" y="36" fill="#e8eaf0" font-size="20" font-weight="600">离线精修工具箱: 页面 → RefineBoard → hx-refine (全部异步)</text>
+  <!-- page -->
+  <rect x="24" y="64" width="300" height="420" rx="14" fill="#171a21" stroke="#2c313c"/>
+  <text x="40" y="92" fill="#8ab4ff" font-size="15" font-weight="600">RefinePane.qml (页面, 标题栏入口)</text>
+  <g fill="#c9cdd6" font-size="13">
+    <text x="40" y="122">任务列表: 缩略图 / 模型 / 目标 / 分段 / ETA</text>
+    <text x="40" y="144">  暂停 继续 取消 重试 移除 打开 所在文件夹</text>
+    <text x="40" y="172">添加: 拖入 / 文件选择器 (FileDialog→portal)</text>
+    <text x="40" y="194">  预设 快速 / 精修 / 截图精修</text>
+    <text x="40" y="216">  目标 1080p / 1440p / 原尺寸, 60 fps</text>
+    <text x="40" y="238">  时机 立即 / 空闲时 / 仅接电源</text>
+    <text x="40" y="266">对比: 同一帧原片 | 精修 分割线</text>
+    <text x="40" y="294">模型: 已装 / 大小 / 下载 校验 删除</text>
+    <text x="40" y="316">缓存: 占用, 按最近使用清理</text>
+    <text x="40" y="344">全局: 全部暂停, GPU 温度 / 显存</text>
+    <text x="40" y="380" fill="#f3b37a">没装 hx-refine: 安装指引, 操作全禁用</text>
+    <text x="40" y="402" fill="#f3b37a">任何失败只显示成状态, 不崩, 不卡 UI</text>
+  </g>
+  <!-- board -->
+  <rect x="360" y="64" width="270" height="420" rx="14" fill="#171a21" stroke="#2c313c"/>
+  <text x="376" y="92" fill="#8ab4ff" font-size="15" font-weight="600">RefineBoard (C++, QProcess)</text>
+  <g fill="#c9cdd6" font-size="13">
+    <text x="376" y="122">jobs: QAbstractListModel</text>
+    <text x="376" y="144">  按 id 合并, 只发 dataChanged</text>
+    <text x="376" y="166">  (不整表重置, 不闪)</text>
+    <text x="376" y="196">backends / models / cache: 列表</text>
+    <text x="376" y="218">页面可见时 2 s 轮询 status</text>
+    <text x="376" y="240">命令串行, 每条 15 s 超时</text>
+    <text x="376" y="262">install / verify 单独进程,</text>
+    <text x="376" y="284">  逐行 JSON 进度</text>
+    <text x="376" y="314">gpu: nvidia-smi 一行 (可见时 3 s)</text>
+    <text x="376" y="344">入队后 nice -n 19 run --wait</text>
+  </g>
+  <!-- cli -->
+  <rect x="666" y="64" width="290" height="260" rx="14" fill="#171a21" stroke="#2c313c"/>
+  <text x="682" y="92" fill="#8ab4ff" font-size="15" font-weight="600">hx-refine CLI (--json)</text>
+  <g fill="#c9cdd6" font-size="12.5" font-family="monospace">
+    <text x="682" y="120">status --json</text>
+    <text x="682" y="140">enqueue PATH... --backend B</text>
+    <text x="682" y="160">  --param height=1440 fps=60</text>
+    <text x="682" y="180">  --schedule now|idle|ac</text>
+    <text x="682" y="200">pause|resume|retry|remove ID|--all</text>
+    <text x="682" y="220">backends --json  (tier, ready)</text>
+    <text x="682" y="240">models --json / install / verify</text>
+    <text x="682" y="260">uninstall M</text>
+    <text x="682" y="280">cache --json / cache prune</text>
+    <text x="682" y="300">  --max-bytes N (LRU)</text>
+  </g>
+  <rect x="666" y="344" width="290" height="140" rx="14" fill="#171a21" stroke="#2c313c"/>
+  <text x="682" y="372" fill="#8ab4ff" font-size="15" font-weight="600">runner / 数据</text>
+  <g fill="#c9cdd6" font-size="13">
+    <text x="682" y="400">queue.db: held, schedule, seg_seconds</text>
+    <text x="682" y="422">分段间检查 用户暂停 / 取消 / 时机</text>
+    <text x="682" y="444">cache/jobs/&lt;key&gt;, models/&lt;name&gt;</text>
+    <text x="682" y="466">后端清单来自 registry (tier 字段)</text>
+  </g>
+  <g stroke="#8ab4ff" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M324 200 H356"/>
+    <path d="M630 190 H662"/>
+    <path d="M810 324 V340"/>
+  </g>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8ab4ff"/></marker></defs>
+</svg>
