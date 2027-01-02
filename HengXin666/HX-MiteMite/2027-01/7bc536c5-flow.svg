@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="Noto Sans CJK SC, sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="880" height="420" fill="#fff"/>
+<g stroke="#555" fill="none" stroke-width="1.4" marker-end="url(#a)">
+<path d="M170 60 H230"/><path d="M420 60 H480"/><path d="M640 60 H700"/>
+<path d="M325 85 V150"/><path d="M560 85 V150"/><path d="M325 200 V260"/><path d="M560 200 V260"/>
+<path d="M780 85 V260"/>
+</g>
+<g stroke="#333" stroke-width="1.2">
+<rect x="20" y="35" width="150" height="50" rx="8" fill="#eef"/>
+<rect x="230" y="35" width="190" height="50" rx="8" fill="#eef"/>
+<rect x="480" y="35" width="160" height="50" rx="8" fill="#eef"/>
+<rect x="700" y="35" width="160" height="50" rx="8" fill="#dfd"/>
+<rect x="230" y="150" width="190" height="50" rx="8" fill="#fed"/>
+<rect x="480" y="150" width="160" height="50" rx="8" fill="#fed"/>
+<rect x="230" y="260" width="190" height="60" rx="8" fill="#ffd"/>
+<rect x="480" y="260" width="160" height="60" rx="8" fill="#ffd"/>
+<rect x="700" y="260" width="160" height="60" rx="8" fill="#dfd"/>
+</g>
+<text x="95" y="57" text-anchor="middle">画质增强: 真人</text><text x="95" y="74" text-anchor="middle">档位: 高</text>
+<text x="325" y="57" text-anchor="middle">查运行库: vstrt 插件</text><text x="325" y="74" text-anchor="middle">TensorRT 库, SPAN onnx</text>
+<text x="560" y="57" text-anchor="middle">查引擎缓存</text><text x="560" y="74" text-anchor="middle">GPU + TRT 版本 + 宽高</text>
+<text x="780" y="57" text-anchor="middle">vf: [补帧 RIFE] → SPAN 2x</text><text x="780" y="74" text-anchor="middle">+ deband, 不挂 GLSL</text>
+<text x="325" y="172" text-anchor="middle">缺任何一样</text><text x="325" y="189" text-anchor="middle">→ 标准档 ArtCNN GLSL</text>
+<text x="560" y="172" text-anchor="middle">没有引擎</text><text x="560" y="189" text-anchor="middle">→ 先 GLSL, 后台构建</text>
+<text x="325" y="285" text-anchor="middle">菜单一行说明原因</text><text x="325" y="302" text-anchor="middle">不弹窗, 不阻塞</text>
+<text x="560" y="285" text-anchor="middle">构建进度写菜单</text><text x="560" y="302" text-anchor="middle">好了自动换 SPAN</text>
+<text x="780" y="280" text-anchor="middle">mpv 拒绝 vf / 掉帧</text><text x="780" y="297" text-anchor="middle">→ 去掉 SPAN 回 GLSL</text><text x="780" y="314" text-anchor="middle">再不行播原片</text>
+<text x="20" y="370" fill="#444">顺序: 两者都开时先补帧再放大 (RIFE 在原分辨率上算, SPAN 处理 ×2 帧); 反过来 RIFE 要在 4 倍像素上算, 更贵</text>
+<text x="20" y="392" fill="#444">引擎缓存: $XDG_CACHE_HOME/hx-mitemite/trt/; 运行库与模型: $XDG_DATA_HOME/hx-mitemite/trt/ (按 sha256 下载, 不打进 AppImage)</text>
+</svg>
