@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14">
+<rect width="980" height="420" fill="#0f1115"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#f0a35e"/></marker></defs>
+<text x="24" y="34" fill="#e8ebf2" font-size="18" font-weight="600">W4 之前的评审页: 数据 → 一整份视图 → 任何按钮都回整页</text>
+<g fill="#181c24" stroke="#2c3442"><rect x="24" y="70" width="190" height="300" rx="12"/><rect x="262" y="70" width="330" height="300" rx="12"/><rect x="640" y="70" width="316" height="300" rx="12"/></g>
+<text x="40" y="98" fill="#f0a35e" font-weight="600">REVIEW_DB (D1)</text>
+<g fill="#c9cfdb"><text x="40" y="130">cr_repo 仓库配置</text><text x="40" y="158">cr_run 每个 PR</text><text x="40" y="186">cr_round 各轮</text><text x="40" y="214">cr_finding 台账</text></g>
+<text x="40" y="262" fill="#8b93a3" font-size="12">按钮点完 → 重读全部</text><text x="40" y="280" fill="#8b93a3" font-size="12">再拼整份 view</text>
+<text x="278" y="98" fill="#f0a35e" font-weight="600">server/src/codereview/view.ts</text>
+<g font-size="13"><rect x="278" y="114" width="298" height="202" rx="8" fill="#222938"/><text x="292" y="140" fill="#e8ebf2">一个函数拼出整页, 块没有 key</text>
+<text x="292" y="168" fill="#c9cfdb">仓库表单常驻在页面上</text><text x="292" y="194" fill="#c9cfdb">PR 行: 文字拼成一句 note</text><text x="292" y="220" fill="#c9cfdb">详情: 发现混在一张长列表里</text><text x="292" y="246" fill="#c9cfdb">卡片宽高各不相同</text></g>
+<text x="278" y="348" fill="#8b93a3" font-size="12">每个按钮回整份 view</text>
+<text x="656" y="98" fill="#f0a35e" font-weight="600">Web / 安卓 Kit</text>
+<g fill="#c9cfdb" font-size="13"><text x="656" y="130">整棵节点树替换</text><text x="656" y="156">list + form + text</text></g>
+<text x="656" y="252" fill="#e8ebf2">点一下就整页重画:</text><text x="656" y="276" fill="#c9cfdb" font-size="13">滚动回顶, 折叠收起, 闪一下加载</text>
+<path d="M214 220 H258" stroke="#f0a35e" stroke-width="2" marker-end="url(#a)"/><path d="M592 220 H636" stroke="#f0a35e" stroke-width="2" marker-end="url(#a)"/>
+</svg>
